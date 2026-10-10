@@ -1,0 +1,17 @@
+{
+  "name": "locked-in",
+  "version": "1.0.0",
+  "description": "Locked-In Fitness Platform — Frontend & Admin",
+  "scripts": {
+    "dev": "npx serve frontend -l 3000",
+    "start": "npx serve frontend -l 3000",
+    "serve": "npx serve frontend -l 3000"
+  },
+  "keywords": [
+    "fitness",
+    "community",
+    "admin"
+  ],
+  "author": "",
+  "license": "ISC"
+}
