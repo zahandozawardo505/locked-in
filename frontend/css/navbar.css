@@ -5,6 +5,11 @@ body {
 }
 
 .navbar.navbar-locked-in {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #eaeaea;
   background-color: rgba(26, 26, 46, 0.95);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-border, rgba(255, 255, 255, 0.08));
@@ -16,8 +21,25 @@ body {
 }
 
 .navbar.navbar-locked-in .navbar-brand {
+  color: #fff;
   font-size: 1.5rem;
   letter-spacing: -0.5px;
+}
+
+.navbar.navbar-locked-in .navbar-brand:hover,
+.navbar.navbar-locked-in .navbar-brand:focus {
+  color: #fff;
+}
+
+.navbar.navbar-locked-in .navbar-brand-icon,
+.navbar.navbar-locked-in .navbar-profile-icon {
+  color: #69f0ae;
+}
+
+.navbar.navbar-locked-in .profile-btn:hover,
+.navbar.navbar-locked-in .profile-btn:focus-visible {
+  color: #fff;
+  border-color: #69f0ae;
 }
 
 .navbar.navbar-locked-in .nav-link {

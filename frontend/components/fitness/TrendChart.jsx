@@ -1,6 +1,6 @@
 import { useId } from 'react';
 
-export default function TrendChart({ title, records, valueKey, unit, color = '#4361ee' }) {
+export default function TrendChart({ title, records, valueKey, unit, color = '#91a5ff' }) {
   const id = useId();
   const points = records.filter((record) => Number.isFinite(record[valueKey]));
   if (!points.length) return <div className="fitness-chart-empty"><i className="bi bi-graph-up" aria-hidden="true" /><p>No data in this range yet.</p><span>Add an entry below or load the sample data.</span></div>;
@@ -25,7 +25,7 @@ export default function TrendChart({ title, records, valueKey, unit, color = '#4
         <desc id={`${id}-description`}>{points.length} entries, from {points[0].date} to {points.at(-1).date}. Values range from {minimum.toFixed(1)} to {maximum.toFixed(1)} {unit}. The vertical axis is zoomed. Exact values are in the history table below.</desc>
         {[0, 1, 2, 3].map((index) => {
           const value = low + (high - low) * index / 3;
-          return <g key={index}><line x1="64" x2="594" y1={y(value)} y2={y(value)} stroke="#e7ebf2" strokeDasharray="4 4" /><text x="54" y={y(value) + 4} textAnchor="end" className="fitness-axis-label">{value.toFixed(1)}</text></g>;
+          return <g key={index}><line x1="64" x2="594" y1={y(value)} y2={y(value)} className="fitness-chart-grid" strokeDasharray="4 4" /><text x="54" y={y(value) + 4} textAnchor="end" className="fitness-axis-label">{value.toFixed(1)}</text></g>;
         })}
         {points.length > 1 && <><polygon points={`64,205 ${line} 594,205`} fill={color} opacity="0.06" /><polyline points={line} fill="none" stroke={color} strokeWidth="3" strokeLinejoin="round" /></>}
         {points.map((point, index) => <circle key={point.id} cx={x(index)} cy={y(point[valueKey])} r="4" fill={color}><title>{point.date}: {point[valueKey].toFixed(1)} {unit}</title></circle>)}

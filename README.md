@@ -32,6 +32,11 @@ Styling uses Bootstrap defaults so it can be customized later.
 
 ## Default navbar
 
+All pages use a shared dark theme in `frontend/css/theme.css`, loaded by Navbar.
+New HTML entry pages should set `data-bs-theme="dark"` on `<html>` so Bootstrap
+forms, tables, alerts, and other components also use dark mode. Dashboard-specific
+surfaces and chart colors live in `frontend/css/pages/profile-dashboard.css`.
+
 Home, Registration, Login, Profile, and Edit Profile share `frontend/components/Navbar.jsx`, with styles
 in `frontend/css/navbar.css`. Import and render `<Navbar />` on future React pages
 to use the default navigation (the page must also load Bootstrap CSS).
@@ -44,6 +49,12 @@ Log in with a test account at `http://localhost:3000/pages/auth/login.html`.
 Login opens that account’s `pages/user/profile.html`; the navbar’s account-name link
 also opens it. Logged-out visitors to Profile or Edit Profile return to Login.
 Profile is an integrated, responsive fitness dashboard with:
+
+The left-side menu switches between Overview, Fitness Goals, Measurements, Weight
+History, and Settings, displaying only the selected section. Selection is included
+in the URL hash, survives refresh, and supports browser Back/Forward. The menu
+supports arrow keys and Home/End. Unsaved form drafts remain intact when switching
+sections; hidden sections are not displayed or exposed to assistive technology.
 
 - Personal details and an Edit Profile link in the sidebar.
 - Overview cards for latest weight, all-time weight change, achieved goals, and measurement logs.

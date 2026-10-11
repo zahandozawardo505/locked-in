@@ -8,10 +8,14 @@ export default function useDemoSession() {
     window.addEventListener(sessionEvent, refresh);
     window.addEventListener('storage', refresh);
     window.addEventListener('pageshow', refresh);
+    window.addEventListener('focus', refresh);
+    document.addEventListener('visibilitychange', refresh);
     return () => {
       window.removeEventListener(sessionEvent, refresh);
       window.removeEventListener('storage', refresh);
       window.removeEventListener('pageshow', refresh);
+      window.removeEventListener('focus', refresh);
+      document.removeEventListener('visibilitychange', refresh);
     };
   }, []);
   return session;
