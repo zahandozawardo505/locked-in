@@ -22,28 +22,6 @@
       background-color: var(--color-bg);
       color: var(--color-text);
       font-family: var(--font-body, system-ui, -apple-system, sans-serif);
-      padding-top: 76px;
-    }
-    .navbar-locked-in {
-      background-color: rgba(26, 26, 46, 0.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--color-border);
-    }
-    .profile-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 9999px;
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      color: var(--color-heading);
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-    .profile-btn:hover {
-      border-color: var(--color-primary);
-      color: var(--color-primary);
     }
     .section-header {
       margin-bottom: 2.5rem;
@@ -88,66 +66,8 @@
 <body>
 
   <!-- ═════════════════════════ NAVBAR ═════════════════════════ -->
-  <nav class="navbar navbar-expand-xl navbar-dark fixed-top navbar-locked-in">
-    <div class="container">
-      <!-- Brand -->
-      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#">
-        <i class="bi bi-lightning-charge-fill text-success fs-4"></i>
-        <span>Locked-In</span>
-      </a>
-
-      <!-- Mobile Toggle -->
-      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <!-- Navigation Links -->
-      <div class="collapse navbar-collapse" id="mainNavbar">
-        <ul class="navbar-nav mx-auto mb-2 mb-xl-0 gap-1">
-          <li class="nav-item">
-            <a class="nav-link active" href="#"><i class="bi bi-house me-1"></i>Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#coaches"><i class="bi bi-person-workspace me-1"></i>Coaches</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#nutritionists"><i class="bi bi-egg-fried me-1"></i>Nutritionists</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#community"><i class="bi bi-people me-1"></i>Community</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#"><i class="bi bi-activity me-1"></i>Workouts</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#"><i class="bi bi-robot me-1"></i>AI Assistant</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#"><i class="bi bi-shield-lock me-1"></i>Admin</a>
-          </li>
-        </ul>
-
-        <!-- Right Side: Action Buttons & Profile Icon -->
-        <div class="d-flex align-items-center gap-2 mt-3 mt-xl-0">
-          <!-- Notification Icon Button -->
-          <a href="#" class="btn btn-outline-secondary btn-sm rounded-circle d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;" title="Notifications">
-            <i class="bi bi-bell text-light"></i>
-          </a>
-
-          <!-- Profile Page Icon & Button -->
-          <a href="#" class="profile-btn" title="View Profile">
-            <i class="bi bi-person-circle fs-5 text-success"></i>
-            <span class="d-none d-sm-inline fw-semibold small">Profile</span>
-          </a>
-
-          <!-- Quick Action -->
-          <a href="pages/auth/register.html" class="btn btn-success btn-sm fw-semibold px-3 rounded-pill">
-            <i class="bi bi-plus-circle me-1"></i> Get Started
-          </a>
-        </div>
-      </div>
-    </div>
-  </nav>
+  <div id="navbar-root"></div>
+  <script type="module" src="/js/home-entry.jsx"></script>
 
   <!-- ═════════════════════════ HERO ═════════════════════════ -->
   <header class="py-5 text-center" style="background: radial-gradient(circle at 50% 20%, rgba(0, 230, 118, 0.08), transparent 70%);">

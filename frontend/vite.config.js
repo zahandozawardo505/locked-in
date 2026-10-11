@@ -10,6 +10,7 @@ export default defineConfig({
       input: {
         home: fileURLToPath(new URL('./index.html', import.meta.url)),
         register: fileURLToPath(new URL('./pages/auth/register.html', import.meta.url)),
+        login: fileURLToPath(new URL('./pages/auth/login.html', import.meta.url)),
       },
     },
   },

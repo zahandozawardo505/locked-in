@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import Navbar from '../../components/Navbar.jsx';
 import {
   initialRegistrationValues,
   validateRegistration,
@@ -42,11 +43,7 @@ export default function Register() {
 
   return (
     <>
-      <header className="border-bottom">
-        <nav className="container py-3" aria-label="Main navigation">
-          <a className="text-decoration-none fw-bold fs-4" href="/">Locked-In</a>
-        </nav>
-      </header>
+      <Navbar />
 
       <main className="container py-5">
         <div className="row justify-content-center">
@@ -119,7 +116,7 @@ export default function Register() {
               </form>
             )}
 
-            <p className="small text-body-secondary mt-3">Already have an account? The Login page is coming next.</p>
+            <p className="small mt-3">Already have an account? <a href="login.html">Log in</a></p>
             <a href="/">Back to home</a>
           </div>
         </div>

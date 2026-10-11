@@ -1,0 +1,75 @@
+import { useState } from 'react';
+import 'bootstrap-icons/font/bootstrap-icons.css';
+import '../css/variables.css';
+import '../css/navbar.css';
+
+const navigation = [
+  { label: 'Home', href: '/', icon: 'house' },
+  { label: 'Coaches', href: '/#coaches', icon: 'person-workspace' },
+  { label: 'Nutritionists', href: '/#nutritionists', icon: 'egg-fried' },
+  { label: 'Community', href: '/#community', icon: 'people' },
+  { label: 'Workouts', icon: 'activity' },
+  { label: 'AI Assistant', icon: 'robot' },
+  { label: 'Admin', icon: 'shield-lock' },
+];
+
+// Default navigation for all pages. Unimplemented destinations stay disabled.
+export default function Navbar() {
+  const [expanded, setExpanded] = useState(false);
+  const isHome = ['/', '/index.html'].includes(window.location.pathname);
+
+  return (
+    <nav className="navbar navbar-expand-xl navbar-dark fixed-top navbar-locked-in" aria-label="Main navigation">
+      <div className="container">
+        <a className="navbar-brand d-flex align-items-center gap-2 fw-bold" href="/">
+          <i className="bi bi-lightning-charge-fill text-success fs-4" aria-hidden="true" />
+          <span>Locked-In</span>
+        </a>
+        <button
+          className="navbar-toggler border-0"
+          type="button"
+          aria-controls="mainNavbar"
+          aria-expanded={expanded}
+          aria-label="Toggle navigation"
+          onClick={() => setExpanded(!expanded)}
+        >
+          <span className="navbar-toggler-icon" />
+        </button>
+        <div className={`collapse navbar-collapse${expanded ? ' show' : ''}`} id="mainNavbar">
+          <ul className="navbar-nav mx-auto mb-2 mb-xl-0 gap-1">
+            {navigation.map(({ label, href, icon }) => (
+              <li className="nav-item" key={label}>
+                {href ? (
+                  <a
+                    className={`nav-link${label === 'Home' && isHome ? ' active' : ''}`}
+                    href={href}
+                    aria-current={label === 'Home' && isHome ? 'page' : undefined}
+                    onClick={() => setExpanded(false)}
+                  >
+                    <i className={`bi bi-${icon} me-1`} aria-hidden="true" />{label}
+                  </a>
+                ) : (
+                  <span className="nav-link disabled" aria-disabled="true" title="Coming soon">
+                    <i className={`bi bi-${icon} me-1`} aria-hidden="true" />{label}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+          <div className="d-flex align-items-center gap-2 mt-3 mt-xl-0">
+            <button className="btn btn-outline-secondary btn-sm rounded-circle navbar-notifications" type="button" disabled aria-label="Notifications (coming soon)">
+              <i className="bi bi-bell text-light" aria-hidden="true" />
+            </button>
+            <button className="profile-btn" type="button" disabled title="Profile (coming soon)">
+              <i className="bi bi-person-circle fs-5 text-success" aria-hidden="true" />
+              <span className="d-none d-sm-inline fw-semibold small">Profile</span>
+            </button>
+            <a href="/pages/auth/register.html" className="btn btn-success btn-sm fw-semibold px-3 rounded-pill">
+              <i className="bi bi-plus-circle me-1" aria-hidden="true" /> Get Started
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
+}
