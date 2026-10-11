@@ -17,6 +17,7 @@ const navigation = [
 export default function Navbar() {
   const [expanded, setExpanded] = useState(false);
   const isHome = ['/', '/index.html'].includes(window.location.pathname);
+  const isProfile = ['/pages/user/profile.html', '/pages/user/edit-profile.html'].includes(window.location.pathname);
 
   return (
     <nav className="navbar navbar-expand-xl navbar-dark fixed-top navbar-locked-in" aria-label="Main navigation">
@@ -60,10 +61,10 @@ export default function Navbar() {
             <button className="btn btn-outline-secondary btn-sm rounded-circle navbar-notifications" type="button" disabled aria-label="Notifications (coming soon)">
               <i className="bi bi-bell text-light" aria-hidden="true" />
             </button>
-            <button className="profile-btn" type="button" disabled title="Profile (coming soon)">
+            <a className="profile-btn" href="/pages/user/profile.html" title="View Profile" aria-current={isProfile ? 'page' : undefined} onClick={() => setExpanded(false)}>
               <i className="bi bi-person-circle fs-5 text-success" aria-hidden="true" />
               <span className="d-none d-sm-inline fw-semibold small">Profile</span>
-            </button>
+            </a>
             <a href="/pages/auth/register.html" className="btn btn-success btn-sm fw-semibold px-3 rounded-pill">
               <i className="bi bi-plus-circle me-1" aria-hidden="true" /> Get Started
             </a>

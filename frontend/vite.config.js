@@ -11,6 +11,8 @@ export default defineConfig({
         home: fileURLToPath(new URL('./index.html', import.meta.url)),
         register: fileURLToPath(new URL('./pages/auth/register.html', import.meta.url)),
         login: fileURLToPath(new URL('./pages/auth/login.html', import.meta.url)),
+        profile: fileURLToPath(new URL('./pages/user/profile.html', import.meta.url)),
+        editProfile: fileURLToPath(new URL('./pages/user/edit-profile.html', import.meta.url)),
       },
     },
   },
