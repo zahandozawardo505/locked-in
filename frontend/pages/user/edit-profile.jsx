@@ -1,6 +1,9 @@
 import { useRef, useState } from 'react';
 import Navbar from '../../components/Navbar.jsx';
 import { activityLevels, loadDemoProfile, saveDemoProfile, validateProfile } from '../../js/pages/profile-editing.js';
+import useDemoSession from '../../hooks/useDemoSession.js';
+import DemoAccountGate from '../../components/DemoAccountGate.jsx';
+import { notifySessionChanged } from '../../js/pages/demo-session.js';
 
 const fields = [
   { name: 'fullName', label: 'Full name', type: 'text', maxLength: 100, autoComplete: 'name', required: true },
@@ -10,7 +13,11 @@ const fields = [
 ];
 
 export default function EditProfile() {
-  const profileId = new URLSearchParams(window.location.search).get('id') ?? 'alex';
+  const session = useDemoSession();
+  return <DemoAccountGate session={session}>{session && <EditProfileForm key={session.profileId} profileId={session.profileId} />}</DemoAccountGate>;
+}
+
+function EditProfileForm({ profileId }) {
   const [savedProfile, setSavedProfile] = useState(() => loadDemoProfile(profileId));
   const [values, setValues] = useState(() => savedProfile ? { ...savedProfile } : null);
   const [touched, setTouched] = useState({});
@@ -40,6 +47,7 @@ export default function EditProfile() {
     setTouched({});
     setSubmitted(false);
     setMessage({ type: 'success', text: 'Profile saved for this browser tab. View your profile to see the changes.' });
+    notifySessionChanged();
   }
 
   function resetForm() {

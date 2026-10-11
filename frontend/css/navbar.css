@@ -1,4 +1,5 @@
 /* Reserve space for the shared fixed navbar without changing page themes. */
+.navbar-account-name { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 body {
   padding-top: 76px;
 }

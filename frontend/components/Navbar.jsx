@@ -2,6 +2,8 @@ import { useState } from 'react';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import '../css/variables.css';
 import '../css/navbar.css';
+import useDemoSession from '../hooks/useDemoSession.js';
+import LogoutButton from './LogoutButton.jsx';
 
 const navigation = [
   { label: 'Home', href: '/', icon: 'house' },
@@ -16,6 +18,7 @@ const navigation = [
 // Default navigation for all pages. Unimplemented destinations stay disabled.
 export default function Navbar() {
   const [expanded, setExpanded] = useState(false);
+  const session = useDemoSession();
   const isHome = ['/', '/index.html'].includes(window.location.pathname);
   const isProfile = ['/pages/user/profile.html', '/pages/user/edit-profile.html'].includes(window.location.pathname);
 
@@ -61,13 +64,18 @@ export default function Navbar() {
             <button className="btn btn-outline-secondary btn-sm rounded-circle navbar-notifications" type="button" disabled aria-label="Notifications (coming soon)">
               <i className="bi bi-bell text-light" aria-hidden="true" />
             </button>
-            <a className="profile-btn" href="/pages/user/profile.html" title="View Profile" aria-current={isProfile ? 'page' : undefined} onClick={() => setExpanded(false)}>
+            {session ? <>
+            <a className="profile-btn" href="/pages/user/profile.html" title="View my profile" aria-label={`My profile: ${session.fullName}`} aria-current={isProfile ? 'page' : undefined} onClick={() => setExpanded(false)}>
               <i className="bi bi-person-circle fs-5 text-success" aria-hidden="true" />
-              <span className="d-none d-sm-inline fw-semibold small">Profile</span>
+              <span className="d-none d-sm-inline fw-semibold small navbar-account-name">{session.fullName}</span>
             </a>
+            <LogoutButton className="btn btn-outline-light btn-sm text-nowrap" />
+            </> : <>
+            <a className="btn btn-outline-light btn-sm text-nowrap" href="/pages/auth/login.html">Log in</a>
             <a href="/pages/auth/register.html" className="btn btn-success btn-sm fw-semibold px-3 rounded-pill">
               <i className="bi bi-plus-circle me-1" aria-hidden="true" /> Get Started
             </a>
+            </>}
           </div>
         </div>
       </div>
