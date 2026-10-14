@@ -1,3 +1,30 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.nutrition-page {
+  --macro-protein: var(--color-info);
+  --macro-carbs:   var(--color-accent);
+  --macro-fat:     #b388ff;
+}
+
+
+
+
+
 .nutrition-page .form-select-li {
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23b0b0cc' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
   background-repeat: no-repeat;
@@ -10,7 +37,7 @@
   color: var(--color-text);
 }
 
-/* Bootstrap's validation red -> our danger token */
+
 .nutrition-page .form-control.is-invalid,
 .nutrition-page .form-select.is-invalid {
   border-color: var(--color-danger);
@@ -29,7 +56,7 @@
   pointer-events: none;
 }
 
-/* ── Segmented sex toggle ─────────────────────────────────────── */
+
 .nutrition-page .seg {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -54,7 +81,7 @@
   color: var(--color-bg);
 }
 
-/* ── Goal cards ───────────────────────────────────────────────── */
+
 .nutrition-page .goal-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -91,7 +118,7 @@
   outline-offset: 2px;
 }
 
-/* ── Overview: calorie ring ───────────────────────────────────── */
+
 .nutrition-page .ring-wrap {
   position: relative;
   width: 190px;
@@ -105,7 +132,7 @@
 .nutrition-page .ring-fill {
   stroke: var(--color-primary);
   stroke-linecap: round;
-  stroke-dasharray: 326.73;   /* 2 * PI * r (r = 52), used by nutrition.js */
+  stroke-dasharray: 326.73;   
   stroke-dashoffset: 326.73;
   transition: stroke-dashoffset var(--transition-slow), stroke var(--transition-base);
 }
@@ -135,7 +162,7 @@
 }
 .nutrition-page .remaining-text.is-over { color: var(--color-danger); }
 
-/* ── Overview: macro bars ─────────────────────────────────────── */
+
 .nutrition-page .macro-row {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -174,7 +201,7 @@
 .nutrition-page .dot-carbs,   .nutrition-page .bar-carbs   { background: var(--macro-carbs); }
 .nutrition-page .dot-fat,     .nutrition-page .bar-fat     { background: var(--macro-fat); }
 
-/* ── Results ──────────────────────────────────────────────────── */
+
 .nutrition-page .result-block {
   background: var(--color-surface-alt);
   border-radius: var(--radius-md);
@@ -200,7 +227,7 @@
   margin-top: var(--space-md);
 }
 
-/* BMI scale: bar spans BMI 15 to 40, widths match nutrition.js */
+
 .nutrition-page .bmi-scale {
   position: relative;
   display: flex;
@@ -231,12 +258,12 @@
   margin-top: var(--space-sm);
 }
 
-/* Shared .stat-card, tuned to fit the results column */
+
 .nutrition-page .stat-card { height: 100%; padding: var(--space-md); }
 .nutrition-page .stat-card .stat-value { font-size: var(--fs-xl); }
 .nutrition-page .stat-card-main { border-color: var(--color-primary); }
 
-/* Macro split + tiles */
+
 .nutrition-page .macro-split {
   display: flex;
   height: 14px;
@@ -268,7 +295,7 @@
   font-weight: var(--fw-normal);
 }
 
-/* ── Food diary ───────────────────────────────────────────────── */
+
 .nutrition-page .chip {
   background: var(--color-surface-alt);
   border: 1px solid var(--color-border);
@@ -303,7 +330,7 @@
   color: var(--color-heading);
 }
 
-/* Shared .empty-state is roomy; tighten it inside the diary */
+
 .nutrition-page .empty-state { padding: var(--space-2xl) var(--space-md); }
 
 .nutrition-page .diary-list { max-height: 360px; overflow-y: auto; }
@@ -333,7 +360,7 @@
 .nutrition-page .remove-btn { font-size: var(--fs-md); }
 .nutrition-page .remove-btn:hover { color: var(--color-danger); }
 
-/* ── Responsive ───────────────────────────────────────────────── */
+
 @media (max-width: 575.98px) {
   .nutrition-page .diary-summary { grid-template-columns: repeat(2, 1fr); }
   .nutrition-page .bmi-legend { font-size: 0.62rem; }
