@@ -1,0 +1,12 @@
+/* Scoped to Home so Bootstrap cannot reset its dark background to white. */
+body.home-page {
+  background-color: var(--color-bg, #1a1a2e);
+  color: var(--color-text, #eaeaea);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bs-body-bg: #1a1a2e;
+  --bs-body-color: #eaeaea;
+}
+
+.home-page .text-secondary {
+  color: #b0b0cc !important;
+}

@@ -2,6 +2,9 @@ import { useRef, useState } from 'react';
 import Navbar from '../../components/Navbar.jsx';
 import { initialLoginValues, validateLogin } from '../../js/pages/login-validation.js';
 import { authenticateDemoAccount, demoAccounts } from '../../js/pages/demo-accounts.js';
+import { startDemoSession } from '../../js/pages/demo-session.js';
+import useDemoSession from '../../hooks/useDemoSession.js';
+import LogoutButton from '../../components/LogoutButton.jsx';
 
 const fields = [
   { name: 'email', label: 'Email address', type: 'email', autoComplete: 'username', maxLength: 254 },
@@ -13,10 +16,9 @@ export default function Login() {
   const [touched, setTouched] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [demoUser, setDemoUser] = useState(null);
+  const demoUser = useDemoSession();
   const [loginError, setLoginError] = useState('');
   const inputRefs = useRef({});
-  const successRef = useRef(null);
   const errors = validateLogin(values);
 
   function handleSubmit(event) {
@@ -39,19 +41,17 @@ export default function Login() {
       return;
     }
 
-    // Mock credential check only; no network request or persistent session.
+    if (!startDemoSession(account)) {
+      setLoginError('Could not start the demo session. Allow browser-tab storage and try again.');
+      setValues({ ...values, password: '' });
+      setShowPassword(false);
+      return;
+    }
     setValues({ ...initialLoginValues });
     setTouched({});
     setSubmitted(false);
     setShowPassword(false);
-    setDemoUser(account);
-    requestAnimationFrame(() => successRef.current?.focus());
-  }
-
-  function resetDemo() {
-    setDemoUser(null);
-    setLoginError('');
-    requestAnimationFrame(() => inputRefs.current.email?.focus());
+    window.location.assign('/pages/user/profile.html');
   }
 
   return (
@@ -66,14 +66,16 @@ export default function Login() {
             <p className="small text-body-secondary">
               Frontend demo only. Use a test account below to try logging in.
               These credentials are public and checked only in your browser, not by
-              a server. No persistent session is created. Do not use a real password.
+              a server. A demo session stays in this browser tab until you log out or
+              the tab session ends. Do not use a real password.
             </p>
 
             {demoUser ? (
-              <section className="alert alert-success" tabIndex={-1} ref={successRef} aria-labelledby="login-success">
-                <h2 className="h5" id="login-success">Demo login successful</h2>
-                <p>Welcome, {demoUser.fullName}! The test credentials matched. This is not secure authentication and no persistent session was created.</p>
-                <button className="btn btn-outline-success" type="button" onClick={resetDemo}>Log out (demo)</button>
+              <section className="alert alert-success" aria-labelledby="login-success">
+                <h2 className="h5" id="login-success">You’re logged in to the demo</h2>
+                <p>Welcome, {demoUser.fullName}! This is a browser-tab demo, not secure authentication.</p>
+                <a className="btn btn-success mb-3" href="/pages/user/profile.html">Continue to my profile</a>
+                <LogoutButton className="btn btn-outline-success" label="Log out / Switch account" />
               </section>
             ) : (
               <form noValidate onSubmit={handleSubmit}>

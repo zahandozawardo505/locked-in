@@ -1,0 +1,68 @@
+/* Shared dark theme: loaded by Navbar on every page. */
+html[data-bs-theme="dark"] {
+  color-scheme: dark;
+  --bs-body-bg: #1a1a2e;
+  --bs-body-color: #eaeaea;
+  --bs-emphasis-color: #fff;
+  --bs-secondary-color: #b0b0cc;
+  --bs-secondary-bg: #222240;
+  --bs-tertiary-bg: #2a2a4a;
+  --bs-border-color: #41415f;
+  --bs-link-color: #aab8ff;
+  --bs-link-color-rgb: 170, 184, 255;
+  --bs-link-hover-color: #ccd5ff;
+  --bs-link-hover-color-rgb: 204, 213, 255;
+}
+
+body {
+  background-color: var(--bs-body-bg, #1a1a2e);
+  color: var(--bs-body-color, #eaeaea);
+  min-height: 100vh;
+}
+
+[data-bs-theme="dark"] .btn-outline-primary {
+  --bs-btn-color: #aab8ff;
+  --bs-btn-border-color: #aab8ff;
+  --bs-btn-hover-bg: #aab8ff;
+  --bs-btn-hover-border-color: #aab8ff;
+  --bs-btn-hover-color: #1a1a2e;
+  --bs-btn-active-bg: #aab8ff;
+  --bs-btn-active-color: #1a1a2e;
+}
+
+[data-bs-theme="dark"] .btn-outline-secondary {
+  --bs-btn-color: #b0b0cc;
+  --bs-btn-border-color: #8585a3;
+  --bs-btn-hover-bg: #b0b0cc;
+  --bs-btn-hover-border-color: #b0b0cc;
+  --bs-btn-hover-color: #1a1a2e;
+}
+
+[data-bs-theme="dark"] .btn-outline-danger {
+  --bs-btn-color: #ff96a3;
+  --bs-btn-border-color: #ff96a3;
+  --bs-btn-hover-bg: #ff96a3;
+  --bs-btn-hover-border-color: #ff96a3;
+  --bs-btn-hover-color: #1a1a2e;
+}
+
+[data-bs-theme="dark"] .text-danger {
+  color: #ff96a3 !important;
+}
+
+[data-bs-theme="dark"] .invalid-feedback {
+  color: #ff96a3;
+}
+
+[data-bs-theme="dark"] .card {
+  --bs-card-bg: #222240;
+  --bs-card-border-color: #41415f;
+}
+
+[data-bs-theme="dark"] .table {
+  --bs-table-bg: #222240;
+  --bs-table-color: #eaeaea;
+  --bs-table-border-color: #41415f;
+  --bs-table-striped-bg: #2a2a4a;
+  --bs-table-hover-bg: #2a2a4a;
+}

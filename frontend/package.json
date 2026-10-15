@@ -8,7 +8,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "test:registration": "node --test js/pages/registration-validation.test.js",
-    "test:login": "node --test js/pages/login-validation.test.js js/pages/demo-accounts.test.js"
+    "test:login": "node --test js/pages/login-validation.test.js js/pages/demo-accounts.test.js js/pages/demo-session.test.js",
+    "test:profile": "node --test js/pages/demo-profiles.test.js js/pages/profile-editing.test.js js/pages/fitness-data.test.js",
+    "test": "node --test js/pages/*.test.js"
   },
   "dependencies": {
     "bootstrap": "^5.3.3",
