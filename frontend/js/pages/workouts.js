@@ -804,7 +804,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const routine = routineById(getParam('id'));
     if (!routine) {
       root.innerHTML = `${emptyState('bi-question-circle', 'Workout not found', 'This routine does not exist or the link is broken.')}
-        <div class="text-center"><a class="wk-btn wk-btn-primary" href="workouts.html">Browse workouts</a></div>`;
+        <div class="text-center"><a class="wk-btn wk-btn-primary" href="workouts.html">Browse exercises</a></div>`;
       return;
     }
     document.title = `${routine.name} | Locked-In Fitness`;
@@ -913,7 +913,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('session-discard-wrap').hidden = true;
       document.getElementById('session-finish').hidden = true;
       document.getElementById('session-exercises').innerHTML = `${emptyState('bi-question-circle', 'Workout not found', 'Pick a routine to start a session.')}
-        <div class="text-center"><a class="wk-btn wk-btn-primary" href="workouts.html">Browse workouts</a></div>`;
+        <div class="text-center"><a class="wk-btn wk-btn-primary" href="workouts.html">Browse exercises</a></div>`;
       document.getElementById('session-leave').addEventListener('click', () => { window.location.href = 'workouts.html'; });
       return;
     }

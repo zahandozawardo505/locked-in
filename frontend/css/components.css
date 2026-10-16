@@ -65,9 +65,8 @@
   flex-shrink: 0;
 }
 .stat-card .stat-value {
-  font-family: var(--font-display);
   font-size: var(--fs-2xl);
-  font-weight: 400;
+  font-weight: var(--fw-bold);
   color: var(--color-heading);
   line-height: 1;
   margin-bottom: 2px;
@@ -188,16 +187,6 @@
 }
 
 .btn-sm { padding: 4px 12px; font-size: var(--fs-xs); }
-
-/* Volt theme: solid buttons speak in bold caps */
-.btn-li-primary,
-.btn-li-outline,
-.btn-li-danger,
-.btn-li-accent {
-  font-weight: var(--fw-bold);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
 
 /* ── Badges ─────────────────────────────────────────────────── */
 .badge-li {

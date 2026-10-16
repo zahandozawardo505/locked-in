@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const currentPath = window.location.pathname;
     document.querySelectorAll('.navbar-locked-in .nav-link').forEach(link => {
       const href = link.getAttribute('href');
-      if (!href || href.startsWith('#')) return;   // dropdown toggles point at "#"
+      if (!href) return;
       // Resolve relative href to absolute for comparison
       const a = document.createElement('a');
       a.href = href;
