@@ -10,7 +10,7 @@ const navigation = [
   { label: 'Coaches', href: '/pages/coaches/index.html', icon: 'person-workspace' },
   { label: 'Nutritionists', href: '/pages/nutritionists/index.html', icon: 'egg-fried' },
   { label: 'Community', href: '/#community', icon: 'people' },
-  { label: 'Workouts', icon: 'activity' },
+  { label: 'Exercises', href: '/pages/user/workouts.html', icon: 'activity' },
   {
     label: 'AI Assistant',
     icon: 'robot',
