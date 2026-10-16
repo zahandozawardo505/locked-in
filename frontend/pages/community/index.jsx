@@ -80,15 +80,25 @@
           <!-- Create Post -->
           <div class="create-post-card fade-in-up fade-in-up-delay-1">
             <div class="d-flex gap-3">
-              <div class="avatar-placeholder" style="background:var(--color-primary-soft);color:var(--color-primary);">JL</div>
+              <div class="avatar-placeholder" style="background:rgba(255,145,0,0.15);color:#ff9100;">JL</div>
               <div class="flex-grow-1">
-                <textarea class="post-input" id="post-input" placeholder="What's on your mind, Jordan? Share a workout, tip, or progress update…"></textarea>
+                <textarea class="post-input" id="post-input" placeholder="What's on your mind, Jordan? Share a workout, tip, or progress update… (Ctrl+Enter to post)"></textarea>
+                <div class="post-category-row">
+                  <label for="post-category-select"><i class="bi bi-tag me-1"></i>Category:</label>
+                  <select class="post-category-select" id="post-category-select">
+                    <option value="all">💬 General</option>
+                    <option value="tips">💡 Tip</option>
+                    <option value="workout">🏋️ Workout</option>
+                    <option value="nutrition">🥗 Nutrition</option>
+                    <option value="progress">📊 Progress</option>
+                    <option value="question">❓ Question</option>
+                  </select>
+                </div>
                 <div class="create-post-toolbar">
                   <div class="toolbar-actions">
-                    <button class="toolbar-btn" title="Add photo"><i class="bi bi-image"></i></button>
-                    <button class="toolbar-btn" title="Add workout"><i class="bi bi-stopwatch"></i></button>
-                    <button class="toolbar-btn" title="Add poll"><i class="bi bi-bar-chart"></i></button>
-                    <button class="toolbar-btn" title="Tag someone"><i class="bi bi-at"></i></button>
+                    <button class="toolbar-btn" title="Add photo"><i class="bi bi-image"></i><span class="btn-label">Photo</span></button>
+                    <button class="toolbar-btn" title="Add workout"><i class="bi bi-stopwatch"></i><span class="btn-label">Workout</span></button>
+                    <button class="toolbar-btn" title="Tag someone"><i class="bi bi-at"></i><span class="btn-label">Tag</span></button>
                   </div>
                   <button class="btn-li-primary" id="create-post-btn">
                     <i class="bi bi-send-fill"></i> Post
@@ -108,6 +118,16 @@
             <button class="filter-chip" data-filter="question">❓ Questions</button>
           </div>
 
+          <!-- Feed meta row -->
+          <div class="feed-meta-row fade-in-up fade-in-up-delay-2">
+            <span class="feed-count" id="feed-count">5 posts</span>
+            <select class="feed-sort-select" id="feed-sort" aria-label="Sort posts">
+              <option value="newest">🕐 Newest first</option>
+              <option value="popular">🔥 Most liked</option>
+              <option value="comments">💬 Most discussed</option>
+            </select>
+          </div>
+
           <!-- Posts Feed (populated by JS) -->
           <div id="community-feed"></div>
 
@@ -116,8 +136,31 @@
         <!-- ── Sidebar ─────────────────────────────────────── -->
         <div class="col-lg-4 community-sidebar">
 
-          <!-- Trending Topics -->
+          <!-- Community Stats -->
           <div class="widget fade-in-up fade-in-up-delay-2">
+            <div class="widget-title"><i class="bi bi-people-fill text-primary"></i> Community</div>
+            <div class="community-stats-grid">
+              <div class="community-stat-item">
+                <span class="community-stat-value">12.4K</span>
+                <span class="community-stat-label">Members</span>
+              </div>
+              <div class="community-stat-item">
+                <span class="community-stat-value">3.2K</span>
+                <span class="community-stat-label">Posts today</span>
+              </div>
+              <div class="community-stat-item">
+                <span class="community-stat-value">98%</span>
+                <span class="community-stat-label">Positive</span>
+              </div>
+              <div class="community-stat-item">
+                <span class="community-stat-value">247</span>
+                <span class="community-stat-label">Online now</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trending Topics -->
+          <div class="widget fade-in-up fade-in-up-delay-3">
             <div class="widget-title"><i class="bi bi-fire text-accent"></i> Trending Topics</div>
             <div class="trending-item">
               <span class="trending-rank">1</span>
@@ -157,36 +200,36 @@
           </div>
 
           <!-- Suggested People -->
-          <div class="widget fade-in-up fade-in-up-delay-3">
+          <div class="widget fade-in-up fade-in-up-delay-4">
             <div class="widget-title"><i class="bi bi-person-plus text-primary"></i> Suggested People</div>
             <div class="suggested-user">
-              <div class="avatar-placeholder sm">MC</div>
+              <div class="avatar-placeholder sm" style="background:rgba(255,82,82,0.15);color:#ff5252;">MC</div>
               <div class="suggested-user-info">
                 <div class="suggested-user-name">Marcus Chen <i class="bi bi-patch-check-fill text-primary" style="font-size:0.7rem;"></i></div>
                 <div class="suggested-user-role">Personal Trainer</div>
               </div>
-              <button class="btn-li-outline btn-sm">Follow</button>
+              <button class="btn-li-outline btn-sm follow-btn" id="follow-mc">Follow</button>
             </div>
             <div class="suggested-user">
-              <div class="avatar-placeholder sm">SP</div>
+              <div class="avatar-placeholder sm" style="background:rgba(64,196,255,0.15);color:#40c4ff;">SP</div>
               <div class="suggested-user-info">
                 <div class="suggested-user-name">Samira Patel <i class="bi bi-patch-check-fill text-primary" style="font-size:0.7rem;"></i></div>
                 <div class="suggested-user-role">Nutritionist</div>
               </div>
-              <button class="btn-li-outline btn-sm">Follow</button>
+              <button class="btn-li-outline btn-sm follow-btn" id="follow-sp">Follow</button>
             </div>
             <div class="suggested-user">
-              <div class="avatar-placeholder sm">OB</div>
+              <div class="avatar-placeholder sm" style="background:rgba(105,240,174,0.15);color:#69f0ae;">OB</div>
               <div class="suggested-user-info">
                 <div class="suggested-user-name">Olivia Brooks</div>
                 <div class="suggested-user-role">Member</div>
               </div>
-              <button class="btn-li-outline btn-sm">Follow</button>
+              <button class="btn-li-outline btn-sm follow-btn" id="follow-ob">Follow</button>
             </div>
           </div>
 
           <!-- Community Guidelines -->
-          <div class="widget fade-in-up fade-in-up-delay-4">
+          <div class="widget fade-in-up fade-in-up-delay-4" style="animation-delay:0.5s;">
             <div class="widget-title"><i class="bi bi-shield-check text-success"></i> Community Guidelines</div>
             <ul style="list-style:none;padding:0;margin:0;font-size:var(--fs-sm);color:var(--color-text-secondary);">
               <li style="padding:4px 0;"><i class="bi bi-check2 text-success me-2"></i>Be supportive and encouraging</li>
