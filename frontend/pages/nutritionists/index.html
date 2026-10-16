@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nutritionists — Locked-In Fitness</title>
+  <meta name="description" content="Find your perfect nutritionist on Locked-In. Browse verified dietitians and sports nutrition experts for custom meal plans.">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+
+  <style>
+    /* ── Navbar ──────────────────────────────────────────── */
+    .navbar-locked-in {
+      background: rgba(26, 26, 46, 0.95);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--color-border);
+      height: var(--navbar-height);
+    }
+    .navbar-brand { font-weight:800; font-size:1.15rem; color:#fff !important; letter-spacing:-0.5px; display:flex; align-items:center; gap:8px; }
+    .brand-icon { color:var(--color-primary); font-size:1.3rem; }
+    .nav-link { font-size:var(--fs-sm); font-weight:var(--fw-medium); color:var(--color-text-secondary) !important; transition:color var(--transition-fast); padding:6px 12px !important; border-radius:var(--radius-sm); }
+    .nav-link:hover { color:var(--color-heading) !important; background:rgba(255,255,255,0.05); }
+    .nav-link.active { color:var(--color-primary) !important; }
+    .nav-icon { margin-right:5px; font-size:0.85rem; }
+
+    /* ── Page hero ───────────────────────────────────────── */
+    .page-hero {
+      padding: 110px 0 60px;
+      background: var(--color-bg);
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero-glow {
+      position: absolute; top: 0; right: 20%;
+      width: 500px; height: 400px;
+      background: radial-gradient(ellipse, rgba(105,240,174,0.09) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .page-title { font-size:clamp(2rem,5vw,3.2rem); font-weight:800; letter-spacing:-1.5px; line-height:1.1; color:var(--color-heading); }
+    .page-title span { color:var(--color-primary); }
+    .page-subtitle { color:var(--color-text-secondary); font-size:var(--fs-md); margin-top:var(--space-sm); }
+
+    /* ── Stats strip ─────────────────────────────────────── */
+    .stats-strip {
+      display: flex;
+      gap: var(--space-xl);
+      flex-wrap: wrap;
+      margin-top: var(--space-xl);
+    }
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-pill);
+      padding: 10px 20px;
+    }
+    .stat-pill-icon {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: var(--color-primary-soft);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--color-primary);
+      font-size: 0.9rem;
+    }
+    .stat-pill-val { font-size: var(--fs-md); font-weight: 800; color: var(--color-heading); line-height: 1; }
+    .stat-pill-lbl { font-size: 11px; color: var(--color-muted); }
+
+    /* ── Filter bar ──────────────────────────────────────── */
+    .filter-bar {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .filter-bar .search-wrap { position:relative; flex:1; min-width:200px; }
+    .filter-bar .search-wrap i { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--color-muted); font-size:0.9rem; pointer-events:none; }
+    .filter-bar input { width:100%; background:var(--color-surface-alt); border:1px solid var(--color-border); border-radius:var(--radius-pill); color:var(--color-text); font-size:var(--fs-sm); padding:10px 16px 10px 40px; outline:none; transition:border-color var(--transition-fast); }
+    .filter-bar input:focus { border-color:var(--color-primary); }
+    .filter-bar input::placeholder { color:var(--color-muted); }
+    .filter-chip { display:inline-flex; align-items:center; gap:6px; padding:8px 18px; border-radius:var(--radius-pill); border:1px solid var(--color-border); background:transparent; color:var(--color-text-secondary); font-size:var(--fs-sm); font-weight:var(--fw-medium); cursor:pointer; transition:all var(--transition-fast); white-space:nowrap; }
+    .filter-chip:hover, .filter-chip.active { border-color:var(--color-primary); color:var(--color-primary); background:var(--color-primary-soft); }
+
+    /* ── Nutritionist card ───────────────────────────────── */
+    .nutri-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .nutri-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+      border-color: rgba(0,230,118,0.35);
+    }
+    .nutri-card-img {
+      position: relative;
+      height: 240px;
+      overflow: hidden;
+    }
+    .nutri-card-img img { width:100%; height:100%; object-fit:cover; object-position:top; transition:transform var(--transition-slow); }
+    .nutri-card:hover .nutri-card-img img { transform:scale(1.07); }
+    .nutri-img-placeholder { width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg, var(--color-surface), var(--color-surface-alt)); }
+    .nutri-img-placeholder .placeholder-avatar { width:100px; height:100px; border-radius:50%; background:var(--color-primary-soft); border:3px solid rgba(0,230,118,0.3); display:flex; align-items:center; justify-content:center; font-size:2.5rem; color:var(--color-primary); }
+    .nutri-specialty-badge { position:absolute; top:14px; left:14px; background:rgba(26,26,46,0.8); backdrop-filter:blur(8px); border:1px solid rgba(0,230,118,0.3); color:var(--color-primary); font-size:11px; font-weight:600; padding:5px 13px; border-radius:var(--radius-pill); }
+    .nutri-rating-badge { position:absolute; top:14px; right:14px; background:rgba(26,26,46,0.85); backdrop-filter:blur(8px); border:1px solid var(--color-border); color:#ffd740; font-size:12px; font-weight:700; padding:5px 12px; border-radius:var(--radius-pill); display:flex; align-items:center; gap:4px; }
+    .verified-badge { position:absolute; bottom:14px; right:14px; background:rgba(0,230,118,0.15); backdrop-filter:blur(8px); border:1px solid rgba(0,230,118,0.4); color:var(--color-primary); font-size:10px; font-weight:700; padding:4px 10px; border-radius:var(--radius-pill); display:flex; align-items:center; gap:4px; text-transform:uppercase; letter-spacing:0.5px; }
+    .nutri-card-body { padding:var(--space-lg); flex:1; display:flex; flex-direction:column; }
+    .nutri-name { font-size:var(--fs-md); font-weight:800; color:var(--color-heading); margin-bottom:2px; }
+    .nutri-cred { font-size:var(--fs-xs); color:var(--color-muted); margin-bottom:var(--space-md); }
+    .nutri-stats-row { display:flex; gap:var(--space-md); margin-bottom:var(--space-md); }
+    .nutri-stat { text-align:center; flex:1; background:var(--color-surface-alt); border-radius:var(--radius-md); padding:8px 4px; }
+    .nutri-stat-val { font-size:var(--fs-md); font-weight:800; color:var(--color-heading); line-height:1; }
+    .nutri-stat-lbl { font-size:10px; color:var(--color-muted); margin-top:2px; }
+    .nutri-tags { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:var(--space-md); }
+    .nutri-tag { font-size:11px; padding:4px 11px; background:var(--color-surface-alt); border:1px solid var(--color-border); border-radius:var(--radius-pill); color:var(--color-text-secondary); }
+    .nutri-card-footer { display:flex; align-items:center; justify-content:space-between; padding-top:var(--space-md); border-top:1px solid var(--color-border); margin-top:auto; }
+    .nutri-price { font-size:var(--fs-sm); color:var(--color-muted); }
+    .nutri-price strong { font-size:var(--fs-lg); font-weight:800; color:var(--color-primary); }
+    .btn-show-info { font-size:var(--fs-xs); font-weight:var(--fw-semi); padding:8px 18px; border-radius:var(--radius-md); background:transparent; border:1px solid var(--color-primary); color:var(--color-primary); cursor:pointer; transition:all var(--transition-fast); display:inline-flex; align-items:center; gap:5px; }
+    .btn-show-info:hover { background:var(--color-primary); color:var(--color-bg); }
+
+    /* ── Plan modal ──────────────────────────────────────── */
+    .plan-card { background:var(--color-surface-alt); border:1px solid var(--color-border); border-radius:var(--radius-lg); padding:var(--space-lg); height:100%; }
+    .plan-card:hover { border-color:var(--color-primary); }
+    .plan-card.featured { border-color:var(--color-primary); position:relative; background:rgba(0,230,118,0.03); }
+    .plan-card.featured::before { content:'Most Popular'; position:absolute; top:-13px; left:50%; transform:translateX(-50%); background:var(--color-primary); color:var(--color-bg); font-size:10px; font-weight:700; padding:3px 14px; border-radius:var(--radius-pill); text-transform:uppercase; letter-spacing:0.5px; white-space:nowrap; }
+    .plan-name { font-size:var(--fs-xs); font-weight:700; color:var(--color-muted); text-transform:uppercase; letter-spacing:1px; }
+    .plan-price { font-size:var(--fs-2xl); font-weight:800; color:var(--color-heading); line-height:1; margin:8px 0; }
+    .plan-price span { font-size:var(--fs-sm); color:var(--color-muted); font-weight:400; }
+    .plan-feature { display:flex; align-items:flex-start; gap:8px; font-size:var(--fs-sm); color:var(--color-text-secondary); margin-bottom:8px; }
+    .plan-feature i { color:var(--color-primary); flex-shrink:0; margin-top:2px; }
+
+    /* ── AI FAB ──────────────────────────────────────────── */
+    .ai-fab { position:fixed; bottom:28px; right:28px; width:58px; height:58px; border-radius:50%; background:linear-gradient(135deg,#00e676,#00b0ff); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:1.4rem; color:#fff; box-shadow:0 4px 20px rgba(0,230,118,0.4); z-index:9999; transition:transform var(--transition-spring),box-shadow var(--transition-base); }
+    .ai-fab:hover { transform:scale(1.12); box-shadow:0 6px 30px rgba(0,230,118,0.55); }
+    .ai-fab .fab-pulse { position:absolute; inset:-4px; border-radius:50%; border:2px solid rgba(0,230,118,0.4); animation:fabPulse 2s ease-in-out infinite; }
+    @keyframes fabPulse { 0%,100%{opacity:1;transform:scale(1);}50%{opacity:0;transform:scale(1.35);} }
+    .ai-chat-window { position:fixed; bottom:100px; right:28px; width:360px; height:480px; background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-xl); box-shadow:var(--shadow-lg); display:none; flex-direction:column; z-index:9998; overflow:hidden; }
+    .ai-chat-window.open { display:flex; }
+    .ai-chat-header { display:flex; align-items:center; gap:var(--space-sm); padding:var(--space-md) var(--space-lg); border-bottom:1px solid var(--color-border); background:linear-gradient(135deg,rgba(0,230,118,0.08),rgba(0,176,255,0.08)); }
+    .ai-chat-header .ai-avatar { width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,#00e676,#00b0ff); display:flex; align-items:center; justify-content:center; font-size:1rem; color:#fff; flex-shrink:0; }
+    .ai-chat-header .ai-info h6 { margin:0; font-size:var(--fs-sm); font-weight:700; color:var(--color-heading); }
+    .ai-chat-header .ai-info small { color:var(--color-primary); }
+    .ai-chat-header .close-btn { margin-left:auto; background:none; border:none; color:var(--color-muted); cursor:pointer; font-size:1.1rem; }
+    .ai-chat-messages { flex:1; overflow-y:auto; padding:var(--space-lg); display:flex; flex-direction:column; gap:var(--space-md); }
+    .chat-bubble { max-width:80%; padding:10px 14px; border-radius:var(--radius-lg); font-size:var(--fs-sm); line-height:1.5; }
+    .chat-bubble.bot { background:var(--color-surface-alt); border:1px solid var(--color-border); color:var(--color-text); align-self:flex-start; border-bottom-left-radius:4px; }
+    .chat-bubble.user { background:var(--color-primary); color:var(--color-bg); align-self:flex-end; border-bottom-right-radius:4px; }
+    .ai-chat-input { display:flex; gap:var(--space-sm); padding:var(--space-md) var(--space-lg); border-top:1px solid var(--color-border); }
+    .ai-chat-input input { flex:1; background:var(--color-surface-alt); border:1px solid var(--color-border); border-radius:var(--radius-pill); color:var(--color-text); font-size:var(--fs-sm); padding:8px 16px; outline:none; }
+    .ai-chat-input input:focus { border-color:var(--color-primary); }
+    .ai-chat-input input::placeholder { color:var(--color-muted); }
+    .ai-chat-input button { width:38px; height:38px; border-radius:50%; background:var(--color-primary); border:none; color:var(--color-bg); display:flex; align-items:center; justify-content:center; cursor:pointer; }
+
+    /* ── Footer ──────────────────────────────────────────── */
+    .footer-locked-in { background:var(--color-surface); border-top:1px solid var(--color-border); padding:var(--space-2xl) 0 var(--space-lg); margin-top:var(--space-3xl); }
+    .footer-brand { font-size:var(--fs-lg); font-weight:800; color:var(--color-heading); margin-bottom:var(--space-sm); display:flex; align-items:center; gap:8px; }
+    .footer-desc { font-size:var(--fs-sm); color:var(--color-muted); }
+    .footer-heading { font-size:var(--fs-xs); font-weight:700; color:var(--color-muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:var(--space-md); }
+    .footer-link { display:block; font-size:var(--fs-sm); color:var(--color-text-secondary); margin-bottom:var(--space-sm); transition:color var(--transition-fast); }
+    .footer-link:hover { color:var(--color-primary); }
+    .footer-bottom { border-top:1px solid var(--color-border); padding-top:var(--space-lg); margin-top:var(--space-xl); text-align:center; font-size:var(--fs-xs); color:var(--color-muted); }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════ NAVBAR ═══════════ -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-locked-in">
+    <div class="container">
+      <a class="navbar-brand" href="../../index.html">
+        <i class="bi bi-lightning-charge-fill brand-icon"></i>LOCKED-IN
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto align-items-lg-center gap-1">
+          <li class="nav-item"><a class="nav-link" href="../../index.html"><i class="bi bi-house nav-icon"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-activity nav-icon"></i>Exercises</a></li>
+          <li class="nav-item"><a class="nav-link" href="../coaches/index.html"><i class="bi bi-person-badge nav-icon"></i>Coaches</a></li>
+          <li class="nav-item"><a class="nav-link active" href="index.html"><i class="bi bi-egg-fried nav-icon"></i>Nutritionists</a></li>
+          <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-graph-up nav-icon"></i>Tracker</a></li>
+          <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-people nav-icon"></i>Community</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <a href="#" class="btn-li-outline btn-sm">Sign In</a>
+          <a href="#" class="btn-li-primary btn-sm"><i class="bi bi-lightning-charge-fill me-1"></i>Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════ PAGE HERO ═══════════ -->
+  <div class="page-hero">
+    <div class="page-hero-glow"></div>
+    <div class="container position-relative">
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <a href="../../index.html" style="color:var(--color-muted);font-size:var(--fs-sm);">Home</a>
+        <i class="bi bi-chevron-right" style="color:var(--color-muted);font-size:0.7rem;"></i>
+        <span style="color:var(--color-primary);font-size:var(--fs-sm);">Nutritionists</span>
+      </div>
+      <h1 class="page-title">
+        Find Your <span>Nutritionist</span>
+      </h1>
+      <p class="page-subtitle">95+ certified dietitians and sports nutrition experts ready to transform your diet.</p>
+      <div class="stats-strip">
+        <div class="stat-pill">
+          <div class="stat-pill-icon"><i class="bi bi-patch-check-fill"></i></div>
+          <div>
+            <div class="stat-pill-val">95+</div>
+            <div class="stat-pill-lbl">Verified Nutritionists</div>
+          </div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-pill-icon"><i class="bi bi-star-fill" style="color:#ffd740;"></i></div>
+          <div>
+            <div class="stat-pill-val">4.8</div>
+            <div class="stat-pill-lbl">Average Rating</div>
+          </div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-pill-icon"><i class="bi bi-people-fill"></i></div>
+          <div>
+            <div class="stat-pill-val">8,200+</div>
+            <div class="stat-pill-lbl">Plans Delivered</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ MAIN CONTENT ═══════════ -->
+  <main class="container py-4 pb-5">
+
+    <!-- Filter Bar -->
+    <div class="filter-bar fade-in-up">
+      <div class="search-wrap">
+        <i class="bi bi-search"></i>
+        <input type="text" id="nutri-search" placeholder="Search nutritionists by name or specialty..." aria-label="Search nutritionists">
+      </div>
+      <button class="filter-chip active" data-filter="all" id="filter-all">All</button>
+      <button class="filter-chip" data-filter="sports" id="filter-sports">Sports Nutrition</button>
+      <button class="filter-chip" data-filter="weight" id="filter-weight">Weight Management</button>
+      <button class="filter-chip" data-filter="plant" id="filter-plant">Plant-Based</button>
+      <button class="filter-chip" data-filter="performance" id="filter-performance">Performance</button>
+      <button class="filter-chip" data-filter="clinical" id="filter-clinical">Clinical</button>
+    </div>
+
+    <!-- Results -->
+    <div class="d-flex align-items-center justify-content-between mb-4">
+      <p style="color:var(--color-muted);font-size:var(--fs-sm);margin:0;" id="results-count">Showing 6 nutritionists</p>
+      <select class="form-select-li" style="width:auto;" id="sort-nutri" aria-label="Sort nutritionists">
+        <option value="rating">Sort: Top Rated</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="experience">Most Experienced</option>
+      </select>
+    </div>
+
+    <!-- Nutritionist Grid -->
+    <div class="row g-4" id="nutri-grid">
+
+      <!-- Nutritionist 1 -->
+      <div class="col-md-6 col-lg-4 fade-in-up fade-in-up-delay-1" data-specialty="sports" data-price="45" data-rating="4.9">
+        <div class="nutri-card">
+          <div class="nutri-card-img">
+            <img src="../../assets/nutritionists/nutri1.jpg" alt="Dr. James Chen">
+            <span class="nutri-specialty-badge">Sports Nutrition</span>
+            <span class="nutri-rating-badge"><i class="bi bi-star-fill"></i> 4.9</span>
+            <span class="verified-badge"><i class="bi bi-patch-check-fill"></i> Verified</span>
+          </div>
+          <div class="nutri-card-body">
+            <div class="nutri-name">Dr. James Chen</div>
+            <div class="nutri-cred">RD, CSSD · 12 years experience · Cairo, EG</div>
+            <div class="nutri-stats-row">
+              <div class="nutri-stat">
+                <div class="nutri-stat-val">320</div>
+                <div class="nutri-stat-lbl">Clients</div>
+              </div>
+              <div class="nutri-stat">
+                <div class="nutri-stat-val">99%</div>
+                <div class="nutri-stat-lbl">Satisfaction</div>
+              </div>
+              <div class="nutri-stat">
+                <div class="nutri-stat-val">12yr</div>
+                <div class="nutri-stat-lbl">Experience</div>
+              </div>
+            </div>
+            <div class="nutri-tags">
+              <span class="nutri-tag">Macro Planning</span>
+              <span class="nutri-tag">Bulk/Cut</span>
+              <span class="nutri-tag">Athlete Diets</span>
+            </div>
+            <div class="nutri-card-footer">
+              <div class="nutri-price">From <strong>$45</strong><span style="color:var(--color-muted);font-size:var(--fs-xs);">/mo</span></div>
+              <button class="btn-show-info" onclick="openModal('james')" id="btn-page-nutri-james">
+                <i class="bi bi-info-circle"></i> Show Info
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nutritionist 2 -->
+      <div class="col-md-6 col-lg-4 fade-in-up fade-in-up-delay-2" data-specialty="weight" data-price="40" data-rating="4.8">
+        <div class="nutri-card">
+          <div class="nutri-card-img">
+            <img src="../../assets/nutritionists/nutri2.jpg" alt="Emma Clarke">
+            <span class="nutri-specialty-badge">Weight Management</span>
+            <span class="nutri-rating-badge"><i class="bi bi-star-fill"></i> 4.8</span>
+            <span class="verified-badge"><i class="bi bi-patch-check-fill"></i> Verified</span>
+          </div>
+          <div class="nutri-card-body">
+            <div class="nutri-name">Emma Clarke</div>
+            <div class="nutri-cred">RD, CDN · 9 years experience · Alexandria, EG</div>
+            <div class="nutri-stats-row">
+              <div class="nutri-stat">
+                <div class="nutri-stat-val">256</div>
+                <div class="nutri-stat-lbl">Clients</div>
+              </div>
+              <div class="nutri-stat">
+                <div class="nutri-stat-val">97%</div>
+                <div class="nutri-stat-lbl">Satisfaction</div>
+              </div>
+              <div class="nutri-stat">
+                <div class="nutri-stat-val">9yr</div>
+                <div class="nutri-stat-lbl">Experience</div>
+              </div>
+            </div>
+            <div class="nutri-tags">
+              <span class="nutri-tag">Fat Loss</span>
+              <span class="nutri-tag">Meal Prep</span>
+              <span class="nutri-tag">Flexible Dieting</span>
+            </div>
+            <div class="nutri-card-footer">
+              <div class="nutri-price">From <strong>$40</strong><span style="color:var(--color-muted);font-size:var(--fs-xs);">/mo</span></div>
+              <button class="btn-show-info" onclick="openModal('emma')" id="btn-page-nutri-emma">
+                <i class="bi bi-info-circle"></i> Show Info
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nutritionist 3 -->
+      <div class="col-md-6 col-lg-4 fade-in-up fade-in-up-delay-3" data-specialty="plant" data-price="38" data-rating="4.7">
+        <div class="nutri-card">
+          <div class="nutri-card-img">
+            <div class="nutri-img-placeholder">
+              <div class="placeholder-avatar"><i class="bi bi-person-fill"></i></div>
+            </div>
+            <span class="nutri-specialty-badge">Plant-Based</span>
+            <span class="nutri-rating-badge"><i class="bi bi-star-fill"></i> 4.7</span>
+            <span class="verified-badge"><i class="bi bi-patch-check-fill"></i> Verified</span>
+          </div>
+          <div class="nutri-card-body">
+            <div class="nutri-name">Priya Mehta</div>
+            <div class="nutri-cred">MS Nutrition · 7 years experience</div>
+            <div class="nutri-stats-row">
+              <div class="nutri-stat">
+                <div class="nutri-stat-val">178</div>
+                <div class="nutri-stat-lbl">Clients</div>
+              </div>
+              <div class="nutri-stat">
+                <div class="nutri-stat-val">95%</div>
+                <div class="nutri-stat-lbl">Satisfaction</div>
+              </div>
+              <div class="nutri-stat">
+                <div class="nutri-stat-val">7yr</div>
+                <div class="nutri-stat-lbl">Experience</div>
+              </div>
+            </div>
+            <div class="nutri-tags">
+              <span class="nutri-tag">Vegan Plans</span>
+              <span class="nutri-tag">Gut Health</span>
+              <span class="nutri-tag">Micronutrients</span>
+            </div>
+            <div class="nutri-card-footer">
+              <div class="nutri-price">From <strong>$38</strong><span style="color:var(--color-muted);font-size:var(--fs-xs);">/mo</span></div>
+              <button class="btn-show-info" onclick="openModal('priya')" id="btn-page-nutri-priya">
+                <i class="bi bi-info-circle"></i> Show Info
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nutritionist 4 -->
+      <div class="col-md-6 col-lg-4 fade-in-up fade-in-up-delay-1" data-specialty="performance" data-price="55" data-rating="4.8">
+        <div class="nutri-card">
+          <div class="nutri-card-img">
+            <div class="nutri-img-placeholder" style="background:linear-gradient(135deg,#1a1a2e,#1a2a1e);">
+              <div class="placeholder-avatar" style="background:rgba(255,145,0,0.1);border-color:var(--color-accent);color:var(--color-accent);">
+                <i class="bi bi-person-fill"></i>
+              </div>
+            </div>
+            <span class="nutri-specialty-badge">Athletic Performance</span>
+            <span class="nutri-rating-badge"><i class="bi bi-star-fill"></i> 4.8</span>
+            <span class="verified-badge"><i class="bi bi-patch-check-fill"></i> Verified</span>
+          </div>
+          <div class="nutri-card-body">
+            <div class="nutri-name">Alex Novak</div>
+            <div class="nutri-cred">PhD Sports Science · 11 years experience</div>
+            <div class="nutri-stats-row">
+              <div class="nutri-stat">
+                <div class="nutri-stat-val">215</div>
+                <div class="nutri-stat-lbl">Clients</div>
+              </div>
+              <div class="nutri-stat">
+                <div class="nutri-stat-val">98%</div>
+                <div class="nutri-stat-lbl">Satisfaction</div>
+              </div>
+              <div class="nutri-stat">
+                <div class="nutri-stat-val">11yr</div>
+                <div class="nutri-stat-lbl">Experience</div>
+              </div>
+            </div>
+            <div class="nutri-tags">
+              <span class="nutri-tag">Performance</span>
+              <span class="nutri-tag">Recovery</span>
+              <span class="nutri-tag">Periodization</span>
+            </div>
+            <div class="nutri-card-footer">
+              <div class="nutri-price">From <strong>$55</strong><span style="color:var(--color-muted);font-size:var(--fs-xs);">/mo</span></div>
+              <button class="btn-show-info" onclick="openModal('alex')" id="btn-page-nutri-alex">
+                <i class="bi bi-info-circle"></i> Show Info
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nutritionist 5 -->
+      <div class="col-md-6 col-lg-4 fade-in-up fade-in-up-delay-2" data-specialty="clinical" data-price="60" data-rating="4.9">
+        <div class="nutri-card">
+          <div class="nutri-card-img">
+            <div class="nutri-img-placeholder" style="background:linear-gradient(135deg,#1a1a2e,#2a1a3e);">
+              <div class="placeholder-avatar" style="background:rgba(64,196,255,0.1);border-color:var(--color-info);color:var(--color-info);">
+                <i class="bi bi-person-fill"></i>
+              </div>
+            </div>
+            <span class="nutri-specialty-badge">Clinical Nutrition</span>
+            <span class="nutri-rating-badge"><i class="bi bi-star-fill"></i> 4.9</span>
+            <span class="verified-badge"><i class="bi bi-patch-check-fill"></i> Verified</span>
+          </div>
+          <div class="nutri-card-body">
+            <div class="nutri-name">Dr. Sara Hassan</div>
+            <div class="nutri-cred">MD, Registered Dietitian · 14 years experience</div>
+            <div class="nutri-stats-row">
+              <div class="nutri-stat">
+                <div class="nutri-stat-val">410</div>
+                <div class="nutri-stat-lbl">Clients</div>
+              </div>
+              <div class="nutri-stat">
+                <div class="nutri-stat-val">99%</div>
+                <div class="nutri-stat-lbl">Satisfaction</div>
+              </div>
+              <div class="nutri-stat">
+                <div class="nutri-stat-val">14yr</div>
+                <div class="nutri-stat-lbl">Experience</div>
+              </div>
+            </div>
+            <div class="nutri-tags">
+              <span class="nutri-tag">Metabolic Health</span>
+              <span class="nutri-tag">Diabetes</span>
+              <span class="nutri-tag">Hormones</span>
+            </div>
+            <div class="nutri-card-footer">
+              <div class="nutri-price">From <strong>$60</strong><span style="color:var(--color-muted);font-size:var(--fs-xs);">/mo</span></div>
+              <button class="btn-show-info" onclick="openModal('sara')" id="btn-page-nutri-sara">
+                <i class="bi bi-info-circle"></i> Show Info
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nutritionist 6 -->
+      <div class="col-md-6 col-lg-4 fade-in-up fade-in-up-delay-3" data-specialty="weight" data-price="35" data-rating="4.6">
+        <div class="nutri-card">
+          <div class="nutri-card-img">
+            <div class="nutri-img-placeholder" style="background:linear-gradient(135deg,#1e1a2e,#2e2a1e);">
+              <div class="placeholder-avatar" style="background:rgba(255,215,64,0.1);border-color:var(--color-warning);color:var(--color-warning);">
+                <i class="bi bi-person-fill"></i>
+              </div>
+            </div>
+            <span class="nutri-specialty-badge">Lifestyle & Wellness</span>
+            <span class="nutri-rating-badge"><i class="bi bi-star-fill"></i> 4.6</span>
+            <span class="verified-badge"><i class="bi bi-patch-check-fill"></i> Verified</span>
+          </div>
+          <div class="nutri-card-body">
+            <div class="nutri-name">Nour Abdallah</div>
+            <div class="nutri-cred">BSc Nutrition · 5 years experience</div>
+            <div class="nutri-stats-row">
+              <div class="nutri-stat">
+                <div class="nutri-stat-val">142</div>
+                <div class="nutri-stat-lbl">Clients</div>
+              </div>
+              <div class="nutri-stat">
+                <div class="nutri-stat-val">94%</div>
+                <div class="nutri-stat-lbl">Satisfaction</div>
+              </div>
+              <div class="nutri-stat">
+                <div class="nutri-stat-val">5yr</div>
+                <div class="nutri-stat-lbl">Experience</div>
+              </div>
+            </div>
+            <div class="nutri-tags">
+              <span class="nutri-tag">Habit Coaching</span>
+              <span class="nutri-tag">Mindful Eating</span>
+              <span class="nutri-tag">Budget Meals</span>
+            </div>
+            <div class="nutri-card-footer">
+              <div class="nutri-price">From <strong>$35</strong><span style="color:var(--color-muted);font-size:var(--fs-xs);">/mo</span></div>
+              <button class="btn-show-info" onclick="openModal('nour')" id="btn-page-nutri-nour">
+                <i class="bi bi-info-circle"></i> Show Info
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /nutri-grid -->
+
+  </main>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="footer-locked-in">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="footer-brand"><i class="bi bi-lightning-charge-fill text-primary"></i> LOCKED-IN</div>
+          <p class="footer-desc">Your all-in-one fitness platform. Train smarter, eat better, connect with the community.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <div class="footer-heading">Platform</div>
+          <a href="../../index.html" class="footer-link">Home</a>
+          <a href="#" class="footer-link">Exercises</a>
+          <a href="#" class="footer-link">Tracker</a>
+        </div>
+        <div class="col-6 col-lg-2">
+          <div class="footer-heading">Professionals</div>
+          <a href="../coaches/index.html" class="footer-link">Coaches</a>
+          <a href="index.html" class="footer-link">Nutritionists</a>
+        </div>
+        <div class="col-6 col-lg-2">
+          <div class="footer-heading">Account</div>
+          <a href="#" class="footer-link">Sign In</a>
+          <a href="#" class="footer-link">Sign Up</a>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 Locked-In Fitness. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- AI FAB -->
+  <button class="ai-fab" id="ai-fab-btn" aria-label="Open AI Assistant">
+    <div class="fab-pulse"></div>
+    <i class="bi bi-stars"></i>
+  </button>
+  <div class="ai-chat-window" id="ai-chat-window">
+    <div class="ai-chat-header">
+      <div class="ai-avatar"><i class="bi bi-stars"></i></div>
+      <div class="ai-info">
+        <h6>Locked-In AI</h6>
+        <small><i class="bi bi-circle-fill" style="font-size:7px;margin-right:4px;"></i>Online</small>
+      </div>
+      <button class="close-btn" id="ai-chat-close"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="ai-chat-messages" id="ai-chat-messages">
+      <div class="chat-bubble bot">🥗 Need help finding the right nutritionist? Ask me!</div>
+    </div>
+    <div class="ai-chat-input">
+      <input type="text" id="ai-chat-input" placeholder="Ask about nutrition plans..." aria-label="Chat input">
+      <button id="ai-chat-send"><i class="bi bi-send-fill"></i></button>
+    </div>
+  </div>
+
+  <!-- Nutritionist Info Modal -->
+  <div class="modal fade modal-li" id="nutriModal" tabindex="-1" aria-labelledby="nutriModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="nutriModalLabel">Nutritionist Profile</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="nutriModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    /* ── Filter chips ── */
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        const filter = chip.dataset.filter;
+        const cards = document.querySelectorAll('#nutri-grid > [data-specialty]');
+        let count = 0;
+        cards.forEach(card => {
+          const show = filter === 'all' || card.dataset.specialty === filter;
+          card.style.display = show ? '' : 'none';
+          if (show) count++;
+        });
+        document.getElementById('results-count').textContent = `Showing ${count} nutritionists`;
+      });
+    });
+
+    /* ── Search ── */
+    document.getElementById('nutri-search').addEventListener('input', function() {
+      const q = this.value.toLowerCase();
+      const cards = document.querySelectorAll('#nutri-grid > div');
+      let count = 0;
+      cards.forEach(card => {
+        const show = card.textContent.toLowerCase().includes(q);
+        card.style.display = show ? '' : 'none';
+        if (show) count++;
+      });
+      document.getElementById('results-count').textContent = `Showing ${count} nutritionists`;
+    });
+
+    /* ── AI Chat ── */
+    const fab = document.getElementById('ai-fab-btn');
+    const chatWin = document.getElementById('ai-chat-window');
+    const closeBtn = document.getElementById('ai-chat-close');
+    const sendBtn = document.getElementById('ai-chat-send');
+    const chatInput = document.getElementById('ai-chat-input');
+    const messagesWrap = document.getElementById('ai-chat-messages');
+    fab.addEventListener('click', () => chatWin.classList.toggle('open'));
+    closeBtn.addEventListener('click', () => chatWin.classList.remove('open'));
+    function addMsg(text, type) {
+      const b = document.createElement('div');
+      b.className = `chat-bubble ${type}`;
+      b.textContent = text;
+      messagesWrap.appendChild(b);
+      messagesWrap.scrollTop = messagesWrap.scrollHeight;
+    }
+    function send() {
+      const v = chatInput.value.trim();
+      if (!v) return;
+      addMsg(v, 'user');
+      chatInput.value = '';
+      setTimeout(() => addMsg("I'm still being set up! Full AI assistance coming soon. 🚀", 'bot'), 700);
+    }
+    sendBtn.addEventListener('click', send);
+    chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+
+    /* ── Nutritionist modal data ── */
+    const nutritionists = {
+      james: { name:'Dr. James Chen', title:'RD, CSSD · Sports Nutrition · 12 yrs', img:'../../assets/nutritionists/nutri1.jpg',
+        about:'Dr. Chen specializes in sport-specific nutrition for competitive athletes. He provides evidence-based macro planning, nutrient timing, and supplementation guidance.',
+        plans:[
+          { name:'Basic', price:'$45', per:'/mo', features:['Custom macro targets','Meal timing guide','Email Q&A'] },
+          { name:'Standard', price:'$80', per:'/mo', featured:true, features:['Full meal plan','Weekly adjustments','Supplement review','Chat support'] },
+          { name:'Premium', price:'$140', per:'/mo', features:['Competition nutrition','Daily tracking review','Blood work guidance','Monthly video call'] }
+        ]},
+      emma: { name:'Emma Clarke', title:'RD, CDN · Weight Management · 9 yrs', img:'../../assets/nutritionists/nutri2.jpg',
+        about:'Emma helps clients achieve sustainable fat loss through flexible dieting and habit-based coaching. No rigid rules — just real results.',
+        plans:[
+          { name:'Basic', price:'$40', per:'/mo', features:['Calorie & macro setup','Food swap list','Email support'] },
+          { name:'Standard', price:'$70', per:'/mo', featured:true, features:['7-day meal plans','Bi-weekly check-ins','Habit tracking','Messaging access'] },
+          { name:'Premium', price:'$120', per:'/mo', features:['Fully flexible plan','Daily check-ins','Restaurant guide','Video consultations'] }
+        ]},
+      priya: { name:'Priya Mehta', title:'MS Nutrition · Plant-Based · 7 yrs', img:null,
+        about:'Priya is a plant-based nutrition specialist proving vegan diets can fuel elite performance. She combines gut health science with performance nutrition principles.',
+        plans:[
+          { name:'Basic', price:'$38', per:'/mo', features:['Plant-based macros','Recipe database','Email support'] },
+          { name:'Standard', price:'$65', per:'/mo', featured:true, features:['Custom vegan plans','Gut health protocol','Weekly adjustments','Chat support'] },
+          { name:'Premium', price:'$110', per:'/mo', features:['Complete overhaul','Micronutrient audit','Supplement stack','Monthly calls'] }
+        ]},
+      alex: { name:'Alex Novak', title:'PhD Sports Science · Athletic Performance · 11 yrs', img:null,
+        about:'Dr. Novak bridges the gap between sports science research and real-world nutrition. He works with competitive athletes on performance, recovery, and body composition.',
+        plans:[
+          { name:'Basic', price:'$55', per:'/mo', features:['Performance macros','Periodized nutrition','Email Q&A'] },
+          { name:'Standard', price:'$95', per:'/mo', featured:true, features:['Full periodization','Recovery nutrition','Lab result review','Direct messaging'] },
+          { name:'Premium', price:'$160', per:'/mo', features:['Elite athlete protocol','Daily monitoring','Research-based stacks','Weekly video call'] }
+        ]},
+      sara: { name:'Dr. Sara Hassan', title:'MD, RD · Clinical Nutrition · 14 yrs', img:null,
+        about:'Dr. Hassan is a clinical nutrition expert specializing in metabolic health, hormonal balance, and disease-specific dietary interventions.',
+        plans:[
+          { name:'Basic', price:'$60', per:'/mo', features:['Health assessment','Therapeutic diet plan','Email Q&A'] },
+          { name:'Standard', price:'$100', per:'/mo', featured:true, features:['Personalized protocol','Lab panel review','Bi-weekly check-ins','Priority messaging'] },
+          { name:'Premium', price:'$170', per:'/mo', features:['Comprehensive care','Weekly monitoring','Supplement optimization','Monthly video consultations'] }
+        ]},
+      nour: { name:'Nour Abdallah', title:'BSc Nutrition · Lifestyle & Wellness · 5 yrs', img:null,
+        about:'Nour makes healthy eating simple and sustainable with habit-based coaching, mindful eating practices, and budget-friendly meal planning.',
+        plans:[
+          { name:'Basic', price:'$35', per:'/mo', features:['Habit audit','Simple meal guide','Email support'] },
+          { name:'Standard', price:'$60', per:'/mo', featured:true, features:['Custom meal plans','Weekly check-ins','Mindful eating guide','Chat access'] },
+          { name:'Premium', price:'$95', per:'/mo', features:['Full lifestyle plan','Daily accountability','Grocery lists','Monthly calls'] }
+        ]}
+    };
+
+    function openModal(id) {
+      const n = nutritionists[id];
+      document.getElementById('nutriModalLabel').textContent = n.name;
+      const imgHtml = n.img
+        ? `<img src="${n.img}" alt="${n.name}" class="w-100 rounded-3" style="object-fit:cover;height:220px;object-position:top;">`
+        : `<div class="w-100 rounded-3 d-flex align-items-center justify-content-center" style="height:220px;background:var(--color-surface-alt);"><i class="bi bi-person-fill" style="font-size:4rem;color:var(--color-muted);"></i></div>`;
+      document.getElementById('nutriModalBody').innerHTML = `
+        <div class="row g-4">
+          <div class="col-md-4">
+            ${imgHtml}
+            <div class="mt-3">
+              <div style="font-weight:800;color:var(--color-heading);font-size:var(--fs-md);">${n.name}</div>
+              <div style="color:var(--color-muted);font-size:var(--fs-xs);margin-bottom:var(--space-sm);">${n.title}</div>
+              <p style="font-size:var(--fs-sm);color:var(--color-text-secondary);">${n.about}</p>
+            </div>
+          </div>
+          <div class="col-md-8">
+            <div style="font-size:var(--fs-xs);font-weight:700;color:var(--color-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:var(--space-md);">Available Plans</div>
+            <div class="row g-3">
+              ${n.plans.map((p,i) => `
+                <div class="col-md-4">
+                  <div class="plan-card ${p.featured ? 'featured' : ''}">
+                    <div class="plan-name">${p.name}</div>
+                    <div class="plan-price">${p.price}<span>${p.per}</span></div>
+                    <hr style="border-color:var(--color-border);margin:8px 0;">
+                    ${p.features.map(f => `<div class="plan-feature"><i class="bi bi-check-circle-fill"></i>${f}</div>`).join('')}
+                    <button class="btn-li-primary w-100 mt-3" style="justify-content:center;" id="modal-nutri-plan-${id}-${i}">Choose ${p.name}</button>
+                  </div>
+                </div>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+      new bootstrap.Modal(document.getElementById('nutriModal')).show();
+    }
+  </script>
+</body>
+</html>
