@@ -16,6 +16,8 @@ export default defineConfig({
         nutrition: fileURLToPath(new URL('./pages/user/nutrition.html', import.meta.url)),
         coaches: fileURLToPath(new URL('./pages/coaches/index.html', import.meta.url)),
         nutritionists: fileURLToPath(new URL('./pages/nutritionists/index.html', import.meta.url)),
+        community: fileURLToPath(new URL('./pages/community/index.html', import.meta.url)),
+        communityPosts: fileURLToPath(new URL('./pages/community/posts.html', import.meta.url)),
       },
     },
   },

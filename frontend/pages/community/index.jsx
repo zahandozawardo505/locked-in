@@ -72,9 +72,14 @@
         <div class="col-lg-8">
 
           <!-- Page Header -->
-          <div class="page-header fade-in-up">
-            <h1><i class="bi bi-people-fill text-primary me-2"></i>Community</h1>
-            <p class="page-subtitle">Connect, share, and grow with fellow fitness enthusiasts</p>
+          <div class="page-header fade-in-up d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div>
+              <h1><i class="bi bi-people-fill text-primary me-2"></i>Community</h1>
+              <p class="page-subtitle">Connect, share, and grow with fellow fitness enthusiasts</p>
+            </div>
+            <a href="posts.html" class="btn-li-outline">
+              <i class="bi bi-collection-play me-2"></i>Browse Demo Posts
+            </a>
           </div>
 
           <!-- Create Post -->
@@ -135,6 +140,17 @@
 
         <!-- ── Sidebar ─────────────────────────────────────── -->
         <div class="col-lg-4 community-sidebar">
+
+          <!-- Demo Feed Showcase Widget -->
+          <div class="widget fade-in-up fade-in-up-delay-1" style="border: 1px solid rgba(255,145,0,0.3); background: linear-gradient(135deg, rgba(255,145,0,0.08), rgba(0,230,118,0.05));">
+            <div class="widget-title" style="color:var(--color-heading);"><i class="bi bi-stars text-warning"></i> Demo Posts Page</div>
+            <p style="font-size:var(--fs-sm);color:var(--color-text-secondary);margin-bottom:var(--space-md);line-height:var(--lh-base);">
+              Explore the dedicated demo feed with 12 curated fitness stories, workouts, polls, macros, and comments.
+            </p>
+            <a href="posts.html" class="btn-li-primary btn-sm w-100 text-center d-inline-block">
+              <i class="bi bi-arrow-right-circle me-1"></i> Open Demo Posts Page
+            </a>
+          </div>
 
           <!-- Community Stats -->
           <div class="widget fade-in-up fade-in-up-delay-2">
@@ -318,7 +334,7 @@
 
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="../../js/main.js"></script>
-  <script src="../../js/pages/community.js"></script>
+  <script type="module" src="../../js/main.js"></script>
+  <script type="module" src="../../js/pages/community.js"></script>
 </body>
 </html>
