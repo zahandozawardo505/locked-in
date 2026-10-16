@@ -9,7 +9,7 @@ const navigation = [
   { label: 'Home', href: '/', icon: 'house' },
   { label: 'Coaches', href: '/pages/coaches/index.html', icon: 'person-workspace' },
   { label: 'Nutritionists', href: '/pages/nutritionists/index.html', icon: 'egg-fried' },
-  { label: 'Community', href: '/#community', icon: 'people' },
+  { label: 'Community', href: '/pages/community/posts.html', icon: 'people' },
   { label: 'Exercises', href: '/pages/user/workouts.html', icon: 'activity' },
   {
     label: 'AI Assistant',
@@ -32,6 +32,7 @@ export default function Navbar() {
   const isHome = ['/', '/index.html'].includes(window.location.pathname);
   const isCoaches = window.location.pathname.includes('/pages/coaches');
   const isNutritionists = window.location.pathname.includes('/pages/nutritionists');
+  const isCommunity = window.location.pathname.includes('/pages/community');
   const isProfile = ['/pages/user/profile.html', '/pages/user/edit-profile.html'].includes(window.location.pathname);
 
   return (
@@ -54,7 +55,7 @@ export default function Navbar() {
         <div className={`collapse navbar-collapse${expanded ? ' show' : ''}`} id="mainNavbar">
           <ul className="navbar-nav mx-auto mb-2 mb-xl-0 gap-1">
             {navigation.map(({ label, href, icon, onClick }) => {
-              const isActive = (label === 'Home' && isHome) || (label === 'Coaches' && isCoaches) || (label === 'Nutritionists' && isNutritionists);
+              const isActive = (label === 'Home' && isHome) || (label === 'Coaches' && isCoaches) || (label === 'Nutritionists' && isNutritionists) || (label === 'Community' && isCommunity);
               return (
                 <li className="nav-item" key={label}>
                   {href ? (

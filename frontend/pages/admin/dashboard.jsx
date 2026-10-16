@@ -35,7 +35,7 @@
             <a class="nav-link" href="../../index.html"><i class="bi bi-house nav-icon"></i>Site</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="../community/index.html"><i class="bi bi-people nav-icon"></i>Community</a>
+            <a class="nav-link" href="../community/posts.html"><i class="bi bi-people nav-icon"></i>Community</a>
           </li>
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">

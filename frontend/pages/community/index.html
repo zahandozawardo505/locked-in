@@ -38,7 +38,7 @@
             <a class="nav-link" href="../user/dashboard.html"><i class="bi bi-grid-1x2 nav-icon"></i>Dashboard</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link active" href="index.html"><i class="bi bi-people nav-icon"></i>Community</a>
+            <a class="nav-link" href="posts.html"><i class="bi bi-people nav-icon"></i>Community</a>
           </li>
           <li class="nav-item">
             <a class="nav-link" href="../user/workouts.html"><i class="bi bi-activity nav-icon"></i>Workouts</a>
@@ -306,7 +306,7 @@
           <a href="../user/dashboard.html" class="footer-link">Dashboard</a>
           <a href="../user/workouts.html" class="footer-link">Workouts</a>
           <a href="../user/nutrition.html" class="footer-link">Nutrition</a>
-          <a href="index.html" class="footer-link">Community</a>
+          <a href="posts.html" class="footer-link">Community</a>
         </div>
         <div class="col-6 col-lg-2">
           <div class="footer-heading">Company</div>
