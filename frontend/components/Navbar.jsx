@@ -7,11 +7,21 @@ import useDemoSession from '../hooks/useDemoSession.js';
 
 const navigation = [
   { label: 'Home', href: '/', icon: 'house' },
-  { label: 'Coaches', href: '/#coaches', icon: 'person-workspace' },
-  { label: 'Nutritionists', href: '/#nutritionists', icon: 'egg-fried' },
+  { label: 'Coaches', href: '/pages/coaches/index.html', icon: 'person-workspace' },
+  { label: 'Nutritionists', href: '/pages/nutritionists/index.html', icon: 'egg-fried' },
   { label: 'Community', href: '/#community', icon: 'people' },
   { label: 'Workouts', icon: 'activity' },
-  { label: 'AI Assistant', icon: 'robot' },
+  {
+    label: 'AI Assistant',
+    icon: 'robot',
+    onClick: () => {
+      const win = document.getElementById('ai-chat-window');
+      win?.classList.toggle('open');
+      if (win?.classList.contains('open')) {
+        document.getElementById('ai-chat-input')?.focus();
+      }
+    },
+  },
   { label: 'Admin', icon: 'shield-lock' },
 ];
 
@@ -20,6 +30,8 @@ export default function Navbar() {
   const [expanded, setExpanded] = useState(false);
   const session = useDemoSession();
   const isHome = ['/', '/index.html'].includes(window.location.pathname);
+  const isCoaches = window.location.pathname.includes('/pages/coaches');
+  const isNutritionists = window.location.pathname.includes('/pages/nutritionists');
   const isProfile = ['/pages/user/profile.html', '/pages/user/edit-profile.html'].includes(window.location.pathname);
 
   return (
@@ -41,24 +53,41 @@ export default function Navbar() {
         </button>
         <div className={`collapse navbar-collapse${expanded ? ' show' : ''}`} id="mainNavbar">
           <ul className="navbar-nav mx-auto mb-2 mb-xl-0 gap-1">
-            {navigation.map(({ label, href, icon }) => (
-              <li className="nav-item" key={label}>
-                {href ? (
-                  <a
-                    className={`nav-link${label === 'Home' && isHome ? ' active' : ''}`}
-                    href={href}
-                    aria-current={label === 'Home' && isHome ? 'page' : undefined}
-                    onClick={() => setExpanded(false)}
-                  >
-                    <i className={`bi bi-${icon} me-1`} aria-hidden="true" />{label}
-                  </a>
-                ) : (
-                  <span className="nav-link disabled" aria-disabled="true" title="Coming soon">
-                    <i className={`bi bi-${icon} me-1`} aria-hidden="true" />{label}
-                  </span>
-                )}
-              </li>
-            ))}
+            {navigation.map(({ label, href, icon, onClick }) => {
+              const isActive = (label === 'Home' && isHome) || (label === 'Coaches' && isCoaches) || (label === 'Nutritionists' && isNutritionists);
+              return (
+                <li className="nav-item" key={label}>
+                  {href ? (
+                    <a
+                      className={`nav-link${isActive ? ' active' : ''}`}
+                      href={href}
+                      aria-current={isActive ? 'page' : undefined}
+                      onClick={() => {
+                        setExpanded(false);
+                        if (onClick) onClick();
+                      }}
+                    >
+                      <i className={`bi bi-${icon} me-1`} aria-hidden="true" />{label}
+                    </a>
+                  ) : onClick ? (
+                    <button
+                      type="button"
+                      className="nav-link btn btn-link text-decoration-none border-0"
+                      onClick={() => {
+                        setExpanded(false);
+                        onClick();
+                      }}
+                    >
+                      <i className={`bi bi-${icon} me-1`} aria-hidden="true" />{label}
+                    </button>
+                  ) : (
+                    <span className="nav-link disabled" aria-disabled="true" title="Coming soon">
+                      <i className={`bi bi-${icon} me-1`} aria-hidden="true" />{label}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
           </ul>
           <div className="d-flex align-items-center gap-2 mt-3 mt-xl-0">
             <button className="btn btn-outline-secondary btn-sm rounded-circle navbar-notifications" type="button" disabled aria-label="Notifications (coming soon)">
