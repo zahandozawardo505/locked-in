@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 'fat-burn-circuit', name: 'Fat Burn Circuit', goal: 'Fat Loss', level: 'Beginner', duration: 30,
-      muscles: ['Full Body', 'Legs', 'Core'], photo: '1598971639058-fab3c3109a00',
+      muscles: ['Full Body', 'Legs', 'Core', 'Chest'], photo: '1598971639058-fab3c3109a00',
       description: 'Fast-paced moves with short rests to keep your heart rate high the whole time.',
       exercises: [
         { ex: 'kettlebell-swing', sets: 4, reps: '15', rest: 45, weight: 16 },
@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 'endurance-builder', name: 'Muscular Endurance', goal: 'Endurance', level: 'Intermediate', duration: 45,
-      muscles: ['Legs', 'Shoulders', 'Core'], photo: '1549060279-7e168fcee0c2',
+      muscles: ['Legs', 'Shoulders', 'Core', 'Full Body'], photo: '1549060279-7e168fcee0c2',
       description: 'Higher reps with moderate loads to build stamina and work capacity.',
       exercises: [
         { ex: 'goblet-squat',      sets: 3, reps: '20', rest: 60, weight: 16 },
@@ -173,6 +173,8 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ── Helpers ──────────────────────────────────────────────── */
   const exerciseById = id => EXERCISES.find(e => e.id === id);
   const routineById  = id => ROUTINES.find(r => r.id === id);
+  // Stored history can name an exercise that was later renamed or removed; show it by its id.
+  const exInfo = id => exerciseById(id) || { id, name: String(id), muscle: 'Other', equipment: '', goals: [], tip: '' };
   const getParam     = name => new URLSearchParams(window.location.search).get(name);
   const notify       = (message, type = 'success') => { if (typeof showToast === 'function') showToast(message, type); };
   const confirmBox   = options => (typeof confirmAction === 'function'
@@ -204,17 +206,36 @@ document.addEventListener('DOMContentLoaded', () => {
     return h ? `${h}:${String(m).padStart(2, '0')}:${sec}` : `${m}:${sec}`;
   }
 
-  const fmtMinutes = min => (min >= 60 ? `${Math.floor(min / 60)}h ${String(min % 60).padStart(2, '0')}m` : `${min} min`);
+  const fmtMinutes = min => (min >= 100 ? `${Math.floor(min / 60)}h ${String(min % 60).padStart(2, '0')}m` : `${min} min`);
 
+  // Calendar dates. Days are keyed as "YYYY-MM-DD" because on a daylight-saving day
+  // midnight may not exist, so two dates on the same day can differ in hours.
   function startOfDay(date) {
     const d = new Date(date);
     d.setHours(0, 0, 0, 0);
     return d;
   }
-  function startOfWeek(date) {            // Monday
-    const d = startOfDay(date);
-    d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  function addDays(date, n) {
+    const d = new Date(date);
+    d.setDate(d.getDate() + n);
+    d.setHours(0, 0, 0, 0);
     return d;
+  }
+  const startOfWeek = date => addDays(startOfDay(date), -((new Date(date).getDay() + 6) % 7));   // Monday
+  const dayKey = date => {
+    const d = new Date(date);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+  // Whole calendar days between a date and today (counted on the calendar, not in 24 h blocks).
+  const daysAgo = iso => {
+    const [today, then] = [new Date(), new Date(iso)].map(d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    return Math.round((today - then) / 86400000);
+  };
+  function relDay(iso) {
+    const n = daysAgo(iso);
+    if (n <= 0) return 'today';
+    if (n === 1) return 'yesterday';
+    return n < 14 ? `${n} days ago` : fmtDate(iso);
   }
 
   // Three bars, filled up to the routine's level.
@@ -223,8 +244,8 @@ document.addEventListener('DOMContentLoaded', () => {
   function emptyState(icon, title, text) {
     return `
       <div class="wk-empty">
-        <i class="bi ${icon}"></i>
-        <div class="wk-empty-title">${title}</div>
+        <i class="bi ${icon}" aria-hidden="true"></i>
+        <h2 class="wk-empty-title">${title}</h2>
         <p>${text}</p>
       </div>`;
   }
@@ -250,7 +271,7 @@ document.addEventListener('DOMContentLoaded', () => {
         exercises: routine.exercises.map(item => ({
           ex: item.ex,
           sets: Array.from({ length: item.sets }, (_, n) => ({
-            weight: roundWeight(item.weight * factor),
+            weight: factor === 1 ? item.weight : roundWeight(item.weight * factor),
             // Bodyweight moves progress in reps; older sessions miss a rep on the last set.
             reps: Math.max(1, repsFloor(item.reps)
               + (item.weight ? 0 : Math.round((factor - 0.9) * 20))
@@ -261,12 +282,68 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Stored data is checked on every load. Malformed entries (an old format, a string weight
+  // from a server, manual edits) are repaired or dropped, so one bad entry can't break a page.
+  const clampNum = (v, max, round) => {
+    const n = round ? Math.round(Number(v)) : Number(v);
+    return Number.isFinite(n) ? Math.min(Math.max(n, 0), max) : 0;
+  };
+
+  function cleanHistory(list) {
+    return list.flatMap(s => {
+      const started = s && typeof s === 'object' ? new Date(s.startedAt) : null;
+      if (!started || Number.isNaN(started.getTime()) || !Array.isArray(s.exercises)) return [];
+      const exercises = s.exercises.flatMap(e => {
+        if (!e || typeof e.ex !== 'string' || !Array.isArray(e.sets)) return [];
+        const sets = e.sets
+          .filter(set => set && typeof set === 'object')
+          .map(set => ({ weight: clampNum(set.weight, 999), reps: clampNum(set.reps, 999, true) }))
+          .filter(set => set.reps >= 1);
+        return sets.length ? [{ ex: e.ex, sets }] : [];
+      });
+      if (!exercises.length) return [];
+      return [{
+        id: String(s.id || ''),
+        routineId: String(s.routineId || ''),
+        startedAt: started.toISOString(),
+        durationMin: Math.max(1, clampNum(s.durationMin, 24 * 60, true)),
+        exercises,
+      }];
+    });
+  }
+
   function loadRawHistory() {
     const saved = store.get(STORAGE.history);
-    if (Array.isArray(saved)) return saved;
+    if (Array.isArray(saved)) return cleanHistory(saved);
     const seeded = seedHistory();
     store.set(STORAGE.history, seeded);
     return seeded;
+  }
+
+  // The workout in progress, or null when there is none or it can't be used.
+  // Targets and rest times come from the routine itself, not from storage.
+  function loadActive() {
+    const a = store.get(STORAGE.active);
+    const routine = a && typeof a === 'object' ? routineById(a.routineId) : null;
+    const startedAt = routine ? Number(a.startedAt) : NaN;
+    if (!routine || !Number.isFinite(startedAt) || !Array.isArray(a.exercises)) return null;
+    const exercises = a.exercises.flatMap(e => {
+      const item = e && routine.exercises.find(i => i.ex === e.ex);
+      if (!item || !Array.isArray(e.sets)) return [];
+      const sets = e.sets.filter(s => s && typeof s === 'object').map(s => {
+        const reps = clampNum(s.reps, 999, true);
+        return { weight: clampNum(s.weight, 999), reps, done: s.done === true && reps >= 1 };
+      });
+      return sets.length ? [{ ex: item.ex, targetSets: item.sets, target: item.reps, rest: item.rest, sets }] : [];
+    });
+    if (!exercises.length) return null;
+    const lastEx = Number.isInteger(a.lastEx) && a.lastEx >= 0 && a.lastEx < exercises.length ? a.lastEx : 0;
+    const r = a.rest;
+    const rest = r && typeof r === 'object' && Number.isFinite(Number(r.endsAt)) && Number.isFinite(Number(r.total))
+      ? { endsAt: Number(r.endsAt), total: Number(r.total), paused: r.paused === true, remaining: clampNum(r.remaining, 3600), next: String(r.next || '') }
+      : null;
+    const lastAt = Number(a.lastAt);
+    return { routineId: routine.id, startedAt, lastAt: Number.isFinite(lastAt) && lastAt >= startedAt ? lastAt : undefined, lastEx, rest, exercises };
   }
 
   // Best results so far for one exercise: heaviest weight, and most reps at each weight.
@@ -355,9 +432,18 @@ document.addEventListener('DOMContentLoaded', () => {
     return { title: 'Rep PR', delta: `+${plural(gain, 'rep')}`, was: `was ${plural(set.pr.prev, 'rep')}` };
   }
 
-  // The routine's last session decides the suggested weight; otherwise the routine's starting weight.
-  function suggestedWeight(item, lastSession) {
-    const entry = lastSession && lastSession.exercises.find(e => e.ex === item.ex);
+  // The newest logged entry of an exercise within a routine (sessions are newest first),
+  // so skipping an exercise once doesn't lose its last weight.
+  function lastEntryFor(sessions, routineId, exId) {
+    for (const s of sessions) {
+      const entry = s.routineId === routineId && s.exercises.find(e => e.ex === exId);
+      if (entry) return entry;
+    }
+    return null;
+  }
+
+  // Suggested weight: the heaviest set from that last entry; otherwise the routine's starting weight.
+  function suggestedWeight(item, entry) {
     return entry
       ? { weight: Math.max(...entry.sets.map(s => s.weight)), fromLast: true }
       : { weight: item.weight, fromLast: false };
@@ -399,12 +485,13 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const update = () => {
-      const count = Object.values(active).reduce((n, set) => n + set.size, 0);
-      badge.textContent = count;
-      badge.hidden = !count;
-      clear.hidden = !count && !search.value.trim();
+      const panelCount = groups.filter(g => !g.host).reduce((n, g) => n + active[g.key].size, 0);
+      const filtered = groups.some(g => active[g.key].size);
+      badge.textContent = panelCount;
+      badge.hidden = !panelCount;
+      clear.hidden = !filtered && !search.value.trim();
       syncPressed();
-      onChange({ query: search.value.trim().toLowerCase(), raw: search.value.trim(), ...active });
+      onChange({ query: search.value.trim(), raw: search.value.trim(), filtered, ...active });
     };
 
     hosts.forEach(host => host.addEventListener('click', e => {
@@ -430,10 +517,20 @@ document.addEventListener('DOMContentLoaded', () => {
   // An empty Set means "no filter"; otherwise the item must match one of the chosen values.
   const allows = (set, ...values) => !set.size || values.some(v => set.has(v));
 
-  function noMatches(raw, what) {
-    return emptyState('bi-search', `No ${what} match`, raw
-      ? `Nothing found for “${escapeHTML(raw)}”. Try another word or clear the filters.`
-      : 'Try a different combination of filters.');
+  // Search: every typed word must appear. "×" counts as "x" and hyphens are optional,
+  // so "5x5", "pull up" and "pullup" all match.
+  const normalize = s => String(s).toLowerCase().replace(/×/g, 'x').replace(/-/g, ' ');
+  function matchesQuery(text, query) {
+    const hay = normalize(text);
+    const compact = hay.replace(/\s+/g, '');
+    return normalize(query).split(/\s+/).filter(Boolean).every(w => hay.includes(w) || compact.includes(w));
+  }
+
+  function noMatches(f, what) {
+    const text = f.raw && f.filtered ? `Nothing matches “${escapeHTML(f.raw)}” with these filters. Try clearing the filters.`
+      : f.raw ? `Nothing found for “${escapeHTML(f.raw)}”. Try another word.`
+      : 'Try a different combination of filters.';
+    return emptyState('bi-search', `No ${what} match`, text);
   }
 
   /* ════════════════════════════════════════════════════════════
@@ -460,6 +557,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="wk-tile-body">
             <div class="wk-tile-tags"><span>${r.goal}</span><span>${levelBars(r.level)}${r.level}</span></div>
             <h3 class="wk-tile-title"><a href="workout-details.html?id=${r.id}">${r.name}</a></h3>
+            <div class="wk-tile-muscles">${r.muscles.join(', ')}</div>
             <div class="wk-stats-line"><span>${fmtMinutes(r.duration)}</span><span>${plural(r.exercises.length, 'exercise')}</span><span>${totalSets} sets</span></div>
           </div>
           <a href="workout-session.html?id=${r.id}" class="wk-tile-start" aria-label="Start ${r.name}" title="Start workout"><i class="bi bi-play-fill"></i></a>
@@ -467,7 +565,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const routineText = r => [r.name, r.description, r.goal, r.level, ...r.muscles,
-      ...r.exercises.map(item => exerciseById(item.ex).name)].join(' ').toLowerCase();
+      ...r.exercises.map(item => exerciseById(item.ex).name)].join(' ');
 
     filterSet({
       prefix: 'routine',
@@ -478,14 +576,14 @@ document.addEventListener('DOMContentLoaded', () => {
       ],
       onChange: f => {
         const list = ROUTINES.filter(r =>
-          (!f.query || routineText(r).includes(f.query))
+          matchesQuery(routineText(r), f.query)
           && allows(f.goal, r.goal)
           && allows(f.muscle, ...r.muscles)
           && allows(f.level, r.level));
         document.getElementById('routine-results').textContent = `${plural(list.length, 'routine')}`;
         document.getElementById('routine-grid').innerHTML = list.length
           ? list.map(routineTile).join('')
-          : noMatches(f.raw, 'routines');
+          : noMatches(f, 'routines');
       },
     });
 
@@ -531,14 +629,14 @@ document.addEventListener('DOMContentLoaded', () => {
       ],
       onChange: f => {
         const list = EXERCISES.filter(e =>
-          (!f.query || [e.name, e.muscle, e.equipment, ...e.goals].join(' ').toLowerCase().includes(f.query))
+          matchesQuery([e.name, e.muscle, e.equipment, ...e.goals].join(' '), f.query)
           && allows(f.muscle, e.muscle)
           && allows(f.equipment, e.equipment)
           && allows(f.goal, ...e.goals));
         document.getElementById('exercise-results').textContent = `${plural(list.length, 'exercise')}`;
         document.getElementById('exercise-list').innerHTML = list.length
           ? list.map(exerciseRow).join('')
-          : noMatches(f.raw, 'exercises');
+          : noMatches(f, 'exercises');
       },
     });
 
@@ -557,28 +655,33 @@ document.addEventListener('DOMContentLoaded', () => {
         .map(([value, label]) => `<div class="wk-number"><strong>${value}</strong><span>${label}</span></div>`)
         .join('');
 
-      // Four-week calendar, Monday first, shaded by the day's volume.
-      const today = startOfDay(new Date());
-      const first = startOfWeek(today);
-      first.setDate(first.getDate() - 21);
+      // Four-week calendar, Monday first, shaded by each day's volume compared with the
+      // busiest day on screen.
+      const todayKey = dayKey(new Date());
+      const first = addDays(startOfWeek(new Date()), -21);
       const byDay = {};
       sessions.forEach(s => {
-        const key = startOfDay(s.startedAt).getTime();
+        const key = dayKey(s.startedAt);
         (byDay[key] = byDay[key] || []).push(s);
       });
       const dayVolume = list => setVolume(list.flatMap(sessionSets));
-      const maxVolume = Math.max(1, ...Object.values(byDay).map(dayVolume));
-      const cells = Array.from({ length: 28 }, (_, i) => {
-        const day = new Date(first);
-        day.setDate(first.getDate() + i);
-        const list = byDay[day.getTime()] || [];
+      const days = Array.from({ length: 28 }, (_, i) => {
+        const day = addDays(first, i);
+        return { day, key: dayKey(day), list: byDay[dayKey(day)] || [] };
+      });
+      const maxVolume = Math.max(1, ...days.map(d => dayVolume(d.list)));
+      const cells = days.map(({ day, key, list }) => {
         const level = list.length ? Math.max(1, Math.ceil((dayVolume(list) / maxVolume) * 4)) : 0;
         const names = list.map(s => (routineById(s.routineId) || { name: 'Workout' }).name).join(', ');
-        return `<span class="wk-cal-day" data-level="${level}"${day > today ? ' data-future' : ''}${day.getTime() === today.getTime() ? ' data-today' : ''}
+        return `<span class="wk-cal-day" data-level="${level}"${key > todayKey ? ' data-future' : ''}${key === todayKey ? ' data-today' : ''}
                   title="${fmtDate(day.toISOString())}${names ? `: ${names}` : ''}"></span>`;
       });
-      document.getElementById('history-calendar').innerHTML = `
-        ${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(d => `<span class="wk-cal-head">${d}</span>`).join('')}
+      const trainedDays = days.filter(d => d.list.length && d.key <= todayKey).length;
+      const calendar = document.getElementById('history-calendar');
+      calendar.setAttribute('role', 'img');
+      calendar.setAttribute('aria-label', `Trained on ${plural(trainedDays, 'day')} in the last 4 weeks`);
+      calendar.innerHTML = `
+        ${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(d => `<span class="wk-cal-head" aria-hidden="true">${d}</span>`).join('')}
         ${cells.join('')}`;
 
       // Sessions grouped by week.
@@ -587,17 +690,17 @@ document.addEventListener('DOMContentLoaded', () => {
         listEl.innerHTML = emptyState('bi-journal', 'No workouts yet', 'Finish a session and it shows up here.');
         return;
       }
-      const thisWeek = startOfWeek(today).getTime();
       const weekLabel = start => {
-        const weeksAgo = Math.round((thisWeek - start) / (7 * 86400000));
-        if (weeksAgo === 0) return 'This week';
+        const weeksAgo = Math.round(daysAgo(start) / 7);
+        if (weeksAgo <= 0) return 'This week';
         if (weeksAgo === 1) return 'Last week';
-        return `Week of ${new Date(start).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
+        return `Week of ${start.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
       };
       const groups = [];
       sessions.forEach((s, i) => {
-        const week = startOfWeek(s.startedAt).getTime();
-        if (!groups.length || groups[groups.length - 1].week !== week) groups.push({ week, items: [] });
+        const week = startOfWeek(s.startedAt);
+        const key = dayKey(week);
+        if (!groups.length || groups[groups.length - 1].key !== key) groups.push({ key, week, items: [] });
         groups[groups.length - 1].items.push({ s, i });
       });
 
@@ -626,7 +729,7 @@ document.addEventListener('DOMContentLoaded', () => {
                   <div class="wk-log-detail">
                     ${s.exercises.map(e => `
                       <div class="wk-log-ex">
-                        <div class="wk-log-ex-name">${exerciseById(e.ex) ? exerciseById(e.ex).name : e.ex}</div>
+                        <div class="wk-log-ex-name">${escapeHTML(exInfo(e.ex).name)}</div>
                         <div class="wk-set-chips">
                           ${e.sets.map(set => (set.pr
                             ? `<span class="wk-set-chip is-pr" title="${prInfo(set).title}, ${prInfo(set).was}"><i class="bi bi-trophy-fill"></i>${fmtSet(set)}</span>`
@@ -652,9 +755,9 @@ document.addEventListener('DOMContentLoaded', () => {
           return `
             <article class="wk-pr-card">
               <div class="wk-pr-type"><i class="bi ${ev.set.pr.type === 'weight' ? 'bi-trophy-fill' : 'bi-arrow-up-right'}"></i>${info.title}</div>
-              <div class="wk-pr-ex">${exerciseById(ev.ex).name}</div>
+              <div class="wk-pr-ex">${escapeHTML(exInfo(ev.ex).name)}</div>
               <div class="wk-pr-value">${ev.set.weight > 0 ? `${fmtKg(ev.set.weight)}<small>${UNIT} × ${ev.set.reps}</small>` : `${ev.set.reps}<small>reps</small>`}</div>
-              <div class="wk-pr-foot"><span class="wk-pr-delta">${info.delta}</span><span>${relTime(ev.date)}</span></div>
+              <div class="wk-pr-foot"><span class="wk-pr-delta">${info.delta}</span><span>${relDay(ev.date)}</span></div>
             </article>`;
         }).join('')
         : emptyState('bi-stars', 'No records yet', 'Beat a previous weight or rep count and it shows up here.');
@@ -664,8 +767,8 @@ document.addEventListener('DOMContentLoaded', () => {
         .map(muscle => ({
           muscle,
           rows: Object.values(records)
-            .filter(r => exerciseById(r.ex).muscle === muscle)
-            .sort((a, b) => exerciseById(a.ex).name.localeCompare(exerciseById(b.ex).name)),
+            .filter(r => exInfo(r.ex).muscle === muscle)
+            .sort((a, b) => exInfo(a.ex).name.localeCompare(exInfo(b.ex).name)),
         }))
         .filter(g => g.rows.length);
 
@@ -677,10 +780,10 @@ document.addEventListener('DOMContentLoaded', () => {
               const isNew = r.lastPR && new Date(r.lastPR).getTime() >= weekAgo;
               const top = bestSet(r);
               const sameSet = r.mostReps.weight === top.weight && r.mostReps.reps === top.reps;
-              const extra = sameSet ? `Set ${relTime(top.date)}` : `Most reps ${fmtSet(r.mostReps)}`;
+              const extra = sameSet ? `Set ${relDay(top.date)}` : `Most reps ${fmtSet(r.mostReps)}`;
               return `
                 <div class="wk-best-row">
-                  <div class="wk-best-name">${exerciseById(r.ex).name}${isNew ? '<span class="wk-new">New</span>' : ''}<small>${extra}</small></div>
+                  <div class="wk-best-name">${escapeHTML(exInfo(r.ex).name)}${isNew ? '<span class="wk-new">New</span>' : ''}<small>${extra}</small></div>
                   <div class="wk-best-value">${top.weight > 0 ? `${fmtKg(top.weight)}<small>${UNIT} × ${top.reps}</small>` : `${top.reps}<small>reps</small>`}</div>
                 </div>`;
             }).join('')}
@@ -694,9 +797,10 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ── Tabs follow the URL hash (#history, #records…) ───── */
     const TABS = ['routines', 'exercises', 'history', 'records'];
     const showTabFromHash = () => {
-      const name = window.location.hash.slice(1);
+      const name = window.location.hash.slice(1).toLowerCase();
       const button = TABS.includes(name) && document.getElementById(`${name}-tab`);
       if (button && window.bootstrap) bootstrap.Tab.getOrCreateInstance(button).show();
+      else if (window.location.hash) window.history.replaceState(null, '', window.location.pathname + window.location.search);
     };
     showTabFromHash();
     window.addEventListener('hashchange', showTabFromHash);
@@ -722,17 +826,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // This week's days, ticked when trained, plus the week's totals.
   function renderWeek(sessions) {
-    const today = startOfDay(new Date());
-    const monday = startOfWeek(today);
-    const trained = new Set(sessions.map(s => startOfDay(s.startedAt).getTime()));
-    const thisWeek = sessions.filter(s => new Date(s.startedAt) >= monday);
+    const todayKey = dayKey(new Date());
+    const monday = startOfWeek(new Date());
+    const trained = new Set(sessions.map(s => dayKey(s.startedAt)));
+    const thisWeek = sessions.filter(s => dayKey(s.startedAt) >= dayKey(monday));
     const days = Array.from({ length: 7 }, (_, i) => {
-      const d = new Date(monday);
-      d.setDate(monday.getDate() + i);
+      const d = addDays(monday, i);
+      const done = trained.has(dayKey(d));
       const classes = ['wk-day'];
-      if (trained.has(d.getTime())) classes.push('is-done');
-      if (d.getTime() === today.getTime()) classes.push('is-today');
-      return `<span class="${classes.join(' ')}" title="${d.toLocaleDateString('en-US', { weekday: 'long' })}">${'MTWTFSS'[i]}</span>`;
+      if (done) classes.push('is-done');
+      if (dayKey(d) === todayKey) classes.push('is-today');
+      const name = d.toLocaleDateString('en-US', { weekday: 'long' });
+      return `<span class="${classes.join(' ')}" role="img" aria-label="${name}: ${done ? 'trained' : 'no workout'}" title="${name}">${'MTWTFSS'[i]}</span>`;
     });
     document.getElementById('week-strip').innerHTML = `
       <div class="wk-week-days">${days.join('')}</div>
@@ -745,8 +850,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // The big banner: the workout in progress, or the next one in your split.
   function renderFeature(sessions) {
     const el = document.getElementById('feature');
-    const active = store.get(STORAGE.active);
-    const activeRoutine = active && Array.isArray(active.exercises) && routineById(active.routineId);
+    const active = loadActive();
+    const activeRoutine = active && routineById(active.routineId);
+    el.setAttribute('aria-label', activeRoutine ? 'Workout in progress' : 'Your next workout');
 
     const banner = (routine, label, meta, actions) => `
       <div class="wk-photo"><img src="${photoUrl(routine.photo, 1600, 760)}" alt=""></div>
@@ -781,15 +887,15 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    // Next in the push / pull / legs split; after any other routine the split starts again.
     const last = sessions[0];
-    const next = (last && (routineById(ROTATION[last.routineId]) || routineById(last.routineId)))
-      || routineById('full-body-starter');
+    const next = last ? routineById(ROTATION[last.routineId] || 'push-day') : routineById('full-body-starter');
     const lastOfNext = sessions.find(s => s.routineId === next.id);
     el.innerHTML = banner(
       next,
       'Up next',
       lastOfNext
-        ? `${fmtMinutes(next.duration)}, ${plural(next.exercises.length, 'exercise')}. Last done ${relTime(lastOfNext.startedAt)}.`
+        ? `${fmtMinutes(next.duration)}, ${plural(next.exercises.length, 'exercise')}. Last done ${relDay(lastOfNext.startedAt)}.`
         : `${fmtMinutes(next.duration)}, ${plural(next.exercises.length, 'exercise')}. ${next.description}`,
       `<a class="wk-btn wk-btn-primary" href="workout-session.html?id=${next.id}"><i class="bi bi-play-fill"></i>Start workout</a>
        <a class="wk-btn wk-btn-ghost" href="workout-details.html?id=${next.id}">View details</a>`,
@@ -812,7 +918,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const sessions = loadHistory();
     const records = collectRecords(sessions);
     const last = sessions.find(s => s.routineId === routine.id);
-    const active = store.get(STORAGE.active);
+    const active = loadActive();
     const resuming = Boolean(active && active.routineId === routine.id);
     const startHref = `workout-session.html?id=${routine.id}`;
     const startLabel = `<i class="bi bi-play-fill"></i>${resuming ? 'Resume workout' : 'Start workout'}`;
@@ -820,7 +926,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const posterItem = (item, index) => {
       const ex = exerciseById(item.ex);
-      const suggestion = suggestedWeight(item, last);
+      const suggestion = suggestedWeight(item, lastEntryFor(sessions, routine.id, item.ex));
       return `
         <li class="wk-poster-item">
           <div class="wk-poster-top">
@@ -919,8 +1025,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Only one workout can be in progress at a time.
-    const stored = store.get(STORAGE.active);
-    const storedRoutine = stored && Array.isArray(stored.exercises) && routineById(stored.routineId);
+    const stored = loadActive();
+    const storedRoutine = stored && routineById(stored.routineId);
     if (storedRoutine && storedRoutine.id !== routine.id) {
       confirmBox({
         title: 'Unfinished workout',
@@ -939,14 +1045,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function runSession(routine, saved) {
     const sessions = loadHistory();
-    const lastSession = sessions.find(s => s.routineId === routine.id);
     const bests = bestsFrom(sessions);
+    const lastEntry = exId => lastEntryFor(sessions, routine.id, exId);
 
+    // lastEx: exercise of the most recently completed set, where "next set" starts looking.
+    // lastAt: when that set was completed; the workout's duration ends there.
     const state = saved || {
       routineId: routine.id,
       startedAt: Date.now(),
+      lastEx: 0,
+      rest: null,
       exercises: routine.exercises.map(item => {
-        const { weight } = suggestedWeight(item, lastSession);
+        const { weight } = suggestedWeight(item, lastEntry(item.ex));
         return {
           ex: item.ex,
           targetSets: item.sets,
@@ -956,8 +1066,16 @@ document.addEventListener('DOMContentLoaded', () => {
         };
       }),
     };
-    const save = () => store.set(STORAGE.active, state);
-    save();
+    // Nothing is stored until the first set is logged, so opening this page and leaving
+    // doesn't leave a workout "in progress". After Save nothing is stored again.
+    let persisted = Boolean(saved);
+    let finished = false;
+    const save = () => {
+      if (finished) return;
+      if (!persisted && !state.exercises.some(e => e.sets.some(s => s.done))) return;
+      persisted = true;
+      store.set(STORAGE.active, state);
+    };
 
     const listEl     = document.getElementById('session-exercises');
     const clockEl    = document.getElementById('session-clock');
@@ -975,7 +1093,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* ── Rendering ────────────────────────────────────────── */
     const previousSet = (exIndex, setIndex) => {
-      const entry = lastSession && lastSession.exercises.find(e => e.ex === state.exercises[exIndex].ex);
+      const entry = lastEntry(state.exercises[exIndex].ex);
       return entry ? entry.sets[setIndex] || null : null;
     };
 
@@ -1023,7 +1141,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function sessionPRs() {
       const flags = {};
       state.exercises.forEach((entry, exIndex) => {
-        const done = entry.sets.map((s, i) => ({ weight: s.weight, reps: s.reps, i, done: s.done })).filter(s => s.done);
+        const done = entry.sets.map((s, i) => ({ weight: s.weight, reps: s.reps, i, done: s.done })).filter(s => s.done && s.reps >= 1);
         markPRs(done, bests[entry.ex]);
         done.forEach(s => { if (s.pr) flags[`${exIndex}:${s.i}`] = s.pr; });
       });
@@ -1033,7 +1151,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Updates row states, counters and totals without touching the inputs.
     function refresh() {
       const flags = sessionPRs();
-      const current = nextOpenSet(0);
+      const current = nextOpenSet(state.lastEx);
       let doneSets = 0;
       let totalSets = 0;
       let reps = 0;
@@ -1109,21 +1227,33 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
       set.done = !set.done;
+      if (set.done) {
+        state.lastEx = exIndex;
+        state.lastAt = Date.now();
+      }
       save();
       const flags = refresh();
-      if (!set.done) return;
+      if (!set.done) {
+        rest.setNext(nextLabel());
+        return;
+      }
 
       const pr = flags[`${exIndex}:${setIndex}`];
       if (pr) notify(`New ${prInfo({ ...set, pr }).title}: ${exerciseById(state.exercises[exIndex].ex).name}, ${fmtSet(set)}`, 'warning');
 
-      const next = nextOpenSet(exIndex);
-      if (!next) {
+      if (!nextOpenSet(state.lastEx)) {
         rest.stop();
         notify('All sets done. Tap Finish to save your workout.', 'success');
         return;
       }
-      const nextName = exerciseById(state.exercises[next.exIndex].ex).name;
-      rest.start(state.exercises[exIndex].rest, `Next: ${nextName}, set ${next.setIndex + 1}`);
+      rest.start(state.exercises[exIndex].rest, nextLabel());
+    }
+
+    // "Next: set 2 of Incline Dumbbell Press": the set number first so a cut-off
+    // line still shows it.
+    function nextLabel() {
+      const next = nextOpenSet(state.lastEx);
+      return next ? `Next: set ${next.setIndex + 1} of ${exerciseById(state.exercises[next.exIndex].ex).name}` : '';
     }
 
     function copyPrevious(button) {
@@ -1159,9 +1289,23 @@ document.addEventListener('DOMContentLoaded', () => {
     listEl.addEventListener('input', e => {
       if (!e.target.matches('.wk-set-input')) return;
       const field = e.target.dataset.field;
-      rowState(e.target.closest('.wk-set-row'))[field] = parseField(field, e.target.value);
+      const set = rowState(e.target.closest('.wk-set-row'));
+      set[field] = parseField(field, e.target.value);
       save();
       refresh();
+    });
+
+    // A done set can't keep 0 reps: once its reps field is left empty or at 0, it is unticked.
+    listEl.addEventListener('change', e => {
+      if (!e.target.matches('.wk-set-input[data-field="reps"]')) return;
+      const row = e.target.closest('.wk-set-row');
+      const set = rowState(row);
+      if (!set.done || set.reps >= 1) return;
+      set.done = false;
+      save();
+      refresh();
+      rest.setNext(nextLabel());
+      notify(`Set ${+row.dataset.set + 1} unticked: enter the reps you did to complete it.`, 'info');
     });
 
     // Select the whole value on focus so one tap + typing replaces it.
@@ -1199,6 +1343,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const left = () => (paused ? remaining : Math.max(0, (endsAt - Date.now()) / 1000));
 
+      // The timer is stored with the workout, so a reload (phones often reload a background
+      // tab) brings it back.
+      const persist = running => {
+        state.rest = running ? { endsAt, total, paused, remaining, next: nextEl.textContent } : null;
+        save();
+      };
+
       function showPauseState() {
         pauseBtn.innerHTML = `<i class="bi ${paused ? 'bi-play-fill' : 'bi-pause-fill'}"></i>`;
         pauseBtn.setAttribute('aria-label', paused ? 'Resume rest timer' : 'Pause rest timer');
@@ -1216,10 +1367,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
-      function start(seconds, nextText) {
-        total = seconds;
-        endsAt = Date.now() + seconds * 1000;
-        paused = false;
+      function show(nextText) {
         nextEl.textContent = nextText;
         bar.hidden = false;
         document.body.classList.add('wk-resting');
@@ -1229,16 +1377,27 @@ document.addEventListener('DOMContentLoaded', () => {
         tick();
       }
 
+      function start(seconds, nextText) {
+        total = seconds;
+        endsAt = Date.now() + seconds * 1000;
+        paused = false;
+        remaining = 0;
+        show(nextText);
+        persist(true);
+      }
+
       function stop() {
         clearInterval(timer);
         bar.hidden = true;
         document.body.classList.remove('wk-resting');
+        if (state.rest) persist(false);
       }
 
       function adjust(delta) {
         if (paused) remaining = Math.max(0, remaining + delta);
         else endsAt += delta * 1000;
         total = Math.max(total, left());
+        persist(true);
         tick();
       }
 
@@ -1251,7 +1410,22 @@ document.addEventListener('DOMContentLoaded', () => {
           paused = true;
         }
         showPauseState();
+        persist(true);
         tick();
+      }
+
+      // Keeps the "Next" line right after a set is unticked mid-rest.
+      function setNext(text) {
+        if (bar.hidden) return;
+        nextEl.textContent = text;
+        persist(true);
+      }
+
+      // A rest that was running (or paused) before a reload carries on.
+      function restore(saved) {
+        if (!saved || (!saved.paused && saved.endsAt <= Date.now())) return;
+        ({ endsAt, total, paused, remaining } = saved);
+        show(saved.next);
       }
 
       bar.querySelectorAll('[data-rest-adjust]').forEach(btn => {
@@ -1260,18 +1434,20 @@ document.addEventListener('DOMContentLoaded', () => {
       pauseBtn.addEventListener('click', togglePause);
       document.getElementById('rest-skip').addEventListener('click', stop);
 
-      return { start, stop };
+      return { start, stop, setNext, restore };
     })();
+    rest.restore(state.rest);
 
     /* ── Workout clock ────────────────────────────────────── */
     const elapsedSeconds = () => (Date.now() - state.startedAt) / 1000;
     const clockTimer = setInterval(() => { clockEl.textContent = fmtClock(elapsedSeconds()); }, 1000);
     clockEl.textContent = fmtClock(elapsedSeconds());
 
-    // Keep the phone screen on during the workout where the browser allows it.
+    // Keep the phone screen on during the workout where the browser allows it; released after Save.
+    let wakeLock = null;
     const keepAwake = () => {
       if ('wakeLock' in navigator && document.visibilityState === 'visible') {
-        navigator.wakeLock.request('screen').catch(() => { /* not allowed, the screen may dim */ });
+        navigator.wakeLock.request('screen').then(lock => { wakeLock = lock; }).catch(() => { /* not allowed, the screen may dim */ });
       }
     };
     keepAwake();
@@ -1297,9 +1473,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const finishBody = document.getElementById('finish-body');
     let endedAt = 0;
 
+    const doneOf = sets => sets.filter(s => s.done && s.reps >= 1);
+
     function summaryHTML() {
       const flags = sessionPRs();
-      const doneSets = state.exercises.flatMap(e => e.sets.filter(s => s.done));
+      const doneSets = state.exercises.flatMap(e => doneOf(e.sets));
       const totalSets = state.exercises.reduce((n, e) => n + e.sets.length, 0);
       const minutes = Math.max(1, Math.round((endedAt - state.startedAt) / 60000));
 
@@ -1312,7 +1490,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }).join('');
 
       const exerciseItems = state.exercises.map(entry => {
-        const done = entry.sets.filter(s => s.done);
+        const done = doneOf(entry.sets);
         const name = exerciseById(entry.ex).name;
         if (!done.length) return `<li class="is-skipped"><span>${name}</span><strong>Skipped</strong></li>`;
         const top = done.reduce((a, b) => (b.weight > a.weight || (b.weight === a.weight && b.reps > a.reps) ? b : a));
@@ -1337,30 +1515,35 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     document.getElementById('session-finish').addEventListener('click', () => {
-      if (!state.exercises.some(e => e.sets.some(s => s.done))) {
+      if (!state.exercises.some(e => doneOf(e.sets).length)) {
         notify('Complete at least one set before finishing.', 'warning');
         return;
       }
-      endedAt = Date.now();
+      // The workout ends at the last completed set, so time spent away before tapping
+      // Finish doesn't count.
+      endedAt = state.lastAt || Date.now();
       finishBody.innerHTML = summaryHTML();
       if (modal) modal.show();
     });
 
     document.getElementById('finish-save').addEventListener('click', () => {
-      const finished = {
+      const session = {
         id: `session-${state.startedAt}`,
         routineId: routine.id,
         startedAt: new Date(state.startedAt).toISOString(),
         durationMin: Math.max(1, Math.round((endedAt - state.startedAt) / 60000)),
         exercises: state.exercises
-          .map(e => ({ ex: e.ex, sets: e.sets.filter(s => s.done).map(({ weight, reps }) => ({ weight, reps })) }))
+          .map(e => ({ ex: e.ex, sets: doneOf(e.sets).map(({ weight, reps }) => ({ weight, reps })) }))
           .filter(e => e.sets.length),
       };
-      store.set(STORAGE.history, [...loadRawHistory(), finished]);
+      rest.stop();
+      finished = true;
+      store.set(STORAGE.history, [...loadRawHistory(), session]);
       store.remove(STORAGE.active);
 
-      rest.stop();
       clearInterval(clockTimer);
+      document.removeEventListener('visibilitychange', keepAwake);
+      if (wakeLock) wakeLock.release().catch(() => { /* already released */ });
       document.getElementById('session-finish').disabled = true;
       document.getElementById('finish-actions').hidden = true;
       document.getElementById('finish-done-actions').hidden = false;
