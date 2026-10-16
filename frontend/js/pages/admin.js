@@ -1,471 +1,1635 @@
 /* ============================================================
-   LOCKED-IN — Admin Pages Logic (admin.js)
+   LOCKED-IN — Full Admin Platform Controller (admin.js)
    ============================================================
-   Handles dashboard stats, user management, professional
-   application reviews, and report management. Demo data only.
+   Full control over users, reviews, validity, community content,
+   workouts, applications, moderation, and site configuration.
    ============================================================ */
+
+import { AdminStore } from './admin-store.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
-  /* ─────────────────────────────────────────────────────────
-     USER MANAGEMENT PAGE
-     ───────────────────────────────────────────────────────── */
-  const usersTableBody = document.getElementById('users-table-body');
-  if (usersTableBody) {
-    const demoUsers = [
-      { id: 1, name: 'Alex Morgan',      email: 'alex@example.com',      initials: 'AM', role: 'Professional', status: 'Active',    joined: '2025-08-12' },
-      { id: 2, name: 'Jordan Lee',       email: 'jordan@example.com',    initials: 'JL', role: 'Member',       status: 'Active',    joined: '2025-09-03' },
-      { id: 3, name: 'Samira Patel',     email: 'samira@example.com',    initials: 'SP', role: 'Professional', status: 'Active',    joined: '2025-07-21' },
-      { id: 4, name: 'Marcus Chen',      email: 'marcus@example.com',    initials: 'MC', role: 'Professional', status: 'Active',    joined: '2025-10-01' },
-      { id: 5, name: 'Olivia Brooks',    email: 'olivia@example.com',    initials: 'OB', role: 'Member',       status: 'Active',    joined: '2026-01-15' },
-      { id: 6, name: 'Derek Williams',   email: 'derek@example.com',     initials: 'DW', role: 'Member',       status: 'Suspended', joined: '2025-11-08' },
-      { id: 7, name: 'Nina Rossi',       email: 'nina@example.com',      initials: 'NR', role: 'Admin',        status: 'Active',    joined: '2025-06-01' },
-      { id: 8, name: 'Tom Jackson',      email: 'tom@example.com',       initials: 'TJ', role: 'Member',       status: 'Inactive',  joined: '2025-12-20' },
-    ];
+  // State
+  let currentActiveTab = 'overview';
+  let activeReviewUserId = null;
 
-    function roleClass(r) {
-      const map = { Admin: 'badge-accent', Professional: 'badge-primary', Member: 'badge-info' };
-      return map[r] || 'badge-muted';
-    }
-    function statusClass(s) {
-      const map = { Active: 'badge-success', Suspended: 'badge-danger', Inactive: 'badge-muted' };
-      return map[s] || 'badge-muted';
+  /* ───────────────────────────────────────────────────────────
+     1. TAB & HASH NAVIGATION
+     ─────────────────────────────────────────────────────────── */
+  function initTabNavigation() {
+    const subnavLinks = document.querySelectorAll('.admin-subnav .subnav-link');
+    const sections = document.querySelectorAll('.admin-tab-section');
+
+    function switchTab(tabId) {
+      currentActiveTab = tabId;
+      subnavLinks.forEach(link => {
+        const linkTab = link.getAttribute('data-tab');
+        link.classList.toggle('active', linkTab === tabId);
+      });
+      sections.forEach(sec => {
+        sec.style.display = sec.id === `tab-${tabId}` ? 'block' : 'none';
+      });
+
+      // Update URL hash
+      if (history.replaceState) {
+        history.replaceState(null, null, `#${tabId}`);
+      }
+
+      // Re-render relevant tab data
+      renderActiveTab(tabId);
     }
 
-    function renderUsers(list) {
-      usersTableBody.innerHTML = list.map(u => `
+    subnavLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        const tab = link.getAttribute('data-tab');
+        if (tab) {
+          e.preventDefault();
+          switchTab(tab);
+        }
+      });
+    });
+
+    // Check initial hash
+    const initialHash = window.location.hash.replace('#', '') || 'overview';
+    if (document.getElementById(`tab-${initialHash}`)) {
+      switchTab(initialHash);
+    } else {
+      switchTab('overview');
+    }
+  }
+
+  function renderActiveTab(tabId) {
+    switch (tabId) {
+      case 'overview':
+        renderDashboardStats();
+        renderRecentAuditLogs();
+        break;
+      case 'users':
+        renderUsersTable();
+        break;
+      case 'content':
+        renderCommunityPosts();
+        renderCommentsList();
+        break;
+      case 'applications':
+        renderApplicationsList();
+        break;
+      case 'workouts':
+        renderWorkoutsTable();
+        break;
+      case 'reports':
+        renderReportsList();
+        break;
+      case 'settings':
+        renderSettingsView();
+        break;
+      case 'audit':
+        renderFullAuditTrail();
+        break;
+    }
+    updateSubnavBadges();
+  }
+
+  /* ───────────────────────────────────────────────────────────
+     2. BADGES & COUNTERS
+     ─────────────────────────────────────────────────────────── */
+  function updateSubnavBadges() {
+    const store = AdminStore.getStore();
+    const pendingApps = store.applications.filter(a => a.status === 'pending').length;
+    const openReports = store.reports.filter(r => r.status === 'open').length;
+    const usersCount = store.users.length;
+
+    const appBadge = document.getElementById('badge-nav-apps');
+    if (appBadge) {
+      appBadge.textContent = pendingApps;
+      appBadge.style.display = pendingApps > 0 ? 'inline-block' : 'none';
+    }
+
+    const reportBadge = document.getElementById('badge-nav-reports');
+    if (reportBadge) {
+      reportBadge.textContent = openReports;
+      reportBadge.style.display = openReports > 0 ? 'inline-block' : 'none';
+    }
+
+    const usersBadge = document.getElementById('badge-nav-users');
+    if (usersBadge) {
+      usersBadge.textContent = usersCount;
+    }
+  }
+
+  /* ───────────────────────────────────────────────────────────
+     3. OVERVIEW / DASHBOARD STATS
+     ─────────────────────────────────────────────────────────── */
+  function renderDashboardStats() {
+    const store = AdminStore.getStore();
+    const totalUsers = store.users.length;
+    const verifiedPros = store.users.filter(u => (u.role === 'Coach' || u.role === 'Nutritionist') && u.validity === 'Verified & Valid').length;
+    const pendingApps = store.applications.filter(a => a.status === 'pending').length;
+    const openReports = store.reports.filter(r => r.status === 'open').length;
+    const totalPosts = store.posts.length;
+
+    const elTotalUsers = document.getElementById('stat-total-users');
+    if (elTotalUsers) elTotalUsers.textContent = totalUsers.toLocaleString();
+
+    const elVerifiedPros = document.getElementById('stat-verified-pros');
+    if (elVerifiedPros) elVerifiedPros.textContent = verifiedPros.toLocaleString();
+
+    const elPendingApps = document.getElementById('stat-pending-apps');
+    if (elPendingApps) elPendingApps.textContent = pendingApps;
+
+    const elOpenReports = document.getElementById('stat-open-reports');
+    if (elOpenReports) elOpenReports.textContent = openReports;
+
+    const elTotalPosts = document.getElementById('stat-total-posts');
+    if (elTotalPosts) elTotalPosts.textContent = totalPosts.toLocaleString();
+
+    // Validity Health Percentage
+    const validCount = store.users.filter(u => u.validity === 'Verified & Valid').length;
+    const validityRate = totalUsers ? Math.round((validCount / totalUsers) * 100) : 0;
+    const elValidityRate = document.getElementById('stat-validity-rate');
+    if (elValidityRate) elValidityRate.textContent = `${validityRate}%`;
+
+    // Sparkline bars simulation
+    document.querySelectorAll('.spark-bars').forEach(container => {
+      const bars = container.querySelectorAll('.spark-bar');
+      const heights = [35, 52, 68, 45, 82, 64, 94, 70, 78, 88, 60, 75];
+      bars.forEach((bar, i) => {
+        bar.style.height = (heights[i % heights.length]) + '%';
+      });
+    });
+  }
+
+  function renderRecentAuditLogs() {
+    const list = AdminStore.getAuditLogs().slice(0, 5);
+    const container = document.getElementById('recent-activity-list');
+    if (!container) return;
+
+    if (!list.length) {
+      container.innerHTML = '<p class="text-muted p-3">No activity logs recorded yet.</p>';
+      return;
+    }
+
+    container.innerHTML = list.map(item => `
+      <li class="activity-item">
+        <div class="activity-icon" style="background:${item.severity === 'success' ? 'rgba(0,230,118,0.15)' : item.severity === 'danger' ? 'rgba(255,82,82,0.15)' : 'rgba(64,196,255,0.15)'};color:${item.severity === 'success' ? '#00e676' : item.severity === 'danger' ? '#ff5252' : '#40c4ff'};">
+          <i class="bi ${item.severity === 'success' ? 'bi-shield-check' : item.severity === 'danger' ? 'bi-shield-x' : 'bi-gear'}"></i>
+        </div>
+        <div class="activity-text">
+          <strong>${item.action}</strong>: ${item.target}
+          <div style="font-size:var(--fs-xs);color:var(--color-muted);">${item.details}</div>
+        </div>
+        <div class="activity-time">${formatDateRelative(item.timestamp)}</div>
+      </li>
+    `).join('');
+  }
+
+  /* ───────────────────────────────────────────────────────────
+     4. USER MANAGEMENT & VALIDITY REVIEW HUB
+     ─────────────────────────────────────────────────────────── */
+  function roleClass(r) {
+    const map = { Admin: 'badge-accent', Coach: 'badge-primary', Nutritionist: 'badge-info', Member: 'badge-muted' };
+    return map[r] || 'badge-muted';
+  }
+  function statusClass(s) {
+    const map = { Active: 'badge-success', Suspended: 'badge-danger', Banned: 'badge-danger', 'Under Review': 'badge-warning' };
+    return map[s] || 'badge-muted';
+  }
+  function validityBadgeClass(v) {
+    if (v === 'Verified & Valid') return 'valid';
+    if (v === 'Pending Verification') return 'pending';
+    if (v === 'Validity Revoked') return 'revoked';
+    return 'unverified';
+  }
+  function validityIcon(v) {
+    if (v === 'Verified & Valid') return 'bi-patch-check-fill';
+    if (v === 'Pending Verification') return 'bi-clock-history';
+    if (v === 'Validity Revoked') return 'bi-shield-slash-fill';
+    return 'bi-shield';
+  }
+
+  function renderUsersTable() {
+    const usersTableBody = document.getElementById('users-table-body');
+    if (!usersTableBody) return;
+
+    const users = AdminStore.getUsers();
+    const searchVal = document.getElementById('user-search')?.value.toLowerCase().trim() || '';
+    const roleVal = document.getElementById('role-filter')?.value || '';
+    const validityVal = document.getElementById('validity-filter')?.value || '';
+    const statusVal = document.getElementById('status-filter')?.value || '';
+
+    let filtered = users.filter(u => {
+      const matchSearch = !searchVal || u.name.toLowerCase().includes(searchVal) || u.email.toLowerCase().includes(searchVal) || u.role.toLowerCase().includes(searchVal);
+      const matchRole = !roleVal || u.role === roleVal;
+      const matchValidity = !validityVal || u.validity === validityVal;
+      const matchStatus = !statusVal || u.status === statusVal;
+      return matchSearch && matchRole && matchValidity && matchStatus;
+    });
+
+    if (!filtered.length) {
+      usersTableBody.innerHTML = `
+        <tr>
+          <td colspan="7" class="text-center py-5 text-muted">
+            <i class="bi bi-people fs-2 d-block mb-2"></i>
+            No users found matching current filters.
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    usersTableBody.innerHTML = filtered.map(u => {
+      const vClass = validityBadgeClass(u.validity);
+      const vIcon = validityIcon(u.validity);
+      const trustScore = u.trustScore ?? 85;
+      const trustClass = trustScore >= 80 ? 'trust-high' : trustScore >= 50 ? 'trust-med' : 'trust-low';
+
+      return `
         <tr data-user-id="${u.id}">
           <td>
             <div class="user-cell">
-              <div class="avatar-placeholder sm">${u.initials}</div>
+              <div class="avatar-placeholder sm" style="background:${u.avatarColor || 'rgba(0,230,118,0.2)'};color:${u.textColor || '#00e676'};font-weight:700;">
+                ${u.initials || u.name.substring(0, 2).toUpperCase()}
+              </div>
               <div>
-                <div class="user-name">${u.name}</div>
+                <div class="user-name d-flex align-items-center gap-1">
+                  ${u.name}
+                  ${u.validity === 'Verified & Valid' ? '<i class="bi bi-patch-check-fill text-primary" title="Verified & Valid Account" style="font-size:12px;"></i>' : ''}
+                </div>
                 <div class="user-email">${u.email}</div>
               </div>
             </div>
           </td>
           <td><span class="badge-li badge-dot ${roleClass(u.role)}">${u.role}</span></td>
-          <td><span class="badge-li badge-dot ${statusClass(u.status)}">${u.status}</span></td>
-          <td>${new Date(u.joined).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</td>
           <td>
-            <div class="d-flex gap-1">
-              <button class="btn-li-ghost view-user-btn" title="View profile" data-user-id="${u.id}">
-                <i class="bi bi-eye"></i>
+            <span class="badge-validity ${vClass}">
+              <i class="bi ${vIcon}"></i> ${u.validity}
+            </span>
+          </td>
+          <td><span class="badge-li badge-dot ${statusClass(u.status)}">${u.status}</span></td>
+          <td>
+            <div class="trust-meter" title="Trust & Compliance Score: ${trustScore}%">
+              <div class="trust-track">
+                <div class="trust-fill ${trustClass}" style="width:${trustScore}%;"></div>
+              </div>
+              <span style="font-size:11px;font-weight:600;color:var(--color-heading);">${trustScore}%</span>
+            </div>
+            ${u.warnings && u.warnings.length ? `<small class="text-danger d-block" style="font-size:10px;"><i class="bi bi-exclamation-triangle"></i> ${u.warnings.length} warning(s)</small>` : ''}
+          </td>
+          <td>
+            <span class="text-muted" style="font-size:var(--fs-xs);">
+              ${new Date(u.joined).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+            </span>
+          </td>
+          <td>
+            <div class="d-flex align-items-center gap-1">
+              <!-- Review Dossier Button -->
+              <button class="btn-action-icon primary review-user-btn" title="Audit User & Validity Dossier" data-user-id="${u.id}">
+                <i class="bi bi-shield-check"></i>
               </button>
+              <!-- Quick Validity Toggle -->
+              <button class="btn-action-icon ${u.validity === 'Verified & Valid' ? 'warning' : 'primary'} toggle-validity-quick-btn" title="${u.validity === 'Verified & Valid' ? 'Revoke Validity' : 'Grant Validity'}" data-user-id="${u.id}">
+                <i class="bi ${u.validity === 'Verified & Valid' ? 'bi-shield-slash' : 'bi-award'}"></i>
+              </button>
+              <!-- Edit User Button -->
+              <button class="btn-action-icon edit-user-btn" title="Edit User Details" data-user-id="${u.id}">
+                <i class="bi bi-pencil-square"></i>
+              </button>
+              <!-- Dropdown Menu -->
               <div class="dropdown">
-                <button class="btn-li-ghost" data-bs-toggle="dropdown" title="Actions">
+                <button class="btn-action-icon" data-bs-toggle="dropdown" title="More Actions">
                   <i class="bi bi-three-dots-vertical"></i>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end">
-                  ${u.status === 'Active' ? `<li><a class="dropdown-item suspend-user-btn" href="#" data-user-id="${u.id}"><i class="bi bi-pause-circle me-2"></i>Suspend</a></li>` : ''}
-                  ${u.status === 'Suspended' ? `<li><a class="dropdown-item activate-user-btn" href="#" data-user-id="${u.id}"><i class="bi bi-play-circle me-2"></i>Reactivate</a></li>` : ''}
-                  ${u.status === 'Inactive' ? `<li><a class="dropdown-item activate-user-btn" href="#" data-user-id="${u.id}"><i class="bi bi-play-circle me-2"></i>Activate</a></li>` : ''}
+                  <li><a class="dropdown-item review-user-btn" href="#" data-user-id="${u.id}"><i class="bi bi-file-earmark-person me-2"></i>Full Review Dossier</a></li>
+                  <li><a class="dropdown-item impersonate-user-btn" href="#" data-user-id="${u.id}"><i class="bi bi-box-arrow-in-right me-2"></i>Log in as this User</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  ${u.status === 'Active' ? `<li><a class="dropdown-item suspend-user-btn text-warning" href="#" data-user-id="${u.id}"><i class="bi bi-pause-circle me-2"></i>Suspend Account</a></li>` : ''}
+                  ${u.status === 'Suspended' ? `<li><a class="dropdown-item activate-user-btn text-success" href="#" data-user-id="${u.id}"><i class="bi bi-play-circle me-2"></i>Reactivate Account</a></li>` : ''}
+                  ${u.status !== 'Banned' ? `<li><a class="dropdown-item ban-user-btn text-danger" href="#" data-user-id="${u.id}"><i class="bi bi-slash-circle me-2"></i>Ban Account</a></li>` : ''}
+                  <li><a class="dropdown-item warn-user-btn text-warning" href="#" data-user-id="${u.id}"><i class="bi bi-exclamation-triangle me-2"></i>Issue Warning</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item delete-user-btn text-danger" href="#" data-user-id="${u.id}"><i class="bi bi-trash me-2"></i>Delete User</a></li>
                 </ul>
               </div>
             </div>
           </td>
         </tr>
-      `).join('');
-      const info = document.getElementById('users-table-info');
-      if (info) info.textContent = `Showing ${list.length} of ${demoUsers.length} users`;
-    }
+      `;
+    }).join('');
 
-    renderUsers(demoUsers);
-
-    // Search
-    const searchInput = document.getElementById('user-search');
-    if (searchInput) {
-      searchInput.addEventListener('input', () => {
-        const q = searchInput.value.toLowerCase().trim();
-        renderUsers(demoUsers.filter(u =>
-          u.name.toLowerCase().includes(q) ||
-          u.email.toLowerCase().includes(q) ||
-          u.role.toLowerCase().includes(q)
-        ));
-      });
-    }
-
-    // Role filter
-    const roleFilter = document.getElementById('role-filter');
-    if (roleFilter) {
-      roleFilter.addEventListener('change', () => {
-        const val = roleFilter.value;
-        const q = searchInput?.value.toLowerCase().trim() || '';
-        let filtered = demoUsers;
-        if (val) filtered = filtered.filter(u => u.role === val);
-        if (q) filtered = filtered.filter(u => u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q));
-        renderUsers(filtered);
-      });
-    }
-
-    // View user
-    document.addEventListener('click', (e) => {
-      const btn = e.target.closest('.view-user-btn');
-      if (!btn) return;
-      const u = demoUsers.find(u => u.id === parseInt(btn.dataset.userId));
-      if (!u) return;
-      document.getElementById('viewUserName').textContent = u.name;
-      document.getElementById('viewUserEmail').textContent = u.email;
-      document.getElementById('viewUserRole').textContent = u.role;
-      document.getElementById('viewUserRole').className = `badge-li badge-dot ${roleClass(u.role)}`;
-      document.getElementById('viewUserStatus').textContent = u.status;
-      document.getElementById('viewUserStatus').className = `badge-li badge-dot ${statusClass(u.status)}`;
-      document.getElementById('viewUserJoined').textContent = new Date(u.joined).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-      document.getElementById('viewUserInitials').textContent = u.initials;
-      new bootstrap.Modal(document.getElementById('viewUserModal')).show();
-    });
-
-    // Suspend
-    document.addEventListener('click', async (e) => {
-      const btn = e.target.closest('.suspend-user-btn');
-      if (!btn) return;
-      e.preventDefault();
-      const u = demoUsers.find(u => u.id === parseInt(btn.dataset.userId));
-      if (!u) return;
-      const confirmed = await confirmAction({
-        title: 'Suspend User',
-        message: `Are you sure you want to suspend ${u.name}?`,
-        confirmText: 'Suspend',
-        type: 'danger'
-      });
-      if (confirmed) {
-        u.status = 'Suspended';
-        renderUsers(demoUsers);
-        showToast(`${u.name} has been suspended.`, 'warning');
-      }
-    });
-
-    // Activate / Reactivate
-    document.addEventListener('click', async (e) => {
-      const btn = e.target.closest('.activate-user-btn');
-      if (!btn) return;
-      e.preventDefault();
-      const u = demoUsers.find(u => u.id === parseInt(btn.dataset.userId));
-      if (!u) return;
-      const confirmed = await confirmAction({
-        title: 'Activate User',
-        message: `Reactivate ${u.name}'s account?`,
-        confirmText: 'Activate',
-        type: 'success'
-      });
-      if (confirmed) {
-        u.status = 'Active';
-        renderUsers(demoUsers);
-        showToast(`${u.name} is now active.`, 'success');
-      }
-    });
+    const info = document.getElementById('users-table-info');
+    if (info) info.textContent = `Showing ${filtered.length} of ${users.length} registered users`;
   }
 
-  /* ─────────────────────────────────────────────────────────
-     PROFESSIONAL APPLICATIONS PAGE
-     ───────────────────────────────────────────────────────── */
-  const applicationsContainer = document.getElementById('applications-list');
-  if (applicationsContainer) {
-    const applications = [
-      {
-        id: 1, name: 'Sarah Kim', initials: 'SK', email: 'sarah.kim@example.com',
-        type: 'Personal Trainer', experience: '6 years',
-        certifications: 'NASM CPT, ACE Certified, CrossFit Level 2',
-        summary: 'Specializing in functional training and Olympic weightlifting. Former collegiate athlete with experience coaching clients aged 18-65. Passionate about injury prevention and corrective exercise.',
-        submitted: '2026-10-08', status: 'pending',
-      },
-      {
-        id: 2, name: 'Dr. James Park', initials: 'JP', email: 'j.park@example.com',
-        type: 'Sports Nutritionist', experience: '10 years',
-        certifications: 'PhD Sports Nutrition, ISSN CISSN, RD',
-        summary: 'Published researcher in sports nutrition with 15+ peer-reviewed papers. Specializing in performance nutrition for endurance athletes and body composition optimization.',
-        submitted: '2026-10-07', status: 'pending',
-      },
-      {
-        id: 3, name: 'Maria Gonzalez', initials: 'MG', email: 'maria.g@example.com',
-        type: 'Yoga Instructor', experience: '8 years',
-        certifications: 'RYT-500, Yoga Alliance E-RYT, Prenatal Yoga Certified',
-        summary: 'Experienced yoga instructor focusing on vinyasa and restorative styles. Runs a successful studio with 200+ regular clients. Interested in expanding reach through digital coaching.',
-        submitted: '2026-10-05', status: 'pending',
-      },
-      {
-        id: 4, name: 'Ryan O\'Brien', initials: 'RO', email: 'ryan.ob@example.com',
-        type: 'Physiotherapist', experience: '12 years',
-        certifications: 'DPT, OCS, CSCS',
-        summary: 'Doctor of Physical Therapy specializing in sports rehabilitation. Works with professional athletes in recovery programs. Wants to offer preventive exercise programs on the platform.',
-        submitted: '2026-10-02', status: 'pending',
-      },
-    ];
-
-    function renderApplications(list) {
-      applicationsContainer.innerHTML = list.map(app => `
-        <div class="application-card fade-in-up" data-app-id="${app.id}">
-          <div class="application-header">
-            <div class="avatar-placeholder lg">${app.initials}</div>
-            <div class="applicant-info">
-              <div class="applicant-name">${app.name}</div>
-              <div class="applicant-email">${app.email}</div>
-            </div>
-            <span class="badge-li badge-dot ${app.status === 'pending' ? 'badge-warning' : app.status === 'approved' ? 'badge-success' : 'badge-danger'}">
-              ${app.status.charAt(0).toUpperCase() + app.status.slice(1)}
-            </span>
-          </div>
-
-          <div class="application-meta">
-            <div class="meta-item">
-              <div class="meta-label">Specialty</div>
-              <div class="meta-value">${app.type}</div>
-            </div>
-            <div class="meta-item">
-              <div class="meta-label">Experience</div>
-              <div class="meta-value">${app.experience}</div>
-            </div>
-            <div class="meta-item">
-              <div class="meta-label">Certifications</div>
-              <div class="meta-value">${app.certifications}</div>
-            </div>
-            <div class="meta-item">
-              <div class="meta-label">Submitted</div>
-              <div class="meta-value">${new Date(app.submitted).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</div>
-            </div>
-          </div>
-
-          <div class="qualification-summary">${app.summary}</div>
-
-          ${app.status === 'pending' ? `
-          <div class="application-actions">
-            <button class="btn-li-primary approve-app-btn" data-app-id="${app.id}">
-              <i class="bi bi-check-lg"></i> Approve
-            </button>
-            <button class="btn-li-danger reject-app-btn" data-app-id="${app.id}">
-              <i class="bi bi-x-lg"></i> Reject
-            </button>
-            <button class="btn-li-outline" onclick="showToast('Email preview coming soon.','info');">
-              <i class="bi bi-envelope"></i> Contact
-            </button>
-          </div>
-          ` : `
-          <div class="d-flex align-items-center gap-2">
-            <i class="bi ${app.status === 'approved' ? 'bi-check-circle text-success' : 'bi-x-circle text-danger'}"></i>
-            <span class="text-muted" style="font-size:var(--fs-sm);">${app.status === 'approved' ? 'Approved' : 'Rejected'} by admin</span>
-          </div>
-          `}
-        </div>
-      `).join('');
-
-      const countEl = document.getElementById('pending-app-count');
-      if (countEl) countEl.textContent = list.filter(a => a.status === 'pending').length;
+  // Filter bindings for users table
+  ['user-search', 'role-filter', 'validity-filter', 'status-filter'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', () => renderUsersTable());
+      el.addEventListener('change', () => renderUsersTable());
     }
-
-    renderApplications(applications);
-
-    // Approve
-    document.addEventListener('click', async (e) => {
-      const btn = e.target.closest('.approve-app-btn');
-      if (!btn) return;
-      const app = applications.find(a => a.id === parseInt(btn.dataset.appId));
-      if (!app) return;
-      const confirmed = await confirmAction({
-        title: 'Approve Application',
-        message: `Grant professional access to ${app.name} (${app.type})?`,
-        confirmText: 'Approve',
-        type: 'success'
-      });
-      if (confirmed) {
-        app.status = 'approved';
-        renderApplications(applications);
-        showToast(`${app.name} has been approved as ${app.type}.`, 'success');
-      }
-    });
-
-    // Reject
-    document.addEventListener('click', async (e) => {
-      const btn = e.target.closest('.reject-app-btn');
-      if (!btn) return;
-      const app = applications.find(a => a.id === parseInt(btn.dataset.appId));
-      if (!app) return;
-      const confirmed = await confirmAction({
-        title: 'Reject Application',
-        message: `Reject ${app.name}'s application? They will be notified.`,
-        confirmText: 'Reject',
-        type: 'danger'
-      });
-      if (confirmed) {
-        app.status = 'rejected';
-        renderApplications(applications);
-        showToast(`${app.name}'s application has been rejected.`, 'danger');
-      }
-    });
-
-    // Status filter
-    const appStatusFilter = document.getElementById('app-status-filter');
-    if (appStatusFilter) {
-      appStatusFilter.addEventListener('change', () => {
-        const val = appStatusFilter.value;
-        renderApplications(val ? applications.filter(a => a.status === val) : applications);
-      });
-    }
-  }
-
-  /* ─────────────────────────────────────────────────────────
-     REPORTS MANAGEMENT PAGE
-     ───────────────────────────────────────────────────────── */
-  const reportsContainer = document.getElementById('reports-list');
-  if (reportsContainer) {
-    const reports = [
-      {
-        id: 1, type: 'Post', targetName: 'Derek Williams', targetInitials: 'DW',
-        reason: 'Spam / Misleading Content',
-        description: 'User is repeatedly posting links to an external supplement store with false health claims.',
-        contentPreview: '"Buy the ONLY supplement you need! 100% guaranteed 30 lbs muscle in 2 weeks! Visit…"',
-        reportedBy: 'Alex Morgan', date: '2026-10-10', status: 'open', priority: 'high',
-      },
-      {
-        id: 2, type: 'Comment', targetName: 'Unknown User', targetInitials: 'UU',
-        reason: 'Harassment / Bullying',
-        description: 'Comment contains personal attacks and body-shaming language directed at another member.',
-        contentPreview: '"You look terrible, why even bother posting progress pics when you look like…"',
-        reportedBy: 'Olivia Brooks', date: '2026-10-09', status: 'open', priority: 'high',
-      },
-      {
-        id: 3, type: 'Post', targetName: 'Tom Jackson', targetInitials: 'TJ',
-        reason: 'Dangerous Health Advice',
-        description: 'Post recommends an extreme crash diet (500 cal/day) without medical supervision.',
-        contentPreview: '"The fastest way to lose weight: eat only 500 calories a day for 30 days straight…"',
-        reportedBy: 'Samira Patel', date: '2026-10-08', status: 'under-review', priority: 'medium',
-      },
-      {
-        id: 4, type: 'User', targetName: 'FitBot2026', targetInitials: 'FB',
-        reason: 'Suspected Bot / Fake Account',
-        description: 'Account created 2 days ago, already posted 50+ identical messages promoting a product.',
-        contentPreview: 'N/A — multiple identical promotional posts detected.',
-        reportedBy: 'Marcus Chen', date: '2026-10-07', status: 'resolved', priority: 'low',
-      },
-      {
-        id: 5, type: 'Post', targetName: 'Jordan Lee', targetInitials: 'JL',
-        reason: 'Intellectual Property / Copyright',
-        description: 'Post contains a full workout plan copied verbatim from a published book without credit.',
-        contentPreview: '"Here\'s my totally original 12-week hypertrophy plan…" (matches content from published source)',
-        reportedBy: 'Nina Rossi', date: '2026-10-06', status: 'open', priority: 'medium',
-      },
-    ];
-
-    function priorityClass(p) {
-      const map = { high: 'badge-danger', medium: 'badge-warning', low: 'badge-muted' };
-      return map[p] || 'badge-muted';
-    }
-    function reportStatusClass(s) {
-      const map = { open: 'badge-danger', 'under-review': 'badge-warning', resolved: 'badge-success' };
-      return map[s] || 'badge-muted';
-    }
-    function reportStatusLabel(s) {
-      const map = { open: 'Open', 'under-review': 'Under Review', resolved: 'Resolved' };
-      return map[s] || s;
-    }
-
-    function renderReports(list) {
-      reportsContainer.innerHTML = list.map(r => `
-        <div class="report-item fade-in-up" data-report-id="${r.id}">
-          <div class="report-header">
-            <div class="report-target">
-              <div class="avatar-placeholder sm">${r.targetInitials}</div>
-              <div>
-                <div style="font-weight:var(--fw-medium);color:var(--color-heading);font-size:var(--fs-sm);">${r.targetName}</div>
-                <div class="report-target-type">${r.type}</div>
-              </div>
-            </div>
-            <div class="d-flex gap-2 align-items-center">
-              <span class="badge-li ${priorityClass(r.priority)}">${r.priority}</span>
-              <span class="badge-li badge-dot ${reportStatusClass(r.status)}">${reportStatusLabel(r.status)}</span>
-            </div>
-          </div>
-
-          <div class="report-reason">
-            <div class="reason-label"><i class="bi bi-flag-fill me-1"></i>${r.reason}</div>
-            <div class="reason-text">${r.description}</div>
-          </div>
-
-          <div class="report-content-preview">
-            <small class="text-muted d-block mb-1"><i class="bi bi-quote me-1"></i>Reported Content Preview</small>
-            ${r.contentPreview}
-          </div>
-
-          <div class="report-meta">
-            <span><i class="bi bi-person me-1"></i>Reported by: ${r.reportedBy}</span>
-            <span><i class="bi bi-calendar me-1"></i>${new Date(r.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
-          </div>
-
-          <div class="report-actions">
-            ${r.status !== 'resolved' ? `
-              <button class="btn-li-outline mark-review-btn" data-report-id="${r.id}">
-                <i class="bi bi-eye"></i> ${r.status === 'open' ? 'Mark as Reviewing' : 'Continue Review'}
-              </button>
-              <button class="btn-li-primary resolve-report-btn" data-report-id="${r.id}">
-                <i class="bi bi-check-lg"></i> Resolve
-              </button>
-              <button class="btn-li-danger" onclick="showToast('Content removal simulated.','danger');">
-                <i class="bi bi-trash"></i> Remove Content
-              </button>
-            ` : `
-              <div class="d-flex align-items-center gap-2">
-                <i class="bi bi-check-circle text-success"></i>
-                <span class="text-muted" style="font-size:var(--fs-sm);">Resolved</span>
-              </div>
-            `}
-          </div>
-        </div>
-      `).join('');
-
-      const countEl = document.getElementById('open-report-count');
-      if (countEl) countEl.textContent = list.filter(r => r.status === 'open').length;
-    }
-
-    renderReports(reports);
-
-    // Mark as reviewing
-    document.addEventListener('click', (e) => {
-      const btn = e.target.closest('.mark-review-btn');
-      if (!btn) return;
-      const r = reports.find(r => r.id === parseInt(btn.dataset.reportId));
-      if (!r) return;
-      r.status = 'under-review';
-      renderReports(reports);
-      showToast('Report marked as under review.', 'info');
-    });
-
-    // Resolve
-    document.addEventListener('click', async (e) => {
-      const btn = e.target.closest('.resolve-report-btn');
-      if (!btn) return;
-      const r = reports.find(r => r.id === parseInt(btn.dataset.reportId));
-      if (!r) return;
-      const confirmed = await confirmAction({
-        title: 'Resolve Report',
-        message: 'Mark this report as resolved? This action cannot be undone.',
-        confirmText: 'Resolve',
-        type: 'success'
-      });
-      if (confirmed) {
-        r.status = 'resolved';
-        renderReports(reports);
-        showToast('Report resolved.', 'success');
-      }
-    });
-
-    // Status filter
-    const reportStatusFilter = document.getElementById('report-status-filter');
-    if (reportStatusFilter) {
-      reportStatusFilter.addEventListener('change', () => {
-        const val = reportStatusFilter.value;
-        renderReports(val ? reports.filter(r => r.status === val) : reports);
-      });
-    }
-  }
-
-  /* ─────────────────────────────────────────────────────────
-     DASHBOARD — Sparkline bars animation
-     ───────────────────────────────────────────────────────── */
-  document.querySelectorAll('.spark-bars').forEach(container => {
-    const bars = container.querySelectorAll('.spark-bar');
-    bars.forEach((bar, i) => {
-      const heights = [35, 50, 70, 45, 80, 60, 90, 55, 75, 85, 40, 65];
-      bar.style.height = (heights[i % heights.length]) + '%';
-    });
   });
+
+  /* ───────────────────────────────────────────────────────────
+     5. USER REVIEW & VALIDITY AUDIT DOSSIER MODAL
+     ─────────────────────────────────────────────────────────── */
+  function openUserReviewModal(userId) {
+    const user = AdminStore.getUser(userId);
+    if (!user) return;
+    activeReviewUserId = user.id;
+
+    const modalEl = document.getElementById('userReviewModal');
+    if (!modalEl) return;
+
+    // Header info
+    document.getElementById('dossierUserAvatar').textContent = user.initials;
+    document.getElementById('dossierUserAvatar').style.background = user.avatarColor || 'rgba(0,230,118,0.2)';
+    document.getElementById('dossierUserAvatar').style.color = user.textColor || '#00e676';
+    document.getElementById('dossierUserName').textContent = user.name;
+    document.getElementById('dossierUserEmail').textContent = user.email;
+    document.getElementById('dossierUserRoleBadge').textContent = user.role;
+    document.getElementById('dossierUserRoleBadge').className = `badge-li badge-dot ${roleClass(user.role)}`;
+    document.getElementById('dossierUserJoined').textContent = new Date(user.joined).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+    // Tab 1: Validity
+    const vClass = validityBadgeClass(user.validity);
+    const vIcon = validityIcon(user.validity);
+    document.getElementById('dossierValidityBadge').className = `badge-validity ${vClass}`;
+    document.getElementById('dossierValidityBadge').innerHTML = `<i class="bi ${vIcon}"></i> ${user.validity}`;
+    document.getElementById('dossierValidityExpiry').textContent = user.validityExpiry || 'N/A';
+    document.getElementById('dossierValidityNotes').value = user.validityNotes || '';
+    document.getElementById('dossierTrustSlider').value = user.trustScore ?? 90;
+    document.getElementById('dossierTrustDisplay').textContent = `${user.trustScore ?? 90}%`;
+
+    // Tab 2: Reviews
+    renderDossierReviews(user);
+
+    // Tab 3: Permissions
+    const perms = user.permissions || {};
+    document.getElementById('permCanPost').checked = Boolean(perms.canPost);
+    document.getElementById('permCanComment').checked = Boolean(perms.canComment);
+    document.getElementById('permCanCreateWorkouts').checked = Boolean(perms.canCreateWorkouts);
+    document.getElementById('permCanAcceptBookings').checked = Boolean(perms.canAcceptBookings);
+    document.getElementById('permCanMessage').checked = Boolean(perms.canMessage);
+
+    // Tab 4: Direct Edit form
+    document.getElementById('editUserName').value = user.name || '';
+    document.getElementById('editUserEmail').value = user.email || '';
+    document.getElementById('editUserRole').value = user.role || 'Member';
+    document.getElementById('editUserBio').value = user.bio || '';
+    document.getElementById('editUserSpecialty').value = user.specialty || '';
+    document.getElementById('editUserHourlyRate').value = user.hourlyRate || 0;
+
+    // Tab 5: Warnings & Disciplinary
+    renderDossierWarnings(user);
+    document.getElementById('dossierCurrentStatus').textContent = user.status;
+    document.getElementById('dossierCurrentStatus').className = `badge-li badge-dot ${statusClass(user.status)}`;
+
+    // Reset tabs to Tab 1
+    const firstTabBtn = document.querySelector('#dossierTabs .nav-link[data-bs-target="#dossier-tab-validity"]');
+    if (firstTabBtn && typeof bootstrap !== 'undefined') {
+      const tab = new bootstrap.Tab(firstTabBtn);
+      tab.show();
+    }
+
+    const modal = new bootstrap.Modal(modalEl);
+    modal.show();
+  }
+
+  function renderDossierReviews(user) {
+    const container = document.getElementById('dossierReviewsList');
+    if (!container) return;
+
+    const reviews = user.reviews || [];
+    if (!reviews.length) {
+      container.innerHTML = `
+        <div class="p-4 text-center text-muted" style="background:var(--color-surface-alt);border-radius:var(--radius-md);">
+          <i class="bi bi-star fs-3 d-block mb-1"></i>
+          No reviews on this user yet. You can submit an official administrator review below.
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = reviews.map(r => `
+      <div class="p-3 mb-2" style="background:var(--color-surface-alt);border-radius:var(--radius-md);border:1px solid var(--color-border);" data-review-id="${r.id}">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <div class="d-flex align-items-center gap-2">
+            <strong>${r.author}</strong>
+            <span class="text-warning">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge-li ${r.status === 'Approved' ? 'badge-success' : 'badge-danger'}">${r.status}</span>
+            <button class="btn btn-sm btn-outline-danger delete-user-review-btn" data-user-id="${user.id}" data-review-id="${r.id}" title="Delete review">
+              <i class="bi bi-trash"></i>
+            </button>
+          </div>
+        </div>
+        <p class="mb-1" style="font-size:var(--fs-sm);color:var(--color-text-secondary);">${r.text}</p>
+        <small class="text-muted">${r.date}</small>
+      </div>
+    `).join('');
+  }
+
+  function renderDossierWarnings(user) {
+    const container = document.getElementById('dossierWarningsList');
+    if (!container) return;
+
+    const warnings = user.warnings || [];
+    if (!warnings.length) {
+      container.innerHTML = '<p class="text-muted small">No disciplinary warnings recorded for this user.</p>';
+      return;
+    }
+
+    container.innerHTML = warnings.map(w => `
+      <div class="p-2 mb-2" style="background:var(--color-danger-soft);border-radius:var(--radius-sm);border-left:3px solid var(--color-danger);font-size:var(--fs-xs);">
+        <div class="d-flex justify-content-between">
+          <strong class="text-danger"><i class="bi bi-exclamation-circle me-1"></i>Official Warning</strong>
+          <span class="text-muted">${w.date}</span>
+        </div>
+        <div class="text-body mt-1">${w.note}</div>
+      </div>
+    `).join('');
+  }
+
+  /* ───────────────────────────────────────────────────────────
+     6. USER ACTION EVENT LISTENERS
+     ─────────────────────────────────────────────────────────── */
+  document.addEventListener('click', async (e) => {
+    // 1. Review User Button
+    const reviewBtn = e.target.closest('.review-user-btn');
+    if (reviewBtn) {
+      e.preventDefault();
+      const userId = reviewBtn.dataset.userId;
+      openUserReviewModal(userId);
+      return;
+    }
+
+    // 2. Quick Validity Toggle Button
+    const toggleValBtn = e.target.closest('.toggle-validity-quick-btn');
+    if (toggleValBtn) {
+      e.preventDefault();
+      const userId = toggleValBtn.dataset.userId;
+      const user = AdminStore.getUser(userId);
+      if (!user) return;
+
+      if (user.validity === 'Verified & Valid') {
+        const confirmed = await window.confirmAction({
+          title: 'Revoke Validity',
+          message: `Are you sure you want to revoke official validity from ${user.name}? They will lose verified badges and professional features.`,
+          confirmText: 'Revoke Validity',
+          type: 'danger',
+        });
+        if (confirmed) {
+          AdminStore.revokeValidity(userId, 'Quick administrative toggle');
+          renderUsersTable();
+          renderDashboardStats();
+          window.showToast(`Validity revoked from ${user.name}.`, 'warning');
+        }
+      } else {
+        const confirmed = await window.confirmAction({
+          title: 'Grant Validity',
+          message: `Grant official platform validity and verified status to ${user.name}?`,
+          confirmText: 'Grant Validity',
+          type: 'success',
+        });
+        if (confirmed) {
+          AdminStore.grantValidity(userId, { validity: 'Verified & Valid', expiry: '2027-10-15', notes: 'Quick admin validation' });
+          renderUsersTable();
+          renderDashboardStats();
+          window.showToast(`Validity successfully granted to ${user.name}!`, 'success');
+        }
+      }
+      return;
+    }
+
+    // 3. Edit User Quick Button
+    const editBtn = e.target.closest('.edit-user-btn');
+    if (editBtn) {
+      e.preventDefault();
+      const userId = editBtn.dataset.userId;
+      openUserReviewModal(userId);
+      // Switch directly to edit tab
+      const editTabBtn = document.querySelector('#dossierTabs .nav-link[data-bs-target="#dossier-tab-edit"]');
+      if (editTabBtn && typeof bootstrap !== 'undefined') {
+        new bootstrap.Tab(editTabBtn).show();
+      }
+      return;
+    }
+
+    // 4. Suspend User Button
+    const suspendBtn = e.target.closest('.suspend-user-btn');
+    if (suspendBtn) {
+      e.preventDefault();
+      const userId = suspendBtn.dataset.userId;
+      const user = AdminStore.getUser(userId);
+      if (!user) return;
+
+      const confirmed = await window.confirmAction({
+        title: 'Suspend Account',
+        message: `Suspend ${user.name}'s account? The user will be unable to log in, post, or message until reactivated.`,
+        confirmText: 'Suspend Account',
+        type: 'danger',
+      });
+      if (confirmed) {
+        AdminStore.setUserStatus(userId, 'Suspended');
+        renderUsersTable();
+        renderDashboardStats();
+        window.showToast(`${user.name} has been suspended.`, 'warning');
+      }
+      return;
+    }
+
+    // 5. Activate User Button
+    const activateBtn = e.target.closest('.activate-user-btn');
+    if (activateBtn) {
+      e.preventDefault();
+      const userId = activateBtn.dataset.userId;
+      const user = AdminStore.getUser(userId);
+      if (!user) return;
+
+      const confirmed = await window.confirmAction({
+        title: 'Reactivate Account',
+        message: `Restore ${user.name}'s account to Active status?`,
+        confirmText: 'Reactivate',
+        type: 'success',
+      });
+      if (confirmed) {
+        AdminStore.setUserStatus(userId, 'Active');
+        renderUsersTable();
+        renderDashboardStats();
+        window.showToast(`${user.name} is now Active.`, 'success');
+      }
+      return;
+    }
+
+    // 6. Ban User Button
+    const banBtn = e.target.closest('.ban-user-btn');
+    if (banBtn) {
+      e.preventDefault();
+      const userId = banBtn.dataset.userId;
+      const user = AdminStore.getUser(userId);
+      if (!user) return;
+
+      const confirmed = await window.confirmAction({
+        title: 'Ban Account',
+        message: `PERMANENTLY BAN ${user.name}? All permissions will be terminated immediately.`,
+        confirmText: 'Ban User',
+        type: 'danger',
+      });
+      if (confirmed) {
+        AdminStore.setUserStatus(userId, 'Banned');
+        AdminStore.revokeValidity(userId, 'Account banned by administrator.');
+        renderUsersTable();
+        renderDashboardStats();
+        window.showToast(`${user.name} has been banned from the platform.`, 'danger');
+      }
+      return;
+    }
+
+    // 7. Issue Warning Button
+    const warnBtn = e.target.closest('.warn-user-btn');
+    if (warnBtn) {
+      e.preventDefault();
+      const userId = warnBtn.dataset.userId;
+      const user = AdminStore.getUser(userId);
+      if (!user) return;
+
+      const note = prompt(`Enter official administrative warning for ${user.name}:`, 'Violation of community conduct guidelines.');
+      if (note && note.trim()) {
+        AdminStore.issueWarning(userId, note.trim());
+        renderUsersTable();
+        window.showToast(`Warning issued to ${user.name}.`, 'warning');
+      }
+      return;
+    }
+
+    // 8. Delete User Button
+    const deleteBtn = e.target.closest('.delete-user-btn');
+    if (deleteBtn) {
+      e.preventDefault();
+      const userId = deleteBtn.dataset.userId;
+      const user = AdminStore.getUser(userId);
+      if (!user) return;
+
+      const confirmed = await window.confirmAction({
+        title: 'Delete User Account',
+        message: `Are you sure you want to permanently delete ${user.name}'s account, all their posts, and data? This cannot be undone!`,
+        confirmText: 'Permanently Delete',
+        type: 'danger',
+      });
+      if (confirmed) {
+        AdminStore.deleteUser(userId);
+        renderUsersTable();
+        renderDashboardStats();
+        window.showToast(`${user.name}'s account deleted.`, 'danger');
+      }
+      return;
+    }
+
+    // 9. Impersonate / Log in as User Button
+    const impersonateBtn = e.target.closest('.impersonate-user-btn');
+    if (impersonateBtn) {
+      e.preventDefault();
+      const userId = impersonateBtn.dataset.userId;
+      const user = AdminStore.getUser(userId);
+      if (!user) return;
+
+      // Set demo session
+      sessionStorage.setItem('locked-in:demo-session', JSON.stringify({ profileId: user.id }));
+      window.showToast(`Switched session to ${user.name}! Redirecting...`, 'info');
+      setTimeout(() => {
+        window.location.assign('../user/profile.html');
+      }, 1000);
+      return;
+    }
+
+    // 10. Delete review inside Dossier
+    const delReviewBtn = e.target.closest('.delete-user-review-btn');
+    if (delReviewBtn) {
+      e.preventDefault();
+      const uId = delReviewBtn.dataset.userId;
+      const rId = delReviewBtn.dataset.reviewId;
+      AdminStore.deleteReview(uId, rId);
+      const user = AdminStore.getUser(uId);
+      renderDossierReviews(user);
+      renderUsersTable();
+      window.showToast('Review removed.', 'info');
+      return;
+    }
+  });
+
+  // Trust score slider live display
+  const trustSlider = document.getElementById('dossierTrustSlider');
+  if (trustSlider) {
+    trustSlider.addEventListener('input', () => {
+      document.getElementById('dossierTrustDisplay').textContent = `${trustSlider.value}%`;
+    });
+  }
+
+  // Dossier Save Validity Decision
+  const btnSaveValidity = document.getElementById('btnSaveValidityDecision');
+  if (btnSaveValidity) {
+    btnSaveValidity.addEventListener('click', () => {
+      if (!activeReviewUserId) return;
+      const validityType = document.getElementById('dossierValiditySelect').value;
+      const expiry = document.getElementById('dossierValidityExpiryInput').value || '2027-10-15';
+      const notes = document.getElementById('dossierValidityNotes').value;
+      const trust = Number(document.getElementById('dossierTrustSlider').value);
+
+      if (validityType === 'Validity Revoked') {
+        AdminStore.revokeValidity(activeReviewUserId, notes || 'Revoked during audit');
+      } else {
+        AdminStore.grantValidity(activeReviewUserId, {
+          validity: validityType,
+          expiry,
+          notes,
+          trustScore: trust,
+        });
+      }
+
+      renderUsersTable();
+      renderDashboardStats();
+      const modalEl = document.getElementById('userReviewModal');
+      bootstrap.Modal.getInstance(modalEl)?.hide();
+      window.showToast('User validity audit updated successfully!', 'success');
+    });
+  }
+
+  // Dossier Save Permissions
+  const btnSavePermissions = document.getElementById('btnSavePermissions');
+  if (btnSavePermissions) {
+    btnSavePermissions.addEventListener('click', () => {
+      if (!activeReviewUserId) return;
+      const perms = {
+        canPost: document.getElementById('permCanPost').checked,
+        canComment: document.getElementById('permCanComment').checked,
+        canCreateWorkouts: document.getElementById('permCanCreateWorkouts').checked,
+        canAcceptBookings: document.getElementById('permCanAcceptBookings').checked,
+        canMessage: document.getElementById('permCanMessage').checked,
+      };
+      AdminStore.updatePermissions(activeReviewUserId, perms);
+      window.showToast('Permissions updated for user!', 'success');
+    });
+  }
+
+  // Dossier Direct Edit Save
+  const btnSaveUserEdits = document.getElementById('btnSaveUserEdits');
+  if (btnSaveUserEdits) {
+    btnSaveUserEdits.addEventListener('click', () => {
+      if (!activeReviewUserId) return;
+      const updates = {
+        id: activeReviewUserId,
+        name: document.getElementById('editUserName').value.trim(),
+        email: document.getElementById('editUserEmail').value.trim(),
+        role: document.getElementById('editUserRole').value,
+        bio: document.getElementById('editUserBio').value.trim(),
+        specialty: document.getElementById('editUserSpecialty').value.trim(),
+        hourlyRate: Number(document.getElementById('editUserHourlyRate').value) || 0,
+      };
+      if (!updates.name || !updates.email) {
+        alert('Name and Email are required.');
+        return;
+      }
+      AdminStore.saveUser(updates);
+      renderUsersTable();
+      renderDashboardStats();
+      const modalEl = document.getElementById('userReviewModal');
+      bootstrap.Modal.getInstance(modalEl)?.hide();
+      window.showToast('User profile changes saved!', 'success');
+    });
+  }
+
+  // Dossier Add Admin Review
+  const btnAddAdminReview = document.getElementById('btnAddAdminReview');
+  if (btnAddAdminReview) {
+    btnAddAdminReview.addEventListener('click', () => {
+      if (!activeReviewUserId) return;
+      const text = document.getElementById('newAdminReviewText').value.trim();
+      const rating = Number(document.getElementById('newAdminReviewRating').value) || 5;
+      if (!text) {
+        alert('Please enter review remarks.');
+        return;
+      }
+      AdminStore.addReview(activeReviewUserId, {
+        author: 'Nina Rossi (Admin Commendation)',
+        rating,
+        text,
+      });
+      document.getElementById('newAdminReviewText').value = '';
+      const user = AdminStore.getUser(activeReviewUserId);
+      renderDossierReviews(user);
+      renderUsersTable();
+      window.showToast('Official admin review logged!', 'success');
+    });
+  }
+
+  // Add New User Form
+  const formAddUser = document.getElementById('formAddUser');
+  if (formAddUser) {
+    formAddUser.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('newUserName').value.trim();
+      const email = document.getElementById('newUserEmail').value.trim();
+      const role = document.getElementById('newUserRole').value;
+      const validity = document.getElementById('newUserValidity').value;
+      const bio = document.getElementById('newUserBio').value.trim();
+
+      if (!name || !email) {
+        alert('Name and Email are required.');
+        return;
+      }
+
+      AdminStore.saveUser({
+        name,
+        email,
+        role,
+        validity,
+        bio,
+      });
+
+      formAddUser.reset();
+      const modalEl = document.getElementById('addUserModal');
+      bootstrap.Modal.getInstance(modalEl)?.hide();
+      renderUsersTable();
+      renderDashboardStats();
+      window.showToast(`User ${name} successfully created!`, 'success');
+    });
+  }
+
+  /* ───────────────────────────────────────────────────────────
+     7. COMMUNITY POSTS & COMMENTS MANAGEMENT
+     ─────────────────────────────────────────────────────────── */
+  function renderCommunityPosts() {
+    const container = document.getElementById('admin-posts-table-body');
+    if (!container) return;
+
+    const posts = AdminStore.getPosts();
+    const searchVal = document.getElementById('post-search')?.value.toLowerCase().trim() || '';
+
+    const filtered = posts.filter(p => !searchVal || p.title.toLowerCase().includes(searchVal) || p.authorName.toLowerCase().includes(searchVal));
+
+    if (!filtered.length) {
+      container.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-muted">No posts found.</td></tr>`;
+      return;
+    }
+
+    container.innerHTML = filtered.map(p => `
+      <tr data-post-id="${p.id}">
+        <td>
+          <div class="d-flex align-items-center gap-2">
+            ${p.isPinned ? '<i class="bi bi-pin-angle-fill text-warning" title="Pinned Post"></i>' : ''}
+            <div>
+              <div style="font-weight:var(--fw-medium);color:var(--color-heading);">${p.title}</div>
+              <small class="text-muted" style="display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;max-width:340px;">${p.content}</small>
+            </div>
+          </div>
+        </td>
+        <td>
+          <div style="font-size:var(--fs-xs);font-weight:var(--fw-medium);color:var(--color-heading);">${p.authorName}</div>
+          <small class="text-muted">${p.authorRole}</small>
+        </td>
+        <td><span class="badge-li badge-primary">${p.category}</span></td>
+        <td>
+          <span class="badge-li ${p.status === 'Published' ? 'badge-success' : p.status === 'Flagged' ? 'badge-danger' : 'badge-muted'}">
+            ${p.status}
+          </span>
+          ${p.commentsLocked ? '<i class="bi bi-lock-fill text-warning ms-1" title="Comments locked"></i>' : ''}
+        </td>
+        <td>
+          <span style="font-size:var(--fs-xs);color:var(--color-muted);">
+            <i class="bi bi-heart me-1"></i>${p.likes} &nbsp; <i class="bi bi-chat me-1"></i>${p.commentsCount}
+          </span>
+        </td>
+        <td>
+          <div class="d-flex gap-1">
+            <button class="btn-action-icon edit-post-btn" title="Edit Post Content" data-post-id="${p.id}">
+              <i class="bi bi-pencil"></i>
+            </button>
+            <button class="btn-action-icon ${p.isPinned ? 'warning' : ''} toggle-pin-post-btn" title="${p.isPinned ? 'Unpin' : 'Pin to top'}" data-post-id="${p.id}">
+              <i class="bi ${p.isPinned ? 'bi-pin-fill' : 'bi-pin'}"></i>
+            </button>
+            <button class="btn-action-icon ${p.commentsLocked ? 'warning' : ''} toggle-lock-comments-btn" title="${p.commentsLocked ? 'Unlock comments' : 'Lock comments'}" data-post-id="${p.id}">
+              <i class="bi ${p.commentsLocked ? 'bi-lock-fill' : 'bi-unlock'}"></i>
+            </button>
+            <button class="btn-action-icon danger delete-post-btn" title="Delete Post" data-post-id="${p.id}">
+              <i class="bi bi-trash"></i>
+            </button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function renderCommentsList() {
+    const container = document.getElementById('admin-comments-list');
+    if (!container) return;
+
+    const comments = AdminStore.getComments();
+    if (!comments.length) {
+      container.innerHTML = '<p class="text-muted p-3">No comments to moderate.</p>';
+      return;
+    }
+
+    container.innerHTML = comments.map(c => `
+      <div class="p-3 mb-2" style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);" data-comment-id="${c.id}">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <div>
+            <strong>${c.authorName}</strong>
+            <small class="text-muted ms-2">${formatDateRelative(c.date)}</small>
+            ${c.flagged ? '<span class="badge-li badge-danger ms-2"><i class="bi bi-flag-fill me-1"></i>Flagged</span>' : ''}
+          </div>
+          <button class="btn btn-sm btn-outline-danger delete-comment-btn" data-comment-id="${c.id}">
+            <i class="bi bi-trash me-1"></i>Delete
+          </button>
+        </div>
+        <p class="mb-0" style="font-size:var(--fs-sm);color:var(--color-text-secondary);">${c.text}</p>
+      </div>
+    `).join('');
+  }
+
+  // Post search binding
+  document.getElementById('post-search')?.addEventListener('input', () => renderCommunityPosts());
+
+  // Post management actions
+  document.addEventListener('click', async (e) => {
+    // 1. Edit Post
+    const editPostBtn = e.target.closest('.edit-post-btn');
+    if (editPostBtn) {
+      const postId = editPostBtn.dataset.postId;
+      const post = AdminStore.getPosts().find(p => p.id === Number(postId));
+      if (!post) return;
+
+      document.getElementById('modalEditPostId').value = post.id;
+      document.getElementById('modalEditPostTitle').value = post.title;
+      document.getElementById('modalEditPostCategory').value = post.category;
+      document.getElementById('modalEditPostStatus').value = post.status;
+      document.getElementById('modalEditPostContent').value = post.content;
+      document.getElementById('modalEditPostTags').value = (post.tags || []).join(', ');
+
+      new bootstrap.Modal(document.getElementById('editPostModal')).show();
+      return;
+    }
+
+    // 2. Toggle Pin
+    const pinBtn = e.target.closest('.toggle-pin-post-btn');
+    if (pinBtn) {
+      const postId = pinBtn.dataset.postId;
+      const isPinned = AdminStore.togglePinPost(postId);
+      renderCommunityPosts();
+      window.showToast(isPinned ? 'Post pinned to top of community feed!' : 'Post unpinned.', 'info');
+      return;
+    }
+
+    // 3. Toggle Lock Comments
+    const lockBtn = e.target.closest('.toggle-lock-comments-btn');
+    if (lockBtn) {
+      const postId = lockBtn.dataset.postId;
+      const isLocked = AdminStore.toggleLockComments(postId);
+      renderCommunityPosts();
+      window.showToast(isLocked ? 'Comments locked for this post.' : 'Comments unlocked.', 'info');
+      return;
+    }
+
+    // 4. Delete Post
+    const delPostBtn = e.target.closest('.delete-post-btn');
+    if (delPostBtn) {
+      const postId = delPostBtn.dataset.postId;
+      const confirmed = await window.confirmAction({
+        title: 'Delete Community Post',
+        message: 'Are you sure you want to delete this post? All comments and likes will be removed.',
+        confirmText: 'Delete Post',
+        type: 'danger',
+      });
+      if (confirmed) {
+        AdminStore.deletePost(postId);
+        renderCommunityPosts();
+        renderDashboardStats();
+        window.showToast('Post removed.', 'danger');
+      }
+      return;
+    }
+
+    // 5. Delete Comment
+    const delCommentBtn = e.target.closest('.delete-comment-btn');
+    if (delCommentBtn) {
+      const cId = delCommentBtn.dataset.commentId;
+      AdminStore.deleteComment(cId);
+      renderCommentsList();
+      window.showToast('Comment deleted.', 'info');
+      return;
+    }
+  });
+
+  // Save Post Edits Form
+  const formEditPost = document.getElementById('formEditPost');
+  if (formEditPost) {
+    formEditPost.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('modalEditPostId').value;
+      const title = document.getElementById('modalEditPostTitle').value.trim();
+      const category = document.getElementById('modalEditPostCategory').value;
+      const status = document.getElementById('modalEditPostStatus').value;
+      const content = document.getElementById('modalEditPostContent').value.trim();
+      const tags = document.getElementById('modalEditPostTags').value.split(',').map(t => t.trim()).filter(Boolean);
+
+      if (!title || !content) {
+        alert('Title and content are required.');
+        return;
+      }
+
+      AdminStore.savePost({
+        id,
+        title,
+        category,
+        status,
+        content,
+        tags,
+      });
+
+      bootstrap.Modal.getInstance(document.getElementById('editPostModal'))?.hide();
+      renderCommunityPosts();
+      window.showToast('Post successfully updated!', 'success');
+    });
+  }
+
+  // Create Broadcast Post Form
+  const formCreateBroadcast = document.getElementById('formCreateBroadcast');
+  if (formCreateBroadcast) {
+    formCreateBroadcast.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('broadcastTitle').value.trim();
+      const category = document.getElementById('broadcastCategory').value;
+      const content = document.getElementById('broadcastContent').value.trim();
+      const isPinned = document.getElementById('broadcastPin').checked;
+
+      if (!title || !content) {
+        alert('Title and Content are required.');
+        return;
+      }
+
+      AdminStore.savePost({
+        title,
+        category,
+        content,
+        isPinned,
+        tags: ['announcement', 'official'],
+      });
+
+      formCreateBroadcast.reset();
+      bootstrap.Modal.getInstance(document.getElementById('createBroadcastModal'))?.hide();
+      renderCommunityPosts();
+      renderDashboardStats();
+      window.showToast('Official announcement post published!', 'success');
+    });
+  }
+
+  /* ───────────────────────────────────────────────────────────
+     8. WORKOUTS & EXERCISES DATABASE MANAGEMENT
+     ─────────────────────────────────────────────────────────── */
+  function renderWorkoutsTable() {
+    const container = document.getElementById('exercises-table-body');
+    if (!container) return;
+
+    const exercises = AdminStore.getExercises();
+    const searchVal = document.getElementById('exercise-search')?.value.toLowerCase().trim() || '';
+    const diffVal = document.getElementById('exercise-diff-filter')?.value || '';
+
+    const filtered = exercises.filter(e => {
+      const matchSearch = !searchVal || e.name.toLowerCase().includes(searchVal) || e.muscle.toLowerCase().includes(searchVal);
+      const matchDiff = !diffVal || e.difficulty === diffVal;
+      return matchSearch && matchDiff;
+    });
+
+    if (!filtered.length) {
+      container.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-muted">No exercises found.</td></tr>';
+      return;
+    }
+
+    container.innerHTML = filtered.map(ex => `
+      <tr data-exercise-id="${ex.id}">
+        <td>
+          <div class="d-flex align-items-center gap-2">
+            ${ex.featured ? '<i class="bi bi-star-fill text-warning" title="Featured Exercise"></i>' : ''}
+            <div>
+              <div style="font-weight:var(--fw-medium);color:var(--color-heading);">${ex.name}</div>
+              <small class="text-muted" style="display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;max-width:320px;">${ex.instructions}</small>
+            </div>
+          </div>
+        </td>
+        <td><span class="badge-li badge-primary">${ex.muscle}</span></td>
+        <td>${ex.equipment}</td>
+        <td>
+          <span class="badge-li ${ex.difficulty === 'Beginner' ? 'badge-success' : ex.difficulty === 'Intermediate' ? 'badge-warning' : 'badge-danger'}">
+            ${ex.difficulty}
+          </span>
+        </td>
+        <td>
+          <button class="btn btn-sm ${ex.featured ? 'btn-warning text-dark' : 'btn-outline-secondary'} toggle-feature-exercise-btn" data-exercise-id="${ex.id}">
+            <i class="bi ${ex.featured ? 'bi-star-fill' : 'bi-star'} me-1"></i>${ex.featured ? 'Featured' : 'Standard'}
+          </button>
+        </td>
+        <td>
+          <div class="d-flex gap-1">
+            <button class="btn-action-icon edit-exercise-btn" data-exercise-id="${ex.id}" title="Edit Exercise">
+              <i class="bi bi-pencil"></i>
+            </button>
+            <button class="btn-action-icon danger delete-exercise-btn" data-exercise-id="${ex.id}" title="Delete Exercise">
+              <i class="bi bi-trash"></i>
+            </button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  document.getElementById('exercise-search')?.addEventListener('input', () => renderWorkoutsTable());
+  document.getElementById('exercise-diff-filter')?.addEventListener('change', () => renderWorkoutsTable());
+
+  // Exercise Actions
+  document.addEventListener('click', async (e) => {
+    // 1. Toggle Featured
+    const featBtn = e.target.closest('.toggle-feature-exercise-btn');
+    if (featBtn) {
+      const exId = featBtn.dataset.exerciseId;
+      AdminStore.toggleFeatureExercise(exId);
+      renderWorkoutsTable();
+      window.showToast('Exercise featured status updated.', 'info');
+      return;
+    }
+
+    // 2. Edit Exercise
+    const editExBtn = e.target.closest('.edit-exercise-btn');
+    if (editExBtn) {
+      const exId = editExBtn.dataset.exerciseId;
+      const ex = AdminStore.getExercises().find(item => item.id === Number(exId));
+      if (!ex) return;
+
+      document.getElementById('modalExerciseId').value = ex.id;
+      document.getElementById('modalExerciseName').value = ex.name;
+      document.getElementById('modalExerciseMuscle').value = ex.muscle;
+      document.getElementById('modalExerciseEquipment').value = ex.equipment;
+      document.getElementById('modalExerciseDifficulty').value = ex.difficulty;
+      document.getElementById('modalExerciseInstructions').value = ex.instructions;
+
+      new bootstrap.Modal(document.getElementById('exerciseModal')).show();
+      return;
+    }
+
+    // 3. Delete Exercise
+    const delExBtn = e.target.closest('.delete-exercise-btn');
+    if (delExBtn) {
+      const exId = delExBtn.dataset.exerciseId;
+      const confirmed = await window.confirmAction({
+        title: 'Delete Exercise',
+        message: 'Remove this exercise from the platform database?',
+        confirmText: 'Delete Exercise',
+        type: 'danger',
+      });
+      if (confirmed) {
+        AdminStore.deleteExercise(exId);
+        renderWorkoutsTable();
+        window.showToast('Exercise deleted.', 'danger');
+      }
+      return;
+    }
+  });
+
+  // Save/Create Exercise Form
+  const formExercise = document.getElementById('formExercise');
+  if (formExercise) {
+    formExercise.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('modalExerciseId').value;
+      const name = document.getElementById('modalExerciseName').value.trim();
+      const muscle = document.getElementById('modalExerciseMuscle').value.trim();
+      const equipment = document.getElementById('modalExerciseEquipment').value.trim();
+      const difficulty = document.getElementById('modalExerciseDifficulty').value;
+      const instructions = document.getElementById('modalExerciseInstructions').value.trim();
+
+      if (!name || !muscle) {
+        alert('Name and Target Muscle are required.');
+        return;
+      }
+
+      AdminStore.saveExercise({
+        ...(id ? { id } : {}),
+        name,
+        muscle,
+        equipment,
+        difficulty,
+        instructions,
+      });
+
+      formExercise.reset();
+      document.getElementById('modalExerciseId').value = '';
+      bootstrap.Modal.getInstance(document.getElementById('exerciseModal'))?.hide();
+      renderWorkoutsTable();
+      window.showToast('Exercise saved to platform database!', 'success');
+    });
+  }
+
+  /* ───────────────────────────────────────────────────────────
+     9. PROFESSIONAL APPLICATIONS & CREDENTIALS REVIEW
+     ─────────────────────────────────────────────────────────── */
+  function renderApplicationsList() {
+    const container = document.getElementById('applications-list');
+    if (!container) return;
+
+    const apps = AdminStore.getApplications();
+    const filterVal = document.getElementById('app-status-filter')?.value || '';
+    const filtered = filterVal ? apps.filter(a => a.status === filterVal) : apps;
+
+    if (!filtered.length) {
+      container.innerHTML = `
+        <div class="p-5 text-center text-muted" style="background:var(--color-surface);border-radius:var(--radius-lg);border:1px solid var(--color-border);">
+          <i class="bi bi-person-badge fs-2 d-block mb-2"></i>
+          No professional applications found.
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = filtered.map(app => `
+      <div class="application-card fade-in-up" data-app-id="${app.id}">
+        <div class="application-header">
+          <div class="avatar-placeholder lg" style="background:rgba(0,230,118,0.2);color:#00e676;font-weight:700;">${app.initials}</div>
+          <div class="applicant-info">
+            <div class="applicant-name">${app.name}</div>
+            <div class="applicant-email">${app.email}</div>
+          </div>
+          <span class="badge-li badge-dot ${app.status === 'pending' ? 'badge-warning' : app.status === 'approved' ? 'badge-success' : 'badge-danger'}">
+            ${app.status.charAt(0).toUpperCase() + app.status.slice(1)}
+          </span>
+        </div>
+
+        <div class="application-meta">
+          <div class="meta-item">
+            <div class="meta-label">Specialty</div>
+            <div class="meta-value">${app.type}</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Experience</div>
+            <div class="meta-value">${app.experience}</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Certifications</div>
+            <div class="meta-value text-primary font-monospace" style="font-size:12px;">${app.certifications}</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Submitted</div>
+            <div class="meta-value">${new Date(app.submitted).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</div>
+          </div>
+        </div>
+
+        <div class="qualification-summary">${app.summary}</div>
+
+        ${app.notes ? `<div class="p-2 mb-3 small" style="background:var(--color-surface-alt);border-radius:var(--radius-sm);"><strong class="text-muted">Admin Note:</strong> ${app.notes}</div>` : ''}
+
+        ${app.status === 'pending' ? `
+        <div class="application-actions">
+          <button class="btn-li-primary approve-app-btn" data-app-id="${app.id}">
+            <i class="bi bi-award me-1"></i> Approve & Grant Validity
+          </button>
+          <button class="btn-li-danger reject-app-btn" data-app-id="${app.id}">
+            <i class="bi bi-x-lg me-1"></i> Reject
+          </button>
+        </div>
+        ` : `
+        <div class="d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi ${app.status === 'approved' ? 'bi-patch-check-fill text-success' : 'bi-x-circle text-danger'}"></i>
+            <span class="text-muted" style="font-size:var(--fs-sm);">${app.status === 'approved' ? 'Approved & Coach Validity Granted' : 'Application Rejected'}</span>
+          </div>
+          <button class="btn-li-outline btn-sm reevaluate-app-btn" data-app-id="${app.id}">Re-evaluate</button>
+        </div>
+        `}
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('app-status-filter')?.addEventListener('change', () => renderApplicationsList());
+
+  document.addEventListener('click', async (e) => {
+    // Approve Application
+    const approveBtn = e.target.closest('.approve-app-btn');
+    if (approveBtn) {
+      const appId = approveBtn.dataset.appId;
+      const app = AdminStore.getApplications().find(a => a.id === Number(appId));
+      if (!app) return;
+
+      const confirmed = await window.confirmAction({
+        title: 'Approve & Grant Coach Validity',
+        message: `Grant official Coach Validity and verified credentials to ${app.name} (${app.type})? A verified professional coach account will be created.`,
+        confirmText: 'Approve & Verify',
+        type: 'success',
+      });
+      if (confirmed) {
+        AdminStore.approveApplication(appId, 'Approved after thorough credentials review.');
+        renderApplicationsList();
+        renderDashboardStats();
+        updateSubnavBadges();
+        window.showToast(`${app.name} has been approved and granted Coach Validity!`, 'success');
+      }
+      return;
+    }
+
+    // Reject Application
+    const rejectBtn = e.target.closest('.reject-app-btn');
+    if (rejectBtn) {
+      const appId = rejectBtn.dataset.appId;
+      const reason = prompt('Enter rejection reason for applicant:', 'Certifications could not be verified at this time.');
+      if (reason !== null) {
+        AdminStore.rejectApplication(appId, reason);
+        renderApplicationsList();
+        renderDashboardStats();
+        updateSubnavBadges();
+        window.showToast('Application rejected.', 'warning');
+      }
+      return;
+    }
+
+    // Re-evaluate
+    const reevalBtn = e.target.closest('.reevaluate-app-btn');
+    if (reevalBtn) {
+      const appId = reevalBtn.dataset.appId;
+      const store = AdminStore.getStore();
+      const app = store.applications.find(a => a.id === Number(appId));
+      if (app) {
+        app.status = 'pending';
+        AdminStore.saveStore(store);
+        renderApplicationsList();
+        renderDashboardStats();
+        updateSubnavBadges();
+        window.showToast('Application reopened for review.', 'info');
+      }
+      return;
+    }
+  });
+
+  /* ───────────────────────────────────────────────────────────
+     10. REPORTS & MODERATION MANAGEMENT
+     ─────────────────────────────────────────────────────────── */
+  function renderReportsList() {
+    const container = document.getElementById('reports-list');
+    if (!container) return;
+
+    const reports = AdminStore.getReports();
+    const filterVal = document.getElementById('report-status-filter')?.value || '';
+    const filtered = filterVal ? reports.filter(r => r.status === filterVal) : reports;
+
+    if (!filtered.length) {
+      container.innerHTML = `
+        <div class="p-5 text-center text-muted" style="background:var(--color-surface);border-radius:var(--radius-lg);border:1px solid var(--color-border);">
+          <i class="bi bi-shield-check fs-2 text-success d-block mb-2"></i>
+          All caught up! No reports pending action.
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = filtered.map(r => `
+      <div class="report-item fade-in-up" data-report-id="${r.id}">
+        <div class="report-header">
+          <div class="report-target">
+            <div class="avatar-placeholder sm" style="background:rgba(255,82,82,0.2);color:#ff5252;font-weight:700;">${r.targetInitials}</div>
+            <div>
+              <div style="font-weight:var(--fw-medium);color:var(--color-heading);font-size:var(--fs-sm);">${r.targetName}</div>
+              <div class="report-target-type">${r.type}</div>
+            </div>
+          </div>
+          <div class="d-flex gap-2 align-items-center">
+            <span class="badge-li ${r.priority === 'high' ? 'badge-danger' : r.priority === 'medium' ? 'badge-warning' : 'badge-muted'}">${r.priority} Priority</span>
+            <span class="badge-li badge-dot ${r.status === 'open' ? 'badge-danger' : r.status === 'under-review' ? 'badge-warning' : 'badge-success'}">${r.status}</span>
+          </div>
+        </div>
+
+        <div class="report-reason">
+          <div class="reason-label"><i class="bi bi-flag-fill me-1"></i>${r.reason}</div>
+          <div class="reason-text">${r.description}</div>
+        </div>
+
+        <div class="report-content-preview">
+          <small class="text-muted d-block mb-1"><i class="bi bi-quote me-1"></i>Flagged Content Preview</small>
+          ${r.contentPreview}
+        </div>
+
+        <div class="report-meta">
+          <span><i class="bi bi-person me-1"></i>Reported by: ${r.reportedBy}</span>
+          <span><i class="bi bi-calendar me-1"></i>${new Date(r.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+        </div>
+
+        ${r.actionTaken ? `<div class="p-2 mb-3 small" style="background:var(--color-surface-alt);border-radius:var(--radius-sm);border-left:3px solid var(--color-success);"><strong class="text-success">Action Taken:</strong> ${r.actionTaken}</div>` : ''}
+
+        ${r.status !== 'resolved' ? `
+        <div class="report-actions flex-wrap">
+          <button class="btn-li-outline mark-review-btn" data-report-id="${r.id}">
+            <i class="bi bi-eye me-1"></i> ${r.status === 'open' ? 'Mark Under Review' : 'In Review'}
+          </button>
+          <button class="btn-li-primary resolve-report-btn" data-report-id="${r.id}">
+            <i class="bi bi-check-lg me-1"></i> Resolve
+          </button>
+          <button class="btn-li-danger action-ban-from-report-btn" data-report-id="${r.id}" data-target-name="${r.targetName}">
+            <i class="bi bi-slash-circle me-1"></i> Suspend / Ban User
+          </button>
+          <button class="btn-li-outline action-delete-content-btn" data-report-id="${r.id}">
+            <i class="bi bi-trash me-1"></i> Remove Content
+          </button>
+        </div>
+        ` : `
+        <div class="d-flex align-items-center gap-2">
+          <i class="bi bi-check-circle-fill text-success"></i>
+          <span class="text-muted" style="font-size:var(--fs-sm);">Report Resolved & Closed</span>
+        </div>
+        `}
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('report-status-filter')?.addEventListener('change', () => renderReportsList());
+
+  document.addEventListener('click', async (e) => {
+    // Mark as under review
+    const markReviewBtn = e.target.closest('.mark-review-btn');
+    if (markReviewBtn) {
+      const rId = markReviewBtn.dataset.reportId;
+      AdminStore.setReportStatus(rId, 'under-review');
+      renderReportsList();
+      window.showToast('Report marked as Under Review.', 'info');
+      return;
+    }
+
+    // Resolve report
+    const resolveBtn = e.target.closest('.resolve-report-btn');
+    if (resolveBtn) {
+      const rId = resolveBtn.dataset.reportId;
+      const note = prompt('Enter resolution notes:', 'Report reviewed and resolved by safety team.');
+      if (note !== null) {
+        AdminStore.resolveReport(rId, note);
+        renderReportsList();
+        renderDashboardStats();
+        updateSubnavBadges();
+        window.showToast('Report resolved.', 'success');
+      }
+      return;
+    }
+
+    // Suspend from report
+    const banReportBtn = e.target.closest('.action-ban-from-report-btn');
+    if (banReportBtn) {
+      const rId = banReportBtn.dataset.reportId;
+      const targetName = banReportBtn.dataset.targetName;
+      const confirmed = await window.confirmAction({
+        title: 'Discipline Reported User',
+        message: `Suspend ${targetName} and resolve this report?`,
+        confirmText: 'Suspend & Resolve',
+        type: 'danger',
+      });
+      if (confirmed) {
+        // Find user by name
+        const user = AdminStore.getUsers().find(u => u.name.toLowerCase() === targetName.toLowerCase());
+        if (user) {
+          AdminStore.setUserStatus(user.id, 'Suspended');
+          AdminStore.revokeValidity(user.id, 'Violations reported in community.');
+        }
+        AdminStore.resolveReport(rId, `User ${targetName} suspended and validity revoked.`);
+        renderReportsList();
+        renderUsersTable();
+        renderDashboardStats();
+        updateSubnavBadges();
+        window.showToast(`${targetName} suspended and report resolved.`, 'warning');
+      }
+      return;
+    }
+
+    // Remove content from report
+    const delContentBtn = e.target.closest('.action-delete-content-btn');
+    if (delContentBtn) {
+      const rId = delContentBtn.dataset.reportId;
+      AdminStore.resolveReport(rId, 'Flagged content was removed from platform.');
+      renderReportsList();
+      renderDashboardStats();
+      updateSubnavBadges();
+      window.showToast('Content removed and report resolved.', 'success');
+      return;
+    }
+  });
+
+  /* ───────────────────────────────────────────────────────────
+     11. GLOBAL SETTINGS & BROADCAST BANNER
+     ─────────────────────────────────────────────────────────── */
+  function renderSettingsView() {
+    const settings = AdminStore.getSettings();
+
+    // Banner
+    const banner = settings.announcement || {};
+    const chkBanner = document.getElementById('settingBannerEnabled');
+    if (chkBanner) chkBanner.checked = Boolean(banner.enabled);
+    const txtBanner = document.getElementById('settingBannerText');
+    if (txtBanner) txtBanner.value = banner.text || '';
+    const selBannerType = document.getElementById('settingBannerType');
+    if (selBannerType) selBannerType.value = banner.type || 'primary';
+
+    updateBannerPreview();
+
+    // Toggles
+    const chkReg = document.getElementById('settingAllowRegistration');
+    if (chkReg) chkReg.checked = Boolean(settings.allowRegistration);
+
+    const chkPost = document.getElementById('settingAllowPosting');
+    if (chkPost) chkPost.checked = Boolean(settings.allowPosting);
+
+    const chkWorkouts = document.getElementById('settingAllowWorkouts');
+    if (chkWorkouts) chkWorkouts.checked = Boolean(settings.allowWorkouts);
+
+    const chkAi = document.getElementById('settingAiEnabled');
+    if (chkAi) chkAi.checked = Boolean(settings.aiAssistantEnabled);
+
+    const chkMaint = document.getElementById('settingMaintenance');
+    if (chkMaint) chkMaint.checked = Boolean(settings.maintenanceMode);
+
+    const selMod = document.getElementById('settingAutoMod');
+    if (selMod) selMod.value = settings.autoModSensitivity || 'moderate';
+  }
+
+  function updateBannerPreview() {
+    const preview = document.getElementById('bannerPreviewBox');
+    if (!preview) return;
+
+    const enabled = document.getElementById('settingBannerEnabled')?.checked;
+    const text = document.getElementById('settingBannerText')?.value || '';
+    const type = document.getElementById('settingBannerType')?.value || 'primary';
+
+    if (!enabled) {
+      preview.style.display = 'none';
+      return;
+    }
+
+    preview.style.display = 'flex';
+    preview.className = `announcement-banner-preview ${type}`;
+    preview.innerHTML = `
+      <span><i class="bi bi-megaphone-fill me-2"></i>${text || 'Banner message preview...'}</span>
+      <span class="badge bg-dark text-light">Live Preview</span>
+    `;
+  }
+
+  ['settingBannerEnabled', 'settingBannerText', 'settingBannerType'].forEach(id => {
+    document.getElementById(id)?.addEventListener('input', updateBannerPreview);
+    document.getElementById(id)?.addEventListener('change', updateBannerPreview);
+  });
+
+  const formSiteSettings = document.getElementById('formSiteSettings');
+  if (formSiteSettings) {
+    formSiteSettings.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const updates = {
+        announcement: {
+          enabled: document.getElementById('settingBannerEnabled').checked,
+          text: document.getElementById('settingBannerText').value.trim(),
+          type: document.getElementById('settingBannerType').value,
+        },
+        allowRegistration: document.getElementById('settingAllowRegistration').checked,
+        allowPosting: document.getElementById('settingAllowPosting').checked,
+        allowWorkouts: document.getElementById('settingAllowWorkouts').checked,
+        aiAssistantEnabled: document.getElementById('settingAiEnabled').checked,
+        maintenanceMode: document.getElementById('settingMaintenance').checked,
+        autoModSensitivity: document.getElementById('settingAutoMod').value,
+      };
+
+      AdminStore.updateSettings(updates);
+      window.showToast('Global settings saved and broadcasted across site!', 'success');
+    });
+  }
+
+  // Reset demo store button
+  const btnResetStore = document.getElementById('btnResetStore');
+  if (btnResetStore) {
+    btnResetStore.addEventListener('click', async () => {
+      const confirmed = await window.confirmAction({
+        title: 'Reset Demo Database',
+        message: 'Restore all users, applications, posts, and settings to their default factory state? Any custom edits will be reset.',
+        confirmText: 'Reset to Factory Defaults',
+        type: 'danger',
+      });
+      if (confirmed) {
+        AdminStore.resetStore();
+        renderActiveTab(currentActiveTab);
+        window.showToast('Admin data reset to default demo seed.', 'info');
+      }
+    });
+  }
+
+  /* ───────────────────────────────────────────────────────────
+     12. FULL AUDIT TRAIL
+     ─────────────────────────────────────────────────────────── */
+  function renderFullAuditTrail() {
+    const container = document.getElementById('audit-table-body');
+    if (!container) return;
+
+    const logs = AdminStore.getAuditLogs();
+    const searchVal = document.getElementById('audit-search')?.value.toLowerCase().trim() || '';
+
+    const filtered = logs.filter(l => !searchVal || l.action.toLowerCase().includes(searchVal) || l.target.toLowerCase().includes(searchVal) || l.details.toLowerCase().includes(searchVal));
+
+    if (!filtered.length) {
+      container.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-muted">No audit entries found.</td></tr>';
+      return;
+    }
+
+    container.innerHTML = filtered.map(l => `
+      <tr>
+        <td class="text-nowrap" style="font-size:var(--fs-xs);color:var(--color-muted);">
+          ${new Date(l.timestamp).toLocaleString()}
+        </td>
+        <td>
+          <span class="audit-badge ${l.severity || 'info'}">${l.action}</span>
+        </td>
+        <td style="font-weight:var(--fw-medium);color:var(--color-heading);font-size:var(--fs-sm);">${l.target}</td>
+        <td style="font-size:var(--fs-xs);color:var(--color-text-secondary);">${l.details}</td>
+        <td style="font-size:var(--fs-xs);color:var(--color-muted);">${l.admin}</td>
+      </tr>
+    `).join('');
+  }
+
+  document.getElementById('audit-search')?.addEventListener('input', () => renderFullAuditTrail());
+
+  // Export audit log button
+  const btnExportAudit = document.getElementById('btnExportAudit');
+  if (btnExportAudit) {
+    btnExportAudit.addEventListener('click', () => {
+      const logs = AdminStore.getAuditLogs();
+      const blob = new Blob([JSON.stringify(logs, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `lockedin_admin_audit_${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      window.showToast('Audit log exported to JSON.', 'success');
+    });
+  }
+
+  /* ───────────────────────────────────────────────────────────
+     13. HELPER UTILITIES
+     ─────────────────────────────────────────────────────────── */
+  function formatDateRelative(isoStr) {
+    if (!isoStr) return '';
+    const date = new Date(isoStr);
+    const now = new Date();
+    const diff = Math.floor((now - date) / 1000);
+    if (diff < 60) return 'just now';
+    if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+    if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
+    if (diff < 604800) return `${Math.floor(diff / 86400)}d ago`;
+    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  }
+
+  // Listen for storage changes from other windows/tabs
+  window.addEventListener('lockedin:admin-store-updated', () => {
+    renderActiveTab(currentActiveTab);
+  });
+
+  // Initialize
+  initTabNavigation();
 });

@@ -161,4 +161,43 @@ document.addEventListener('DOMContentLoaded', () => {
     if (diff < 604800) return `${Math.floor(diff / 86400)}d ago`;
     return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   };
+
+  /* ── 8. Global Platform Announcement Banner ─────────────────── */
+  (() => {
+    try {
+      const raw = localStorage.getItem('lockedin_admin_store_v1');
+      if (!raw) return;
+      const store = JSON.parse(raw);
+      if (store.settings?.announcement?.enabled && store.settings?.announcement?.text) {
+        const text = store.settings.announcement.text;
+        const type = store.settings.announcement.type || 'primary';
+        const colorMap = {
+          primary: 'background:rgba(0,230,118,0.15);border-bottom:1px solid rgba(0,230,118,0.35);color:#00e676;',
+          warning: 'background:rgba(255,171,0,0.15);border-bottom:1px solid rgba(255,171,0,0.35);color:#ffab00;',
+          danger:  'background:rgba(255,82,82,0.15);border-bottom:1px solid rgba(255,82,82,0.35);color:#ff5252;',
+          info:    'background:rgba(64,196,255,0.15);border-bottom:1px solid rgba(64,196,255,0.35);color:#40c4ff;',
+        };
+        const bar = document.createElement('div');
+        bar.id = 'lockedin-global-announcement';
+        bar.style.cssText = `
+          position: fixed; top: 0; left: 0; width: 100%; z-index: 10001;
+          padding: 8px 16px; font-size: 13px; font-weight: 600;
+          text-align: center; display: flex; align-items: center; justify-content: center; gap: 8px;
+          backdrop-filter: blur(10px);
+          ${colorMap[type] || colorMap.primary}
+        `;
+        bar.innerHTML = `
+          <i class="bi bi-megaphone-fill"></i>
+          <span>${text}</span>
+          <button type="button" style="background:none;border:none;color:inherit;cursor:pointer;padding:0 6px;margin-left:8px;font-size:14px;" onclick="this.parentElement.remove();">
+            &times;
+          </button>
+        `;
+        document.body.prepend(bar);
+        document.body.style.paddingTop = (parseInt(getComputedStyle(document.body).paddingTop || '0') + 36) + 'px';
+      }
+    } catch (e) {
+      // Quiet fail if storage unreadable
+    }
+  })();
 });

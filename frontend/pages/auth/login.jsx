@@ -51,7 +51,11 @@ export default function Login() {
     setTouched({});
     setSubmitted(false);
     setShowPassword(false);
-    window.location.assign('/pages/user/profile.html');
+    if (account.email === 'admin@lockedin.com') {
+      window.location.assign('/pages/admin/dashboard.html');
+    } else {
+      window.location.assign('/pages/user/profile.html');
+    }
   }
 
   return (

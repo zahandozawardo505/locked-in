@@ -4,6 +4,7 @@ export const demoAccounts = [
   { fullName: 'Alex Smith', email: 'alex@example.com', password: 'Fitness123' },
   { fullName: 'Sara Ahmed', email: 'sara@example.com', password: 'Workout123' },
   { fullName: 'Omar Hassan', email: 'omar@example.com', password: 'Healthy123' },
+  { fullName: 'Nina Rossi (Admin)', email: 'admin@lockedin.com', password: 'Admin123' },
 ];
 
 export function authenticateDemoAccount({ email, password }) {

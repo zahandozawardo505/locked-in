@@ -24,6 +24,14 @@ export const demoProfiles = [
     bio: 'Enjoying walking and trying new workouts.',
     activityLevel: 'Lightly active',
   },
+  {
+    id: 'admin',
+    fullName: 'Nina Rossi (Admin)',
+    email: 'admin@lockedin.com',
+    memberSince: 'October 2026',
+    bio: 'Platform Administrator & Safety Officer at Locked-In.',
+    activityLevel: 'Very active',
+  },
 ];
 
 export function getDemoProfile(id) {

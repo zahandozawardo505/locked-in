@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Locked-In Fitness</title>
+  <meta name="description" content="Locked-In full administrative control center. Manage users, review validity, curate community content, and configure platform settings.">
+
+  <!-- Google Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Locked-In Design System -->
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/pages/admin.css">
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      min-height: 100vh;
+    }
+    h1, h2, h3, h4, h5, .brand-title {
+      font-family: 'Outfit', sans-serif;
+    }
+    .admin-hero-banner {
+      background: linear-gradient(135deg, rgba(0, 230, 118, 0.08) 0%, rgba(26, 26, 46, 0.6) 100%);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    .admin-badge-pulse {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      background: rgba(0, 230, 118, 0.15);
+      border: 1px solid rgba(0, 230, 118, 0.35);
+      color: #00e676;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #00e676;
+      box-shadow: 0 0 8px #00e676;
+      animation: pulseAnim 1.8s infinite;
+    }
+    @keyframes pulseAnim {
+      0% { transform: scale(0.9); opacity: 0.7; }
+      50% { transform: scale(1.3); opacity: 1; }
+      100% { transform: scale(0.9); opacity: 0.7; }
+    }
+    .modal-content {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border-strong);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.6);
+      border-radius: var(--radius-lg);
+    }
+    .modal-header, .modal-footer {
+      border-color: var(--color-border);
+    }
+    .form-control, .form-select {
+      background-color: var(--color-surface-alt);
+      border-color: var(--color-border);
+      color: var(--color-text);
+    }
+    .form-control:focus, .form-select:focus {
+      background-color: var(--color-surface-alt);
+      border-color: var(--color-primary);
+      color: var(--color-text);
+      box-shadow: 0 0 0 0.25rem rgba(0, 230, 118, 0.2);
+    }
+    .table th, .table td {
+      border-color: var(--color-border);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════ TOP MAIN NAVBAR ═══════════ -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-locked-in">
+    <div class="container-fluid px-3 px-lg-4">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="../../index.html">
+        <i class="bi bi-lightning-charge-fill text-primary fs-4"></i>
+        <span class="brand-title fw-bold">Locked-In</span>
+        <span class="admin-badge-pulse ms-2">
+          <span class="pulse-dot"></span> Admin Control Center
+        </span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminTopNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="adminTopNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+          <li class="nav-item">
+            <a class="nav-link" href="../../index.html"><i class="bi bi-house me-1"></i>Main Site</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../community/posts.html"><i class="bi bi-people me-1"></i>Community</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../coaches/index.html"><i class="bi bi-person-workspace me-1"></i>Coaches</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" data-bs-toggle="dropdown">
+              <div class="avatar-placeholder sm" style="background:rgba(255,215,64,0.2);color:#ffd740;font-weight:700;">NR</div>
+              <span>Nina Rossi (Admin)</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><h6 class="dropdown-header">Administrative Session</h6></li>
+              <li><a class="dropdown-item" href="../user/profile.html"><i class="bi bi-person me-2"></i>My Profile</a></li>
+              <li><a class="dropdown-item" href="dashboard.html#settings"><i class="bi bi-sliders me-2"></i>Site Settings</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="../auth/login.html"><i class="bi bi-box-arrow-right me-2"></i>Sign Out</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════ ADMIN MASTER SUB-NAV TABS ═══════════ -->
+  <div style="padding-top:var(--navbar-height);">
+    <div class="admin-subnav">
+      <div class="container-fluid px-3 px-lg-4 d-flex gap-1">
+        <a href="#overview" data-tab="overview" class="subnav-link active">
+          <i class="bi bi-speedometer2"></i> Overview
+        </a>
+        <a href="#users" data-tab="users" class="subnav-link">
+          <i class="bi bi-people"></i> Users &amp; Validity Review
+          <span class="subnav-badge" id="badge-nav-users">10</span>
+        </a>
+        <a href="#content" data-tab="content" class="subnav-link">
+          <i class="bi bi-chat-square-text"></i> Community Content
+        </a>
+        <a href="#applications" data-tab="applications" class="subnav-link">
+          <i class="bi bi-person-badge"></i> Applications
+          <span class="subnav-badge" id="badge-nav-apps">4</span>
+        </a>
+        <a href="#workouts" data-tab="workouts" class="subnav-link">
+          <i class="bi bi-activity"></i> Workouts &amp; Exercises
+        </a>
+        <a href="#reports" data-tab="reports" class="subnav-link">
+          <i class="bi bi-flag"></i> Moderation &amp; Reports
+          <span class="subnav-badge" id="badge-nav-reports">3</span>
+        </a>
+        <a href="#settings" data-tab="settings" class="subnav-link">
+          <i class="bi bi-sliders"></i> Global Settings
+        </a>
+        <a href="#audit" data-tab="audit" class="subnav-link">
+          <i class="bi bi-journal-text"></i> Audit Trail
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ MAIN CONTENT AREA ═══════════ -->
+  <main class="container-fluid px-3 px-lg-4 py-4">
+
+    <!-- ─────────────────────────────────────────────────────────
+         TAB 1: OVERVIEW / DASHBOARD
+         ───────────────────────────────────────────────────────── -->
+    <div class="admin-tab-section" id="tab-overview">
+      <div class="admin-hero-banner fade-in-up">
+        <div>
+          <h1 class="h3 fw-bold mb-1">Administrative Command Center</h1>
+          <p class="text-body-secondary mb-0">Full control over platform users, validity verification, community moderation, and platform settings.</p>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="#users" class="btn-li-primary btn-sm" onclick="document.querySelector('[data-tab=\'users\']').click();">
+            <i class="bi bi-shield-check me-1"></i> Review Users &amp; Validity
+          </a>
+          <button class="btn-li-outline btn-sm" data-bs-toggle="modal" data-bs-target="#createBroadcastModal">
+            <i class="bi bi-megaphone me-1"></i> Broadcast Announcement
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Stats Grid -->
+      <div class="stats-grid fade-in-up">
+        <div class="stat-card">
+          <div class="stat-icon bg-primary-soft text-primary"><i class="bi bi-people-fill"></i></div>
+          <div>
+            <div class="stat-value" id="stat-total-users">10</div>
+            <div class="stat-label">Total Users</div>
+            <div class="stat-change up"><i class="bi bi-arrow-up-short"></i>100% active database</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon bg-success-soft text-success"><i class="bi bi-patch-check-fill"></i></div>
+          <div>
+            <div class="stat-value" id="stat-validity-rate">80%</div>
+            <div class="stat-label">Validity Verification Rate</div>
+            <div class="stat-change up"><i class="bi bi-check-circle"></i>Audited by Admin</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon bg-accent-soft text-accent"><i class="bi bi-person-badge-fill"></i></div>
+          <div>
+            <div class="stat-value" id="stat-verified-pros">3</div>
+            <div class="stat-label">Verified Coaches &amp; Pros</div>
+            <div class="stat-change up"><i class="bi bi-star"></i>Active coaches</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon bg-warning-soft text-warning"><i class="bi bi-hourglass-split"></i></div>
+          <div>
+            <div class="stat-value" id="stat-pending-apps">4</div>
+            <div class="stat-label">Pending Applications</div>
+            <div class="stat-change" style="color:var(--color-warning);"><i class="bi bi-clock"></i>Needs review</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon bg-info-soft text-info"><i class="bi bi-chat-square-text-fill"></i></div>
+          <div>
+            <div class="stat-value" id="stat-total-posts">5</div>
+            <div class="stat-label">Community Posts</div>
+            <div class="stat-change up"><i class="bi bi-chat"></i>Live discussions</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon bg-danger-soft text-danger"><i class="bi bi-flag-fill"></i></div>
+          <div>
+            <div class="stat-value" id="stat-open-reports">3</div>
+            <div class="stat-label">Open Reports</div>
+            <div class="stat-change down"><i class="bi bi-shield-exclamation"></i>Pending action</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Growth Chart & Quick Action Center -->
+      <div class="row g-4 mb-4">
+        <div class="col-lg-8">
+          <div class="chart-card fade-in-up">
+            <div class="chart-header">
+              <div>
+                <div class="chart-title">Platform Engagement &amp; User Activity</div>
+                <small class="text-muted">Daily workouts logged, comments, and community interactions</small>
+              </div>
+              <div class="d-flex gap-1">
+                <button class="btn btn-sm btn-outline-secondary active">7D</button>
+                <button class="btn btn-sm btn-outline-secondary">30D</button>
+                <button class="btn btn-sm btn-outline-secondary">90D</button>
+              </div>
+            </div>
+            <div class="spark-bars" style="height:120px;">
+              <div class="spark-bar"></div>
+              <div class="spark-bar"></div>
+              <div class="spark-bar"></div>
+              <div class="spark-bar"></div>
+              <div class="spark-bar"></div>
+              <div class="spark-bar"></div>
+              <div class="spark-bar"></div>
+              <div class="spark-bar"></div>
+              <div class="spark-bar"></div>
+              <div class="spark-bar"></div>
+              <div class="spark-bar"></div>
+              <div class="spark-bar"></div>
+            </div>
+            <div class="d-flex justify-content-between mt-3 text-muted" style="font-size:var(--fs-xs);">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="card-li-flat fade-in-up" style="height:100%;">
+            <h5 class="fw-bold mb-3 d-flex align-items-center justify-content-between">
+              <span>Platform Health</span>
+              <span class="badge-validity valid"><i class="bi bi-check-circle-fill"></i> 100% Operational</span>
+            </h5>
+            <div class="d-flex justify-content-between py-2 border-bottom">
+              <span class="text-muted small">Auto-Moderation Filter</span>
+              <span class="fw-semibold small text-success"><i class="bi bi-shield-check me-1"></i>Active (Moderate)</span>
+            </div>
+            <div class="d-flex justify-content-between py-2 border-bottom">
+              <span class="text-muted small">New User Registration</span>
+              <span class="fw-semibold small text-success">Enabled</span>
+            </div>
+            <div class="d-flex justify-content-between py-2 border-bottom">
+              <span class="text-muted small">Community Posting</span>
+              <span class="fw-semibold small text-success">Active &amp; Open</span>
+            </div>
+            <div class="d-flex justify-content-between py-2 border-bottom">
+              <span class="text-muted small">AI Fitness Assistant</span>
+              <span class="fw-semibold small text-primary"><i class="bi bi-robot me-1"></i>Online</span>
+            </div>
+            <div class="d-flex justify-content-between py-2">
+              <span class="text-muted small">Maintenance Mode</span>
+              <span class="fw-semibold small text-muted">Off</span>
+            </div>
+            <a href="#settings" class="btn btn-outline-secondary btn-sm w-100 mt-3" onclick="document.querySelector('[data-tab=\'settings\']').click();">
+              <i class="bi bi-gear me-1"></i> Change System Settings
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Audit Log Feed -->
+      <div class="admin-table-card fade-in-up">
+        <div class="admin-table-header">
+          <h5><i class="bi bi-journal-check text-primary me-2"></i>Recent Administrative Activity</h5>
+          <a href="#audit" class="btn btn-link btn-sm text-decoration-none text-primary" onclick="document.querySelector('[data-tab=\'audit\']').click();">
+            View Full Audit Trail <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+        <div class="p-3">
+          <ul class="activity-list" id="recent-activity-list">
+            <!-- Dynamic audit items -->
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────────
+         TAB 2: USERS & VALIDITY REVIEW CENTER
+         ───────────────────────────────────────────────────────── -->
+    <div class="admin-tab-section" id="tab-users" style="display:none;">
+      <div class="page-header d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+          <h1 class="h3 fw-bold mb-1">Users &amp; Validity Review Center</h1>
+          <p class="text-body-secondary mb-0">Inspect user accounts, grant or revoke validity, audit trust scores, and edit user privileges.</p>
+        </div>
+        <button class="btn-li-primary" data-bs-toggle="modal" data-bs-target="#addUserModal">
+          <i class="bi bi-person-plus-fill me-1"></i> Add New User
+        </button>
+      </div>
+
+      <div class="admin-table-card">
+        <!-- Filter Controls -->
+        <div class="admin-table-header border-bottom">
+          <div class="d-flex gap-2 flex-wrap flex-grow-1 align-items-center">
+            <div class="input-group" style="max-width:320px;">
+              <span class="input-group-text bg-transparent border-end-0 text-muted"><i class="bi bi-search"></i></span>
+              <input type="text" id="user-search" class="form-control border-start-0 ps-0" placeholder="Search by name, email, role...">
+            </div>
+
+            <select id="role-filter" class="form-select form-select-sm" style="max-width:160px;">
+              <option value="">All Roles</option>
+              <option value="Admin">Admin</option>
+              <option value="Coach">Coach</option>
+              <option value="Nutritionist">Nutritionist</option>
+              <option value="Member">Member</option>
+            </select>
+
+            <select id="validity-filter" class="form-select form-select-sm" style="max-width:180px;">
+              <option value="">All Validity States</option>
+              <option value="Verified & Valid">Verified &amp; Valid</option>
+              <option value="Pending Verification">Pending Verification</option>
+              <option value="Validity Revoked">Validity Revoked</option>
+              <option value="Unverified">Unverified</option>
+            </select>
+
+            <select id="status-filter" class="form-select form-select-sm" style="max-width:160px;">
+              <option value="">All Statuses</option>
+              <option value="Active">Active</option>
+              <option value="Suspended">Suspended</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Banned">Banned</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Table Container -->
+        <div class="table-responsive-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>User Account</th>
+                <th>Role</th>
+                <th>Validity Status</th>
+                <th>Status</th>
+                <th>Trust Score</th>
+                <th>Joined</th>
+                <th style="min-width:160px;">Admin Controls</th>
+              </tr>
+            </thead>
+            <tbody id="users-table-body">
+              <!-- Dynamically populated by admin.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="admin-table-footer">
+          <span class="table-info" id="users-table-info">Loading users...</span>
+          <small class="text-muted">Click the shield icon <i class="bi bi-shield-check text-primary"></i> to open the full User Audit &amp; Validity Dossier.</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────────
+         TAB 3: COMMUNITY CONTENT MANAGEMENT
+         ───────────────────────────────────────────────────────── -->
+    <div class="admin-tab-section" id="tab-content" style="display:none;">
+      <div class="page-header d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+          <h1 class="h3 fw-bold mb-1">Community Content Management</h1>
+          <p class="text-body-secondary mb-0">Curate user posts, moderate comments, pin platform announcements, and remove policy-violating discussions.</p>
+        </div>
+        <button class="btn-li-primary" data-bs-toggle="modal" data-bs-target="#createBroadcastModal">
+          <i class="bi bi-pin-angle me-1"></i> Post Pinned Announcement
+        </button>
+      </div>
+
+      <div class="admin-table-card mb-4">
+        <div class="admin-table-header">
+          <div class="input-group" style="max-width:320px;">
+            <span class="input-group-text bg-transparent border-end-0 text-muted"><i class="bi bi-search"></i></span>
+            <input type="text" id="post-search" class="form-control border-start-0 ps-0" placeholder="Filter posts...">
+          </div>
+          <small class="text-muted">Use pin icon to feature posts, lock icon to freeze comments.</small>
+        </div>
+
+        <div class="table-responsive-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Post Title &amp; Excerpt</th>
+                <th>Author</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Engagement</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-posts-table-body">
+              <!-- Dynamically rendered -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card-li-flat">
+        <h5 class="fw-bold mb-3"><i class="bi bi-chat-left-dots text-primary me-2"></i>Recent Comments Moderation</h5>
+        <div id="admin-comments-list">
+          <!-- Dynamically rendered comments -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────────
+         TAB 4: APPLICATIONS REVIEW
+         ───────────────────────────────────────────────────────── -->
+    <div class="admin-tab-section" id="tab-applications" style="display:none;">
+      <div class="page-header d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+          <h1 class="h3 fw-bold mb-1">Professional Applications &amp; Credentials</h1>
+          <p class="text-body-secondary mb-0">Evaluate personal trainer and nutritionist credentials. Approving grants verified Coach/Nutritionist validity.</p>
+        </div>
+        <div class="d-flex gap-2">
+          <select id="app-status-filter" class="form-select form-select-sm" style="width:160px;">
+            <option value="">All Applications</option>
+            <option value="pending" selected>Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="applications-list">
+        <!-- Dynamically rendered -->
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────────
+         TAB 5: WORKOUTS & EXERCISES DATABASE
+         ───────────────────────────────────────────────────────── -->
+    <div class="admin-tab-section" id="tab-workouts" style="display:none;">
+      <div class="page-header d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+          <h1 class="h3 fw-bold mb-1">Workouts &amp; Exercise Library</h1>
+          <p class="text-body-secondary mb-0">Manage platform-wide exercises, muscle groupings, equipment specifications, and featured workouts.</p>
+        </div>
+        <button class="btn-li-primary" data-bs-toggle="modal" data-bs-target="#exerciseModal" onclick="document.getElementById('formExercise').reset();document.getElementById('modalExerciseId').value='';">
+          <i class="bi bi-plus-lg me-1"></i> Add Exercise
+        </button>
+      </div>
+
+      <div class="admin-table-card">
+        <div class="admin-table-header">
+          <div class="d-flex gap-2 flex-wrap">
+            <input type="text" id="exercise-search" class="form-control form-control-sm" placeholder="Search exercises, muscles..." style="max-width:260px;">
+            <select id="exercise-diff-filter" class="form-select form-select-sm" style="max-width:180px;">
+              <option value="">All Difficulties</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-responsive-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Exercise Name</th>
+                <th>Target Muscle</th>
+                <th>Equipment</th>
+                <th>Difficulty</th>
+                <th>Featured</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="exercises-table-body">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────────
+         TAB 6: REPORTS & MODERATION
+         ───────────────────────────────────────────────────────── -->
+    <div class="admin-tab-section" id="tab-reports" style="display:none;">
+      <div class="page-header d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+          <h1 class="h3 fw-bold mb-1">Moderation &amp; Safety Reports</h1>
+          <p class="text-body-secondary mb-0">Review user-submitted flags regarding spam, dangerous advice, harassment, or bot activity.</p>
+        </div>
+        <select id="report-status-filter" class="form-select form-select-sm" style="width:160px;">
+          <option value="">All Reports</option>
+          <option value="open" selected>Open</option>
+          <option value="under-review">Under Review</option>
+          <option value="resolved">Resolved</option>
+        </select>
+      </div>
+
+      <div id="reports-list">
+        <!-- Dynamically rendered -->
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────────
+         TAB 7: GLOBAL SETTINGS & BROADCAST
+         ───────────────────────────────────────────────────────── -->
+    <div class="admin-tab-section" id="tab-settings" style="display:none;">
+      <div class="page-header mb-4">
+        <h1 class="h3 fw-bold mb-1">Global Website Configuration</h1>
+        <p class="text-body-secondary mb-0">Set platform-wide announcements, toggle feature accessibility, and enforce safety policies.</p>
+      </div>
+
+      <form id="formSiteSettings">
+        <!-- Announcement Banner Editor -->
+        <div class="card-li-flat mb-4">
+          <h5 class="fw-bold mb-3"><i class="bi bi-megaphone-fill text-warning me-2"></i>Site Announcement Bar</h5>
+          <p class="text-muted small">Broadcast an alert or banner message at the top of every page across the website.</p>
+
+          <div id="bannerPreviewBox" class="announcement-banner-preview primary mb-3">
+            <span><i class="bi bi-megaphone-fill me-2"></i>Banner message preview...</span>
+            <span class="badge bg-dark text-light">Live Preview</span>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-3">
+              <div class="form-check form-switch mt-2">
+                <input class="form-check-input" type="checkbox" id="settingBannerEnabled" checked>
+                <label class="form-check-label fw-semibold" for="settingBannerEnabled">Display Banner</label>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small text-muted">Banner Text</label>
+              <input type="text" id="settingBannerText" class="form-control" placeholder="Enter announcement text...">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label small text-muted">Color Theme</label>
+              <select id="settingBannerType" class="form-select">
+                <option value="primary">Primary Emerald</option>
+                <option value="warning">Warning Amber</option>
+                <option value="danger">Danger Red</option>
+                <option value="info">Info Cyan</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Master Feature Flags -->
+        <div class="card-li-flat mb-4">
+          <h5 class="fw-bold mb-3"><i class="bi bi-toggles text-primary me-2"></i>Platform Feature Controls</h5>
+          <p class="text-muted small">Instantly enable or restrict website features platform-wide.</p>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="permission-switch-row">
+                <div>
+                  <div class="perm-title">User Registrations</div>
+                  <div class="perm-desc">Allow new visitor signups on the registration page</div>
+                </div>
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="settingAllowRegistration" checked>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="permission-switch-row">
+                <div>
+                  <div class="perm-title">Community Feed Posting</div>
+                  <div class="perm-desc">Allow members to publish new community posts</div>
+                </div>
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="settingAllowPosting" checked>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="permission-switch-row">
+                <div>
+                  <div class="perm-title">Custom Workout Creation</div>
+                  <div class="perm-desc">Allow members to create and share new workout routines</div>
+                </div>
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="settingAllowWorkouts" checked>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="permission-switch-row">
+                <div>
+                  <div class="perm-title">AI Fitness Assistant</div>
+                  <div class="perm-desc">Enable interactive AI coaching widget across the website</div>
+                </div>
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="settingAiEnabled" checked>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="permission-switch-row border-danger">
+                <div>
+                  <div class="perm-title text-danger">Maintenance Mode</div>
+                  <div class="perm-desc">Lockdown site for all non-admin users during updates</div>
+                </div>
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="settingMaintenance">
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="permission-switch-row">
+                <div>
+                  <div class="perm-title">Auto-Moderation Sensitivity</div>
+                  <div class="perm-desc">Heuristic strictness for detecting spam and abusive content</div>
+                </div>
+                <select id="settingAutoMod" class="form-select form-select-sm" style="width:130px;">
+                  <option value="strict">Strict</option>
+                  <option value="moderate" selected>Moderate</option>
+                  <option value="off">Off</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 d-flex justify-content-between align-items-center">
+            <button type="submit" class="btn-li-primary">
+              <i class="bi bi-check2-circle me-1"></i> Save Platform Settings
+            </button>
+            <button type="button" class="btn btn-outline-danger btn-sm" id="btnResetStore">
+              <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Demo Database to Factory Defaults
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────────
+         TAB 8: AUDIT TRAIL
+         ───────────────────────────────────────────────────────── -->
+    <div class="admin-tab-section" id="tab-audit" style="display:none;">
+      <div class="page-header d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+          <h1 class="h3 fw-bold mb-1">Administrative Audit Trail</h1>
+          <p class="text-body-secondary mb-0">Tamper-evident record of all administrative actions, validity decisions, disciplinary sanctions, and content edits.</p>
+        </div>
+        <button class="btn-li-outline" id="btnExportAudit">
+          <i class="bi bi-download me-1"></i> Export Audit Log (JSON)
+        </button>
+      </div>
+
+      <div class="admin-table-card">
+        <div class="admin-table-header">
+          <input type="text" id="audit-search" class="form-control form-control-sm" placeholder="Filter audit trail..." style="max-width:300px;">
+        </div>
+        <div class="table-responsive-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Action</th>
+                <th>Target Entity</th>
+                <th>Details / Notes</th>
+                <th>Admin User</th>
+              </tr>
+            </thead>
+            <tbody id="audit-table-body">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ═══════════ MODALS ═══════════ -->
+
+  <!-- ── 1. USER REVIEW & VALIDITY AUDIT DOSSIER MODAL ── -->
+  <div class="modal fade" id="userReviewModal" tabindex="-1" aria-labelledby="userReviewModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header border-bottom">
+          <div class="d-flex align-items-center gap-3">
+            <div id="dossierUserAvatar" class="avatar-placeholder lg" style="font-weight:700;">AM</div>
+            <div>
+              <h5 class="modal-title fw-bold mb-0 d-flex align-items-center gap-2" id="userReviewModalLabel">
+                <span id="dossierUserName">User Dossier</span>
+                <span id="dossierUserRoleBadge" class="badge-li badge-primary">Role</span>
+              </h5>
+              <div class="text-muted small">
+                <span id="dossierUserEmail">email@example.com</span> &bull; Member since <span id="dossierUserJoined">Date</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <!-- Tab Navigation -->
+          <ul class="nav nav-pills-admin mb-4" id="dossierTabs" role="tablist">
+            <li class="nav-item">
+              <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#dossier-tab-validity" type="button">
+                <i class="bi bi-patch-check me-1"></i> Validity &amp; Identity
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#dossier-tab-reviews" type="button">
+                <i class="bi bi-star me-1"></i> User Reviews
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#dossier-tab-permissions" type="button">
+                <i class="bi bi-shield-lock me-1"></i> Permissions
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#dossier-tab-edit" type="button">
+                <i class="bi bi-pencil-square me-1"></i> Edit Profile
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#dossier-tab-disciplinary" type="button">
+                <i class="bi bi-exclamation-triangle me-1"></i> Disciplinary
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <!-- TAB: Validity & Identity -->
+            <div class="tab-pane fade show active" id="dossier-tab-validity">
+              <div class="validity-hero-card mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div>
+                    <div class="text-muted small text-uppercase fw-bold letter-spacing-1">Current Validity Status</div>
+                    <div id="dossierValidityBadge" class="badge-validity valid mt-1 fs-6">
+                      <i class="bi bi-patch-check-fill"></i> Verified &amp; Valid
+                    </div>
+                  </div>
+                  <div class="text-end">
+                    <div class="text-muted small text-uppercase fw-bold">Validity Expiry</div>
+                    <div class="fw-bold text-light" id="dossierValidityExpiry">2027-10-15</div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <label class="form-label small text-muted mb-0">Platform Trust &amp; Compliance Score</label>
+                    <span id="dossierTrustDisplay" class="fw-bold text-primary">95%</span>
+                  </div>
+                  <input type="range" class="form-range" id="dossierTrustSlider" min="0" max="100" value="95">
+                </div>
+              </div>
+
+              <div class="card-li-flat p-3 mb-3">
+                <h6 class="fw-bold mb-2">Modify Validity Determination</h6>
+                <div class="row g-2 mb-2">
+                  <div class="col-md-6">
+                    <label class="form-label small text-muted">Validity Classification</label>
+                    <select id="dossierValiditySelect" class="form-select form-select-sm">
+                      <option value="Verified & Valid">Verified &amp; Valid</option>
+                      <option value="Pending Verification">Pending Verification</option>
+                      <option value="Validity Revoked">Validity Revoked</option>
+                      <option value="Unverified">Unverified</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small text-muted">Expiration / Renewal Date</label>
+                    <input type="date" id="dossierValidityExpiryInput" class="form-control form-control-sm" value="2027-10-15">
+                  </div>
+                </div>
+                <div class="mb-2">
+                  <label class="form-label small text-muted">Audit Verification Notes</label>
+                  <textarea id="dossierValidityNotes" class="form-control form-control-sm" rows="2" placeholder="Record verification rationale, certificate checks..."></textarea>
+                </div>
+                <button type="button" id="btnSaveValidityDecision" class="btn-li-primary btn-sm">
+                  <i class="bi bi-check-lg me-1"></i> Apply Validity Determination
+                </button>
+              </div>
+            </div>
+
+            <!-- TAB: Reviews & Feedback -->
+            <div class="tab-pane fade" id="dossier-tab-reviews">
+              <h6 class="fw-bold mb-3">Reviews &amp; Client Feedback History</h6>
+              <div id="dossierReviewsList" class="mb-4">
+                <!-- Reviews populated dynamically -->
+              </div>
+
+              <div class="card-li-flat p-3">
+                <h6 class="fw-bold mb-2">Issue Official Administrator Review / Commendation</h6>
+                <div class="row g-2 mb-2">
+                  <div class="col-md-3">
+                    <label class="form-label small text-muted">Rating</label>
+                    <select id="newAdminReviewRating" class="form-select form-select-sm">
+                      <option value="5">★★★★★ (5/5)</option>
+                      <option value="4">★★★★☆ (4/5)</option>
+                      <option value="3">★★★☆☆ (3/5)</option>
+                      <option value="2">★★☆☆☆ (2/5)</option>
+                      <option value="1">★☆☆☆☆ (1/5)</option>
+                    </select>
+                  </div>
+                  <div class="col-md-9">
+                    <label class="form-label small text-muted">Review Remarks</label>
+                    <input type="text" id="newAdminReviewText" class="form-control form-control-sm" placeholder="Official admin feedback notes...">
+                  </div>
+                </div>
+                <button type="button" id="btnAddAdminReview" class="btn-li-primary btn-sm">
+                  <i class="bi bi-send me-1"></i> Publish Admin Review
+                </button>
+              </div>
+            </div>
+
+            <!-- TAB: Feature Permissions -->
+            <div class="tab-pane fade" id="dossier-tab-permissions">
+              <h6 class="fw-bold mb-2">Granular User Feature Permissions</h6>
+              <p class="text-muted small mb-3">Grant or restrict specific platform privileges for this user.</p>
+
+              <div class="permission-switch-row">
+                <div>
+                  <div class="perm-title">Community Posting</div>
+                  <div class="perm-desc">Create new discussion posts in the community feed</div>
+                </div>
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="permCanPost">
+                </div>
+              </div>
+
+              <div class="permission-switch-row">
+                <div>
+                  <div class="perm-title">Comment on Discussions</div>
+                  <div class="perm-desc">Post replies and comments on existing threads</div>
+                </div>
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="permCanComment">
+                </div>
+              </div>
+
+              <div class="permission-switch-row">
+                <div>
+                  <div class="perm-title">Create Workouts &amp; Exercises</div>
+                  <div class="perm-desc">Create and share custom training routines</div>
+                </div>
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="permCanCreateWorkouts">
+                </div>
+              </div>
+
+              <div class="permission-switch-row">
+                <div>
+                  <div class="perm-title">Accept Client Bookings</div>
+                  <div class="perm-desc">Available for coaches and nutritionists offering services</div>
+                </div>
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="permCanAcceptBookings">
+                </div>
+              </div>
+
+              <div class="permission-switch-row">
+                <div>
+                  <div class="perm-title">Direct Messaging</div>
+                  <div class="perm-desc">Send private messages to coaches and members</div>
+                </div>
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="permCanMessage">
+                </div>
+              </div>
+
+              <button type="button" id="btnSavePermissions" class="btn-li-primary btn-sm mt-3">
+                <i class="bi bi-check2 me-1"></i> Save Permissions
+              </button>
+            </div>
+
+            <!-- TAB: Direct Edit Profile -->
+            <div class="tab-pane fade" id="dossier-tab-edit">
+              <h6 class="fw-bold mb-3">Direct Account Detail Editor</h6>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label small text-muted">Full Name</label>
+                  <input type="text" id="editUserName" class="form-control form-control-sm">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small text-muted">Email Address</label>
+                  <input type="email" id="editUserEmail" class="form-control form-control-sm">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small text-muted">Role Assignment</label>
+                  <select id="editUserRole" class="form-select form-select-sm">
+                    <option value="Member">Member</option>
+                    <option value="Coach">Coach</option>
+                    <option value="Nutritionist">Nutritionist</option>
+                    <option value="Admin">Administrator</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small text-muted">Specialty / Subtitle</label>
+                  <input type="text" id="editUserSpecialty" class="form-control form-control-sm" placeholder="e.g. Powerlifting & Hypertrophy">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small text-muted">Hourly Rate ($ / hr)</label>
+                  <input type="number" id="editUserHourlyRate" class="form-control form-control-sm" placeholder="0">
+                </div>
+                <div class="col-12">
+                  <label class="form-label small text-muted">User Bio</label>
+                  <textarea id="editUserBio" class="form-control form-control-sm" rows="3"></textarea>
+                </div>
+              </div>
+              <button type="button" id="btnSaveUserEdits" class="btn-li-primary btn-sm mt-3">
+                <i class="bi bi-save me-1"></i> Save Profile Changes
+              </button>
+            </div>
+
+            <!-- TAB: Disciplinary Actions -->
+            <div class="tab-pane fade" id="dossier-tab-disciplinary">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold mb-0">Disciplinary Status</h6>
+                <div>Current: <span id="dossierCurrentStatus" class="badge-li badge-success">Active</span></div>
+              </div>
+              <div id="dossierWarningsList" class="mb-3">
+                <!-- Warnings dynamically populated -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-li-outline btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 2. ADD USER MODAL ── -->
+  <div class="modal fade" id="addUserModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="formAddUser">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold">Provision New User</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body p-4">
+            <div class="mb-3">
+              <label class="form-label small text-muted">Full Name</label>
+              <input type="text" id="newUserName" class="form-control" placeholder="e.g. Elena Rostova" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-muted">Email Address</label>
+              <input type="email" id="newUserEmail" class="form-control" placeholder="e.g. elena@example.com" required>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label class="form-label small text-muted">Role</label>
+                <select id="newUserRole" class="form-select">
+                  <option value="Member">Member</option>
+                  <option value="Coach">Coach</option>
+                  <option value="Nutritionist">Nutritionist</option>
+                  <option value="Admin">Admin</option>
+                </select>
+              </div>
+              <div class="col-6">
+                <label class="form-label small text-muted">Validity Level</label>
+                <select id="newUserValidity" class="form-select">
+                  <option value="Verified & Valid">Verified &amp; Valid</option>
+                  <option value="Unverified">Unverified</option>
+                  <option value="Pending Verification">Pending</option>
+                </select>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-muted">Bio</label>
+              <textarea id="newUserBio" class="form-control" rows="2" placeholder="Bio description..."></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-li-outline" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn-li-primary">Create User</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 3. EDIT POST MODAL ── -->
+  <div class="modal fade" id="editPostModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <form id="formEditPost">
+          <input type="hidden" id="modalEditPostId">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold">Edit Community Post</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body p-4">
+            <div class="mb-3">
+              <label class="form-label small text-muted">Post Title</label>
+              <input type="text" id="modalEditPostTitle" class="form-control" required>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-md-6">
+                <label class="form-label small text-muted">Category</label>
+                <select id="modalEditPostCategory" class="form-select">
+                  <option value="tips">Tips</option>
+                  <option value="workout">Workout</option>
+                  <option value="nutrition">Nutrition</option>
+                  <option value="progress">Progress</option>
+                  <option value="question">Question</option>
+                  <option value="motivation">Motivation</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small text-muted">Status</label>
+                <select id="modalEditPostStatus" class="form-select">
+                  <option value="Published">Published</option>
+                  <option value="Flagged">Flagged</option>
+                  <option value="Hidden">Hidden</option>
+                </select>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-muted">Post Content</label>
+              <textarea id="modalEditPostContent" class="form-control" rows="5" required></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-muted">Tags (comma-separated)</label>
+              <input type="text" id="modalEditPostTags" class="form-control">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-li-outline" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn-li-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 4. BROADCAST ANNOUNCEMENT MODAL ── -->
+  <div class="modal fade" id="createBroadcastModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="formCreateBroadcast">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold"><i class="bi bi-megaphone-fill text-primary me-2"></i>Publish Pinned Announcement</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body p-4">
+            <div class="mb-3">
+              <label class="form-label small text-muted">Title</label>
+              <input type="text" id="broadcastTitle" class="form-control" placeholder="e.g. October Platform Challenge Details" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-muted">Category</label>
+              <select id="broadcastCategory" class="form-select">
+                <option value="tips">Tips &amp; Guidance</option>
+                <option value="workout">Workout Challenge</option>
+                <option value="motivation">Motivation</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-muted">Announcement Content</label>
+              <textarea id="broadcastContent" class="form-control" rows="4" placeholder="Announcement message..." required></textarea>
+            </div>
+            <div class="form-check form-switch mb-2">
+              <input class="form-check-input" type="checkbox" id="broadcastPin" checked>
+              <label class="form-check-label small" for="broadcastPin">Pin to Top of Community Feed</label>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-li-outline" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn-li-primary">Publish Announcement</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 5. EXERCISE MODAL ── -->
+  <div class="modal fade" id="exerciseModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="formExercise">
+          <input type="hidden" id="modalExerciseId">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold">Exercise Details</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body p-4">
+            <div class="mb-3">
+              <label class="form-label small text-muted">Exercise Name</label>
+              <input type="text" id="modalExerciseName" class="form-control" placeholder="e.g. Incline Dumbbell Press" required>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label class="form-label small text-muted">Target Muscle Group</label>
+                <input type="text" id="modalExerciseMuscle" class="form-control" placeholder="e.g. Upper Chest" required>
+              </div>
+              <div class="col-6">
+                <label class="form-label small text-muted">Equipment</label>
+                <input type="text" id="modalExerciseEquipment" class="form-control" placeholder="e.g. Dumbbells & Bench">
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-muted">Difficulty Level</label>
+              <select id="modalExerciseDifficulty" class="form-select">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate" selected>Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-muted">Execution Instructions</label>
+              <textarea id="modalExerciseInstructions" class="form-control" rows="3" placeholder="Form cues and directions..."></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-li-outline" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn-li-primary">Save Exercise</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="footer-locked-in mt-5">
+    <div class="container-fluid px-4 py-3 d-flex justify-content-between align-items-center text-muted" style="border-top:1px solid var(--color-border);font-size:var(--fs-xs);">
+      <span>&copy; 2026 Locked-In Fitness &bull; Administrative Systems &bull; High Reliability Mode</span>
+      <span class="text-primary"><i class="bi bi-shield-lock me-1"></i>Authorized Personnel Only</span>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../../js/main.js"></script>
+  <script type="module" src="../../js/pages/admin.js"></script>
+</body>
+</html>

@@ -22,7 +22,7 @@ const navigation = [
       }
     },
   },
-  { label: 'Admin', icon: 'shield-lock' },
+  { label: 'Admin', href: '/pages/admin/dashboard.html', icon: 'shield-lock' },
 ];
 
 // Default navigation for all pages. Unimplemented destinations stay disabled.
@@ -33,6 +33,7 @@ export default function Navbar() {
   const isCoaches = window.location.pathname.includes('/pages/coaches');
   const isNutritionists = window.location.pathname.includes('/pages/nutritionists');
   const isCommunity = window.location.pathname.includes('/pages/community');
+  const isAdmin = window.location.pathname.includes('/pages/admin');
   const isProfile = ['/pages/user/profile.html', '/pages/user/edit-profile.html'].includes(window.location.pathname);
 
   return (
@@ -55,7 +56,7 @@ export default function Navbar() {
         <div className={`collapse navbar-collapse${expanded ? ' show' : ''}`} id="mainNavbar">
           <ul className="navbar-nav mx-auto mb-2 mb-xl-0 gap-1">
             {navigation.map(({ label, href, icon, onClick }) => {
-              const isActive = (label === 'Home' && isHome) || (label === 'Coaches' && isCoaches) || (label === 'Nutritionists' && isNutritionists) || (label === 'Community' && isCommunity);
+              const isActive = (label === 'Home' && isHome) || (label === 'Coaches' && isCoaches) || (label === 'Nutritionists' && isNutritionists) || (label === 'Community' && isCommunity) || (label === 'Admin' && isAdmin);
               return (
                 <li className="nav-item" key={label}>
                   {href ? (
@@ -95,6 +96,11 @@ export default function Navbar() {
               <i className="bi bi-bell text-light" aria-hidden="true" />
             </button>
             {session ? <>
+            {session.email === 'admin@lockedin.com' && (
+              <a href="/pages/admin/dashboard.html" className="btn btn-warning btn-sm text-dark fw-bold px-2 py-1 text-nowrap" title="Admin Control Center">
+                <i className="bi bi-shield-lock-fill me-1"></i>Admin Panel
+              </a>
+            )}
             <a className="profile-btn" href="/pages/user/profile.html" title="View my profile" aria-label={`My profile: ${session.fullName}`} aria-current={isProfile ? 'page' : undefined} onClick={() => setExpanded(false)}>
                <i className="bi bi-person-circle fs-5 navbar-profile-icon" aria-hidden="true" />
                <span className="fw-semibold small">Profile</span>
