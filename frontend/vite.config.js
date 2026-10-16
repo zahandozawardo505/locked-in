@@ -13,6 +13,7 @@ export default defineConfig({
         login: fileURLToPath(new URL('./pages/auth/login.html', import.meta.url)),
         profile: fileURLToPath(new URL('./pages/user/profile.html', import.meta.url)),
         editProfile: fileURLToPath(new URL('./pages/user/edit-profile.html', import.meta.url)),
+        nutrition: fileURLToPath(new URL('./pages/user/nutrition.html', import.meta.url)),
         coaches: fileURLToPath(new URL('./pages/coaches/index.html', import.meta.url)),
         nutritionists: fileURLToPath(new URL('./pages/nutritionists/index.html', import.meta.url)),
       },
