@@ -18,8 +18,24 @@ document.addEventListener('DOMContentLoaded', () => {
      1. TAB & HASH NAVIGATION
      ─────────────────────────────────────────────────────────── */
   function initTabNavigation() {
-    const subnavLinks = document.querySelectorAll('.admin-subnav .subnav-link');
+    const subnavLinks = document.querySelectorAll('.admin-subnav .subnav-link[data-tab]');
     const sections = document.querySelectorAll('.admin-tab-section');
+
+    // If no tab sections, we are on a standalone page (users.html, applications.html, reports.html)
+    if (!sections.length) {
+      renderDashboardStats();
+      renderRecentAuditLogs();
+      renderUsersTable();
+      renderCommunityPosts();
+      renderCommentsList();
+      renderApplicationsList();
+      renderWorkoutsTable();
+      renderReportsList();
+      renderSettingsView();
+      renderFullAuditTrail();
+      updateSubnavBadges();
+      return;
+    }
 
     function switchTab(tabId) {
       currentActiveTab = tabId;

@@ -2,6 +2,8 @@
    LOCKED-IN — Community Page Logic (community.js)
    ============================================================ */
 
+import { AdminStore } from './admin-store.js';
+
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
@@ -192,7 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <span class="post-stat like-stat-${post.id}">
             <i class="bi bi-heart-fill text-danger"></i>${post.likes} likes
           </span>
-          <span class="post-stat comment-stat-${post.id}">${post.comments + commentsData.length > post.comments ? post.comments : post.comments} comments</span>
+          <span class="post-stat comment-stat-${post.id}">${post.comments} comments</span>
           <span class="post-stat">${post.shares} shares</span>
         </div>
 
@@ -550,6 +552,25 @@ document.addEventListener('DOMContentLoaded', () => {
         if (typeof showToast === 'function') showToast('Please select a reason.', 'warning');
         return;
       }
+      const reasonText = selected.textContent.trim();
+
+      if (reportingPostId) {
+        const post = visiblePosts.find(p => p.id === parseInt(reportingPostId));
+        if (post) {
+          AdminStore.fileReport({
+            type: 'Post',
+            targetName: post.author.name,
+            targetInitials: post.author.initials,
+            targetId: post.id,
+            reason: reasonText,
+            description: `Community member flagged this post for ${reasonText}.`,
+            contentPreview: post.content.length > 120 ? post.content.slice(0, 120) + '…' : post.content,
+            reportedBy: 'Jordan Lee (You)',
+            priority: reasonText.toLowerCase().includes('dangerous') || reasonText.toLowerCase().includes('harassment') ? 'high' : 'medium',
+          });
+        }
+      }
+
       const modalInst = bootstrap.Modal.getInstance(document.getElementById('reportModal'));
       if (modalInst) modalInst.hide();
       if (typeof showToast === 'function')

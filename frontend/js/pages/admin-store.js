@@ -1048,6 +1048,29 @@ export const AdminStore = {
     return this.getStore().reports;
   },
 
+  fileReport({ type = 'Post', targetName = 'Community User', targetInitials = 'CU', targetId = null, reason = 'Reported Content', description = '', contentPreview = '', reportedBy = 'Community Member', priority = 'medium' }) {
+    const store = this.getStore();
+    const newReport = {
+      id: Date.now(),
+      type,
+      targetName,
+      targetInitials,
+      targetId,
+      reason,
+      description: description || `Reported for: ${reason}`,
+      contentPreview: contentPreview || 'No content preview available.',
+      reportedBy,
+      date: new Date().toISOString().split('T')[0],
+      status: 'open',
+      priority,
+      actionTaken: '',
+    };
+    store.reports.unshift(newReport);
+    this.log('User Filed Report', `${type} by ${targetName}`, `Reason: ${reason}`, 'warning');
+    this.saveStore(store);
+    return newReport;
+  },
+
   resolveReport(reportId, actionNote = 'Reviewed and resolved by administrator') {
     const store = this.getStore();
     const r = store.reports.find(item => item.id === Number(reportId));
