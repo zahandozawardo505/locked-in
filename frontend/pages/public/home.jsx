@@ -24,6 +24,13 @@ export default function Home() {
 <i className="bi bi-lightning-charge-fill"></i>{" Start Training\n        "}</a>
 <a href="/coaches" className="btn-li-outline" id="hero-coach-btn">{"\n          Find a Coach\n        "}</a>
 </div>
+<div className="hero-pro-cta fade-in-up fade-in-up-delay-3">
+  <a href="#" className="btn-hero-pro" id="btn-pro-signup" role="button" onClick={e => e.preventDefault()}>
+    <span className="btn-hero-pro-badge"><i className="bi bi-briefcase-fill"></i> For Pros</span>
+    <span className="btn-hero-pro-text">Sign Up as a Coach / Nutritionist</span>
+    <i className="bi bi-arrow-right btn-hero-pro-arrow"></i>
+  </a>
+</div>
 <div className="hero-stats fade-in-up fade-in-up-delay-4">
 <div className="hero-stat-item">
 <div className="hero-stat-value">{"2.4K+"}</div>

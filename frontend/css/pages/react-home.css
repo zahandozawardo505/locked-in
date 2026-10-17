@@ -83,9 +83,84 @@
       display: flex;
       justify-content: center;
       gap: var(--space-xl);
-      margin-top: var(--space-2xl);
+      margin-top: var(--space-xl);
       flex-wrap: wrap;
     }
+.page-home .hero-pro-cta {
+  margin-top: var(--space-lg);
+  display: flex;
+  justify-content: center;
+}
+.page-home .btn-hero-pro {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px 8px 10px;
+  background: rgba(34, 34, 64, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-secondary);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  transition: all var(--transition-base);
+}
+.page-home .btn-hero-pro:hover {
+  background: rgba(42, 42, 74, 0.95);
+  border-color: rgba(0, 230, 118, 0.45);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 230, 118, 0.18);
+}
+.page-home .btn-hero-pro:active {
+  transform: translateY(0);
+}
+.page-home .btn-hero-pro-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--color-primary-soft);
+  border: 1px solid rgba(0, 230, 118, 0.25);
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: var(--fw-bold);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+.page-home .btn-hero-pro-text {
+  color: var(--color-text);
+  font-weight: var(--fw-semi);
+}
+.page-home .btn-hero-pro:hover .btn-hero-pro-text {
+  color: #fff;
+}
+.page-home .btn-hero-pro-arrow {
+  color: var(--color-primary);
+  font-size: 0.85rem;
+  transition: transform var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+}
+.page-home .btn-hero-pro:hover .btn-hero-pro-arrow {
+  transform: translateX(4px);
+}
+@media (max-width: 576px) {
+  .page-home .btn-hero-pro {
+    padding: 8px 14px;
+    font-size: var(--fs-xs);
+    gap: 8px;
+    max-width: 95%;
+  }
+  .page-home .btn-hero-pro-badge {
+    font-size: 10px;
+    padding: 2px 8px;
+  }
+}
 .page-home .hero-stat-item{
       text-align: center;
     }
