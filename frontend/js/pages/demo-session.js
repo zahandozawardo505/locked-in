@@ -4,6 +4,12 @@ import { loadDemoProfile } from './profile-editing.js';
 const sessionKey = 'locked-in:demo-session';
 export const sessionEvent = 'locked-in:session-changed';
 
+// UI permissions come from the demo identity, never an editable name/email.
+// A future backend must independently authorize every privileged request.
+export function isDemoAdmin(session) {
+  return demoProfiles.some((profile) => profile.id === session?.profileId && profile.role === 'admin');
+}
+
 // This is a UI-only demo session, not a secure token or backend authorization.
 export function getDemoSession(storage) {
   try {

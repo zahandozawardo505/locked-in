@@ -132,7 +132,7 @@ export default function FitnessDashboard({ profile }) {
             <hr />
             <dl className="small text-start mb-3"><dt>Activity level</dt><dd>{profile.activityLevel || 'Not provided'}</dd><dt>Member since</dt><dd className="mb-0">{profile.memberSince} (sample)</dd></dl>
             {settings.showBio && <p className="small text-body-secondary text-start">{profile.bio || 'No bio added yet.'}</p>}
-            <a className="btn btn-outline-primary btn-sm w-100" href={`edit-profile.html?id=${encodeURIComponent(profile.id)}`}>Edit profile</a>
+            <a className="btn btn-outline-primary btn-sm w-100" href="/profile/edit">Edit profile</a>
           </div>
           <nav className="fitness-panel p-2" aria-label="Profile sections" role="tablist" aria-orientation="vertical">
             {sections.map(([id, label, icon], index) => (

@@ -1,0 +1,64 @@
+/* Shared visual rules. Page CSS handles layout only; navigation lives in Navbar. */
+:root {
+  --font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-bg: #191b24;
+  --color-surface: #232632;
+  --color-surface-alt: #2c3040;
+  --color-border: #3d4255;
+  --color-border-strong: #555d74;
+  --color-text: #e9ecf5;
+  --color-text-secondary: #b8bfd2;
+  --color-muted: #a1abc1;
+  --color-heading: #fff;
+  --color-primary: #69e5b0;
+  --color-primary-hover: #a4f4d1;
+  --color-primary-soft: rgb(105 229 176 / 12%);
+  --wk-display: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --wk-radius: 8px;
+  --wk-radius-sm: 4px;
+  --wk-line: #3d4255;
+  --wk-ink: #191b24;
+  --wk-ease: ease;
+}
+html[data-bs-theme="dark"] { --bs-body-bg: #191b24; --bs-body-color: #e9ecf5; --bs-secondary-color: #b8bfd2; --bs-secondary-bg: #232632; --bs-tertiary-bg: #2c3040; --bs-border-color: #3d4255; }
+html body { font-family: var(--font-family); background: var(--color-bg); color: var(--color-text); padding-top: calc(76px + var(--announcement-height, 0px)); }
+.site-layout .navbar-locked-in { top: var(--announcement-height, 0px); max-height: calc(100vh - var(--announcement-height, 0px)); }
+.site-announcement { position: fixed; inset: 0 0 auto; z-index: 1040; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; background: #223b32; color: #a4f4d1; border-bottom: 1px solid var(--color-border); font-size: 0.8rem; }
+.site-layout { min-height: calc(100vh - 76px); display: flex; flex-direction: column; }
+.site-content { flex: 1; }
+.site-footer { border-top: 1px solid var(--color-border); color: var(--color-text-secondary); padding: 24px 0; font-size: 0.8rem; margin-top: 32px; }
+.site-layout :is(h1,h2,h3,h4,h5,h6) { font-family: var(--font-family); color: var(--color-heading); letter-spacing: normal; text-transform: none; }
+.site-layout h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.site-layout .site-content :is(h1,h2,h3,h4,h5,h6)[class] { font-family: var(--font-family); font-weight: 650; letter-spacing: normal; text-transform: none; line-height: 1.3; }
+.site-layout .site-content h1[class] { font-size: clamp(1.75rem, 4vw, 2.25rem); }
+.site-layout .site-content h2[class] { font-size: 1.35rem; }
+.site-layout .site-content h3[class] { font-size: 1.15rem; }
+.site-layout .site-content :is(h4,h5,h6)[class] { font-size: 1rem; }
+.site-layout .site-content .wk-feature { min-height: 240px; padding: 24px; border: 1px solid var(--color-border); border-radius: 10px; }
+.site-layout .site-content .wk-feature-title { font-size: 1.75rem; }
+.site-layout .site-content .wk-number strong { font-family: var(--font-family); font-size: 1.5rem; font-weight: 650; }
+.site-layout .navbar.navbar-locked-in .nav-link { white-space: nowrap; padding: 8px 10px !important; }
+.site-layout .navbar.navbar-locked-in .navbar-brand { white-space: nowrap; font-size: 1.25rem; }
+.site-layout .navbar.navbar-locked-in .btn { white-space: nowrap; }
+.site-layout .page-wrapper { padding-top: 32px; }
+.site-layout :is(.hero-section,.page-hero) { padding: 48px 0; background: var(--color-bg); }
+.site-layout :is(.hero-glow,.page-hero-glow,.fab-pulse) { display: none; }
+.site-layout .site-content :is(.pro-card,.post-card,.stat-card,.filter-bar,.fitness-panel,.fitness-stat,.plan-card,.wk-panel,.wk-routine-card) { border-radius: 10px; box-shadow: none; border-color: var(--color-border); background: var(--color-surface); }
+.site-layout :is(.pro-card,.post-card,.plan-card):hover { transform: none; box-shadow: none; }
+.site-layout :is(.btn,.btn-li-primary,.btn-li-outline,.btn-li-secondary,.wk-btn,.btn-show-info) { font-family: var(--font-family); border-radius: 6px; box-shadow: none; letter-spacing: normal; text-transform: none; }
+.site-layout .text-secondary { color: var(--color-text-secondary) !important; }
+.site-layout .fade-in-up { animation: none !important; opacity: 1 !important; transform: none !important; }
+.site-layout .wk-session-bar { top: calc(76px + var(--announcement-height, 0px)); }
+.site-layout .fitness-sidebar { top: calc(100px + var(--announcement-height, 0px)); }
+.site-layout .fitness-section { scroll-margin-top: calc(100px + var(--announcement-height, 0px)); }
+.site-layout .wk-session-container { padding-top: 120px; }
+.site-layout .profile-dashboard { background: var(--color-bg); }
+.site-layout .btn-primary { background: var(--color-primary); border-color: var(--color-primary); color: #14241d; }
+.site-layout .btn-primary:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); color: #14241d; }
+.site-layout :is(.fitness-entry-form,.fitness-measurement,.fitness-avatar,.fitness-stat-icon) { background: var(--color-surface-alt); }
+.assistant-launch { position: fixed; bottom: 20px; right: 20px; z-index: 1040; width: 48px; height: 48px; border-radius: 50%; }
+.assistant-panel { position: fixed; bottom: 80px; right: 20px; width: min(380px, calc(100vw - 32px)); z-index: 1060; }
+.assistant-messages { max-height: 300px; overflow-y: auto; }
+.assistant-message { font-size: 0.85rem; overflow-wrap: anywhere; }
+.assistant-message.user { color: #a5f2d2; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

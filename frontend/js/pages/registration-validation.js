@@ -5,6 +5,13 @@ export const initialRegistrationValues = {
   confirmPassword: '',
 };
 
+export function passwordValidationError(password) {
+  if (typeof password !== 'string' || password.length < 8 || password.length > 128) return 'Use between 8 and 128 characters.';
+  if (!/[a-zA-Z]/.test(password) || !/[0-9]/.test(password)) return 'Include at least one letter and one number.';
+  if (/\s/.test(password)) return 'Your password cannot contain spaces.';
+  return undefined;
+}
+
 // Client-side feedback only. A future backend must validate independently.
 export function validateRegistration(values) {
   const errors = {};
@@ -19,13 +26,8 @@ export function validateRegistration(values) {
     errors.email = 'Enter a valid email address, such as name@example.com.';
   }
 
-  if (values.password.length < 8 || values.password.length > 128) {
-    errors.password = 'Use between 8 and 128 characters.';
-  } else if (!/[a-zA-Z]/.test(values.password) || !/[0-9]/.test(values.password)) {
-    errors.password = 'Include at least one letter and one number.';
-  } else if (/\s/.test(values.password)) {
-    errors.password = 'Your password cannot contain spaces.';
-  }
+  const passwordError = passwordValidationError(values.password);
+  if (passwordError) errors.password = passwordError;
 
   if (!values.confirmPassword) {
     errors.confirmPassword = 'Confirm your password.';

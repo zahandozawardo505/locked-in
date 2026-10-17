@@ -1,3 +1,5 @@
+import { verifyDemoPassword } from './demo-passwords.js';
+
 // Public test credentials only. Never use real passwords here.
 // Replace this mock check with a backend authentication request in the future.
 export const demoAccounts = [
@@ -7,12 +9,12 @@ export const demoAccounts = [
   { fullName: 'Nina Rossi (Admin)', email: 'admin@lockedin.com', password: 'Admin123' },
 ];
 
-export function authenticateDemoAccount({ email, password }) {
+export async function authenticateDemoAccount({ email, password }, storage) {
   const normalizedEmail = email.trim().toLowerCase();
   const account = demoAccounts.find((candidate) => (
-    candidate.email === normalizedEmail && candidate.password === password
+    candidate.email === normalizedEmail
   ));
 
   // Return only public profile data, not the password.
-  return account ? { fullName: account.fullName, email: account.email } : null;
+  return account && await verifyDemoPassword(account, password, storage) ? { fullName: account.fullName, email: account.email } : null;
 }

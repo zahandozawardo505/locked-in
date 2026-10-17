@@ -7,7 +7,7 @@
 
 import { AdminStore } from './admin-store.js';
 
-document.addEventListener('DOMContentLoaded', () => {
+export default function initialize() {
   'use strict';
 
   // State
@@ -1648,4 +1648,4 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initialize
   initTabNavigation();
-});
+}

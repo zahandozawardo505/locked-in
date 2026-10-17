@@ -5,8 +5,7 @@
    styles that apply to every page.  Loaded after variables.css.
    ============================================================ */
 
-/* ── Google Font import ─────────────────────────────────────── */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+/* Typography uses the shared local system-font stack; no font CDN required. */
 
 /* ── Minimal reset ──────────────────────────────────────────── */
 *,

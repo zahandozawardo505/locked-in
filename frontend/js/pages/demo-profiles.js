@@ -26,6 +26,7 @@ export const demoProfiles = [
   },
   {
     id: 'admin',
+    role: 'admin',
     fullName: 'Nina Rossi (Admin)',
     email: 'admin@lockedin.com',
     memberSince: 'October 2026',

@@ -9,10 +9,11 @@ FitHub is a comprehensive fitness and coaching platform connecting users with fi
 
 ## Status
 
-The existing homepage and basic React/Bootstrap Registration, Login, User Profile,
-and Edit Profile pages are available.
-Both account pages are frontend-only demos: they validate input without creating an
-account, signing in, sending requests, or storing personal details or passwords.
+All website pages now render as React JSX through a single application entry.
+Home, account pages, coaches, nutritionists, community, exercises/workout sessions,
+nutrition tracking, and admin pages share the same navigation and simple dark style.
+The application remains a frontend demo with no backend or database. Unimplemented
+scaffolds display an explicit placeholder rather than pretending to be finished.
 
 ## Run the frontend
 
@@ -20,33 +21,55 @@ account, signing in, sending requests, or storing personal details or passwords.
 npm run dev
 ```
 
-Open `http://localhost:3000/pages/auth/register.html`, or click **Get Started** on
+Open `http://localhost:3000/register`, or click **Get Started** on
 the homepage. If dependencies are missing, first run `npm run install:all`.
 
-Open `http://localhost:3000/pages/auth/login.html` for Login. Registration and
+Open `http://localhost:3000/login` for Login. Registration and
 Login also link to each other.
 
 Registration includes required-field checks, name and email validation, password
 rules, matching password confirmation, visibility toggles, and a demo success state.
 Styling uses Bootstrap defaults so it can be customized later.
 
-## Default navbar
+## React structure and shared layout
 
-All pages use a shared dark theme in `frontend/css/theme.css`, loaded by Navbar.
-New HTML entry pages should set `data-bs-theme="dark"` on `<html>` so Bootstrap
-forms, tables, alerts, and other components also use dark mode. Dashboard-specific
-surfaces and chart colors live in `frontend/css/pages/profile-dashboard.css`.
+- `frontend/index.html` is the only HTML source file. It is Vite's required root
+  shell, not a website page; all page markup is in `frontend/pages/**/*.jsx`.
+- `frontend/main.jsx` loads React, local Bootstrap/icons, and shared styles once.
+- `frontend/App.jsx` selects the page and renders the shared navbar, announcement,
+  footer, and assistant widget. **Do not add another navbar inside a page.**
+- `frontend/components/Navbar.jsx` contains the current navigation: Home, Coaches,
+  Nutritionists, Community, Exercises, Tracker, AI Assistant, Admin, and account controls.
+- `frontend/css/site.css` controls the common palette, typography, spacing, and
+  component appearance. `theme.css` integrates Bootstrap dark mode; `navbar.css`
+  owns navigation layout. Page-specific styles are scoped to their page wrapper
+  and retain layout/filter/modal rules without overriding other pages or the navbar.
 
-Home, Registration, Login, Profile, and Edit Profile share `frontend/components/Navbar.jsx`, with styles
-in `frontend/css/navbar.css`. Import and render `<Navbar />` on future React pages
-to use the default navigation (the page must also load Bootstrap CSS).
-The mobile menu is controlled by React. Homepage section links work from all pages;
-destinations that have not been implemented yet are disabled.
+Add a JSX component and register it in `App.jsx` for a new page. Do not create a
+new HTML entry or copy navigation. Existing feature controllers in `js/pages/`
+remain JavaScript modules and are initialized by their React page's mount effect,
+instead of waiting for `DOMContentLoaded`. Full-document link navigation is retained
+for these controllers so document listeners and workout timers cannot accumulate
+across route changes. This migration converts page markup to actual JSX, not raw
+HTML injected with `dangerouslySetInnerHTML`.
+
+### Main URLs
+
+`/`, `/login`, `/register`, `/profile`, `/profile/edit`, `/coaches`, `/nutritionists`,
+`/community`, `/community/posts`, `/exercises`, `/exercises/details?id=push-day`,
+`/exercises/session?id=push-day`, `/tracker`, `/admin`, `/admin/users`,
+`/admin/applications`, and `/admin/reports`.
+
+Old `/pages/.../*.html` URLs remain compatible through the React route table;
+there are no separate HTML page files. Production hosting must rewrite unknown
+page paths to `/index.html` (Vite's dev and preview servers already do this).
+Existing local images are emitted to the production build by Vite's static-image
+plugin, preserving their `/assets/...` URLs without external CDNs.
 
 ## User Profile
 
-Log in with a test account at `http://localhost:3000/pages/auth/login.html`.
-Login opens that account’s `pages/user/profile.html`; the navbar’s account-name link
+Log in with a test account at `http://localhost:3000/login`.
+Login opens that account’s `/profile`; the navbar’s account-name link
 also opens it. Logged-out visitors to Profile or Edit Profile return to Login.
 Profile is an integrated, responsive fitness dashboard with:
 
@@ -85,14 +108,14 @@ current demo session’s identity, not a URL `id` parameter or a sample-user sel
 Changing a URL does not switch the displayed account, but this frontend check is
 not secure authorization; a real backend must enforce ownership later.
 
-The shared navbar shows the current account name and **Log out**. Profile also has
-a **Log out / Switch account** button at the bottom. Logout removes the demo identity
+The shared navbar shows the current account name and Profile link, without a logout
+button. Profile has a **Log out / Switch account** button at the bottom. Logout removes the demo identity
 and returns to Login. Saved per-user edits remain in this tab for the next demo login.
 
 ## Edit Profile
 
 Click **Edit profile** on Profile, or open
-`http://localhost:3000/pages/user/edit-profile.html` after logging in. Edit name,
+`http://localhost:3000/profile/edit` after logging in. Edit name,
 email, bio, and activity level with inline validation.
 Name and email are required; bio and activity level are optional. Bio is limited to
 500 characters. **Reset unsaved changes** restores the last saved details; Cancel
@@ -104,6 +127,21 @@ backend, and profile edits do not modify test login accounts or passwords. Block
 storage shows a save error rather than a success message. Member-since and sample
 identity are not editable. Fitness tracking and dashboard settings are integrated
 into Profile rather than separate pages.
+
+### Change password
+
+Edit Profile includes a separate Change Password form with current-password checks,
+new-password validation, and matching confirmation. The new password must differ
+from the current one and meet the registration rules. Profile-detail saves do not
+change passwords; password changes do not discard unsaved profile details.
+
+The new password is used for subsequent demo logins in this tab session; the public
+default password no longer works there. Each user's override is separate, survives
+logout/refresh, and resets when the tab session ends. Only a randomly salted
+PBKDF2-SHA256 verifier is saved in `sessionStorage`, not the entered password.
+This remains a browser-only demo, not production authentication. Use sample passwords
+only. Web Crypto requires localhost or HTTPS. Changing the display email does not
+change the original demo login email.
 
 ## Demo login accounts
 
@@ -125,6 +163,11 @@ sample profile ID in `sessionStorage`, never the entered password. The demo iden
 survives refresh within the tab session and ends on logout or when the tab session
 ends. Blocked storage shows an error. This is a UI-only demonstration, not a secure
 token, real authentication, or backend authorization.
+Admin navigation and every admin route (including legacy HTML URLs) are guarded
+by the immutable demo profile role. Only Nina's demo identity has the `admin` role.
+Regular users see Access denied for direct admin URLs; logged-out visitors return
+to Login. Changing a profile's display email or name cannot grant admin access.
+These are frontend UX restrictions only, not protection against browser tampering.
 Login does not enforce registration password complexity rules. Real authentication,
 sessions, and password recovery are intentionally not implemented yet.
 

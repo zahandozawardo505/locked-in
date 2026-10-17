@@ -5,7 +5,7 @@
 
 import { AdminStore } from './admin-store.js';
 
-document.addEventListener('DOMContentLoaded', () => {
+export default function initialize() {
   'use strict';
 
   /* ── relTime helper (uses main.js if available) ──────────────── */
@@ -599,5 +599,4 @@ document.addEventListener('DOMContentLoaded', () => {
       feedContainer?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
-});
-
+}

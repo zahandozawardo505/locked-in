@@ -2,16 +2,16 @@
    LOCKED-IN — Workouts Pages Logic (workouts.js)
    ============================================================
    Shared by three pages, picked by <body data-page="…">:
-     • workouts.html         — up next, routines, exercise library,
+     • /exercises         — up next, routines, exercise library,
                                workout history, personal records
-     • workout-details.html  — one routine's plan   (?id=push-day)
-     • workout-session.html  — live set logging     (?id=push-day)
+     • /exercises/details  — one routine's plan   (?id=push-day)
+     • /exercises/session  — live set logging     (?id=push-day)
 
    Demo data only. Finished sessions and the workout in progress
    are kept in localStorage so the three pages share them.
    ============================================================ */
 
-document.addEventListener('DOMContentLoaded', () => {
+export default function initialize() {
   'use strict';
 
   /* ── Demo data ────────────────────────────────────────────── */
@@ -437,7 +437,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ════════════════════════════════════════════════════════════
-     PAGE: Workout library (workouts.html)
+     PAGE: Workout library (/exercises)
      ════════════════════════════════════════════════════════════ */
   function initLibrary() {
     const sessions = loadHistory();
@@ -459,10 +459,10 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="wk-photo"><img src="${photoUrl(r.photo, 900, 560)}" alt="" loading="lazy"></div>
           <div class="wk-tile-body">
             <div class="wk-tile-tags"><span>${r.goal}</span><span>${levelBars(r.level)}${r.level}</span></div>
-            <h3 class="wk-tile-title"><a href="workout-details.html?id=${r.id}">${r.name}</a></h3>
+            <h3 class="wk-tile-title"><a href="/exercises/details?id=${r.id}">${r.name}</a></h3>
             <div class="wk-stats-line"><span>${fmtMinutes(r.duration)}</span><span>${plural(r.exercises.length, 'exercise')}</span><span>${totalSets} sets</span></div>
           </div>
-          <a href="workout-session.html?id=${r.id}" class="wk-tile-start" aria-label="Start ${r.name}" title="Start workout"><i class="bi bi-play-fill"></i></a>
+          <a href="/exercises/session?id=${r.id}" class="wk-tile-start" aria-label="Start ${r.name}" title="Start workout"><i class="bi bi-play-fill"></i></a>
         </article>`;
     }
 
@@ -507,7 +507,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <p class="wk-ex-tip">${e.tip}</p>
             <dl class="wk-ex-facts">
               <div><dt>Good for</dt><dd>${e.goals.join(', ')}</dd></div>
-              <div><dt>Used in</dt><dd>${usedIn.length ? usedIn.map(r => `<a href="workout-details.html?id=${r.id}">${r.name}</a>`).join(', ') : 'No routine yet'}</dd></div>
+              <div><dt>Used in</dt><dd>${usedIn.length ? usedIn.map(r => `<a href="/exercises/details?id=${r.id}">${r.name}</a>`).join(', ') : 'No routine yet'}</dd></div>
             </dl>
           </div>
         </details>`;
@@ -764,7 +764,7 @@ document.addEventListener('DOMContentLoaded', () => {
         activeRoutine,
         '<i class="bi bi-record-circle"></i>In progress',
         `${done} of ${sets.length} sets done, started ${relTime(new Date(active.startedAt).toISOString())}`,
-        `<a class="wk-btn wk-btn-primary" href="workout-session.html?id=${activeRoutine.id}"><i class="bi bi-play-fill"></i>Resume</a>
+        `<a class="wk-btn wk-btn-primary" href="/exercises/session?id=${activeRoutine.id}"><i class="bi bi-play-fill"></i>Resume</a>
          <button type="button" class="wk-btn wk-btn-ghost" id="feature-discard">Discard</button>`,
       );
       document.getElementById('feature-discard').addEventListener('click', async () => {
@@ -791,20 +791,20 @@ document.addEventListener('DOMContentLoaded', () => {
       lastOfNext
         ? `${fmtMinutes(next.duration)}, ${plural(next.exercises.length, 'exercise')}. Last done ${relTime(lastOfNext.startedAt)}.`
         : `${fmtMinutes(next.duration)}, ${plural(next.exercises.length, 'exercise')}. ${next.description}`,
-      `<a class="wk-btn wk-btn-primary" href="workout-session.html?id=${next.id}"><i class="bi bi-play-fill"></i>Start workout</a>
-       <a class="wk-btn wk-btn-ghost" href="workout-details.html?id=${next.id}">View details</a>`,
+      `<a class="wk-btn wk-btn-primary" href="/exercises/session?id=${next.id}"><i class="bi bi-play-fill"></i>Start workout</a>
+       <a class="wk-btn wk-btn-ghost" href="/exercises/details?id=${next.id}">View details</a>`,
     );
   }
 
   /* ════════════════════════════════════════════════════════════
-     PAGE: Workout details (workout-details.html?id=…)
+     PAGE: Workout details (/exercises/details?id=…)
      ════════════════════════════════════════════════════════════ */
   function initDetails() {
     const root = document.getElementById('detail-root');
     const routine = routineById(getParam('id'));
     if (!routine) {
       root.innerHTML = `${emptyState('bi-question-circle', 'Workout not found', 'This routine does not exist or the link is broken.')}
-        <div class="text-center"><a class="wk-btn wk-btn-primary" href="workouts.html">Browse exercises</a></div>`;
+        <div class="text-center"><a class="wk-btn wk-btn-primary" href="/exercises">Browse exercises</a></div>`;
       return;
     }
     document.title = `${routine.name} | Locked-In Fitness`;
@@ -814,7 +814,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const last = sessions.find(s => s.routineId === routine.id);
     const active = store.get(STORAGE.active);
     const resuming = Boolean(active && active.routineId === routine.id);
-    const startHref = `workout-session.html?id=${routine.id}`;
+    const startHref = `/exercises/session?id=${routine.id}`;
     const startLabel = `<i class="bi bi-play-fill"></i>${resuming ? 'Resume workout' : 'Start workout'}`;
     const totalSets = routine.exercises.reduce((n, item) => n + item.sets, 0);
 
@@ -848,7 +848,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="wk-number"><strong>${fmtNumber(setVolume(sets))}</strong><span>${UNIT}</span></div>
           </div>
           <p class="wk-aside-note">${fmtDate(last.startedAt)}${prs ? `, with <strong class="text-warning">${plural(prs, 'PR')}</strong>` : ''}.
-            <a href="workouts.html#history">Full history</a></p>`;
+            <a href="/exercises#history">Full history</a></p>`;
       })()
       : '<p class="wk-aside-note">Not done yet. Your first session sets the baseline for your records.</p>';
 
@@ -904,7 +904,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ════════════════════════════════════════════════════════════
-     PAGE: Active workout session (workout-session.html?id=…)
+     PAGE: Active workout session (/exercises/session?id=…)
      ════════════════════════════════════════════════════════════ */
   function initSession() {
     const routine = routineById(getParam('id'));
@@ -913,8 +913,8 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('session-discard-wrap').hidden = true;
       document.getElementById('session-finish').hidden = true;
       document.getElementById('session-exercises').innerHTML = `${emptyState('bi-question-circle', 'Workout not found', 'Pick a routine to start a session.')}
-        <div class="text-center"><a class="wk-btn wk-btn-primary" href="workouts.html">Browse exercises</a></div>`;
-      document.getElementById('session-leave').addEventListener('click', () => { window.location.href = 'workouts.html'; });
+        <div class="text-center"><a class="wk-btn wk-btn-primary" href="/exercises">Browse exercises</a></div>`;
+      document.getElementById('session-leave').addEventListener('click', () => { window.location.href = '/exercises'; });
       return;
     }
 
@@ -928,7 +928,7 @@ document.addEventListener('DOMContentLoaded', () => {
         confirmText: 'Discard it',
         cancelText: 'Go back to it',
       }).then(ok => {
-        if (!ok) { window.location.replace(`workout-session.html?id=${storedRoutine.id}`); return; }
+        if (!ok) { window.location.replace(`/exercises/session?id=${storedRoutine.id}`); return; }
         store.remove(STORAGE.active);
         runSession(routine, null);
       });
@@ -1278,7 +1278,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('visibilitychange', keepAwake);
 
     /* ── Leave / discard ──────────────────────────────────── */
-    const detailsUrl = `workout-details.html?id=${routine.id}`;
+    const detailsUrl = `/exercises/details?id=${routine.id}`;
     document.getElementById('session-leave').addEventListener('click', () => { window.location.href = detailsUrl; });
     document.getElementById('session-discard').addEventListener('click', async () => {
       const ok = await confirmBox({
@@ -1378,4 +1378,4 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   const init = pages[document.body.dataset.page];
   if (init) init();
-});
+}

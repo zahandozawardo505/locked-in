@@ -1,18 +1,13 @@
-import Navbar from '../../components/Navbar.jsx';
 import useDemoSession from '../../hooks/useDemoSession.js';
 import DemoAccountGate from '../../components/DemoAccountGate.jsx';
 import LogoutButton from '../../components/LogoutButton.jsx';
 import { loadDemoProfile } from '../../js/pages/profile-editing.js';
 import FitnessDashboard from '../../components/fitness/FitnessDashboard.jsx';
 import '../../css/pages/profile-dashboard.css';
-
 export default function Profile() {
   const session = useDemoSession();
   const profile = session ? loadDemoProfile(session.profileId) : null;
-
-  return (
-    <>
-      <Navbar />
+  return <>
       <DemoAccountGate session={session}>
       <main className="profile-dashboard py-4 py-lg-5"><div className="container">
         <div className="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
@@ -31,9 +26,7 @@ export default function Profile() {
           </p>
         </section>
 
-        {profile ? <FitnessDashboard key={profile.id} profile={profile} /> : (
-          <p className="alert alert-warning" role="alert">Demo profile not found. Please log in again.</p>
-        )}
+        {profile ? <FitnessDashboard key={profile.id} profile={profile} /> : <p className="alert alert-warning" role="alert">Demo profile not found. Please log in again.</p>}
 
         <div className="d-flex justify-content-between align-items-center flex-wrap gap-3 mt-4">
           <a href="/">Back to home</a>
@@ -41,6 +34,5 @@ export default function Profile() {
         </div>
       </div></main>
       </DemoAccountGate>
-    </>
-  );
+    </>;
 }

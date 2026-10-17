@@ -1,3 +1,5 @@
+// Mount the existing tracker controller after its React page has rendered.
+export default function initialize() {
 
 
 
@@ -9,12 +11,12 @@
 (function () {
   "use strict";
 
-  
 
-  
+
+
   var GOAL_ADJUSTMENT = { lose: -500, maintain: 0, gain: 300 };
 
-  
+
   var AUTO_PROTEIN_PER_KG = { lose: 2.2, maintain: 1.8, gain: 2.0 };
 
   var GOAL_TEXT = {
@@ -23,14 +25,14 @@
     gain: "Maintenance plus 300 kcal"
   };
 
-  
+
   var LIMITS = {
     age: [15, 100],
     height: [100, 250],
     weight: [30, 300]
   };
 
-  var RING_LENGTH = 326.73; 
+  var RING_LENGTH = 326.73;
 
   var QUICK_FOODS = [
     { name: "Egg (large)", cal: 72, protein: 6.3, carbs: 0.4, fat: 4.8 },
@@ -40,13 +42,13 @@
     { name: "Oats (1/2 cup)", cal: 150, protein: 5, carbs: 27, fat: 2.5 }
   ];
 
-  
 
-  var targets = null; 
-  var diary = [];     
+
+  var targets = null;
+  var diary = [];
   var nextId = 1;
 
-  
+
 
   function $(id) {
     return document.getElementById(id);
@@ -60,7 +62,7 @@
     return Math.round(n * 10) / 10;
   }
 
-  
+
   function readNumber(id) {
     var raw = $(id).value.trim();
     if (raw === "") return NaN;
@@ -72,7 +74,7 @@
     var box = $(inputId + "Error");
     input.classList.add("is-invalid");
     box.textContent = message;
-    
+
     box.style.display = "block";
   }
 
@@ -84,15 +86,15 @@
     box.style.display = "none";
   }
 
-  
 
-  
+
+
   function calculateBMI(weightKg, heightCm) {
     var heightM = heightCm / 100;
     return weightKg / (heightM * heightM);
   }
 
-  
+
   function bmiCategory(bmi) {
     if (bmi < 18.5) return "Underweight";
     if (bmi < 25) return "Healthy range";
@@ -107,23 +109,23 @@
     return "Well above the healthy range. BMI is only a screening tool, so a professional can give you a fuller picture.";
   }
 
-  
-  
-  
+
+
+
   function calculateBMR(sex, weightKg, heightCm, age) {
     var base = 10 * weightKg + 6.25 * heightCm - 5 * age;
     return sex === "male" ? base + 5 : base - 161;
   }
 
-  
+
   function calculateTDEE(bmr, activityFactor) {
     return bmr * activityFactor;
   }
 
-  
-  
-  
-  
+
+
+
+
   function calculateMacros(targetCalories, weightKg, proteinPerKg, fatShare) {
     var proteinG = proteinPerKg * weightKg;
     var fatG = (targetCalories * fatShare) / 9;
@@ -131,7 +133,7 @@
     return { protein: proteinG, fat: fatG, carbs: carbsG };
   }
 
-  
+
 
   function validateCalculator() {
     var ok = true;
@@ -179,7 +181,7 @@
     var target = tdee + GOAL_ADJUSTMENT[goal];
     var macros = calculateMacros(target, weight, proteinPerKg, fatShare);
 
-    
+
     var warnings = [];
     var minCalories = sex === "male" ? 1500 : 1200;
     if (target < minCalories) {
@@ -214,26 +216,26 @@
     $("resultsEmpty").classList.add("d-none");
     $("resultsBody").classList.remove("d-none");
 
-    
+
     $("bmiValue").textContent = round1(r.bmi).toFixed(1);
     $("bmiCategory").textContent = bmiCategory(r.bmi);
     $("bmiNote").textContent = bmiNote(r.bmi);
-    
+
     var pos = ((Math.min(Math.max(r.bmi, 15), 40) - 15) / 25) * 100;
     $("bmiMarker").style.left = pos + "%";
 
-    
+
     $("bmrValue").textContent = round(r.bmr);
     $("tdeeValue").textContent = round(r.tdee);
     $("targetValue").textContent = round(r.target);
     $("goalNote").textContent = GOAL_TEXT[r.goal];
 
-    
+
     $("resProtein").textContent = round(r.macros.protein);
     $("resCarbs").textContent = round(r.macros.carbs);
     $("resFat").textContent = round(r.macros.fat);
 
-    
+
     var total = r.macros.protein * 4 + r.macros.carbs * 4 + r.macros.fat * 9;
     var pPct = total > 0 ? (r.macros.protein * 4 / total) * 100 : 0;
     var cPct = total > 0 ? (r.macros.carbs * 4 / total) * 100 : 0;
@@ -247,7 +249,7 @@
     $("splitCarbs").style.width = cPct + "%";
     $("splitFat").style.width = fPct + "%";
 
-    
+
     var warnBox = $("calcWarning");
     if (r.warnings.length > 0) {
       warnBox.textContent = r.warnings.join(" ");
@@ -257,7 +259,7 @@
     }
   }
 
-  
+
 
   function getTotals() {
     var totals = { calories: 0, protein: 0, carbs: 0, fat: 0 };
@@ -270,7 +272,7 @@
     return totals;
   }
 
-  
+
   function setBar(name, consumed, target) {
     $(name + "Consumed").textContent = round(consumed);
     $(name + "Target").textContent = target ? target : "--";
@@ -284,7 +286,7 @@
   function updateOverview() {
     var totals = getTotals();
 
-    
+
     $("calConsumed").textContent = round(totals.calories);
     var ring = $("calRing");
     var remainingText = $("calRemaining");
@@ -302,7 +304,7 @@
         ? round(Math.abs(left)) + " kcal over your target"
         : round(left) + " kcal remaining";
 
-      
+
       var badge = $("targetsBadge");
       badge.textContent = "Targets set";
       badge.className = "badge-li badge-primary";
@@ -319,16 +321,16 @@
     setBar("carbs", totals.carbs, t.carbs);
     setBar("fat", totals.fat, t.fat);
 
-    
+
     $("sumCal").textContent = round(totals.calories);
     $("sumProtein").textContent = round1(totals.protein);
     $("sumCarbs").textContent = round1(totals.carbs);
     $("sumFat").textContent = round1(totals.fat);
   }
 
-  
 
-  
+
+
   function readOptionalMacro(id, label) {
     clearError(id);
     var raw = $(id).value.trim();
@@ -345,7 +347,7 @@
   function validateFood() {
     var ok = true;
 
-    
+
     clearError("foodName");
     var name = $("foodName").value.trim();
     if (name === "") {
@@ -353,7 +355,7 @@
       ok = false;
     }
 
-    
+
     clearError("foodCal");
     var cal = readNumber("foodCal");
     if (isNaN(cal)) {
@@ -364,7 +366,7 @@
       ok = false;
     }
 
-    
+
     var protein = readOptionalMacro("foodProtein", "Protein");
     var carbs = readOptionalMacro("foodCarbs", "Carbs");
     var fat = readOptionalMacro("foodFat", "Fat");
@@ -419,7 +421,7 @@
       var info = document.createElement("div");
       var nameEl = document.createElement("div");
       nameEl.className = "diary-name";
-      nameEl.textContent = item.name; 
+      nameEl.textContent = item.name;
       var meta = document.createElement("div");
       meta.className = "diary-meta";
       meta.textContent = "P " + round1(item.protein) + "g  ·  C " + round1(item.carbs) + "g  ·  F " + round1(item.fat) + "g";
@@ -462,7 +464,7 @@
     });
   }
 
-  
+
 
   function init() {
     $("calcForm").addEventListener("submit", handleCalculate);
@@ -473,7 +475,7 @@
       updateOverview();
     });
 
-    
+
     ["age", "height", "weight", "foodName", "foodCal", "foodProtein", "foodCarbs", "foodFat"].forEach(function (id) {
       $(id).addEventListener("input", function () {
         clearError(id);
@@ -485,5 +487,7 @@
     updateOverview();
   }
 
-  document.addEventListener("DOMContentLoaded", init);
+  init();
 })();
+
+}

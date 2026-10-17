@@ -8,7 +8,7 @@ export default function LogoutButton({ className = 'btn btn-outline-danger', lab
       setError('Could not clear the demo session. Please close this browser tab to end it.');
       return;
     }
-    window.location.replace('/pages/auth/login.html');
+    window.location.replace('/login');
   }
   return (
     <div>

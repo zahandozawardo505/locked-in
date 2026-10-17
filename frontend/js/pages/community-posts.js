@@ -3,7 +3,7 @@
    Self-contained: all data, rendering, and interactions live here.
    ============================================================ */
 
-document.addEventListener('DOMContentLoaded', () => {
+export default function initialize() {
   'use strict';
 
   /* ── Helpers ─────────────────────────────────────────────────── */
@@ -655,4 +655,4 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof showToast === 'function')
       showToast('Report submitted. Thanks for keeping the community safe.', 'info');
   });
-});
+}
