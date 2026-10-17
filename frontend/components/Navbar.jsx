@@ -106,19 +106,22 @@ export default function Navbar() {
             )}
             <a className="profile-btn" href="/profile" title="View my profile" aria-label={`My profile: ${session.fullName}`} aria-current={isProfile ? 'page' : undefined} onClick={() => setExpanded(false)}>
                <i className="bi bi-person-circle fs-5 navbar-profile-icon" aria-hidden="true" />
-               <span className="fw-semibold small">Profile</span>
                <span className="d-none d-sm-inline small navbar-account-name">{session.fullName}</span>
             </a>
-             </> : <>
-              <a className="profile-btn" href="/login" title="Log in to view your profile" aria-label="Profile (log in)">
-               <i className="bi bi-person-circle fs-5 navbar-profile-icon" aria-hidden="true" />
-               <span className="fw-semibold small">Profile</span>
-             </a>
-            <a className="btn btn-outline-light btn-sm text-nowrap" href="/login">Log in</a>
-            <a href="/register" className="btn btn-success btn-sm fw-semibold px-3 rounded-pill">
-              <i className="bi bi-plus-circle me-1" aria-hidden="true" /> Get Started
-            </a>
-            </>}
+              </> : (
+               <a className="profile-btn account-flip" href="/register" title="Create your account" aria-label="Profile — Get Started" onClick={() => setExpanded(false)}>
+                <span className="account-flip-inner" aria-hidden="true">
+                  <span className="account-flip-face account-flip-front">
+                    <i className="bi bi-person-circle fs-5 navbar-profile-icon" />
+                    <span className="fw-semibold small">Profile</span>
+                  </span>
+                  <span className="account-flip-face account-flip-back">
+                    <i className="bi bi-plus-circle fs-5 navbar-profile-icon" />
+                    <span className="fw-semibold small">Get Started</span>
+                  </span>
+                </span>
+              </a>
+             )}
           </div>
         </div>
       </div>

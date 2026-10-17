@@ -99,3 +99,48 @@ body {
   width: 38px;
   height: 38px;
 }
+
+/* Signed-out account button: flip vertically without moving other nav items. */
+.navbar-locked-in .account-flip {
+  perspective: 600px;
+}
+
+.account-flip-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 400ms ease;
+}
+
+.account-flip-face {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.account-flip-back {
+  transform: rotateX(180deg);
+  color: #fff;
+}
+
+.navbar.navbar-locked-in .account-flip:is(:hover, :focus-visible) {
+  background: #198754;
+  border-color: #198754;
+  color: #fff;
+}
+
+.navbar.navbar-locked-in .account-flip-back .navbar-profile-icon {
+  color: #fff;
+}
+
+.account-flip:is(:hover, :focus-visible) .account-flip-inner {
+  transform: rotateX(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .account-flip-inner { transition: none; }
+}
