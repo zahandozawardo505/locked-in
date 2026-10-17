@@ -16,6 +16,8 @@ export const legacyRoutes = {
   '/pages/admin/users.html': '/admin/users',
   '/pages/admin/applications.html': '/admin/applications',
   '/pages/admin/reports.html': '/admin/reports',
+  '/pages/professionals/apply.html': '/professionals/apply',
+  '/coaches/apply': '/professionals/apply',
   '/pages/user/dashboard.html': '/profile',
   '/pages/user/goals.html': '/profile',
   '/pages/user/progress.html': '/profile',

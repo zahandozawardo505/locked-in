@@ -976,6 +976,38 @@ export const AdminStore = {
     return this.getStore().applications;
   },
 
+  submitApplication(appData) {
+    const store = this.getStore();
+    const newApp = {
+      id: Date.now(),
+      name: appData.name || 'Anonymous Coach',
+      initials: (appData.name || 'AC')
+        .split(' ')
+        .map(n => n[0])
+        .filter(Boolean)
+        .join('')
+        .toUpperCase()
+        .substring(0, 2) || 'PR',
+      email: appData.email || '',
+      type: appData.type || 'Personal Trainer',
+      experience: appData.experience || '1-2 years',
+      certifications: appData.certifications || 'Certified Professional',
+      summary: appData.bio || appData.summary || '',
+      submitted: new Date().toISOString().split('T')[0],
+      status: 'pending',
+      notes: appData.phone ? `Phone/WhatsApp: ${appData.phone}` : '',
+    };
+    store.applications.unshift(newApp);
+    this.log(
+      'New Professional Application Submitted',
+      `${newApp.name} (${newApp.type})`,
+      `Application awaiting review. Certifications: ${newApp.certifications}`,
+      'info'
+    );
+    this.saveStore(store);
+    return newApp;
+  },
+
   approveApplication(appId, notes = '') {
     const store = this.getStore();
     const app = store.applications.find(a => a.id === Number(appId));

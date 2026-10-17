@@ -1,0 +1,477 @@
+/* ============================================================
+   LOCKED-IN — Coach & Nutritionist Sign Up (professionals.css)
+   ============================================================ */
+
+.page-pro-apply {
+  padding-top: calc(var(--navbar-height) + var(--space-xl));
+  padding-bottom: var(--space-3xl);
+  min-height: 100vh;
+  background: var(--color-bg);
+  position: relative;
+  overflow-x: hidden;
+}
+
+.pro-apply-glow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 500px;
+  background: radial-gradient(ellipse at center, rgba(0, 230, 118, 0.12) 0%, rgba(0, 176, 255, 0.05) 40%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Hero Header ────────────────────────────────────────── */
+.pro-apply-header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto var(--space-2xl);
+}
+
+.pro-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+  margin-bottom: var(--space-md);
+  transition: color var(--transition-fast);
+}
+
+.pro-back-btn:hover {
+  color: var(--color-primary);
+}
+
+.pro-badge-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  border: 1px solid rgba(0, 230, 118, 0.3);
+  color: var(--color-primary);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: var(--space-md);
+}
+
+.pro-apply-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.15;
+  color: var(--color-heading);
+  margin-bottom: var(--space-sm);
+}
+
+.pro-apply-title span.accent {
+  color: var(--color-primary);
+}
+
+.pro-apply-subtitle {
+  font-size: var(--fs-base);
+  color: var(--color-text-secondary);
+  line-height: var(--lh-relaxed);
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* ── Benefit Cards ──────────────────────────────────────── */
+.pro-benefits-row {
+  margin-bottom: var(--space-2xl);
+  position: relative;
+  z-index: 1;
+}
+
+.pro-benefit-card {
+  background: rgba(34, 34, 64, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  height: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  transition: all var(--transition-base);
+}
+
+.pro-benefit-card:hover {
+  border-color: rgba(0, 230, 118, 0.35);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.pro-benefit-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.pro-benefit-icon.green {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  border: 1px solid rgba(0, 230, 118, 0.25);
+}
+
+.pro-benefit-icon.orange {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  border: 1px solid rgba(255, 145, 0, 0.25);
+}
+
+.pro-benefit-icon.blue {
+  background: var(--color-info-soft);
+  color: var(--color-info);
+  border: 1px solid rgba(64, 196, 255, 0.25);
+}
+
+.pro-benefit-title {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--color-heading);
+  margin-bottom: 4px;
+}
+
+.pro-benefit-desc {
+  font-size: var(--fs-xs);
+  color: var(--color-muted);
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* ── Main Form Container ────────────────────────────────── */
+.pro-form-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-2xl);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .pro-form-card {
+    padding: var(--space-lg);
+  }
+}
+
+.pro-form-section {
+  margin-bottom: var(--space-2xl);
+  padding-bottom: var(--space-xl);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.pro-form-section:last-of-type {
+  border-bottom: none;
+  margin-bottom: var(--space-lg);
+  padding-bottom: 0;
+}
+
+.pro-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+  color: var(--color-heading);
+  margin-bottom: var(--space-xs);
+}
+
+.pro-section-title i {
+  color: var(--color-primary);
+}
+
+.pro-section-desc {
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+  margin-bottom: var(--space-lg);
+}
+
+/* ── Role Selector Cards ────────────────────────────────── */
+.role-options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.role-card {
+  background: var(--color-surface-alt);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md) var(--space-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.role-card:hover {
+  border-color: rgba(0, 230, 118, 0.4);
+  transform: translateY(-2px);
+}
+
+.role-card.selected {
+  border-color: var(--color-primary);
+  background: rgba(0, 230, 118, 0.08);
+  box-shadow: 0 0 20px rgba(0, 230, 118, 0.15);
+}
+
+.role-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-xs);
+}
+
+.role-icon {
+  font-size: 1.5rem;
+  color: var(--color-primary);
+}
+
+.role-radio-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: transparent;
+  transition: all var(--transition-fast);
+}
+
+.role-card.selected .role-radio-check {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-bg);
+}
+
+.role-card-name {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--color-heading);
+  margin-bottom: 2px;
+}
+
+.role-card-desc {
+  font-size: var(--fs-xs);
+  color: var(--color-muted);
+  line-height: 1.35;
+  margin: 0;
+}
+
+/* ── Interactive Specialty Chips ────────────────────────── */
+.specialty-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: var(--space-xs);
+}
+
+.specialty-chip {
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  user-select: none;
+}
+
+.specialty-chip:hover {
+  border-color: rgba(0, 230, 118, 0.35);
+  color: var(--color-text);
+}
+
+.specialty-chip.selected {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  font-weight: var(--fw-bold);
+}
+
+/* ── Experience Radio Pills ─────────────────────────────── */
+.exp-pills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.exp-pill {
+  flex: 1;
+  min-width: 100px;
+  text-align: center;
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semi);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.exp-pill:hover {
+  border-color: rgba(0, 230, 118, 0.3);
+  color: var(--color-heading);
+}
+
+.exp-pill.selected {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  box-shadow: 0 0 12px rgba(0, 230, 118, 0.15);
+}
+
+/* ── Form Controls (Theme Adjusted) ─────────────────────── */
+.pro-form-card .form-label {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semi);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-muted);
+  margin-bottom: 6px;
+}
+
+.pro-form-card .form-control,
+.pro-form-card .form-select {
+  background-color: var(--color-surface-alt) !important;
+  border: 1px solid var(--color-border) !important;
+  color: var(--color-text) !important;
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  font-size: var(--fs-sm);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.pro-form-card .form-control:focus,
+.pro-form-card .form-select:focus {
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 3px rgba(0, 230, 118, 0.15) !important;
+  outline: none;
+}
+
+.pro-form-card .form-control::placeholder {
+  color: var(--color-muted);
+}
+
+.pro-form-card .form-check-label {
+  font-size: var(--fs-xs);
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+.pro-form-card .form-check-input {
+  background-color: var(--color-surface-alt);
+  border-color: var(--color-border);
+}
+
+.pro-form-card .form-check-input:checked {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+/* ── Submit Button ──────────────────────────────────────── */
+.btn-pro-submit {
+  width: 100%;
+  background: var(--color-primary);
+  color: #0a1a0a;
+  border: none;
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-md);
+  padding: 14px 28px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all var(--transition-fast);
+  box-shadow: 0 4px 20px rgba(0, 230, 118, 0.25);
+}
+
+.btn-pro-submit:hover {
+  background: var(--color-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 230, 118, 0.4);
+  color: #000;
+}
+
+.btn-pro-submit:active {
+  transform: translateY(0);
+}
+
+/* ── Success Celebration Screen ─────────────────────────── */
+.pro-success-card {
+  text-align: center;
+  padding: var(--space-3xl) var(--space-xl);
+}
+
+.pro-success-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  margin: 0 auto var(--space-lg);
+  box-shadow: 0 0 35px rgba(0, 230, 118, 0.3);
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.pro-success-title {
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  color: var(--color-heading);
+  margin-bottom: var(--space-sm);
+}
+
+.pro-success-text {
+  font-size: var(--fs-base);
+  color: var(--color-text-secondary);
+  max-width: 520px;
+  margin: 0 auto var(--space-xl);
+  line-height: var(--lh-relaxed);
+}
+
+.pro-success-badge-details {
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  max-width: 480px;
+  margin: 0 auto var(--space-xl);
+  text-align: left;
+}
