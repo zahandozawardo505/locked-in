@@ -11,6 +11,7 @@ const navigation = [
   { label: 'Home', href: '/', icon: 'house' },
   { label: 'Coaches', href: '/coaches', icon: 'person-workspace' },
   { label: 'Nutritionists', href: '/nutritionists', icon: 'egg-fried' },
+  { label: 'Pro Portal', href: '/professionals/dashboard', icon: 'speedometer2' },
   { label: 'Community', href: '/community/posts', icon: 'people' },
   { label: 'Exercises', href: '/exercises', icon: 'activity' },
   { label: 'Tracker', href: '/tracker', icon: 'graph-up' },
@@ -33,6 +34,7 @@ export default function Navbar() {
   const isHome = path === '/';
   const isCoaches = path.startsWith('/coaches') || path.includes('/pages/coaches');
   const isNutritionists = path.startsWith('/nutritionists') || path.includes('/pages/nutritionists');
+  const isProDashboard = path.startsWith('/professionals/dashboard') || path.startsWith('/coaches/dashboard');
   const isCommunity = path.startsWith('/community') || path.includes('/pages/community');
   const isTracker = ['/tracker', '/tracker'].includes(path);
   const isExercises = path.startsWith('/exercises') || /\/pages\/user\/workout/.test(path);
@@ -59,7 +61,7 @@ export default function Navbar() {
         <div className={`collapse navbar-collapse${expanded ? ' show' : ''}`} id="mainNavbar">
           <ul className="navbar-nav mx-auto mb-2 mb-xl-0 gap-1">
             {navigation.filter(({ label }) => label !== 'Admin' || canAdmin).map(({ label, href, icon, onClick }) => {
-              const isActive = (label === 'Home' && isHome) || (label === 'Coaches' && isCoaches) || (label === 'Nutritionists' && isNutritionists) || (label === 'Community' && isCommunity) || (label === 'Tracker' && isTracker) || (label === 'Exercises' && isExercises) || (label === 'Admin' && isAdmin);
+              const isActive = (label === 'Home' && isHome) || (label === 'Coaches' && isCoaches) || (label === 'Nutritionists' && isNutritionists) || (label === 'Pro Portal' && isProDashboard) || (label === 'Community' && isCommunity) || (label === 'Tracker' && isTracker) || (label === 'Exercises' && isExercises) || (label === 'Admin' && isAdmin);
               return (
                 <li className="nav-item" key={label}>
                   {href ? (

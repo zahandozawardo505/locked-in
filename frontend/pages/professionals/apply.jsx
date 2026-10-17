@@ -245,7 +245,10 @@ export default function ProfessionalApply() {
                 </div>
 
                 <div className="d-flex gap-3 justify-content-center flex-wrap">
-                  <a href="/" className="btn-li-primary">
+                  <a href="/professionals/dashboard" className="btn-li-primary">
+                    <i className="bi bi-speedometer2 me-1"></i> Open Specialist Dashboard
+                  </a>
+                  <a href="/" className="btn-li-outline">
                     <i className="bi bi-house-door-fill me-1"></i> Return to Home
                   </a>
                   <a href="/coaches" className="btn-li-outline">

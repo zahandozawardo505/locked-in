@@ -1,0 +1,540 @@
+/* ============================================================
+   LOCKED-IN — Specialist Pro Dashboard (dashboard.css)
+   ============================================================ */
+
+.page-specialist-dashboard {
+  padding-top: calc(var(--navbar-height) + var(--space-lg));
+  padding-bottom: var(--space-3xl);
+  min-height: 100vh;
+  background: var(--color-bg);
+  position: relative;
+  overflow-x: hidden;
+}
+
+.spec-glow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 450px;
+  background: radial-gradient(ellipse at center, rgba(0, 230, 118, 0.09) 0%, rgba(255, 145, 0, 0.04) 40%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Specialist Banner Header ───────────────────────────── */
+.spec-header-card {
+  background: linear-gradient(135deg, rgba(34, 34, 64, 0.95), rgba(42, 42, 74, 0.85));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  margin-bottom: var(--space-xl);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.spec-header-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent), var(--color-info));
+}
+
+.spec-avatar-wrap {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 3px solid var(--color-primary);
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 0 20px rgba(0, 230, 118, 0.25);
+}
+
+.spec-avatar-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.spec-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  border: 1px solid rgba(0, 230, 118, 0.3);
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.spec-name {
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  color: var(--color-heading);
+  margin: 0;
+}
+
+.spec-title {
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+  margin: 2px 0 0;
+}
+
+/* ── Nav Tabs Subnav ────────────────────────────────────── */
+.spec-nav-tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-xl);
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.spec-nav-tab {
+  background: transparent;
+  border: none;
+  color: var(--color-text-secondary);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semi);
+  padding: 10px 18px;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  position: relative;
+}
+
+.spec-nav-tab:hover {
+  color: var(--color-heading);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.spec-nav-tab.active {
+  color: var(--color-primary);
+  background: var(--color-surface);
+}
+
+.spec-nav-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0; right: 0;
+  height: 2px;
+  background: var(--color-primary);
+}
+
+.spec-tab-badge {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-alt);
+  color: var(--color-muted);
+}
+
+.spec-nav-tab.active .spec-tab-badge {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+/* ── Stat Widget Cards ──────────────────────────────────── */
+.spec-stat-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.spec-stat-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 230, 118, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.spec-stat-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.spec-stat-icon.green {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  border: 1px solid rgba(0, 230, 118, 0.25);
+}
+
+.spec-stat-icon.orange {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  border: 1px solid rgba(255, 145, 0, 0.25);
+}
+
+.spec-stat-icon.blue {
+  background: var(--color-info-soft);
+  color: var(--color-info);
+  border: 1px solid rgba(64, 196, 255, 0.25);
+}
+
+.spec-stat-icon.purple {
+  background: rgba(187, 134, 252, 0.12);
+  color: #bb86fc;
+  border: 1px solid rgba(187, 134, 252, 0.25);
+}
+
+.spec-stat-value {
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  color: var(--color-heading);
+  line-height: 1.1;
+  margin-bottom: 2px;
+}
+
+.spec-stat-label {
+  font-size: var(--fs-xs);
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: var(--fw-semi);
+}
+
+.spec-stat-trend {
+  font-size: 11px;
+  margin-top: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.spec-stat-trend.up { color: var(--color-success); }
+
+/* ── Panel Cards ────────────────────────────────────────── */
+.spec-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  margin-bottom: var(--space-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.spec-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-lg);
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.spec-panel-title {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+  color: var(--color-heading);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spec-panel-title i {
+  color: var(--color-primary);
+}
+
+/* ── Course Plans Grid ──────────────────────────────────── */
+.plan-management-card {
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+  transition: all var(--transition-base);
+}
+
+.plan-management-card:hover {
+  border-color: rgba(0, 230, 118, 0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.plan-management-card.featured {
+  border-color: var(--color-primary);
+  background: linear-gradient(180deg, rgba(0, 230, 118, 0.05) 0%, var(--color-surface-alt) 100%);
+}
+
+.plan-featured-tag {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-primary);
+  color: #0a1a0a;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 12px;
+  border-radius: var(--radius-pill);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.plan-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-xs);
+}
+
+.plan-title-lg {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+  color: var(--color-heading);
+}
+
+.plan-price-display {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  line-height: 1;
+  margin: var(--space-xs) 0 var(--space-sm);
+}
+
+.plan-price-display span {
+  font-size: var(--fs-xs);
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+.plan-applicants-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-md);
+}
+
+.plan-includes-heading {
+  font-size: 11px;
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  color: var(--color-muted);
+  letter-spacing: 0.5px;
+  margin-bottom: var(--space-xs);
+}
+
+.plan-feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-lg);
+  flex: 1;
+}
+
+.plan-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: var(--fs-xs);
+  color: var(--color-text-secondary);
+  margin-bottom: 7px;
+  line-height: 1.4;
+}
+
+.plan-feature-item i {
+  color: var(--color-primary);
+  font-size: 12px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.plan-card-actions {
+  display: flex;
+  gap: 8px;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+  margin-top: auto;
+}
+
+/* ── Applications / Inquiries Table ─────────────────────── */
+.spec-table-wrap {
+  overflow-x: auto;
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.spec-table th {
+  background: var(--color-surface-alt);
+  color: var(--color-muted);
+  font-size: 11px;
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.spec-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--fs-sm);
+  color: var(--color-text);
+  vertical-align: middle;
+}
+
+.spec-table tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.spec-avatar-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.spec-client-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-surface-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--fw-bold);
+  font-size: 12px;
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+}
+
+.spec-badge {
+  font-size: 11px;
+  font-weight: var(--fw-semi);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.spec-badge.pending {
+  background: rgba(255, 215, 64, 0.12);
+  color: var(--color-warning);
+  border: 1px solid rgba(255, 215, 64, 0.25);
+}
+
+.spec-badge.accepted, .spec-badge.active {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  border: 1px solid rgba(0, 230, 118, 0.25);
+}
+
+.spec-badge.declined {
+  background: rgba(255, 82, 82, 0.12);
+  color: var(--color-danger);
+  border: 1px solid rgba(255, 82, 82, 0.25);
+}
+
+/* ── Revenue Chart Sim ──────────────────────────────────── */
+.revenue-bars-grid {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: 180px;
+  padding-top: var(--space-md);
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--color-border);
+  position: relative;
+}
+
+.revenue-bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.revenue-bar-fill {
+  width: 100%;
+  max-width: 36px;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: linear-gradient(180deg, var(--color-primary) 0%, rgba(0, 230, 118, 0.3) 100%);
+  transition: height 0.5s ease;
+  position: relative;
+}
+
+.revenue-bar-fill:hover {
+  background: linear-gradient(180deg, var(--color-primary-hover) 0%, rgba(0, 230, 118, 0.5) 100%);
+}
+
+.revenue-bar-label {
+  position: absolute;
+  bottom: -22px;
+  font-size: 11px;
+  color: var(--color-muted);
+}
+
+.revenue-bar-val {
+  font-size: 10px;
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+/* ── Modal styling ──────────────────────────────────────── */
+.spec-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 20, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  animation: fadeIn 0.2s ease;
+}
+
+.spec-modal-box {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  position: relative;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
