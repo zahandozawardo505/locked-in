@@ -29,7 +29,7 @@ function editableDetails(values) {
 const storageKey = (id) => `locked-in:demo-profile:${id}`;
 
 export function loadDemoProfile(id, storage) {
-  const original = getDemoProfile(id);
+  const original = getDemoProfile(id, storage);
   if (!original) return null;
   try {
     const saved = JSON.parse((storage ?? globalThis.sessionStorage).getItem(storageKey(id)) || 'null');
@@ -45,7 +45,7 @@ export function loadDemoProfile(id, storage) {
 }
 
 export function saveDemoProfile(id, values, storage) {
-  if (!getDemoProfile(id) || Object.keys(validateProfile(values)).length) return false;
+  if (!getDemoProfile(id, storage) || Object.keys(validateProfile(values)).length) return false;
   try {
     (storage ?? globalThis.sessionStorage).setItem(storageKey(id), JSON.stringify(editableDetails(values)));
     return true;

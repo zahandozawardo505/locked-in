@@ -2,7 +2,23 @@
    LOCKED-IN — Specialist Pro Store (specialist-store.js)
    ============================================================ */
 
-const SPECIALIST_STORAGE_KEY = 'lockedin_specialist_store_v1';
+import { getDemoSession, isDemoProfessional } from './demo-session.js';
+import { getDemoProfile } from './demo-profiles.js';
+
+function professionalIdentity() {
+  const session = getDemoSession();
+  if (!isDemoProfessional(session)) throw new Error('Professional account required.');
+  return { session, original: getDemoProfile(session.profileId) };
+}
+
+function initialProfessionalData() {
+  const { session, original } = professionalIdentity();
+  return {
+    profile: { ...structuredClone(DEFAULT_SPECIALIST_DATA.profile), id: session.profileId, name: session.fullName, email: session.email, role: original.professionalType, title: original.professionalType, bio: original.bio, avatar: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%232c3040'/%3E%3Ctext x='50' y='65' text-anchor='middle' font-size='48' fill='white'%3E%3F%3C/text%3E%3C/svg%3E", phone: '', certifications: '', experience: '', location: '', instagram: '', hourlyRate: 0, validity: 'Demo — not verified', rating: 0, reviewsCount: 0, specialties: [] },
+    plans: [], applications: [], clients: [],
+    financials: { mrr: 0, totalLifetime: 0, availableBalance: 0, averageClientValue: 0, monthlyRevenue: [], transactions: [] },
+  };
+}
 
 const DEFAULT_SPECIALIST_DATA = {
   profile: {
@@ -230,22 +246,27 @@ const DEFAULT_SPECIALIST_DATA = {
 export const SpecialistStore = {
   getStore() {
     try {
-      const raw = localStorage.getItem(SPECIALIST_STORAGE_KEY);
+      const id = professionalIdentity().session.profileId;
+      const raw = sessionStorage.getItem(`locked-in:pro-portal:${id}`);
       if (!raw) {
-        this.saveStore(DEFAULT_SPECIALIST_DATA);
-        return DEFAULT_SPECIALIST_DATA;
+        const initial = initialProfessionalData();
+        this.saveStore(initial);
+        return initial;
       }
       return JSON.parse(raw);
     } catch {
-      return DEFAULT_SPECIALIST_DATA;
+      return initialProfessionalData();
     }
   },
 
   saveStore(data) {
     try {
-      localStorage.setItem(SPECIALIST_STORAGE_KEY, JSON.stringify(data));
+      const id = professionalIdentity().session.profileId;
+      sessionStorage.setItem(`locked-in:pro-portal:${id}`, JSON.stringify(data));
+      return true;
     } catch (e) {
       console.warn('SpecialistStore storage error', e);
+      return false;
     }
   },
 
@@ -329,7 +350,7 @@ export const SpecialistStore = {
   updateProfile(profileData) {
     const store = this.getStore();
     store.profile = { ...store.profile, ...profileData };
-    this.saveStore(store);
+    if (!this.saveStore(store)) throw new Error('Could not save professional profile.');
     return store.profile;
   },
 

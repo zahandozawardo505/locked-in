@@ -1,25 +1,30 @@
 import { useState, useRef, useEffect } from 'react';
 import '../../css/pages/professionals.css';
 import { AdminStore } from '../../js/pages/admin-store.js';
+import { registerProfessional } from '../../js/pages/professional-accounts.js';
+import { demoAccounts } from '../../js/pages/demo-accounts.js';
+import { validateRegistration } from '../../js/pages/registration-validation.js';
+import useDemoSession from '../../hooks/useDemoSession.js';
+import LogoutButton from '../../components/LogoutButton.jsx';
 
 const ROLE_OPTIONS = [
   {
     id: 'Personal Trainer',
-    name: 'Personal Trainer',
+    name: 'Coach',
     icon: 'bi-trophy-fill',
     badge: 'Strength & Conditioning',
     desc: 'Deliver 1-on-1 programs, powerlifting coaching, HIIT, and exercise form checks.',
   },
   {
     id: 'Sports Nutritionist',
-    name: 'Sports Nutritionist',
+    name: 'Nutritionist',
     icon: 'bi-egg-fried',
     badge: 'Diet & Macros',
     desc: 'Design evidence-based nutrition plans, caloric periodization, and micronutrient audits.',
   },
   {
     id: 'Dual Specialist',
-    name: 'Dual Specialist',
+    name: 'Both (Coach & Nutritionist)',
     icon: 'bi-lightning-charge-fill',
     badge: 'Full Coaching',
     desc: 'Offer complete transformation packages combining customized workouts and nutrition.',
@@ -42,11 +47,13 @@ const SPECIALTY_OPTIONS = [
 const EXPERIENCE_OPTIONS = ['1-2 years', '3-5 years', '6-10 years', '10+ years'];
 
 export default function ProfessionalApply() {
+  const session = useDemoSession();
   const [roleType, setRoleType] = useState('Personal Trainer');
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [experience, setExperience] = useState('3-5 years');
   const [selectedSpecialties, setSelectedSpecialties] = useState(['Strength & Hypertrophy']);
   const [certifications, setCertifications] = useState('');
@@ -77,7 +84,7 @@ export default function ProfessionalApply() {
   };
 
   const validate = () => {
-    const errs = {};
+    const errs = validateRegistration({ fullName, email, password, confirmPassword });
     if (!fullName.trim()) errs.fullName = 'Full name is required.';
     if (!email.trim()) {
       errs.email = 'Email address is required.';
@@ -96,8 +103,9 @@ export default function ProfessionalApply() {
     return errs;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
     const validationErrors = validate();
     setErrors(validationErrors);
 
@@ -113,14 +121,16 @@ export default function ProfessionalApply() {
 
     setIsSubmitting(true);
 
-    setTimeout(() => {
+    try {
+      const result = await registerProfessional({ fullName, email, password, confirmPassword, professionalType: roleType, bio }, demoAccounts.map((account) => account.email));
+      if (!result.ok) { setErrors(result.errors); return; }
       const combinedCertifications = certId
         ? `${certifications.trim()} (ID: ${certId.trim()})`
         : certifications.trim();
 
       const combinedSummary = `${bio.trim()} · Focus: ${selectedSpecialties.join(', ')} · Rate: $${monthlyRate}/mo`;
 
-      const newApp = AdminStore.submitApplication({
+      try { AdminStore.submitApplication({
         name: fullName.trim(),
         email: email.trim(),
         type: roleType,
@@ -128,17 +138,21 @@ export default function ProfessionalApply() {
         certifications: combinedCertifications,
         summary: combinedSummary,
         phone: phone.trim(),
-      });
+      }); } catch { /* Credential review is optional demo metadata; the account is already saved. */ }
 
       setIsSubmitting(false);
       setSuccessData({
-        id: newApp.id,
+        id: result.profile.id,
         name: fullName.trim(),
         email: email.trim(),
         role: roleType,
-        submittedDate: newApp.submitted,
+        submittedDate: new Date().toISOString().slice(0, 10),
       });
-    }, 600);
+      setPassword('');
+      setConfirmPassword('');
+    } catch {
+      setErrors({ form: 'Could not create the demo account. Allow browser-tab storage and use localhost or HTTPS, then try again.' });
+    } finally { setIsSubmitting(false); }
   };
 
   return (
@@ -146,6 +160,8 @@ export default function ProfessionalApply() {
       <div className="pro-apply-glow"></div>
 
       <div className="container position-relative">
+        <p className="alert alert-info">Frontend demo only. Use fictional details and a sample password. Accounts last for this browser-tab session. No credentials are professionally verified.</p>
+        {errors.form && <p className="alert alert-danger" role="alert">{errors.form}</p>}
         {/* Navigation back */}
         <div className="d-flex justify-content-between align-items-center mb-3">
           <a href="/" className="pro-back-btn">
@@ -220,9 +236,9 @@ export default function ProfessionalApply() {
                 <div className="pro-success-icon">
                   <i className="bi bi-check-lg"></i>
                 </div>
-                <h2 className="pro-success-title">Application Submitted!</h2>
+                <h2 className="pro-success-title">Professional demo account created!</h2>
                 <p className="pro-success-text">
-                  Welcome aboard, <strong>{successData.name}</strong>! Your application to join Locked-In as a <strong>{successData.role}</strong> has been logged into our credential review queue.
+                  Welcome, <strong>{successData.name}</strong>! Log in with your registered email and password to access your professional demo portal. No real credential verification has taken place.
                 </p>
 
                 <div className="pro-success-badge-details">
@@ -240,13 +256,14 @@ export default function ProfessionalApply() {
                   </div>
                   <div className="d-flex justify-content-between py-1">
                     <span className="text-muted small">Initial Status</span>
-                    <span className="badge bg-warning-soft text-warning">Under Review</span>
+                    <span className="badge bg-warning-soft text-warning">Demo active · not verified</span>
                   </div>
                 </div>
 
                 <div className="d-flex gap-3 justify-content-center flex-wrap">
-                  <a href="/professionals/dashboard" className="btn-li-primary">
-                    <i className="bi bi-speedometer2 me-1"></i> Open Specialist Dashboard
+                  {session && <LogoutButton label="Log out to use your new account" />}
+                  <a href="/login" className="btn-li-primary">
+                    <i className="bi bi-speedometer2 me-1"></i> Log in to Pro Portal
                   </a>
                   <a href="/" className="btn-li-outline">
                     <i className="bi bi-house-door-fill me-1"></i> Return to Home
@@ -374,11 +391,20 @@ export default function ProfessionalApply() {
                         <input
                           id="pro-password"
                           type="password"
-                          className="form-control"
+                          className={`form-control${errors.password ? ' is-invalid' : ''}`}
                           placeholder="••••••••••••"
+                          autoComplete="new-password"
+                          maxLength={128}
                           value={password}
                           onChange={(e) => setPassword(e.target.value)}
                         />
+                        {errors.password && <div className="invalid-feedback">{errors.password}</div>}
+                        <div className="form-text">8–128 characters, at least one letter and one number, no spaces.</div>
+                      </div>
+                      <div className="col-md-6">
+                        <label className="form-label" htmlFor="pro-confirmPassword">Confirm password</label>
+                        <input id="pro-confirmPassword" type="password" className={`form-control${errors.confirmPassword ? ' is-invalid' : ''}`} value={confirmPassword} maxLength={128} autoComplete="new-password" onChange={(event) => setConfirmPassword(event.target.value)} />
+                        {errors.confirmPassword && <div className="invalid-feedback">{errors.confirmPassword}</div>}
                       </div>
                     </div>
                   </div>

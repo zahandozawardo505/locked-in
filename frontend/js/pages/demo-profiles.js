@@ -1,3 +1,4 @@
+import { professionalProfiles } from './professional-accounts.js';
 // Public sample profiles only; independent of login and never include passwords.
 export const demoProfiles = [
   {
@@ -33,8 +34,18 @@ export const demoProfiles = [
     bio: 'Platform Administrator & Safety Officer at Locked-In.',
     activityLevel: 'Very active',
   },
+  {
+    id: 'professional',
+    role: 'professional',
+    professionalType: 'Dual Specialist',
+    fullName: 'Marcus Reid (Professional)',
+    email: 'pro@lockedin.com',
+    memberSince: 'October 2026',
+    bio: 'Fictional demo professional offering coaching and nutrition services.',
+    activityLevel: 'Very active',
+  },
 ];
 
-export function getDemoProfile(id) {
-  return demoProfiles.find((profile) => profile.id === id) ?? null;
+export function getDemoProfile(id, storage) {
+  return demoProfiles.find((profile) => profile.id === id) ?? professionalProfiles(storage).find((profile) => profile.id === id) ?? null;
 }

@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { initialLoginValues, validateLogin } from '../../js/pages/login-validation.js';
 import { authenticateDemoAccount, demoAccounts } from '../../js/pages/demo-accounts.js';
-import { startDemoSession } from '../../js/pages/demo-session.js';
+import { startDemoSession, getDemoSession, isDemoProfessional } from '../../js/pages/demo-session.js';
 import useDemoSession from '../../hooks/useDemoSession.js';
 import LogoutButton from '../../components/LogoutButton.jsx';
 const fields = [{
@@ -80,6 +80,8 @@ export default function Login() {
     setShowPassword(false);
     if (account.email === 'admin@lockedin.com') {
       window.location.assign('/admin');
+    } else if (isDemoProfessional(getDemoSession())) {
+      window.location.assign('/professionals/dashboard');
     } else {
       window.location.assign('/profile');
     }
@@ -153,7 +155,7 @@ export default function Login() {
                     </tbody>
                   </table>
                 </div>
-                <p className="small text-body-secondary">Registration does not add accounts to this test list yet.</p>
+                <p className="small text-body-secondary">Regular registration remains a validation-only demo. Professional signup creates a temporary account in this browser tab; log in with the email and password you chose.</p>
                 <p className="small text-body-secondary">These are the default passwords. If you changed yours in Edit Profile during this tab session, use your new password instead.</p>
               </section>}
 

@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { demoAccounts } from '../js/pages/demo-accounts.js';
+import { findProfessionalAccount } from '../js/pages/professional-accounts.js';
 import { getDemoProfile } from '../js/pages/demo-profiles.js';
 import { changeDemoPassword, emptyPasswordChange, validatePasswordChange } from '../js/pages/demo-passwords.js';
 
@@ -39,7 +40,7 @@ export default function ChangePasswordForm({ profileId }) {
     if (Object.keys(nextErrors).length) { focusError(nextErrors); return; }
     // Resolve the original login identity, not the editable profile email.
     const profile = getDemoProfile(profileId);
-    const account = demoAccounts.find(({ email }) => email === profile?.email);
+    const account = demoAccounts.find(({ email }) => email === profile?.email) || findProfessionalAccount(profile.email);
     setBusy(true);
     try {
       const result = await changeDemoPassword(account, values);

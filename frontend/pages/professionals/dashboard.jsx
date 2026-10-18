@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import '../../css/pages/dashboard.css';
 import { SpecialistStore } from '../../js/pages/specialist-store.js';
+import LogoutButton from '../../components/LogoutButton.jsx';
+import ProfilePictureUpload from '../../components/ProfilePictureUpload.jsx';
 
 export default function SpecialistDashboard() {
   const [activeTab, setActiveTab] = useState('overview');
@@ -33,6 +35,8 @@ export default function SpecialistDashboard() {
   // Profile Edit state
   const [profileForm, setProfileForm] = useState({ ...profile });
   const [profileSavedToast, setProfileSavedToast] = useState(false);
+  const [pictureBusy, setPictureBusy] = useState(false);
+  const [profileSaveError, setProfileSaveError] = useState('');
 
   // Refresh all store states
   const refreshStore = () => {
@@ -121,10 +125,17 @@ export default function SpecialistDashboard() {
   // ── Profile Save Handler ──────────────────────────────────
   const handleSaveProfile = (e) => {
     e.preventDefault();
-    SpecialistStore.updateProfile(profileForm);
-    refreshStore();
-    setProfileSavedToast(true);
-    setTimeout(() => setProfileSavedToast(false), 3000);
+    if (pictureBusy) return;
+    setProfileSaveError('');
+    try {
+      SpecialistStore.updateProfile(profileForm);
+      refreshStore();
+      setProfileSavedToast(true);
+      setTimeout(() => setProfileSavedToast(false), 3000);
+    } catch {
+      setProfileSavedToast(false);
+      setProfileSaveError('Could not save your profile. Browser-tab storage may be blocked or full. Your changes are still in the form.');
+    }
   };
 
   // ── Withdraw Handler ──────────────────────────────────────
@@ -143,6 +154,7 @@ export default function SpecialistDashboard() {
       <div className="spec-glow"></div>
 
       <div className="container position-relative">
+        <div className="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"><p className="small text-body-secondary mb-0">Pro Portal · frontend demo · no real clients, payments, or credential verification</p><LogoutButton /></div>
         {/* Header Profile Card */}
         <div className="spec-header-card fade-in-up">
           <div className="d-flex align-items-center justify-content-between flex-wrap gap-3">
@@ -166,7 +178,21 @@ export default function SpecialistDashboard() {
               </div>
             </div>
 
-            <div className="d-flex gap-2">
+            <div className="d-flex flex-wrap gap-2">
+              <button
+                type="button"
+                className="btn-li-outline btn-sm"
+                onClick={() => {
+                  setActiveTab('profile');
+                  requestAnimationFrame(() => {
+                    const input = document.getElementById('professional-picture');
+                    input?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                    input?.focus({ preventScroll: true });
+                  });
+                }}
+              >
+                <i className="bi bi-camera me-1" aria-hidden="true"></i> Change profile picture
+              </button>
               <button
                 type="button"
                 className="btn-li-outline btn-sm"
@@ -978,8 +1004,10 @@ export default function SpecialistDashboard() {
                       </div>
                     </div>
 
+                    <ProfilePictureUpload value={profileForm.avatar} onBusyChange={setPictureBusy} onChange={(avatar) => { setProfileForm((current) => ({ ...current, avatar })); setProfileSavedToast(false); setProfileSaveError(''); }} />
+                    {profileSaveError && <p className="alert alert-danger" role="alert">{profileSaveError}</p>}
                     <div className="d-flex justify-content-end gap-2 pt-3 border-top">
-                      <button type="submit" className="btn-li-primary">
+                      <button type="submit" className="btn-li-primary" disabled={pictureBusy}>
                         <i className="bi bi-save me-1"></i> Save Profile Changes
                       </button>
                     </div>

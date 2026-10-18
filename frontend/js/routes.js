@@ -21,6 +21,8 @@ export const legacyRoutes = {
   '/pages/professionals/dashboard.html': '/professionals/dashboard',
   '/coaches/dashboard': '/professionals/dashboard',
   '/coach/dashboard': '/professionals/dashboard',
+  '/pages/coaches/dashboard.html': '/professionals/dashboard',
+  '/pages/coach/dashboard.html': '/professionals/dashboard',
   '/pages/user/dashboard.html': '/profile',
   '/pages/user/goals.html': '/profile',
   '/pages/user/progress.html': '/profile',
@@ -34,4 +36,9 @@ export function canonicalPathname(pathname) {
 export function isAdminRoute(pathname) {
   const path = canonicalPathname(pathname);
   return path === '/admin' || path.startsWith('/admin/');
+}
+
+export function isProfessionalRoute(pathname) {
+  const path = canonicalPathname(pathname);
+  return path === '/professionals/dashboard' || path.startsWith('/professionals/dashboard/');
 }

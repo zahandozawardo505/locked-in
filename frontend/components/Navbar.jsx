@@ -5,7 +5,7 @@ import '../css/theme.css';
 import '../css/navbar.css';
 import useDemoSession from '../hooks/useDemoSession.js';
 import { canonicalPathname } from '../js/routes.js';
-import { isDemoAdmin } from '../js/pages/demo-session.js';
+import { isDemoAdmin, isDemoProfessional } from '../js/pages/demo-session.js';
 
 const navigation = [
   { label: 'Home', href: '/', icon: 'house' },
@@ -30,6 +30,7 @@ export default function Navbar() {
   const [expanded, setExpanded] = useState(false);
   const session = useDemoSession();
   const canAdmin = isDemoAdmin(session);
+  const canProfessional = isDemoProfessional(session);
   const path = canonicalPathname(window.location.pathname);
   const isHome = path === '/';
   const isCoaches = path.startsWith('/coaches') || path.includes('/pages/coaches');
@@ -60,7 +61,7 @@ export default function Navbar() {
         </button>
         <div className={`collapse navbar-collapse${expanded ? ' show' : ''}`} id="mainNavbar">
           <ul className="navbar-nav mx-auto mb-2 mb-xl-0 gap-1">
-            {navigation.filter(({ label }) => label !== 'Admin' || canAdmin).map(({ label, href, icon, onClick }) => {
+            {navigation.filter(({ label }) => (label !== 'Admin' || canAdmin) && (label !== 'Pro Portal' || canProfessional)).map(({ label, href, icon, onClick }) => {
               const isActive = (label === 'Home' && isHome) || (label === 'Coaches' && isCoaches) || (label === 'Nutritionists' && isNutritionists) || (label === 'Pro Portal' && isProDashboard) || (label === 'Community' && isCommunity) || (label === 'Tracker' && isTracker) || (label === 'Exercises' && isExercises) || (label === 'Admin' && isAdmin);
               return (
                 <li className="nav-item" key={label}>

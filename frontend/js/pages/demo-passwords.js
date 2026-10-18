@@ -24,10 +24,17 @@ async function derive(password, salt) {
   return hex(new Uint8Array(result));
 }
 
+export async function createDemoPasswordVerifier(password) {
+  const error = passwordValidationError(password);
+  if (error) throw new Error(error);
+  const salt = globalThis.crypto.getRandomValues(new Uint8Array(16));
+  return { version: 1, salt: hex(salt), hash: await derive(password, salt) };
+}
+
 export async function verifyDemoPassword(account, password, storage) {
   if (!account || typeof password !== 'string') return false;
   const store = storage ?? globalThis.sessionStorage;
-  const raw = store.getItem(keyFor(account.email));
+  const raw = store.getItem(keyFor(account.email)) || (account.verifier ? JSON.stringify(account.verifier) : null);
   if (!raw) return password === account.password;
   let saved;
   try { saved = JSON.parse(raw); } catch { /* Invalid verifiers must not fall back to the public password. */ }

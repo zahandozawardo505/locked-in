@@ -145,6 +145,26 @@ change the original demo login email.
 
 ## Demo login accounts
 
+### Professional accounts and Pro Portal
+
+Registration includes **Sign up as a Professional** below **Already have an account?**.
+The professional form supports Coach, Nutritionist, or Both, matching password
+confirmation, duplicate-email validation, and functional browser-tab signup.
+Only a salted password verifier is stored, never the entered password. Use fictional
+credentials; these are demo accounts and no professional verification takes place.
+
+After signup, log in using the new credentials to open `/professionals/dashboard`.
+Only professional accounts see **Pro Portal** in the shared navbar. Regular users
+and admins receive Access denied on direct portal URLs, including the coach/legacy
+aliases; logged-out visitors return to Login. Professional accounts cannot open Admin.
+These frontend checks are not secure backend authorization.
+
+Portal profiles, plans, and other portal records are stored separately for each
+professional in `sessionStorage`. New professionals start with empty client, plan,
+and financial data, not another coach's sample records. Logout preserves tab-local
+accounts/data for re-login; ending the tab session resets them. Existing regular
+registration remains validation-only.
+
 Login includes email validation, a required password (up to 128 characters), a
 password visibility toggle, and a mock credential check against public test accounts
 in `frontend/js/pages/demo-accounts.js`. Incorrect credentials show an error.
@@ -156,6 +176,7 @@ on the Login page:
 | alex@example.com | Fitness123 |
 | sara@example.com | Workout123 |
 | omar@example.com | Healthy123 |
+| pro@lockedin.com | Pro12345 |
 
 These passwords are public demo data, not secure authentication. Never put real
 credentials in frontend code. `frontend/js/pages/demo-session.js` stores only a

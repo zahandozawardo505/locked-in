@@ -2,8 +2,9 @@ import { lazy, Suspense, useLayoutEffect } from 'react';
 import Navbar from './components/Navbar.jsx';
 import Assistant from './components/Assistant.jsx';
 import AdminGate from './components/AdminGate.jsx';
+import ProfessionalGate from './components/ProfessionalGate.jsx';
 import initializeShared from './js/main.js';
-import { canonicalPathname, isAdminRoute } from './js/routes.js';
+import { canonicalPathname, isAdminRoute, isProfessionalRoute } from './js/routes.js';
 
 // One React application and one layout. Old HTML URLs remain compatible.
 const pages = [
@@ -49,7 +50,7 @@ export default function App() {
       <Navbar />
       <div className="site-content">
         <Suspense fallback={<main className="container py-5" role="status">Loading page…</main>}>
-          {Page ? (isAdminRoute(pathname) ? <AdminGate><Page /></AdminGate> : <Page />) : <main className="container py-5"><h1>Page not found</h1><a href="/">Return home</a></main>}
+          {Page ? (isAdminRoute(pathname) ? <AdminGate><Page /></AdminGate> : isProfessionalRoute(pathname) ? <ProfessionalGate><Page /></ProfessionalGate> : <Page />) : <main className="container py-5"><h1>Page not found</h1><a href="/">Return home</a></main>}
         </Suspense>
       </div>
       <footer className="site-footer"><div className="container d-flex justify-content-between flex-wrap gap-2"><span>Locked-In · Fitness, coaching & nutrition</span><span>Frontend demo · no server or database</span></div></footer>

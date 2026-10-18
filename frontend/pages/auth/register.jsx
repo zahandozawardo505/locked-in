@@ -115,7 +115,7 @@ export default function Register() {
               </form>}
 
             <p className="small mt-3">Already have an account? <a href="/login">Log in</a></p>
-            <a href="/">Back to home</a>
+            <a className="btn btn-success btn-sm px-3" href="/professionals/apply">Sign up as a Professional</a>
           </div>
         </div>
       </main>

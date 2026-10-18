@@ -1,5 +1,10 @@
 import { demoProfiles } from './demo-profiles.js';
 import { loadDemoProfile } from './profile-editing.js';
+import { professionalProfiles } from './professional-accounts.js';
+
+export function isDemoProfessional(session, storage) {
+  return [...demoProfiles, ...professionalProfiles(storage)].some((profile) => profile.id === session?.profileId && profile.role === 'professional');
+}
 
 const sessionKey = 'locked-in:demo-session';
 export const sessionEvent = 'locked-in:session-changed';
@@ -27,7 +32,7 @@ export function notifySessionChanged() {
 }
 
 export function startDemoSession(account, storage) {
-  const profile = demoProfiles.find(({ email }) => email === account?.email);
+  const profile = [...demoProfiles, ...professionalProfiles(storage)].find(({ email }) => email === account?.email);
   if (!profile) return false;
   try {
     (storage ?? globalThis.sessionStorage).setItem(sessionKey, JSON.stringify({ profileId: profile.id }));
