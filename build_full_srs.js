@@ -102,12 +102,12 @@ function createSubBullet(boldPrefix, bodyText) {
   });
 }
 
-function createRequirement(id, requirementText, rationaleText, isMandatory = true) {
+function createRequirement(id, requirementText, rationaleText, isMandatory = true, subject = "The system") {
   return new Paragraph({
     spacing: { before: 60, after: 60, line: 250 },
     children: [
       new TextRun({ text: `[${id}] `, bold: true, color: COLOR_SECONDARY, font: FONT, size: 21 }),
-      new TextRun({ text: isMandatory ? "The system shall " : "The system should ", bold: true, font: FONT, size: 21, color: COLOR_TEXT }),
+      new TextRun({ text: `${subject} ${isMandatory ? "shall" : "should"} `, bold: true, font: FONT, size: 21, color: COLOR_TEXT }),
       new TextRun({ text: requirementText + " ", font: FONT, size: 21, color: COLOR_TEXT }),
       new TextRun({ text: `(Rationale: ${rationaleText})`, italics: true, color: COLOR_MUTED, font: FONT, size: 20 })
     ]
@@ -461,7 +461,7 @@ function buildDocumentContent(tocData = null) {
   }));
 
   // ==========================================
-  // PAGE 2: TABLE OF CONTENTS (Exact Template Format)
+  // PAGE 2: TABLE OF CONTENTS (Using Sommerville distinction: User Requirements & System Requirements)
   // ==========================================
   elements.push(new Paragraph({
     spacing: { before: 160, after: 260 },
@@ -479,10 +479,10 @@ function buildDocumentContent(tocData = null) {
   const activeToc = tocData || [
     { num: "1", title: "Preface", page: "3" },
     { num: "2", title: "Introduction", page: "4" },
-    { num: "3", title: "Similar systems", page: "6" },
-    { num: "4", title: "Functional System Requirements", page: "8" },
-    { num: "5", title: "Functional System Requirements", page: "11" },
-    { num: "6", title: "Non-functional Requirements", page: "16" }
+    { num: "3", title: "Similar systems", page: "7" },
+    { num: "4", title: "User Requirements", page: "9" },
+    { num: "5", title: "System Requirements", page: "13" },
+    { num: "6", title: "Non-functional Requirements", page: "19" }
   ];
 
   elements.push(createTableOfContents(activeToc));
@@ -498,68 +498,69 @@ function buildDocumentContent(tocData = null) {
   elements.push(createHeading1("1", "Preface", false));
 
   elements.push(createParagraph(
-    "This document establishes the official Software Requirements Specification (SRS) for FitHub (development codename: Locked-In), an advanced cloud-ready fitness tracking, health coaching, and community engagement platform. As defined in software engineering standards (Sommerville, Chapter 4), this specification provides an unambiguous, agreed-upon description of the system services, operational behavior, and constraints under which the software operates and evolves."
+    "This document establishes the official Software Requirements Specification (SRS) for FitHub (development codename: Locked-In), an integrated fitness tracking, professional coaching, and community health management platform. Following software engineering standards (Ian Sommerville, Software Engineering), this document formalizes the services provided by the system, user operational interactions, domain constraints, and verifiable quality attributes."
   ));
 
   elements.push(createHeading2("1.1", "Purpose of the Specification"));
   elements.push(createParagraph(
-    "The primary objective of this SRS is to bridge high-level customer expectations with technical engineering deliverables. It articulates WHAT services the system shall deliver rather than prescribing internal physical database schemes or low-level implementation code (Slide 57). It serves as the baseline for system verification, test case generation, sprint backlog grooming, and acceptance testing."
+    "The primary objective of this SRS is to establish an unambiguous, contractually verifiable statement of WHAT services the system shall deliver to stakeholders rather than specifying internal physical database tables or low-level implementation details. Technology stack selections (such as React, Vite, and Django) represent organizational implementation constraints that are explicitly designated as such rather than user-facing capabilities. This document serves as the foundation for sprint planning, test-case generation, and acceptance testing."
   ));
 
-  elements.push(createHeading2("1.2", "Intended Readership"));
-  elements.push(createParagraph(
-    "In accordance with software requirements engineering best practices (Slide 8), different stakeholders consult this specification for distinct operational purposes:"
-  ));
-  elements.push(createBullet("System End-Users & Trainees:", "Review the document to confirm that daily tracking workflows, metric visualizers, and interactive session tools fulfill their personal health management requirements."));
+  elements.push(createHeading2("1.2", "Document Revision History"));
+  const revHeaders = ["Version", "Date", "Author(s)", "Description of Changes"];
+  const revRows = [
+    ["1.0-draft", "October 15, 2024", "Development Team", "Initial requirements elicitation and natural language draft."],
+    ["1.0-rc", "October 22, 2024", "Development Team", "Added structured form-based specifications, decision tables, and use case models."],
+    ["1.0-final", "October 27, 2024", "Engineering Team", "Formal release: harmonized modular monolith architecture, validated nutrition models, durable offline storage specifications, and full traceability matrix."]
+  ];
+  elements.push(createStyledTable(revHeaders, revRows, [14, 18, 22, 46]));
+
+  elements.push(createHeading2("1.3", "Intended Readership"));
+  elements.push(createParagraph("In accordance with requirements engineering practice, distinct stakeholder groups consult this document for specific operational purposes:"));
+  elements.push(createBullet("System End-Users & Trainees:", "Confirm that personal daily tracking, metric visualization, and interactive session tools satisfy everyday fitness needs."));
   elements.push(createBullet("Coaches & Nutritionists (Professional Users):", "Verify that the Pro Portal accommodates client roster administration, custom routine builders, and dietary prescription workflows."));
-  elements.push(createBullet("Client Managers & Product Owners:", "Utilize the document to steer release milestones, negotiate feature priority trade-offs, and plan development contracts (Slide 42, 50)."));
-  elements.push(createBullet("System Architects & Software Developers:", "Use the detailed system requirements, form-based structured specifications, and decision tables to construct decoupled frontend React components and backend Django micro-services (Slide 45)."));
-  elements.push(createBullet("System Test Engineers:", "Derive objective test cases and acceptance test suites directly from the verifiable functional and non-functional requirements (Slide 31, 62)."));
+  elements.push(createBullet("Product Owners & Project Managers:", "Steer sprint release milestones, prioritize backlog items according to business value, and validate delivery scope."));
+  elements.push(createBullet("System Architects & Software Developers:", "Use the user and system requirements, form-based structured specifications, and decision tables to construct decoupled frontend React components and backend Django modular applications."));
+  elements.push(createBullet("System Test Engineers:", "Derive objective test suites directly from the verifiable functional and non-functional requirements."));
 
-  elements.push(createHeading2("1.3", "Document Evolution and Change Management"));
+  elements.push(createHeading2("1.4", "Methodology Context: Agile Scrum & Extreme Programming (XP)"));
   elements.push(createParagraph(
-    "Requirements engineering is inherently an iterative activity (Slide 28, 68). As business priorities pivot, technical constraints change, and end-user feedback is harvested across sprint reviews, requirements naturally evolve. Changes to this document are governed through a systematic change control process: any proposed modification must undergo impact analysis (Slide 64, Adaptability), formal review by the Product Owner, and recorded revision tagging."
+    "FitHub couples structured requirements specification with an Agile Scrum and Extreme Programming (XP) delivery framework. Requirements are expressed as user stories broken into actionable development tasks. Software is constructed in two-week timeboxed sprints utilizing Test-Driven Development (TDD) for computational utilities, continuous integration, and frequent refactoring to maintain software maintainability."
   ));
 
-  elements.push(createHeading2("1.4", "Methodology Context: Agile Scrum & XP Integration"));
-  elements.push(createParagraph(
-    "Consistent with modern software engineering principles (Slide 15, 23-28), FitHub couples structured requirements specification with Agile Scrum and Extreme Programming (XP) execution. Functional services are decomposed into user stories and tangible tasks. Development proceeds in two-week timeboxed sprints, with test-first development (TDD), daily 15-minute scrums, continuous integration, and frequent refactoring to maintain software simplicity (Slide 26, 35, 56)."
-  ));
-
-  elements.push(createCallout(
-    "Methodological Foundation (MIU Lecture 4 & Lecture 3 Alignment)",
-    "This requirements document adheres to Ian Sommerville's Software Engineering framework as presented in Chapter 4 (Requirements Engineering) and Chapter 3 (Agile Software Development). It combines natural language user requirements ('shall/should' notation with explicit rationales) with structured form-based specifications, decision tables, use case interactions, and testable non-functional metrics."
-  ));
+  elements.push(createHeading2("1.5", "Methodology and Standards References"));
+  elements.push(createParagraph("This specification adheres to the principles and terminology established in:"));
+  elements.push(createBullet("Sommerville, Ian.", "Software Engineering, 10th Edition, Pearson Education. Specifically Chapter 4 (Requirements Engineering) and Chapter 3 (Agile Software Development)."));
+  elements.push(createBullet("IEEE Std 830-1998 / ISO/IEC/IEEE 29148:2018.", "Recommended Practice for Software Requirements Specifications."));
+  elements.push(createBullet("W3C Web Content Accessibility Guidelines (WCAG 2.1).", "Conformance standards for digital accessibility."));
 
   // ==========================================
   // SECTION 2: INTRODUCTION
   // ==========================================
-  elements.push(createHeading1("2", "Introduction", false));
+  elements.push(createHeading1("2", "Introduction", true));
 
-  elements.push(createHeading2("2.1", "System Purpose and High-Level Vision"));
+  elements.push(createHeading2("2.1", "System Purpose and Vision"));
   elements.push(createParagraph(
-    "Physical fitness and health management frequently suffer from fragmented tools: users are forced to juggle disparate apps for workout timing, calorie calculation, social motivation, and certified coaching. FitHub solves this disconnect by providing a unified, web-based fitness ecosystem. It bridges the gap between everyday fitness enthusiasts and certified fitness professionals (personal trainers, strength coaches, and registered sports nutritionists), supported by an intelligent AI Assistant."
+    "Physical fitness and health management frequently suffer from fragmented tools: users are forced to juggle disparate applications for workout timing, meal logging, social accountability, and personal coaching. FitHub solves this disconnect by providing a unified, web-based fitness ecosystem. It bridges the gap between everyday fitness enthusiasts and certified fitness professionals (personal trainers, strength coaches, and registered sports nutritionists), supported by an intelligent AI Assistant."
   ));
 
   elements.push(createHeading2("2.2", "System Objectives"));
   elements.push(createParagraph("The core strategic objectives of the FitHub platform include:"));
-  elements.push(createBullet("Holistic Health Tracking:", "Enable users to log daily body weight, record multi-site body circumferences (chest, waist, hips, arms, thighs), set quantified milestone goals, and visualize physiological trends through high-performance client-rendered SVG charts."));
-  elements.push(createBullet("Live Workout Execution:", "Provide an interactive exercise library and a distraction-free workout session engine with automated set/rep trackers, rest countdown timers, and audible completion prompts."));
-  elements.push(createBullet("Dedicated Professional Portal ('Pro Portal'):", "Supply certified coaches and nutritionists with an administrative suite to manage client rosters, build tailored workout splits, configure macronutrient meal plans, and review client adherence data."));
-  elements.push(createBullet("Community Socialization:", "Foster peer accountability and encouragement via a moderated community feed where members share workout accomplishments, query training advice, and exchange healthy recipes."));
-  elements.push(createBullet("Administrative Governance:", "Provide platform administrators with tools to verify professional credentials, moderate flagged discussions, inspect audit logs, and enforce safety standards."));
+  elements.push(createBullet("Holistic Health & Metric Tracking:", "Enable users to log daily body weight, record multi-site body circumferences with anatomical validation, log meal macronutrients against targets, and inspect physiological trends via lightweight client-rendered SVG charts."));
+  elements.push(createBullet("Offline-Resilient Workout Session Runner:", "Provide an interactive workout engine with rest countdown timers, audio alerts, and durable IndexedDB local storage that prevents session loss during network drops or accidental tab closures."));
+  elements.push(createBullet("Professional Portal ('Pro Portal'):", "Supply certified coaches and nutritionists with dedicated tooling to manage client rosters, formulate workout splits, configure macronutrient meal plans, and review client adherence data."));
+  elements.push(createBullet("Trainee-Coach Lifecycle Management:", "Provide a transparent discovery, request, and consent framework allowing trainees to link with certified professionals while maintaining granular privacy controls."));
+  elements.push(createBullet("Community Socialization & Administrative Governance:", "Foster peer accountability via a moderated community feed and supply platform administrators with tools to verify professional credentials, inspect audit logs, and enforce safety standards."));
 
   elements.push(createHeading2("2.3", "System Stakeholders"));
-  elements.push(createParagraph(
-    "In accordance with Slide 9-11 of the requirements engineering syllabus, system stakeholders represent any person or organization affected by the system with a legitimate interest. FitHub recognizes four primary stakeholder classes:"
-  ));
+  elements.push(createParagraph("FitHub recognizes four primary stakeholder classes with distinct operational interests:"));
 
   const stakeholderHeaders = ["Stakeholder Class", "Specific Actors", "Operational Interest / Responsibilities"];
   const stakeholderRows = [
     [
       "End Users\n(Direct Beneficiaries)",
       "• General Trainees (Alex, Sara, Omar)\n• Certified Coaches\n• Sports Nutritionists",
-      "Trainees log daily weights, execute workout sessions, track macronutrients, and interact socially. Professionals manage their client roster, prescribe customized training regimens, and track client adherence."
+      "Trainees log daily weights, meals, and workouts, and interact in the community. Professionals manage their client roster, prescribe customized training regimens, and track client adherence."
     ],
     [
       "System Managers\n(Operational Overseers)",
@@ -569,49 +570,44 @@ function buildDocumentContent(tocData = null) {
     [
       "System Owners\n(Strategic Authorities)",
       "• Product Owner (PO)\n• Project Executive Sponsors",
-      "Own the overall product vision (Slide 42), prioritize features in the product backlog according to business value, risk, and cost, and authorize release deployments (Slide 46, 50)."
+      "Own the overall product vision, prioritize features in the product backlog according to business value, risk, and cost, and authorize release deployments."
     ],
     [
-      "External Stakeholders\n(Compliance & Integration)",
-      "• Health Data Regulators (GDPR)\n• Ethical Review Standards\n• Payment Gateway Providers",
-      "Ensure adherence to international patient/consumer data privacy laws, ethical health standards, medical disclaimer enforcement, and secure financial transactions."
+      "External Stakeholders\n(Compliance & Partners)",
+      "• Health Data Regulators (GDPR)\n• Ethical Review Standards\n• Payment Gateway (Stripe)",
+      "Ensure adherence to international consumer data privacy laws, ethical health standards, medical disclaimer enforcement, and secure financial subscription billing."
     ]
   ];
   elements.push(createStyledTable(stakeholderHeaders, stakeholderRows, [22, 28, 50]));
 
-  elements.push(createHeading2("2.4", "Architectural Subsystem Overview"));
+  elements.push(createHeading2("2.4", "Architecture Baseline: Modular Monolith"));
   elements.push(createParagraph(
-    "To satisfy non-functional performance constraints and maintain modularity (Slide 20, 45), FitHub is organized into seven decoupled logical subsystems:"
+    "To ensure high engineering maintainability without operational microservice overhead, FitHub explicitly adopts a Modular Monolith architecture. The backend is implemented as a single, cohesive Django service structured into encapsulated, domain-driven applications (accounts, coaching, nutrition, workouts, community, messaging, and administration) sharing a unified relational database. The frontend is a single-page application (SPA) built with modern modular React. Communication between the frontend SPA and backend applications is mediated through versioned, stateless RESTful APIs."
   ));
-  elements.push(createBullet("1. User Identity & Access Management (UIAM):", "Governs registration, salted cryptographic authentication, role-based route gating (Trainee, Professional, Admin), and profile bio editing."));
-  elements.push(createBullet("2. Health Metrics & Goal Analytics Subsystem (HGAS):", "Handles date-indexed body metrics, unit conversions (kg/lb, cm), goal completion calculation, and client-side SVG curve generation."));
-  elements.push(createBullet("3. Exercise Catalog & Live Session Subsystem (ECLSS):", "Maintains an index of exercises categorized by muscle group and difficulty, powering the real-time workout timer engine."));
-  elements.push(createBullet("4. Professional Portal Subsystem (PPS):", "Empowers coaches and nutritionists with specialized dashboards to author structured workout plans and nutritional splits for assigned clients."));
-  elements.push(createBullet("5. Community Hub & Socialization Subsystem (CHSS):", "Powers the public social timeline, rich post composition, engagement metrics (likes, comments), and content reporting."));
-  elements.push(createBullet("6. Intelligent AI Assistant Subsystem (IAAS):", "Provides conversational guidance for workout tips, caloric baseline calculations, and navigation inquiries with mandatory medical disclaimers."));
-  elements.push(createBullet("7. Administrative Governance Subsystem (AGS):", "Supplies platform oversight, professional credential verification, moderation queues, and audit log analysis."));
 
   elements.push(createHeading2("2.5", "Definitions, Acronyms, and Abbreviations"));
   const defHeaders = ["Term / Acronym", "Definition & Context in FitHub"];
   const defRows = [
     ["SRS", "Software Requirements Specification; this official baseline document."],
     ["RBAC", "Role-Based Access Control; security mechanism restricting portal views according to user roles (Trainee, Coach, Nutritionist, Admin)."],
-    ["TDD", "Test-Driven Development; writing unit tests prior to functional implementation."],
-    ["PBKDF2", "Password-Based Key Derivation Function 2; cryptographic algorithm utilizing HMAC-SHA256 and salt for password security."],
-    ["SVG", "Scalable Vector Graphics; XML-based vector graphics used for lightweight, client-side dynamic chart rendering without third-party services."],
+    ["TDD", "Test-Driven Development; writing automated unit tests prior to functional code implementation."],
+    ["PBKDF2", "Password-Based Key Derivation Function 2; cryptographic algorithm utilizing HMAC-SHA256 and unique salts for password storage."],
+    ["IndexedDB", "Durable, high-capacity client-side transactional database embedded in web browsers used for reliable offline workout and draft caching."],
+    ["SVG", "Scalable Vector Graphics; XML-based vector format used for lightweight, client-side dynamic chart rendering without third-party external services."],
     ["Pro Portal", "Specialized platform section accessible exclusively to verified Coaches and Nutritionists."],
-    ["XP", "Extreme Programming; agile software discipline emphasizing pair programming, refactoring, and test-first development."],
-    ["REST", "Representational State Transfer; standard architectural pattern for API communication between the React frontend and Django backend."]
+    ["RPE", "Rating of Perceived Exertion; 1-10 subjective scale quantifying resistance training set intensity."],
+    ["TDEE", "Total Daily Energy Expenditure; estimated daily caloric expenditure based on basal metabolic rate and physical activity multiplier."],
+    ["RTM", "Requirements Traceability Matrix; mapping connecting user requirements to system requirements, use cases, and verification test cases."]
   ];
-  elements.push(createStyledTable(defHeaders, defRows, [25, 75]));
+  elements.push(createStyledTable(defHeaders, defRows, [20, 80]));
 
   // ==========================================
   // SECTION 3: SIMILAR SYSTEMS
   // ==========================================
-  elements.push(createHeading1("3", "Similar systems", false));
+  elements.push(createHeading1("3", "Similar systems", true));
 
   elements.push(createParagraph(
-    "To establish functional baselines and avoid reinventing established industry patterns, a comprehensive benchmarking study of market-leading systems was conducted. Analyzing competing products highlights unmet consumer needs and clarifies FitHub's architectural differentiators."
+    "To establish functional baselines and ground FitHub in industry standards, a comprehensive benchmarking study of market-leading platforms was conducted. Analyzing competing products highlights unmet consumer needs and clarifies FitHub's architectural differentiators."
   ));
 
   elements.push(createHeading2("3.1", "Analysis of Leading Fitness Platforms"));
@@ -620,10 +616,6 @@ function buildDocumentContent(tocData = null) {
   elements.push(createBullet("3. Strava:", "The benchmark in cardiovascular athletic tracking (running, cycling) with unmatched GPS mapping and social feed engagement. However, Strava is ill-suited for bodybuilding, resistance training, strength sports, or dietary macronutrient tracking, offering no tools for certified coaches or clinical nutritionists to prescribe dietary regimens."));
 
   elements.push(createHeading2("3.2", "Comparative Evaluation Matrix"));
-  elements.push(createParagraph(
-    "The following comparative matrix synthesizes the functional capabilities and constraints of existing platforms against the planned FitHub specification:"
-  ));
-
   const compareHeaders = ["Functional Domain", "MyFitnessPal", "Trainerize", "Strava", "FitHub (Locked-In)"];
   const compareRows = [
     [
@@ -635,10 +627,10 @@ function buildDocumentContent(tocData = null) {
     ],
     [
       "Nutrition Tracking",
-      "Advanced database & barcode scan",
+      "Extensive food database & barcode scan",
       "Basic external sync (MyFitnessPal)",
       "None",
-      "Integrated daily macro/calorie tracking & coach meal prescriptions"
+      "Integrated daily food logging, macro tracker & coach meal prescriptions"
     ],
     [
       "Active Workout Execution",
@@ -684,213 +676,263 @@ function buildDocumentContent(tocData = null) {
   ));
   elements.push(createBullet("1. Unified Trainee-Professional Bridge:", "Trainees can freely utilize the platform as a complete standalone tracker, or seamlessly connect with certified coaches and nutritionists without migrating to an external ecosystem."));
   elements.push(createBullet("2. Dual Professional Certification Support:", "Accommodates fitness trainers who only coach workouts, nutritionists who only formulate diet plans, and dual-certified professionals managing both disciplines in one dashboard."));
-  elements.push(createBullet("3. Zero-Lag Responsive SVG Vector Visualizer:", "Eliminates heavy third-party charting libraries by rendering math-accurate SVG coordinate graphs directly in the browser, maximizing mobile battery life and performance."));
+  elements.push(createBullet("3. Low-Latency Client-Rendered Vector Analytics:", "Eliminates heavy third-party charting libraries by rendering math-accurate SVG coordinate graphs directly in the browser with sub-100 millisecond response times, maximizing mobile battery life and performance."));
 
   // ==========================================
-  // SECTION 4: FUNCTIONAL SYSTEM REQUIREMENTS (Services & Natural Language)
+  // SECTION 4: USER REQUIREMENTS (Natural Language Service Definitions)
   // ==========================================
-  elements.push(createHeading1("4", "Functional System Requirements", true));
+  elements.push(createHeading1("4", "User Requirements", true));
 
   elements.push(createParagraph(
-    "In accordance with software engineering guidelines (Slide 14, 46-48), functional requirements define the system services, how the software reacts to particular inputs, and how it behaves in specific operational situations. All requirements are stated in unambiguous natural language using 'shall' for mandatory requirements and 'should' for desirable enhancements, accompanied by the engineering rationale."
+    "In accordance with Ian Sommerville's software engineering methodology, User Requirements are high-level statements in natural language describing what services the system is expected to provide to its users and the operational constraints under which it must operate. Requirements are formulated using 'shall' for mandatory core services and 'should' for desirable enhancements, accompanied by an explicit engineering rationale."
   ));
 
-  elements.push(createHeading2("4.1", "User Identity, Authentication & Role Access Control"));
+  // 4.1 Subsystem 1: User Identity & Access Management
+  elements.push(createHeading2("4.1", "User Identity, Authentication & Account Security"));
   elements.push(createRequirement(
-    "FHub-FSR-1.1",
+    "FHub-UR-1.1",
     "provide separate registration pathways for General Trainees and Certified Professionals (Coaches, Nutritionists, or Dual-Certified).",
     "Ensures that trainees and professionals are immediately provisioned with their respective role permissions upon account creation.",
     true
   ));
   elements.push(createRequirement(
-    "FHub-FSR-1.2",
+    "FHub-UR-1.2",
     "validate all registration input fields in real time, requiring an email address with valid domain syntax, a minimum password length of 8 characters containing uppercase, lowercase, and numeric characters, and an exact confirmation password match.",
-    "Prevents malformed data from reaching backend databases and minimizes user input error (Slide 24).",
+    "Prevents malformed data from reaching backend databases and minimizes user input errors.",
     true
   ));
   elements.push(createRequirement(
-    "FHub-FSR-1.3",
+    "FHub-UR-1.3",
     "cryptographically hash all user passwords utilizing the PBKDF2 algorithm with SHA-256 and a distinct pseudo-random cryptographic salt before persistence.",
     "Protects user credentials from brute-force exposure in the event of database exfiltration.",
     true
   ));
   elements.push(createRequirement(
-    "FHub-FSR-1.4",
+    "FHub-UR-1.4",
     "enforce Role-Based Access Control (RBAC) across all application routes, denying regular trainees and unauthenticated visitors access to the Pro Portal (/professionals/*) and Administrative consoles (/admin/*).",
     "Guarantees security and privacy isolation between regular platform consumers, professional providers, and administrative auditors.",
     true
   ));
   elements.push(createRequirement(
-    "FHub-FSR-1.5",
+    "FHub-UR-1.5",
     "allow authenticated users to modify their personal profile details (display name, email, biography up to 500 characters, activity level) and change passwords with prior current-password verification.",
     "Empowers users to maintain current contact and fitness readiness information.",
     true
   ));
+  elements.push(createRequirement(
+    "FHub-UR-1.6",
+    "provide a self-service password reset mechanism via time-limited cryptographic email tokens and enforce an automated account lockout for 15 minutes following 5 consecutive failed login attempts.",
+    "Mitigates automated brute-force credential stuffing while providing legitimate users with account recovery.",
+    true
+  ));
 
+  // 4.2 Subsystem 2: Health Metrics & Body Tracking
   elements.push(createHeading2("4.2", "Health Metrics, Body Tracking & Goal Analytics"));
   elements.push(createRequirement(
-    "FHub-FSR-2.1",
-    "allow authenticated users to log their daily body weight in kilograms or pounds, enforcing a strict constraint of exactly one weight record per calendar day.",
-    "Prevents mathematical skew in trend graphs caused by multiple conflicting weight entries on the same date.",
+    "FHub-UR-2.1",
+    "allow authenticated users to log their daily body weight with physiological boundary validation between 30.0 kg and 350.0 kg (66 lb to 770 lb), ensuring that logging an entry on a date with an existing record updates and overwrites the prior record rather than creating duplicates.",
+    "Prevents mathematical skew in trend graphs while permitting legitimate corrections.",
     true
   ));
   elements.push(createRequirement(
-    "FHub-FSR-2.2",
-    "automatically convert weight entries between metric (kilograms) and imperial (pounds) units based on active user preferences without corrupting underlying base-unit storage.",
+    "FHub-UR-2.2",
+    "automatically convert weight entries between metric (kilograms) and imperial (pounds) units based on active user preferences without corrupting underlying canonical base-unit storage.",
     "Accommodates international user demographics with differing regional measurement standards.",
     true
   ));
   elements.push(createRequirement(
-    "FHub-FSR-2.3",
-    "record dated body circumference measurements (chest, waist, hips, biceps, thighs) in centimeters with boundary validation between 10.0 cm and 300.0 cm.",
+    "FHub-UR-2.3",
+    "record dated body circumference measurements with anatomically realistic per-site validation boundaries: Neck (25-60 cm), Chest (60-180 cm), Waist (50-200 cm), Hips (60-200 cm), Biceps (20-65 cm), Thighs (35-100 cm), and Calves (25-65 cm).",
     "Prevents erroneous data entry while providing lifters with comprehensive body composition tracking.",
     true
   ));
   elements.push(createRequirement(
-    "FHub-FSR-2.4",
+    "FHub-UR-2.4",
     "generate dynamic SVG line charts for weight and circumference trends, featuring a calibrated vertical axis zoomed to the user's data range, explicit date markers, and selectable 30-day, 90-day, and all-time filter horizons.",
     "Delivers rapid, visually clear progress visualization without relying on external third-party chart dependencies.",
     true
   ));
   elements.push(createRequirement(
-    "FHub-FSR-2.5",
+    "FHub-UR-2.5",
     "enable users to formulate quantified fitness goals (e.g. Target Body Weight, Weekly Workout Frequency) and visually display percentage completion progress bars.",
     "Enhances user adherence and motivation through tangible goal tracking.",
     true
   ));
 
-  elements.push(createHeading2("4.3", "Exercise Catalog & Interactive Workout Session Engine"));
+  // 4.3 Subsystem 3: Daily Food Logging & Nutrition Tracking
+  elements.push(createHeading2("4.3", "Daily Food Logging & Macronutrient Tracking"));
   elements.push(createRequirement(
-    "FHub-FSR-3.1",
+    "FHub-UR-3.1",
+    "allow trainees to log consumed daily food items categorized by meal periods (Breakfast, Lunch, Dinner, Snacks), specifying food item name, serving size, calories (kcal), and macronutrient quantities (Protein, Carbohydrates, and Dietary Fat in grams).",
+    "Enables trainees to actively record nutritional intake to complement training regimens.",
+    true
+  ));
+  elements.push(createRequirement(
+    "FHub-UR-3.2",
+    "display a real-time daily nutrition dashboard summarizing total consumed calories and macronutrient splits against prescribed daily targets with color-coded progress bars.",
+    "Provides immediate visual feedback regarding dietary adherence.",
+    true
+  ));
+  elements.push(createRequirement(
+    "FHub-UR-3.3",
+    "allow users to edit, correct, or delete previously logged food entries, maintaining an auditable chronological food diary accessible across date ranges.",
+    "Permits users to rectify logging errors and review past nutritional patterns.",
+    true
+  ));
+
+  // 4.4 Subsystem 4: Exercise Catalog & Interactive Workout Session Engine
+  elements.push(createHeading2("4.4", "Exercise Catalog & Interactive Workout Session Engine"));
+  elements.push(createRequirement(
+    "FHub-UR-4.1",
     "provide a searchable exercise catalog filterable by primary muscle group (Chest, Back, Legs, Shoulders, Arms, Core), required equipment (Barbell, Dumbbell, Cable, Bodyweight), and difficulty level.",
     "Allows users to rapidly construct workout routines tailored to available equipment.",
     true
   ));
   elements.push(createRequirement(
-    "FHub-FSR-3.2",
-    "display detailed step-by-step instructional technique guidance, movement cues, and common execution errors for every cataloged exercise.",
-    "Mitigates the risk of musculoskeletal injury through educational form cues.",
+    "FHub-UR-4.2",
+    "allow solo trainees to build, name, and save personalized workout routines composed of selected exercises, target sets, rep ranges, and intended rest intervals.",
+    "Supports self-guided trainees who do not employ a personal coach.",
     true
   ));
   elements.push(createRequirement(
-    "FHub-FSR-3.3",
-    "provide an active workout session runner that tracks completed sets, target repetitions, resistance weight, and elapsed routine duration in real time.",
+    "FHub-UR-4.3",
+    "provide an active workout session runner that tracks completed sets, target repetitions, actual repetitions, resistance weight, and allows recording an optional Rating of Perceived Exertion (RPE on a 1-10 scale).",
     "Replaces manual gym notebooks with an interactive digital workout logger.",
     true
   ));
   elements.push(createRequirement(
-    "FHub-FSR-3.4",
-    "execute an automated countdown rest timer upon completion of each workout set, emitting an audible and visual notification when the rest window elapses.",
+    "FHub-UR-4.4",
+    "execute an automated countdown rest timer upon completion of each workout set, emitting an audible alert chime and high-contrast visual display when the rest window elapses.",
     "Ensures lifters maintain physiologically optimal rest intervals between heavy resistance sets.",
     true
   ));
   elements.push(createRequirement(
-    "FHub-FSR-3.5",
+    "FHub-UR-4.5",
+    "support full offline workout execution, durably caching active workout drafts, set logs, and rest timers in client IndexedDB storage, and automatically synchronizing records with backend services once network connectivity is re-established.",
+    "Prevents data loss during mobile gym signal drops or transient browser interruptions.",
+    true
+  ));
+  elements.push(createRequirement(
+    "FHub-UR-4.6",
     "record completed workout sessions into the user's permanent training history, calculating total tonnage lifted and identifying personal record (PR) milestones.",
     "Supports the physiological principle of progressive overload by quantifying cumulative workout volume.",
     true
   ));
 
-  elements.push(createHeading2("4.4", "Professional Coaching & Nutritionist Portal ('Pro Portal')"));
+  // 4.5 Subsystem 5: Professional Coaching & Nutritionist Portal ("Pro Portal")
+  elements.push(createHeading2("4.5", "Professional Coaching & Nutritionist Portal ('Pro Portal')"));
   elements.push(createRequirement(
-    "FHub-FSR-4.1",
+    "FHub-UR-5.1",
     "require professional applicants to submit verifiable credentials, accredited certification IDs, and specialized service classifications (Coach, Nutritionist, or Dual).",
     "Guarantees that only legitimate, certified practitioners are authorized to prescribe training and nutrition programs to trainees.",
     true
   ));
   elements.push(createRequirement(
-    "FHub-FSR-4.2",
-    "provide verified professionals with a client management roster displaying assigned trainees, onboarding status, and recent health metric synchronization timestamps.",
-    "Enables coaches to efficiently manage their client caseload from a central operational dashboard.",
+    "FHub-UR-5.2",
+    "provide a coach-client linking lifecycle allowing trainees to browse certified professional profiles, submit coaching requests, and establish an active coaching relationship upon professional acceptance, with either party retaining the right to terminate the relationship.",
+    "Provides a formal, transparent protocol for client acquisition and engagement.",
     true
   ));
   elements.push(createRequirement(
-    "FHub-FSR-4.3",
+    "FHub-UR-5.3",
     "enable coaches to construct multi-day workout split templates and directly assign them to designated client profiles.",
     "Streamlines the dissemination of customized training programming.",
     true
   ));
   elements.push(createRequirement(
-    "FHub-FSR-4.4",
+    "FHub-UR-5.4",
     "enable nutritionists to calculate total daily energy expenditure (TDEE), configure target caloric thresholds, and assign specific macronutrient ratios (Protein, Carbohydrate, Fat splits) to client profiles.",
     "Ensures precision dietary guidance tailored to each client's metabolic profile and body composition goals.",
     true
   ));
   elements.push(createRequirement(
-    "FHub-FSR-4.5",
+    "FHub-UR-5.5",
+    "restrict professional access to trainee weight and measurement charts based on explicit trainee opt-in consent, displaying anonymized compliance indicators if consent is withheld.",
+    "Upholds trainee privacy ethics and regulatory standards.",
+    true
+  ));
+  elements.push(createRequirement(
+    "FHub-UR-5.6",
     "generate client adherence alerts for coaches when an assigned trainee fails to log scheduled workouts or dietary entries for three consecutive days.",
     "Permits proactive coach intervention to restore client engagement.",
     false
   ));
 
-  elements.push(createHeading2("4.5", "Community Hub & Social Collaboration"));
+  // 4.6 Subsystem 6: Community Hub & Social Collaboration
+  elements.push(createHeading2("4.6", "Community Hub & Social Collaboration"));
   elements.push(createRequirement(
-    "FHub-FSR-5.1",
+    "FHub-UR-6.1",
     "provide an interactive community feed where authenticated users can publish text posts, share completed workout summaries, and attach images.",
     "Builds an encouraging social ecosystem that boosts long-term platform retention.",
     true
   ));
   elements.push(createRequirement(
-    "FHub-FSR-5.2",
+    "FHub-UR-6.2",
     "allow community members to interact with posts via likes, threaded comments, and categorized topic tags (#Hypertrophy, #FatLoss, #MealPrep).",
     "Facilitates peer discovery and community knowledge sharing.",
     true
   ));
   elements.push(createRequirement(
-    "FHub-FSR-5.3",
+    "FHub-UR-6.3",
     "provide an explicit 'Report Content' mechanism allowing users to flag abusive, misleading, or spam posts directly to the administrative moderation queue.",
     "Maintains a respectful, safe, and spam-free environment for all users.",
     true
   ));
 
-  elements.push(createHeading2("4.6", "AI-Powered Fitness & Nutrition Assistant"));
+  // 4.7 Subsystem 7: AI Fitness Assistant & System Notifications
+  elements.push(createHeading2("4.7", "AI Fitness Assistant & Notification Engine"));
   elements.push(createRequirement(
-    "FHub-FSR-6.1",
+    "FHub-UR-7.1",
     "provide a floating conversational assistant widget accessible from all authenticated pages to answer exercise form, macronutrient, and navigation queries.",
     "Offers instantaneous assistance to users during workouts or dietary planning without leaving the page.",
     true
   ));
   elements.push(createRequirement(
-    "FHub-FSR-6.2",
+    "FHub-UR-7.2",
     "programmatically display a prominent medical disclaimer stating that AI responses constitute educational suggestions and do not substitute for licensed medical or clinical advice.",
     "Guarantees legal compliance and protects user health safety.",
     true
   ));
-
-  elements.push(createHeading2("4.7", "Administrative Governance & Content Moderation"));
   elements.push(createRequirement(
-    "FHub-FSR-7.1",
+    "FHub-UR-7.3",
+    "provide in-app and email notifications alerting users to routine assignments, coaching request decisions, missed workout reminders, and community replies.",
+    "Maintains continuous communication and engagement across the platform ecosystem.",
+    true
+  ));
+
+  // 4.8 Subsystem 8: Administrative Governance & Content Moderation
+  elements.push(createHeading2("4.8", "Administrative Governance & Content Moderation"));
+  elements.push(createRequirement(
+    "FHub-UR-8.1",
     "provide administrators with a consolidated user management dashboard to search, inspect, suspend, or reactivate user accounts.",
     "Empowers staff to enforce terms of service and protect the community from malicious actors.",
     true
   ));
   elements.push(createRequirement(
-    "FHub-FSR-7.2",
+    "FHub-UR-8.2",
     "provide an administrative approval queue for reviewing professional licensing submissions, allowing admins to approve, request further documents, or reject applicant credentials.",
     "Ensures that only vetted professionals are granted access to prescribe regimens on the platform.",
     true
   ));
   elements.push(createRequirement(
-    "FHub-FSR-7.3",
+    "FHub-UR-8.3",
     "maintain an immutable, append-only security audit log recording administrative actions, account suspensions, and role escalations.",
-    "Provides traceability and accountability for regulatory oversight (Slide 64, Traceability).",
+    "Provides traceability and accountability for regulatory oversight.",
     true
   ));
 
   // ==========================================
-  // SECTION 5: FUNCTIONAL SYSTEM REQUIREMENTS (Structured Specifications, Scenarios & Use Cases)
+  // SECTION 5: SYSTEM REQUIREMENTS (Structured Specifications, Decision Tables, Scenarios & Use Cases)
   // ==========================================
-  elements.push(createHeading1("5", "Functional System Requirements", true));
+  elements.push(createHeading1("5", "System Requirements", true));
 
   elements.push(createParagraph(
-    "While natural language sentences (Section 4) are expressive and intuitive, they can be vulnerable to ambiguity and misinterpretation (Slide 17, 49). To achieve precision, this section specifies core functional system requirements using the structured specification techniques detailed in the lecture syllabus: Form-Based Specifications (Slide 50-52), Tabular Decision Specifications (Slide 53-54), User Scenarios (Slide 39-41), and Use Case Modeling (Slide 55-56)."
+    "System Requirements provide a detailed, technical specification of the software functions, operational constraints, and computational models that software engineers must implement. This section formalizes core platform functions using standard structured specification techniques: Form-Based Specifications (Slide 50-52), Tabular Decision Specifications (Slide 53-54), User Scenarios (Slide 39-41), Use Case Specifications (Slide 55-56), and a Requirements Traceability Matrix (Slide 64)."
   ));
 
   // 5.1 Form-based Structured Specifications
   elements.push(createHeading2("5.1", "Structured Form-Based Specifications"));
-  elements.push(createParagraph(
-    "Following the standard form-based specification template demonstrated in Slide 51-52, the following specifications formalize critical operational functions:"
-  ));
+  elements.push(createParagraph("The following form-based specifications formalize core data-entry and prescription workflows:"));
 
   elements.push(createHeading3("5.1.1", "Structured Specification: Log Daily Body Weight & Compute Trend Analytics"));
   const spec1 = {
@@ -899,10 +941,10 @@ function buildDocumentContent(tocData = null) {
     "Inputs": "Target user identifier (UID), date of measurement (ISO 8601), weight value (positive float), unit flag (kg or lb), optional textual note (max 200 chars).",
     "Source": "Client Dashboard input form submitted by authenticated trainee.",
     "Outputs": "Updated weight history array, 7-day moving average float, percentage change from initial baseline, SVG path definition coordinates.",
-    "Destination": "Session storage / persistent relational database and Profile SVG chart DOM node.",
-    "Action": "1. Verify user authentication session.\n2. Convert entered weight to canonical kilograms if input unit is lb (kg = lb * 0.45359237).\n3. Check if an entry already exists for the specified date. If exists, prompt user to overwrite or reject.\n4. Validate that weight is within physiologically plausible limits (30.0 kg to 350.0 kg).\n5. Append record to user dataset and re-index chronologically.\n6. Recalculate minimum, maximum, and moving average.\n7. Recalculate SVG viewBox and coordinate polyline.\n8. Emit success confirmation to user interface.",
-    "Requires": "Existing authenticated trainee profile; valid client session storage quota; active DOM canvas.",
-    "Pre-condition": "User must be authenticated. Form input must contain valid numeric date and weight.",
+    "Destination": "Durable client IndexedDB storage, synchronized asynchronously to backend relational database, and Profile SVG chart DOM node.",
+    "Action": "1. Verify user authentication session.\n2. Convert entered weight to canonical kilograms if input unit is lb (kg = lb * 0.45359237).\n3. Validate that weight is within physiologically plausible limits (30.0 kg to 350.0 kg / 66.0 lb to 770.0 lb).\n4. Check if an entry already exists for the specified date. If exists, prompt user to overwrite (replacing existing record) or cancel.\n5. Commit record to local IndexedDB and dispatch background API sync.\n6. Re-index chronological dataset and recalculate 7-day rolling average.\n7. Recompute SVG coordinate scale and polyline path.\n8. Emit success confirmation to user interface.",
+    "Requires": "Authenticated trainee profile; active browser DOM; IndexedDB support.",
+    "Pre-condition": "User must be authenticated. Form input must contain valid numeric date and weight within limits.",
     "Post-condition": "Weight record stored; SVG chart re-rendered reflecting new entry without requiring full page refresh.",
     "Side effects": "Recalculates milestone goal completion percentage bar if target weight goal is active."
   };
@@ -926,115 +968,153 @@ function buildDocumentContent(tocData = null) {
   };
   elements.push(createFormBasedSpec(spec2));
 
+  elements.push(createSpacer(12));
+
+  elements.push(createHeading3("5.1.3", "Structured Specification: Log Daily Food Item Intake"));
+  const spec3 = {
+    "Function": "FitHub/Nutrition/NTS/5.1.3: Log Daily Food Item Intake",
+    "Description": "Records an individual meal consumption event, tallies daily caloric and macronutrient totals, and compares intake against prescribed targets.",
+    "Inputs": "Trainee ID (TID), date (ISO 8601), meal period (Breakfast / Lunch / Dinner / Snack), food item name (string), serving size (string), calories (int kcal >= 0), protein (float g >= 0), carbs (float g >= 0), fat (float g >= 0).",
+    "Source": "Nutrition Tracker meal entry form submitted by Trainee.",
+    "Outputs": "Updated daily food diary list, cumulative daily consumed totals, remaining macro/caloric budget.",
+    "Destination": "Client IndexedDB and backend nutrition diary database.",
+    "Action": "1. Verify trainee session authentication.\n2. Validate that numeric inputs (calories, protein, carbs, fat) are non-negative.\n3. Store food item record indexed under TID and date.\n4. Compute day totals: Sum(Calories), Sum(Protein), Sum(Carbs), Sum(Fat).\n5. Retrieve active prescribed nutrition plan targets for the user.\n6. Calculate remaining delta: Target - Consumed for calories and each macro.\n7. Update dashboard progress bars in real time.",
+    "Requires": "Active trainee account; local IndexedDB availability.",
+    "Pre-condition": "Valid food name and non-negative numeric macro quantities entered.",
+    "Post-condition": "Entry appended to meal period; progress meters updated.",
+    "Side effects": "Triggers alert if total consumed calories exceed prescribed ceiling by > 20%."
+  };
+  elements.push(createFormBasedSpec(spec3));
+
   // 5.2 Tabular Specifications
   elements.push(createHeading2("5.2", "Tabular Decision Specifications"));
   elements.push(createParagraph(
-    "In accordance with Slide 53-54, tabular specifications are particularly valuable for defining complex computational logic and alternative courses of action based on varying physiological input conditions."
+    "Tabular decision specifications define complex algorithmic logic and alternative courses of action across mutually exclusive and collectively exhaustive (MECE) input conditions."
   ));
 
   elements.push(createHeading3("5.2.1", "Tabular Computation: Daily Caloric Target & Macronutrient Split Determination"));
   elements.push(createParagraph(
-    "The table below formalizes the computational logic executed by the AI Assistant and Pro Portal when recommending baseline nutrition programs based on user goals and biological activity levels:"
+    "The table below formalizes the baseline nutrition calculation logic executed by the AI Assistant and Pro Portal based on trainee goals and Mifflin-St Jeor activity multipliers. The calorie safety floor (minimum 1,200 kcal for biological females, 1,500 kcal for biological males) applies universally across all deficit conditions:"
   ));
 
-  const macroHeaders = ["Trainee Goal", "Activity Level", "Caloric Intake Computation (TDEE Offset)", "Macronutrient Ratio (Protein / Carb / Fat)"];
+  const macroHeaders = ["Trainee Goal", "Physical Activity Level (PAL Multiplier)", "Caloric Intake Computation (TDEE Offset)", "Macronutrient Allocation Rule"];
   const macroRows = [
     [
       "Fat Loss / Cut",
-      "Sedentary / Light\n(1.2 - 1.375x BMR)",
-      "Target = TDEE - 500 kcal\n(Enforce floor of 1200 kcal for females, 1500 kcal for males)",
-      "40% Protein (High Satiety)\n30% Carbohydrate\n30% Dietary Fat"
+      "Sedentary (PAL <= 1.2)\nLightly Active (1.2 < PAL <= 1.375)",
+      "Target = Max(TDEE - 500 kcal, SafetyFloor)\n[SafetyFloor: 1200 kcal female / 1500 kcal male]",
+      "Protein: 2.0 g/kg bodyweight (Preserve lean mass)\nDietary Fat: 25% of target calories\nCarbohydrates: Remaining caloric balance"
     ],
     [
       "Fat Loss / Cut",
-      "Moderate / Heavy\n(1.55 - 1.725x BMR)",
-      "Target = TDEE - 400 kcal",
-      "35% Protein\n40% Carbohydrate (Glycogen replenishment)\n25% Dietary Fat"
+      "Moderately Active (1.375 < PAL <= 1.55)\nVery Active (1.55 < PAL <= 1.725)\nExtremely Active (PAL > 1.725)",
+      "Target = Max(TDEE - 400 kcal, SafetyFloor)\n[SafetyFloor: 1200 kcal female / 1500 kcal male]",
+      "Protein: 2.0 g/kg bodyweight\nDietary Fat: 25% of target calories\nCarbohydrates: Remaining caloric balance"
     ],
     [
-      "Maintenance / Recomp",
-      "Any Activity Level",
-      "Target = TDEE ± 0 kcal",
-      "30% Protein\n45% Carbohydrate\n25% Dietary Fat"
+      "Maintenance / Recomposition",
+      "Any Activity Level (PAL > 1.0)",
+      "Target = TDEE ± 0 kcal\n(Energy Balance)",
+      "Protein: 1.8 g/kg bodyweight\nDietary Fat: 30% of target calories\nCarbohydrates: Remaining caloric balance"
     ],
     [
-      "Hypertrophy / Bulk",
-      "Moderate / High\n(1.55 - 1.9x BMR)",
-      "Target = TDEE + 350 kcal (Lean surplus to minimize adipose gain)",
-      "25% Protein (1.8-2.2 g/kg bodyweight)\n55% Carbohydrate (Surplus fuel)\n20% Dietary Fat"
+      "Hypertrophy / Muscle Gain",
+      "Moderately Active to Extremely Active\n(PAL > 1.375)",
+      "Target = TDEE + 350 kcal\n(Lean hypercaloric surplus)",
+      "Protein: 2.2 g/kg bodyweight\nDietary Fat: 20% of target calories\nCarbohydrates: Remaining caloric balance (surplus fuel)"
     ],
     [
       "Endurance Performance",
-      "Very Active / Athlete\n(1.9x+ BMR)",
-      "Target = TDEE + 500 kcal",
-      "20% Protein\n65% Carbohydrate (Endurance fueling)\n15% Dietary Fat"
+      "Very Active to Extremely Active\n(PAL > 1.55)",
+      "Target = TDEE ± 0 kcal\n(High-flux energy balance)",
+      "Protein: 1.4 g/kg bodyweight\nDietary Fat: 20% of target calories\nCarbohydrates: Remaining caloric balance (60%+ for glycogen)"
     ]
   ];
-  elements.push(createStyledTable(macroHeaders, macroRows, [20, 22, 30, 28]));
+  elements.push(createStyledTable(macroHeaders, macroRows, [18, 26, 26, 30]));
 
   elements.push(createSpacer(12));
 
-  elements.push(createHeading3("5.2.2", "Tabular Computation: Progressive Overload & Weight Progression Logic"));
+  elements.push(createHeading3("5.2.2", "Tabular Computation: Progressive Overload & Load Progression Logic"));
   elements.push(createParagraph(
-    "The workout engine automatically analyzes completed exercise sets to recommend load adjustments for subsequent sessions:"
+    "The workout engine evaluates completed exercise sets to formulate load recommendations for subsequent sessions based on Rep Completion Rate and Perceived Exertion (RPE):"
+  ));
+  elements.push(createParagraph(
+    "Rep Completion Rate is defined mathematically as: Completion Rate = (Total Reps Completed / Total Reps Scheduled) * 100%."
   ));
 
-  const overloadHeaders = ["Exercise Performance Condition", "Perceived Exertion (RPE)", "Automated Load Recommendation", "Engine Action"];
+  const overloadHeaders = ["Rep Completion Rate", "Set Perceived Exertion (RPE)", "Automated Load Recommendation", "Engine UI Notification"];
   const overloadRows = [
     [
-      "All target sets completed; actual reps >= target reps across every set",
-      "RPE <= 8\n(2+ reps in reserve)",
-      "Increase resistance load by +2.5 kg (+5 lb) for upper body, +5.0 kg (+10 lb) for lower body.",
-      "Prompts lifter: 'Target crushed! Auto-incrementing load for next session.'"
+      "Completion Rate >= 100%\n(All target reps achieved)",
+      "RPE <= 8.0\n(2+ reps in reserve)",
+      "Increase resistance load by +2.5 kg (+5 lb) for upper-body movements; +5.0 kg (+10 lb) for lower-body movements.",
+      "Displays green badge: 'Target achieved with reserve. Load increased for next session.'"
     ],
     [
-      "Target sets completed; final set failed to reach target reps by 1-2 reps",
-      "RPE == 9-10\n(Technical limit reached)",
-      "Maintain current load. Focus on achieving target volume before increasing resistance.",
-      "Prompts lifter: 'Load maintained. Target all reps next session before advancing.'"
+      "Completion Rate >= 100%\n(All target reps achieved)",
+      "RPE > 8.0\n(Near maximal exertion)",
+      "Maintain current resistance load. Focus on technical consolidation and repetition quality.",
+      "Displays blue badge: 'Target achieved at high intensity. Maintain current weight next session.'"
     ],
     [
-      "Lifter failed to achieve target reps across multiple sets (< 80% volume)",
-      "RPE == 10\n(Failure with breakdown)",
-      "Reduce resistance load by -10% (Deload recommendation).",
-      "Prompts lifter: 'Deload recommended to facilitate neuromuscular recovery.'"
+      "80.0% <= Completion Rate < 100.0%\n(Minor volume shortfall)",
+      "Any recorded RPE (1.0 to 10.0)",
+      "Maintain current resistance load. Re-attempt target volume prior to advancing load.",
+      "Displays amber badge: 'Volume near target. Hold load steady to master reps.'"
+    ],
+    [
+      "Completion Rate < 80.0%\n(Substantial volume failure)",
+      "Any recorded RPE (1.0 to 10.0)",
+      "Deload recommendation: reduce resistance load by -10.0% to restore technical form and fatigue management.",
+      "Displays purple badge: 'Deload recommended. Load adjusted down by 10% for recovery.'"
     ]
   ];
-  elements.push(createStyledTable(overloadHeaders, overloadRows, [28, 18, 30, 24]));
+  elements.push(createStyledTable(overloadHeaders, overloadRows, [24, 20, 28, 28]));
 
-  // 5.3 User Stories & Scenarios
-  elements.push(createHeading2("5.3", "Operational Stories and Scenarios"));
+  // 5.3 Operational Scenarios & User Stories
+  elements.push(createHeading2("5.3", "Operational Scenarios and User Stories"));
   elements.push(createParagraph(
-    "As articulated in Slide 39-41, user stories and scenarios ground abstract functional requirements in real-life operational situations that stakeholders can directly relate to and evaluate."
+    "User stories and scenarios ground abstract technical requirements in real-life operational situations that stakeholders can directly inspect and validate."
   ));
 
-  elements.push(createHeading3("5.3.1", "Operational Scenario: Executing a Live Push-Day Workout Session"));
+  elements.push(createHeading3("5.3.1", "Operational Scenario: Executing an Active Push-Day Workout Session"));
   const scenario1 = {
-    "INITIAL ASSUMPTION": "Trainee 'Alex' is logged into FitHub on a smartphone browser, positioned in a gym facility, and has navigated to `/exercises/session?id=push-day`. The device volume is unmuted.",
-    "NORMAL FLOW OF EVENTS": "1. Alex taps 'Start Workout Session'. The system starts the master workout clock and loads the first exercise: 'Barbell Incline Bench Press (Target: 4 sets x 8-10 reps @ 75kg)'.\n2. Alex performs Set 1, achieves 10 reps, and taps the checkmark button next to Set 1.\n3. The system highlights Set 1 as completed, records the tonnage (750 kg), and triggers a 90-second rest countdown timer displayed in large high-contrast numerals.\n4. When the countdown reaches 00:00, the system sounds an audible alert tone and transitions to Set 2.\n5. Alex repeats this workflow for all 4 exercises in the routine.\n6. After the final set of Tricep Pushdowns, Alex taps 'Finish Workout'.\n7. The system presents a Workout Summary card detailing: Total Duration (54 min), Total Volume Lifted (8,420 kg), and New Personal Record (Bench Press: 75kg x 10). Alex taps 'Save to History'.",
-    "WHAT CAN GO WRONG": "• Network disconnection occurs during the session: The system continues running in client memory utilizing browser sessionStorage; a banner notifies Alex: 'Working offline. Your session is securely cached locally.'\n• Alex accidentally closes the browser tab: Upon reopening the URL, the system detects active session cache and prompts: 'Resume active workout in progress? (Elapsed: 24:12)'.\n• Alex enters a non-numeric or negative weight value: The input field highlights red with an error message: 'Please enter a valid positive weight'.",
-    "OTHER CONCURRENT ACTIVITIES": "Background audio playback on the user's mobile device is ducked temporarily during rest timer chime; automated session auto-save executes every 30 seconds.",
+    "INITIAL ASSUMPTION": "Trainee 'Alex' is authenticated on a mobile device at `/exercises/session?id=push-day` inside a training facility. The device audio is unmuted and IndexedDB storage is available.",
+    "NORMAL FLOW OF EVENTS": "1. Alex taps 'Start Workout Session'. The master workout timer initializes and loads Exercise 1: 'Barbell Incline Bench Press (Target: 4 sets x 10 reps @ 75 kg)'.\n2. Alex performs Set 1, completes 10 reps, enters RPE 8, and taps the checkmark button next to Set 1.\n3. The system records Set 1 (750 kg volume) into local IndexedDB and starts a 90-second countdown rest timer displayed in large high-contrast numerals.\n4. When the countdown reaches 00:00, the system emits an audible Web Audio chime and activates the Set 2 input card.\n5. Alex completes the remaining sets across all 4 scheduled exercises in the routine (Incline Bench: 4x10 @ 75kg = 3,000 kg; DB Shoulder Press: 4x10 @ 40kg total = 1,600 kg; Cable Flyes: 3x12 @ 30kg = 1,080 kg; Tricep Pushdowns: 3x12 @ 25kg = 900 kg).\n6. Alex taps 'Finish Workout'. The system calculates exact cumulative volume (6,580 kg) and workout duration (48 min).\n7. Alex taps 'Save Workout'. The session commits to IndexedDB, dispatches to the server, and redirects to the Profile Overview dashboard.",
+    "WHAT CAN GO WRONG": "• Network disconnection occurs: The session continues seamlessly in offline mode using client IndexedDB; a status indicator displays 'Offline Mode - Session Cached Locally'.\n• Accidental tab closure: Upon reopening the session URL, the system detects the active draft in IndexedDB and prompts: 'Active workout in progress detected (Elapsed: 22:15). Resume session?' Alex taps Resume with zero data loss.\n• Invalid input: Alex accidentally enters a negative load value (-75 kg); the input field rejects the entry with an inline validation warning.",
+    "OTHER CONCURRENT ACTIVITIES": "Background auto-save executes every 15 seconds to persist active workout state to IndexedDB; rest timer chime plays through standard Web Audio API without muting device playback.",
     "SYSTEM STATE ON COMPLETION": "The workout session is committed to persistent workout history. The user's weekly workout frequency counter increments by 1. Alex is redirected to the Profile Overview dashboard showing updated statistics."
   };
   elements.push(createFormBasedSpec(scenario1));
 
   elements.push(createSpacer(12));
 
-  elements.push(createHeading3("5.3.2", "User Stories & Task Decomposition (Extreme Programming Alignment)"));
+  elements.push(createHeading3("5.3.2", "Decomposed User Stories (Extreme Programming Alignment)"));
   elements.push(createParagraph(
-    "In accordance with Slide 24-30 (Extreme Programming user stories broken into actionable tasks):"
+    "In accordance with Extreme Programming (XP) practices, key user stories are decomposed into engineering tasks with effort-hour estimates:"
   ));
-  elements.push(createBullet("User Story US-01 (Professional Workout Assignment):", "\"As a certified Coach, I want to construct a personalized weekly workout split for my assigned trainee, so that they have structured training guidance tailored to their athletic goals.\""));
-  elements.push(createSubBullet("Task 1.1:", "Design multi-day routine builder UI with exercise search and set/rep/rest input fields (Estimate: 6 hours)."));
-  elements.push(createSubBullet("Task 1.2:", "Develop backend routine persistence schema linking RoutineTemplate to TraineeProfile with validation (Estimate: 5 hours)."));
-  elements.push(createSubBullet("Task 1.3:", "Implement automated client dashboard notification upon routine assignment (Estimate: 3 hours)."));
-  elements.push(createSubBullet("Task 1.4:", "Develop unit tests verifying that unassigned trainees cannot read another user's assigned routine (Estimate: 4 hours)."));
+
+  elements.push(createBullet("User Story US-01 (Professional Workout Prescription):", "\"As a certified Coach, I want to construct a personalized weekly workout split for my assigned trainee, so that they have structured training guidance tailored to their athletic goals.\""));
+  elements.push(createSubBullet("Task 1.1:", "Design multi-day routine builder UI with exercise search, target set/rep, and rest input controls (6 hours)."));
+  elements.push(createSubBullet("Task 1.2:", "Develop backend routine persistence schema linking RoutineTemplate to TraineeProfile with validation (5 hours)."));
+  elements.push(createSubBullet("Task 1.3:", "Implement automated client dashboard notification upon routine assignment (3 hours)."));
+  elements.push(createSubBullet("Task 1.4:", "Develop unit tests verifying that unassigned trainees cannot read another user's assigned routine (4 hours)."));
+
+  elements.push(createBullet("User Story US-02 (Trainee Daily Meal Logging):", "\"As a trainee, I want to log my consumed meals and compare them against my assigned macronutrient targets, so that I can maintain dietary consistency.\""));
+  elements.push(createSubBullet("Task 2.1:", "Construct meal logging UI supporting breakfast, lunch, dinner, and snack entries with macro inputs (5 hours)."));
+  elements.push(createSubBullet("Task 2.2:", "Develop client-side nutrition tallying algorithm computing consumed totals against target deltas (4 hours)."));
+  elements.push(createSubBullet("Task 2.3:", "Build backend REST endpoints for creating, editing, and deleting food diary entries (4 hours)."));
+  elements.push(createSubBullet("Task 2.4:", "Write automated unit tests verifying that caloric and macro tallies handle zero and fractional inputs accurately (3 hours)."));
+
+  elements.push(createBullet("User Story US-03 (Offline-Resilient Session Execution):", "\"As a gym trainee, I want my active workout session to persist locally if I lose internet connectivity, so that my logged sets and timer progress are never lost.\""));
+  elements.push(createSubBullet("Task 3.1:", "Implement IndexedDB wrapper service managing active workout session state (7 hours)."));
+  elements.push(createSubBullet("Task 3.2:", "Build background sync manager that detects online events and dispatches queued sessions to backend (5 hours)."));
+  elements.push(createSubBullet("Task 3.3:", "Implement 'Resume Active Session' modal detecting incomplete cached workouts on page mount (3 hours)."));
+  elements.push(createSubBullet("Task 3.4:", "Execute automated crash-recovery tests simulating browser process kills during active sessions (4 hours)."));
 
   // 5.4 Use Case Modeling
   elements.push(createHeading2("5.4", "Use Case Modeling & Interaction Matrix"));
-  elements.push(createParagraph(
-    "Following Slide 55-56, use cases identify system actors and model all possible interactions with the system."
-  ));
+  elements.push(createParagraph("The matrix below specifies the core system use cases, participating actors, preconditions, and postconditions:"));
 
   const ucHeaders = ["Use Case ID", "Use Case Name", "Primary Actor", "Pre-conditions", "Main Success Scenario", "Post-conditions"];
   const ucRows = [
@@ -1056,14 +1136,22 @@ function buildDocumentContent(tocData = null) {
     ],
     [
       "UC-03",
-      "Execute Active Workout Session",
+      "Log Consumed Food Items",
       "Trainee",
-      "Exercise routine selected.",
-      "Trainee launches session; logs sets and reps; rest timer countdown alerts lifter; completion summary generated.",
-      "Workout session logged to history; volume tonnage recorded."
+      "Trainee is authenticated.",
+      "Trainee selects meal period; inputs food name and macro quantities; system tallies daily totals and updates target comparison meters.",
+      "Food item persisted; remaining caloric budget recalculated."
     ],
     [
       "UC-04",
+      "Execute Active Workout Session",
+      "Trainee",
+      "Exercise routine selected.",
+      "Trainee launches session; logs sets, reps, and RPE; rest timer alerts lifter; completion summary saved to IndexedDB and synchronized.",
+      "Workout session logged to history; volume tonnage recorded."
+    ],
+    [
+      "UC-05",
       "Formulate & Assign Nutrition Plan",
       "Sports Nutritionist",
       "Nutritionist verified; client assigned.",
@@ -1071,7 +1159,15 @@ function buildDocumentContent(tocData = null) {
       "Plan active on client dashboard; client notified."
     ],
     [
-      "UC-05",
+      "UC-06",
+      "Request Coaching Relationship",
+      "Trainee",
+      "Trainee authenticated; coach listed.",
+      "Trainee browses coach profile; clicks 'Request Coaching'; coach receives notification; coach accepts; coaching link created.",
+      "Client added to coach roster; shared access initialized with consent."
+    ],
+    [
+      "UC-07",
       "Moderate Community Content",
       "Platform Administrator",
       "Admin is authenticated.",
@@ -1079,7 +1175,26 @@ function buildDocumentContent(tocData = null) {
       "Flagged post removed; audit log entry recorded."
     ]
   ];
-  elements.push(createStyledTable(ucHeaders, ucRows, [12, 18, 16, 16, 22, 16]));
+  elements.push(createStyledTable(ucHeaders, ucRows, [10, 18, 14, 16, 26, 16]));
+
+  // 5.5 Requirements Traceability Matrix
+  elements.push(createHeading2("5.5", "Requirements Traceability Matrix (RTM)"));
+  elements.push(createParagraph(
+    "To satisfy verification and traceability requirements (Slide 64), the RTM connects User Requirements to System Specifications, Use Cases, and Verification Test Suites:"
+  ));
+
+  const rtmHeaders = ["User Requirement", "System Specification", "Primary Use Case", "Verification Test Suite"];
+  const rtmRows = [
+    ["FHub-UR-1.1 to 1.3 (Registration & Auth)", "Form Spec 5.1.1 / RBAC Filter", "UC-01 (Authenticate)", "TC-AUTH-01 (PBKDF2 Hash & Role Provisioning)"],
+    ["FHub-UR-1.6 (Lockout & Reset)", "Security Controller", "UC-01 (Authenticate)", "TC-AUTH-02 (5-Fail Lockout & Token Expiry)"],
+    ["FHub-UR-2.1 to 2.4 (Weight & Metrics)", "Form Spec 5.1.1 (Weight & Trends)", "UC-02 (Log Metrics)", "TC-METRIC-01 (Boundary Check & Overwrite Logic)"],
+    ["FHub-UR-3.1 to 3.3 (Food Logging)", "Form Spec 5.1.3 (Food Intake)", "UC-03 (Log Food)", "TC-NUTRI-01 (Macro Summation & Target Comparison)"],
+    ["FHub-UR-4.3 to 4.5 (Live Workout)", "Form Spec 5.1.1 / Table 5.2.2", "UC-04 (Execute Workout)", "TC-WORKOUT-01 (IndexedDB Cache & Rest Timer Audio)"],
+    ["FHub-UR-5.2 (Coach-Client Link)", "Coaching Controller", "UC-06 (Request Coach)", "TC-PRO-01 (Invitation Lifecycle & Consent Gating)"],
+    ["FHub-UR-5.4 (Nutrition Plan)", "Form Spec 5.1.2 / Table 5.2.1", "UC-05 (Assign Nutrition)", "TC-NUTRI-02 (Calorie Floor & Macro Gram Math)"],
+    ["FHub-UR-8.1 to 8.3 (Admin & Moderation)", "Audit Logging Service", "UC-07 (Moderate Content)", "TC-ADMIN-01 (Report Resolution & Append-Only Log)"]
+  ];
+  elements.push(createStyledTable(rtmHeaders, rtmRows, [24, 26, 22, 28]));
 
   // ==========================================
   // SECTION 6: NON-FUNCTIONAL REQUIREMENTS
@@ -1087,45 +1202,43 @@ function buildDocumentContent(tocData = null) {
   elements.push(createHeading1("6", "Non-functional Requirements", true));
 
   elements.push(createParagraph(
-    "As articulated in the lecture syllabus (Slide 14, 19-26), non-functional requirements define system properties and constraints (e.g. reliability, response time, storage capacity, standards). Non-functional requirements frequently apply to the system as a whole rather than individual features and may be more critical than functional requirements: if they are not satisfied, the system may be entirely useless (Slide 19)."
+    "Non-functional requirements specify operational constraints, performance properties, and regulatory boundaries governing the system. As established in requirements engineering theory, non-functional requirements apply across the entire architecture and are often more critical than individual functional capabilities: failure to satisfy them renders the system unviable."
   ));
 
   elements.push(createHeading2("6.1", "Product Requirements"));
-  elements.push(createParagraph(
-    "Product requirements specify how the delivered software product must behave regarding execution speed, space, reliability, and human usability (Slide 21)."
-  ));
+  elements.push(createParagraph("Product requirements define how the operational software product behaves regarding speed, space, dependability, and human usability."));
 
   elements.push(createHeading3("6.1.1", "Speed and Performance Requirements"));
   elements.push(createRequirement(
     "FHub-NFR-1.1",
-    "render initial page layouts and achieve Time to Interactive (TTI) within 1.5 seconds on standard broadband connections (>= 10 Mbps).",
-    "Fast page load times minimize user bounce rate and maximize engagement (Slide 26, User/event response time).",
+    "render initial application page shells and achieve Time to Interactive (TTI) within 1.5 seconds on standard broadband connections (>= 10 Mbps).",
+    "Fast page load times minimize user bounce rate and maximize engagement.",
     true
   ));
   elements.push(createRequirement(
     "FHub-NFR-1.2",
-    "respond to all REST API queries (weight logs, exercise filtering, profile fetches) within a 95th percentile latency of 300 milliseconds under normal server load.",
+    "respond to all REST API queries (weight logs, food diary updates, exercise filtering) within a 95th percentile latency of 300 milliseconds under standard server loads.",
     "Ensures instantaneous responsiveness during interactive workout tracking.",
     true
   ));
   elements.push(createRequirement(
     "FHub-NFR-1.3",
     "render and update dynamic SVG weight and measurement charts within 100 milliseconds upon filtering horizon toggles (30d, 90d, All-time).",
-    "Guarantees seamless, flicker-free client interaction (Slide 26, Screen refresh time).",
+    "Guarantees seamless, flicker-free client interaction.",
     true
   ));
   elements.push(createRequirement(
     "FHub-NFR-1.4",
     "sustain a backend transaction throughput of at least 250 requests per second during peak gym operational hours (06:00 - 09:00 and 17:00 - 21:00).",
-    "Prevents system throttling during peak morning and evening workout periods (Slide 26, Processed transactions/sec).",
+    "Prevents system throttling during peak morning and evening workout periods.",
     true
   ));
 
   elements.push(createHeading3("6.1.2", "Space and Storage Requirements"));
   elements.push(createRequirement(
     "FHub-NFR-2.1",
-    "restrict client-side session cache memory usage to less than 5.0 Megabytes per browser session.",
-    "Guarantees fluid performance on low-memory mobile devices without exhausting tab storage (Slide 26, Size: Mbytes).",
+    "restrict client-side IndexedDB and session cache memory footprint to less than 15.0 Megabytes per browser session.",
+    "Guarantees fluid performance on low-memory mobile devices without exhausting tab storage.",
     true
   ));
   elements.push(createRequirement(
@@ -1137,18 +1250,18 @@ function buildDocumentContent(tocData = null) {
 
   elements.push(createHeading3("6.1.3", "Usability and Human Factors (Verifiable Goals)"));
   elements.push(createParagraph(
-    "In accordance with Slide 24-25, vague usability intentions (e.g. 'the system should be easy to use') are not verifiable. FitHub defines concrete, objectively testable usability metrics:"
+    "To satisfy verifiability criteria, human usability goals are defined with quantifiable, testable metrics:"
   ));
   elements.push(createRequirement(
     "FHub-NFR-3.1",
     "enable a novice trainee without prior orientation to complete registration, navigate to the workout tracker, and successfully log their first workout set within 3.0 minutes of initial platform access.",
-    "Verifiable usability metric directly testable during user acceptance testing (Slide 25).",
+    "Verifiable usability metric directly testable during user acceptance testing.",
     true
   ));
   elements.push(createRequirement(
     "FHub-NFR-3.2",
-    "maintain an operational error rate of fewer than 1.0 user error per hour of active session use among trained users.",
-    "Ensures UI controls and validation prompts prevent user confusion (Slide 25).",
+    "maintain an operational user error rate of fewer than 1.0 user error per hour of active session use among trained users, where a user error is formally defined as an unassisted action resulting in a client-side form validation rejection or navigation to an unintended view followed by an immediate reversal within 5 seconds.",
+    "Ensures UI controls and validation prompts prevent user confusion.",
     true
   ));
   elements.push(createRequirement(
@@ -1158,43 +1271,35 @@ function buildDocumentContent(tocData = null) {
     true
   ));
 
-  elements.push(createHeading3("6.1.4", "Reliability and Availability"));
+  elements.push(createHeading3("6.1.4", "Reliability, Availability & Recovery"));
   elements.push(createRequirement(
     "FHub-NFR-4.1",
-    "maintain a system availability of at least 99.9% uptime throughout the calendar year, excluding scheduled maintenance windows.",
-    "Unavailability during peak gym hours disrupts real-time workout tracking (Slide 26, Availability).",
+    "maintain a system availability of at least 99.9% uptime throughout the calendar year, excluding scheduled off-peak maintenance windows.",
+    "Unavailability during peak gym hours disrupts real-time workout tracking.",
     true
   ));
   elements.push(createRequirement(
     "FHub-NFR-4.2",
-    "achieve a Mean Time Between Failures (MTBF) of greater than 720 operating hours and a Rate of Failure Occurrence (ROCOF) of fewer than 1 failure per 1,000 operational hours.",
-    "Maintains high platform dependability (Slide 26, Reliability).",
+    "achieve a Mean Time Between Failures (MTBF) of at least 1,000 operating hours and a Rate of Failure Occurrence (ROCOF) of no more than 1.0 failure per 1,000 operational hours.",
+    "Maintains mathematically consistent, high platform dependability.",
+    true
+  ));
+  elements.push(createRequirement(
+    "FHub-NFR-4.3",
+    "preserve at least 99.5% of locally completed workout set entries across unexpected browser tab closures or connectivity interruptions through durable IndexedDB state caching, verified through simulated process-termination crash tests.",
+    "Protects user effort and data integrity against transient browser crashes.",
     true
   ));
 
-  elements.push(createHeading3("6.1.5", "Robustness and Fault Tolerance"));
+  elements.push(createHeading3("6.1.5", "Portability and Cross-Platform Compatibility"));
   elements.push(createRequirement(
     "FHub-NFR-5.1",
-    "automatically preserve all active workout session logs, draft form fields, and exercise timers in client sessionStorage every 15 seconds, restoring full operational state without data loss upon page refresh or network drop.",
-    "Protects user effort and data integrity against transient browser crashes (Slide 26, Robustness).",
+    "render identically across major desktop and mobile web browsers, including Google Chrome (v100+), Mozilla Firefox (v100+), Apple Safari (v15+), and Microsoft Edge (v100+).",
+    "Ensures broad cross-platform reach without proprietary platform lock-in.",
     true
   ));
   elements.push(createRequirement(
     "FHub-NFR-5.2",
-    "automatically recover from application crash events and restart worker processes within 10.0 seconds without corrupting persisted database records.",
-    "Minimizes downtime impact on active users (Slide 26, Time to restart after failure).",
-    true
-  ));
-
-  elements.push(createHeading3("6.1.6", "Portability and Cross-Platform Compatibility"));
-  elements.push(createRequirement(
-    "FHub-NFR-6.1",
-    "render identically across major desktop and mobile web browsers, including Google Chrome (v100+), Mozilla Firefox (v100+), Apple Safari (v15+), and Microsoft Edge (v100+).",
-    "Ensures broad cross-platform reach without platform lock-in (Slide 26, Portability).",
-    true
-  ));
-  elements.push(createRequirement(
-    "FHub-NFR-6.2",
     "fully adapt layout presentation across viewport resolutions ranging from 375x667 pixels (mobile smartphones) to 3840x2160 pixels (4K desktop monitors) utilizing responsive fluid grid structures.",
     "Guarantees seamless user experience across mobile phones in the gym and desktop computers at home.",
     true
@@ -1202,71 +1307,82 @@ function buildDocumentContent(tocData = null) {
 
   elements.push(createHeading2("6.2", "Organisational Requirements"));
   elements.push(createParagraph(
-    "Organisational requirements arise from organizational policies, software engineering development practices, and delivery standards (Slide 21)."
+    "Organisational requirements arise from development policies, engineering methodologies, and implementation constraints."
   ));
 
-  elements.push(createHeading3("6.2.1", "Agile Process & Development Standards (Chapter 3 Integration)"));
+  elements.push(createHeading3("6.2.1", "Development Process & Agile Practices"));
+  elements.push(createRequirement(
+    "FHub-NFR-6.1",
+    "operate under an Extreme Programming (XP) and Scrum development methodology, executing in two-week timeboxed sprints with prioritized product backlog grooming, daily 15-minute scrums, and sprint review retrospectives.",
+    "Ensures rapid delivery of tangible, potentially shippable product increments.",
+    true,
+    "The development team"
+  ));
+  elements.push(createRequirement(
+    "FHub-NFR-6.2",
+    "mandate Test-Driven Development (TDD) for all algorithmic calculations (caloric targets, TDEE, weight unit conversions, and progressive overload metrics), requiring automated unit tests to pass before merging code.",
+    "Prevents mathematical calculation defects from entering production releases.",
+    true,
+    "The development team"
+  ));
+  elements.push(createRequirement(
+    "FHub-NFR-6.3",
+    "conduct continuous code refactoring during every sprint cycle to eliminate duplicate logic, streamline component hierarchies, and maintain codebase clarity.",
+    "Prevents architectural debt accumulation and facilitates long-term software maintainability.",
+    true,
+    "The development team"
+  ));
+
+  elements.push(createHeading3("6.2.2", "Imposed Implementation Constraints"));
+  elements.push(createCallout(
+    "Implementation Constraints Notice",
+    "The technologies specified below are imposed design constraints stemming from the project's institutional architecture baseline. While software engineering principles prioritize WHAT over HOW, these constraints are formally documented to ensure architectural coherence across distributed development teams."
+  ));
   elements.push(createRequirement(
     "FHub-NFR-7.1",
-    "adopt an Extreme Programming (XP) and Scrum development methodology, operating in two-week timeboxed sprints with prioritized product backlog grooming, daily 15-minute scrums, and sprint review retrospectives.",
-    "Ensures rapid delivery of tangible, potentially shippable product increments (Slide 23, 46, 56).",
+    "be constructed with the frontend presentation layer implemented in modern modular React (JSX) utilizing Vite build tooling, modular CSS, and Bootstrap theme integration, strictly prohibiting unsafe innerHTML injection.",
+    "Enforces component modularity, rapid hot-module replacement, and design system consistency.",
     true
   ));
   elements.push(createRequirement(
     "FHub-NFR-7.2",
-    "mandate Test-Driven Development (TDD) for all algorithmic calculations (caloric targets, TDEE, weight unit conversions, and progressive overload metrics), requiring automated unit tests to pass before merging code.",
-    "Prevents mathematical calculation defects from entering production releases (Slide 26, 31).",
-    true
-  ));
-  elements.push(createRequirement(
-    "FHub-NFR-7.3",
-    "conduct continuous code refactoring during every sprint cycle to eliminate duplicate logic, streamline component hierarchies, and maintain codebase clarity (Slide 35-36).",
-    "Prevents architectural debt accumulation and facilitates long-term software maintainability.",
-    true
-  ));
-
-  elements.push(createHeading3("6.2.2", "Implementation & Technology Constraints"));
-  elements.push(createRequirement(
-    "FHub-NFR-8.1",
-    "construct the presentation frontend utilizing modern modular React (JSX) with Vite tooling, modular CSS, and Bootstrap theme integration, strictly prohibiting inline HTML injection.",
-    "Ensures modern component architecture, rapid HMR development, and design system consistency.",
-    true
-  ));
-  elements.push(createRequirement(
-    "FHub-NFR-8.2",
-    "construct backend services using Python and the Django REST Framework, organized into isolated modular applications (accounts, coaching, nutrition, workouts, community).",
-    "Maintains clear separation of concerns and facilitates independent module scaling.",
+    "be constructed with backend services implemented in Python utilizing the Django REST Framework, structured as a modular monolith organized into isolated domain applications.",
+    "Maintains clear separation of concerns and facilitates independent module maintenance.",
     true
   ));
 
   elements.push(createHeading2("6.3", "External Requirements"));
-  elements.push(createParagraph(
-    "External requirements arise from factors outside the direct development environment, including regulatory legislation, safety, and ethical concerns (Slide 22)."
-  ));
+  elements.push(createParagraph("External requirements arise from regulatory legislation, safety, and ethical concerns outside the development team."));
 
   elements.push(createHeading3("6.3.1", "Security, Privacy & Legislative Compliance"));
   elements.push(createRequirement(
-    "FHub-NFR-9.1",
+    "FHub-NFR-8.1",
     "enforce end-to-end data encryption in transit via TLS 1.3 for all HTTP communications and apply AES-256 encryption at rest for sensitive health records.",
     "Protects private user physiological data against unauthorized eavesdropping and interception.",
     true
   ));
   elements.push(createRequirement(
-    "FHub-NFR-9.2",
+    "FHub-NFR-8.2",
     "comply with general data protection regulations (GDPR), providing users with automated self-service capabilities to export all personal training/nutrition records and irrevocably delete their account.",
     "Satisfies statutory right-to-data-portability and right-to-be-forgotten legal mandates.",
+    true
+  ));
+  elements.push(createRequirement(
+    "FHub-NFR-8.3",
+    "integrate payment processing through PCI-DSS Level 1 compliant payment gateways (e.g., Stripe API), strictly prohibiting the storage of raw credit card numbers or security CVVs on FitHub servers.",
+    "Protects user financial data and complies with international payment industry standards.",
     true
   ));
 
   elements.push(createHeading3("6.3.2", "Ethical Guidelines & Medical Disclaimers"));
   elements.push(createRequirement(
-    "FHub-NFR-10.1",
+    "FHub-NFR-9.1",
     "prominently display an explicit, unskippable health disclaimer during user onboarding stating that FitHub exercise routines and nutritional advice constitute fitness guidance and do not represent clinical medical treatment or medical diagnosis.",
     "Protects platform owners from legal liability and prevents users from treating fitness advice as medical prescriptions.",
     true
   ));
   elements.push(createRequirement(
-    "FHub-NFR-10.2",
+    "FHub-NFR-9.2",
     "require explicit user opt-in consent before sharing personal body weight or measurement trends with an assigned professional coach or nutritionist.",
     "Upholds patient and trainee privacy ethics regarding personal bodily data.",
     true
@@ -1275,10 +1391,10 @@ function buildDocumentContent(tocData = null) {
   // 6.4 Metrics Verification Matrix (Matching Slide 26)
   elements.push(createHeading2("6.4", "Metrics for Specifying Non-functional Requirements"));
   elements.push(createParagraph(
-    "The following verification matrix synthesizes FitHub's non-functional criteria directly mapped to the metrics framework established in Slide 26 of the lecture presentation:"
+    "The following verification matrix synthesizes FitHub's non-functional criteria directly mapped to standard software engineering metrics:"
   ));
 
-  const metricHeaders = ["Property (Slide 26)", "Measure", "FitHub Target Requirement", "Verification Method"];
+  const metricHeaders = ["Property", "Measure", "FitHub Target Requirement", "Verification Method"];
   const metricRows = [
     [
       "Speed",
@@ -1301,8 +1417,8 @@ function buildDocumentContent(tocData = null) {
     [
       "Size",
       "Memory footprint (Mbytes)",
-      "Client session cache memory < 5.0 MB",
-      "Memory leak profiling via browser memory snapshots."
+      "Client IndexedDB and cache memory < 15.0 MB",
+      "Memory leak profiling via browser memory heap snapshots."
     ],
     [
       "Ease of use",
@@ -1313,7 +1429,7 @@ function buildDocumentContent(tocData = null) {
     [
       "Ease of use",
       "Number of help frames / errors",
-      "Operational error rate < 1.0 error per hour of active use",
+      "Operational user error rate < 1.0 error per hour of active use",
       "User session telemetry logging and error tracking via Sentry."
     ],
     [
@@ -1325,7 +1441,7 @@ function buildDocumentContent(tocData = null) {
     [
       "Reliability",
       "Mean Time to Failure (MTBF)",
-      "MTBF > 720 continuous operating hours",
+      "MTBF >= 1,000 continuous operating hours",
       "Continuous server monitoring log aggregation."
     ],
     [
@@ -1337,7 +1453,7 @@ function buildDocumentContent(tocData = null) {
     [
       "Robustness",
       "Probability of data corruption",
-      "0% unsaved workout loss on unexpected browser closure",
+      ">= 99.5% active workout preservation across browser crashes",
       "Simulated browser process kill during active workout session."
     ],
     [
@@ -1358,7 +1474,7 @@ function buildDocumentContent(tocData = null) {
   elements.push(createSpacer(20));
 
   elements.push(createCallout(
-    "Document Sign-off and Requirements Validation (Slide 60-64)",
+    "Document Sign-off and Requirements Validation",
     "This Software Requirements Specification has been compiled in accordance with the verification criteria of Validity, Consistency, Completeness, Realism, and Verifiability. It stands as the authoritative system definition for FitHub Version 1.0."
   ));
 
