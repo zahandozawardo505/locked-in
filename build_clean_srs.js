@@ -307,6 +307,7 @@ function createTableOfContents(tocData) {
   });
 }
 
+
 function buildDocumentContent(tocData = null) {
   const elements = [];
 
@@ -474,8 +475,8 @@ function buildDocumentContent(tocData = null) {
     { num: "1", title: "Preface", page: "3" },
     { num: "2", title: "Introduction", page: "4" },
     { num: "3", title: "Similar systems", page: "6" },
-    { num: "4", title: "User Requirements", page: "7" },
-    { num: "5", title: "System Requirements", page: "10" },
+    { num: "4", title: "User Requirements", page: "8" },
+    { num: "5", title: "System Requirements", page: "11" },
     { num: "6", title: "Non-functional Requirements", page: "15" }
   ];
 
@@ -492,28 +493,28 @@ function buildDocumentContent(tocData = null) {
   elements.push(createHeading1("1", "Preface", false));
 
   elements.push(createParagraph(
-    "This document establishes the official Software Requirements Specification (SRS) for Locked-In, an integrated web-based fitness tracking, professional coaching, and community health management platform. Following software engineering standards (Sommerville, Chapter 4), this specification provides an unambiguous, agreed-upon description of system services, operational behavior, and constraints."
+    "This document establishes the official Software Requirements Specification (SRS) for Locked-In, a web-based fitness tracking, professional coaching directory, and community health platform delivered as a frontend demonstration application. Following software engineering standards (Sommerville, Chapter 4), this specification provides an unambiguous description of implemented system services, operational behavior, and constraints as realized in the current Version 1.0 deliverable."
   ));
 
   elements.push(createHeading2("1.1", "Purpose and Scope"));
   elements.push(createParagraph(
-    "The primary objective of this SRS is to define WHAT services the system shall deliver to stakeholders without prescribing low-level physical database schemas or implementation code. Concrete technology stack choices (React, Vite, Bootstrap, and Django) represent organizational implementation constraints that are explicitly documented as constraints in Section 6.2. This specification serves as the formal baseline for sprint planning, test-case development, and acceptance testing."
+    "The primary objective of this SRS is to define WHAT services the system delivers to stakeholders, documenting the implemented features of the Locked-In frontend demonstration. The application is built as a client-side single-page application (SPA) using React with Vite, Bootstrap for styling, and browser sessionStorage for data persistence. All functionality operates entirely within the browser without a live backend server or database. This specification serves as the formal baseline for evaluation, testing, and acceptance review."
   ));
 
   elements.push(createHeading2("1.2", "Document Revision History"));
   const revHeaders = ["Version", "Date", "Author(s)", "Description of Changes"];
   const revRows = [
     ["1.0-draft", "October 15, 2024", "Development Team", "Initial requirements elicitation and natural language draft."],
-    ["1.0-final", "October 27, 2024", "Engineering Team", "Formal release: harmonized modular monolith architecture, validated nutrition models, offline storage specifications, and full traceability matrix."]
+    ["1.0-final", "October 27, 2024", "Engineering Team", "Formal release: aligned SRS with implemented frontend demo, validated against codebase."]
   ];
   elements.push(createStyledTable(revHeaders, revRows, [14, 18, 22, 46]));
 
   elements.push(createHeading2("1.3", "Intended Readership"));
   elements.push(createParagraph("In accordance with software engineering practice, distinct stakeholder groups consult this document for specific operational purposes:"));
   elements.push(createBullet("System End-Users & Trainees:", "Verify that daily tracking workflows, food logging, and interactive workout tools fulfill everyday fitness needs."));
-  elements.push(createBullet("Coaches & Nutritionists (Professionals):", "Confirm that the Pro Portal accommodates client roster administration, routine building, and dietary prescription."));
+  elements.push(createBullet("Coaches & Nutritionists (Professionals):", "Confirm that the Professional Dashboard accommodates service plan management, application review, and client overview."));
   elements.push(createBullet("Product Owners & Project Managers:", "Steer release milestones, prioritize backlog items according to business value, and validate project scope."));
-  elements.push(createBullet("Developers & Architects:", "Use user and system requirements, structured form-based specifications, and decision tables to construct decoupled frontend components and backend modular Django applications."));
+  elements.push(createBullet("Developers & Architects:", "Use user and system requirements, structured form-based specifications, and decision tables to maintain and extend the React component architecture."));
   elements.push(createBullet("Test Engineers:", "Derive objective test suites directly from verifiable functional and non-functional requirements."));
 
   elements.push(createHeading2("1.4", "Methodology Context: Agile Scrum"));
@@ -528,16 +529,16 @@ function buildDocumentContent(tocData = null) {
 
   elements.push(createHeading2("2.1", "System Purpose and Vision"));
   elements.push(createParagraph(
-    "Physical fitness and health management frequently suffer from fragmented tools: users are forced to juggle disparate applications for workout timing, meal logging, social accountability, and personal coaching. Locked-In provides a unified, web-based fitness ecosystem connecting everyday trainees with certified fitness professionals (personal trainers, strength coaches, and sports nutritionists), supported by an intelligent AI Assistant."
+    "Physical fitness and health management frequently suffer from fragmented tools: users are forced to juggle disparate applications for workout timing, meal logging, social accountability, and professional discovery. Locked-In provides a unified, web-based fitness ecosystem connecting everyday trainees with certified fitness professionals (personal trainers, strength coaches, and sports nutritionists), supported by a community feed and an AI Assistant widget."
   ));
 
   elements.push(createHeading2("2.2", "System Objectives"));
   elements.push(createParagraph("The core strategic objectives of the Locked-In platform include:"));
-  elements.push(createBullet("Holistic Health & Metric Tracking:", "Enable users to log daily body weight with duplicate prevention, record multi-site body circumferences with anatomical boundary checks, log meal macronutrients against targets, and view physiological trends via lightweight client-rendered SVG charts."));
-  elements.push(createBullet("Offline-Resilient Workout Runner:", "Provide an interactive workout session engine with rest countdown timers, audio alerts, and durable IndexedDB local storage that preserves active workout state with a verifiable recovery rate of at least 99.5% of completed sets across mobile gym signal drops or accidental tab closures."));
-  elements.push(createBullet("Dedicated Professional Portal ('Pro Portal'):", "Supply certified coaches and nutritionists with dedicated tooling to manage client rosters, formulate workout splits, configure macronutrient meal plans, and review client adherence data."));
-  elements.push(createBullet("Trainee-Coach Lifecycle Management:", "Provide a transparent discovery, request, and consent framework allowing trainees to link with certified professionals while maintaining granular privacy controls."));
-  elements.push(createBullet("Community Socialization & Governance:", "Foster peer accountability via a moderated community feed and supply platform administrators with tools to verify professional credentials, inspect audit logs, and enforce community safety standards."));
+  elements.push(createBullet("Holistic Health & Metric Tracking:", "Enable users to log daily body weight with duplicate prevention, record body measurements (height, waist, chest, hips), set quantified fitness goals with progress bars, log daily food intake with macronutrient tracking, and view physiological trends via lightweight client-rendered SVG charts."));
+  elements.push(createBullet("Interactive Workout Runner:", "Provide an interactive workout session engine with rest countdown timers, set/rep/weight logging, volume calculation, and personal record (PR) detection, with session data persisted in browser tab storage."));
+  elements.push(createBullet("Dedicated Professional Dashboard:", "Supply certified coaches and nutritionists with a dashboard to manage service plans, review client applications, view client overviews, and manage their professional profile."));
+  elements.push(createBullet("Professional Discovery:", "Provide searchable coach and nutritionist directory pages allowing trainees to browse certified professional profiles filtered by specialty."));
+  elements.push(createBullet("Community Socialization:", "Foster peer accountability via a moderated community feed with category-based post organization, likes, comments, and an abuse reporting mechanism."));
 
   elements.push(createHeading2("2.3", "System Stakeholders"));
   elements.push(createParagraph("Locked-In recognizes four primary stakeholder classes with distinct operational interests:"));
@@ -547,12 +548,12 @@ function buildDocumentContent(tocData = null) {
     [
       "End Users\n(Direct Beneficiaries)",
       "• General Trainees (Alex, Sara, Omar)\n• Certified Coaches\n• Sports Nutritionists",
-      "Trainees log daily weights, meals, and workouts, and interact in the community. Professionals manage their client roster, prescribe customized training regimens, and track client adherence."
+      "Trainees log daily weights, meals, and workouts, and interact in the community. Professionals manage their service plans and review client applications through the Professional Dashboard."
     ],
     [
       "System Managers\n(Operational Overseers)",
       "• Platform Administrators (Nina)\n• IT Support & DevOps Staff",
-      "Responsible for verifying professional certifications, overseeing role assignments, moderating reported community content, maintaining uptime, and monitoring server health."
+      "Responsible for reviewing professional credential applications, managing user accounts (search, suspend, reactivate), and moderating reported community content."
     ],
     [
       "System Owners\n(Strategic Authorities)",
@@ -567,9 +568,9 @@ function buildDocumentContent(tocData = null) {
   ];
   elements.push(createStyledTable(stakeholderHeaders, stakeholderRows, [22, 28, 50]));
 
-  elements.push(createHeading2("2.4", "Architecture Baseline: Modular Monolith"));
+  elements.push(createHeading2("2.4", "Architecture Baseline: Frontend Demo SPA"));
   elements.push(createParagraph(
-    "To ensure high engineering maintainability without operational microservice complexity, Locked-In explicitly adopts a Modular Monolith architecture. The backend is implemented as a single, cohesive Django service structured into encapsulated, domain-driven applications (accounts, coaching, nutrition, workouts, community, messaging, and administration) sharing a unified relational database. The frontend is a single-page application (SPA) built with modern modular React. Communication between the frontend SPA and backend applications is mediated through versioned RESTful APIs."
+    "Locked-In Version 1.0 is delivered as a frontend-only single-page application (SPA) built with React (JSX) and the Vite build system, styled with Bootstrap and modular CSS. All data is persisted in browser sessionStorage, providing tab-scoped persistence without requiring a backend server or database. The backend directory contains Django scaffolding for future development, but no live API endpoints are operational in this release. The application uses demo accounts with PBKDF2-hashed passwords (via the Web Crypto API) for authentication simulation. Role-Based Access Control (RBAC) is enforced at the route level using React gate components (AdminGate, ProfessionalGate)."
   ));
 
   elements.push(createHeading2("2.5", "Definitions, Acronyms, and Abbreviations"));
@@ -578,12 +579,12 @@ function buildDocumentContent(tocData = null) {
     ["SRS", "Software Requirements Specification; this official baseline document."],
     ["RBAC", "Role-Based Access Control; security mechanism restricting portal views according to user roles (Trainee, Coach, Nutritionist, Admin)."],
     ["TDD", "Test-Driven Development; writing automated unit tests prior to functional code implementation."],
-    ["PBKDF2", "Password-Based Key Derivation Function 2; cryptographic algorithm utilizing HMAC-SHA256 and unique salts for password storage."],
-    ["IndexedDB", "Durable client-side transactional database embedded in modern web browsers used for reliable offline workout session caching."],
+    ["PBKDF2", "Password-Based Key Derivation Function 2; cryptographic algorithm utilizing HMAC-SHA256 and unique salts for demo password verification via the Web Crypto API."],
+    ["SPA", "Single-Page Application; a web application that loads a single HTML shell and dynamically renders content via JavaScript without full page reloads."],
     ["SVG", "Scalable Vector Graphics; XML-based vector format used for lightweight, client-side dynamic chart rendering without third-party services."],
-    ["Pro Portal", "Specialized platform section accessible exclusively to verified Coaches and Nutritionists."],
     ["RPE", "Rating of Perceived Exertion; 1-10 subjective scale quantifying resistance training set intensity."],
     ["TDEE", "Total Daily Energy Expenditure; estimated daily caloric expenditure based on basal metabolic rate and physical activity multiplier."],
+    ["BMR", "Basal Metabolic Rate; the number of calories the body needs at rest, calculated using the Mifflin-St Jeor equation."],
     ["RTM", "Requirements Traceability Matrix; mapping connecting user requirements to system requirements, use cases, and verification test cases."]
   ];
   elements.push(createStyledTable(defHeaders, defRows, [20, 80]));
@@ -597,7 +598,7 @@ function buildDocumentContent(tocData = null) {
     "To establish functional baselines, an evaluation of leading commercial systems was conducted. Analyzing competing products highlights unmet user needs and clarifies Locked-In's functional differentiators."
   ));
 
-  const compareHeaders = ["Functional Domain", "MyFitnessPal [1]", "Trainerize [2]", "Strava [3]", "Locked-In (Proposed)"];
+  const compareHeaders = ["Functional Domain", "MyFitnessPal [1]", "Trainerize [2]", "Strava [3]", "Locked-In (Implemented)"];
   const compareRows = [
     [
       "Target Audience",
@@ -611,50 +612,50 @@ function buildDocumentContent(tocData = null) {
       "Food database & barcode scan",
       "Basic external sync only",
       "None",
-      "Integrated daily food logging, macro tracker & coach meal prescriptions"
+      "Calorie & macro calculator (Mifflin-St Jeor), daily food diary with macro progress bars"
     ],
     [
       "Active Workout Execution",
       "Passive logging only",
       "Exercise checklist with videos",
       "GPS tracking & route telemetry",
-      "Interactive live session runner with interval timers & audio alerts"
+      "Interactive live session runner with rest countdown timer and volume tracking"
     ],
     [
       "Professional Portal",
       "None (consumer focused)",
       "Comprehensive paid trainer portal",
       "None (club groups only)",
-      "Dual-role Pro Portal (Coach, Nutritionist, or Both) with zero client fees"
+      "Professional Dashboard with service plan management and credential application review"
     ],
     [
       "Body Metrics & Charts",
       "Standard line graph",
       "Progress photos & circumference",
       "Pace & elevation profiles",
-      "Lightweight client SVG vector charts with 30d/90d/all-time filters"
+      "Client SVG vector charts for weight trends with 30d/90d/all-time filters"
     ],
     [
       "Community & Feed",
       "Basic friend timeline",
       "Direct 1-on-1 trainer chat",
       "Global athletic social feed",
-      "Public community timeline with tags, tips, and workout sharing"
+      "Community feed with category tags, likes, comments, and abuse reporting"
     ],
     [
       "AI Guidance",
       "Basic calorie algorithm",
       "None",
       "Automated route generation",
-      "Context-aware AI Assistant with safety & medical disclaimers"
+      "AI Assistant chat widget (demo shell with placeholder responses)"
     ]
   ];
   elements.push(createStyledTable(compareHeaders, compareRows, [20, 20, 20, 20, 20]));
 
   elements.push(createHeading2("3.1", "Locked-In Differentiators"));
-  elements.push(createBullet("1. Unified Trainee-Professional Bridge:", "Trainees can freely utilize the platform as a complete standalone tracker, or seamlessly connect with certified coaches and nutritionists without migrating to an external ecosystem."));
-  elements.push(createBullet("2. Dual Professional Certification Support:", "Accommodates fitness trainers who only coach workouts, nutritionists who only formulate diet plans, and dual-certified professionals managing both disciplines in one dashboard."));
-  elements.push(createBullet("3. Low-Latency Client Vector Graphics:", "Renders math-accurate SVG coordinate graphs directly in the browser with sub-100 millisecond response times, avoiding external dependencies."));
+  elements.push(createBullet("1. Unified Trainee-Professional Bridge:", "Trainees can freely utilize the platform as a complete standalone tracker, while browsing certified coach and nutritionist profiles through dedicated directory pages."));
+  elements.push(createBullet("2. Dual Professional Certification Support:", "Accommodates fitness trainers who only coach workouts, nutritionists who only formulate diet plans, and dual-certified professionals managing both disciplines through a single Professional Dashboard."));
+  elements.push(createBullet("3. Low-Latency Client Vector Graphics:", "Renders math-accurate SVG coordinate graphs directly in the browser with sub-100 millisecond response times, avoiding external charting dependencies."));
 
   elements.push(createHeading2("3.2", "Benchmarking Sources and References"));
   elements.push(createBullet("[1] MyFitnessPal Inc. (2024):", "MyFitnessPal Nutrition Database & Calorie Tracking System. Under Armour / Francisco Partners. Available at: https://www.myfitnesspal.com"));
@@ -668,7 +669,7 @@ function buildDocumentContent(tocData = null) {
   elements.push(createHeading1("4", "User Requirements", true));
 
   elements.push(createParagraph(
-    "User Requirements are high-level statements in natural language describing what services the system is expected to provide to its users and operational constraints. Requirements are formulated using 'shall' for mandatory core services and 'should' for desirable enhancements, accompanied by an explicit engineering rationale."
+    "User Requirements are high-level statements in natural language describing what services the system provides to its users and operational constraints. Requirements are formulated using 'shall' for mandatory implemented services and 'should' for desirable enhancements, accompanied by an explicit engineering rationale."
   ));
 
   elements.push(createHeading2("4.1", "User Identity, Authentication & Account Security"));
@@ -680,39 +681,33 @@ function buildDocumentContent(tocData = null) {
   ));
   elements.push(createRequirement(
     "LI-UR-1.2",
-    "validate all registration input fields in real time, requiring an email address with valid domain syntax, a minimum password length of 8 characters containing uppercase, lowercase, and numeric characters, and an exact confirmation password match.",
-    "Prevents malformed data from reaching backend databases and minimizes user input errors.",
+    "validate all registration input fields in real time, requiring a full name, an email address with valid domain syntax, a minimum password length of 8 characters containing at least one letter and one number with no spaces, and an exact confirmation password match.",
+    "Prevents malformed data and minimizes user input errors during account creation.",
     true
   ));
   elements.push(createRequirement(
     "LI-UR-1.3",
-    "cryptographically hash all user passwords utilizing the PBKDF2 algorithm with SHA-256 and a distinct pseudo-random cryptographic salt before persistence.",
-    "Protects user credentials from brute-force exposure in the event of database exfiltration.",
+    "verify demo account passwords using the PBKDF2 algorithm with SHA-256 via the Web Crypto API and a distinct pseudo-random cryptographic salt.",
+    "Demonstrates secure password verification practices even within the frontend demo environment.",
     true
   ));
   elements.push(createRequirement(
     "LI-UR-1.4",
-    "enforce Role-Based Access Control (RBAC) across all application routes, denying regular trainees and unauthenticated visitors access to the Pro Portal (/professionals/*) and Administrative consoles (/admin/*).",
+    "enforce Role-Based Access Control (RBAC) across all application routes, denying regular trainees and unauthenticated visitors access to the Professional Dashboard (/professionals/*) and Administrative consoles (/admin/*) via React gate components.",
     "Guarantees security and privacy isolation between regular platform consumers, professional providers, and administrative auditors.",
     true
   ));
   elements.push(createRequirement(
     "LI-UR-1.5",
-    "allow authenticated users to modify their personal profile details (display name, email, biography up to 500 characters, activity level) and change passwords with prior current-password verification.",
+    "allow authenticated users to modify their personal profile details (display name, email, biography up to 500 characters, activity level) and change their demo password with prior current-password verification.",
     "Empowers users to maintain current contact and fitness readiness information.",
-    true
-  ));
-  elements.push(createRequirement(
-    "LI-UR-1.6",
-    "provide a self-service password reset mechanism via time-limited cryptographic email tokens and enforce an automated account lockout for 15 minutes following 5 consecutive failed login attempts.",
-    "Mitigates automated brute-force credential stuffing while providing legitimate users with account recovery.",
     true
   ));
 
   elements.push(createHeading2("4.2", "Health Metrics, Body Tracking & Goal Analytics"));
   elements.push(createRequirement(
     "LI-UR-2.1",
-    "allow authenticated users to log their daily body weight with physiological boundary validation between 30.0 kg and 350.0 kg (66 lb to 770 lb), ensuring that logging an entry on a date with an existing record updates and overwrites the prior record rather than creating duplicates.",
+    "allow authenticated users to log their daily body weight with validation between 20.0 kg and 500.0 kg, ensuring that logging an entry on a date with an existing record prompts the user to edit the prior record rather than creating duplicates.",
     "Prevents mathematical skew in trend graphs while permitting legitimate corrections.",
     true
   ));
@@ -724,19 +719,19 @@ function buildDocumentContent(tocData = null) {
   ));
   elements.push(createRequirement(
     "LI-UR-2.3",
-    "record dated body circumference measurements with anatomically realistic per-site validation boundaries: Neck (25-60 cm), Chest (60-180 cm), Waist (50-200 cm), Hips (60-200 cm), Biceps (20-65 cm), Thighs (35-100 cm), and Calves (25-65 cm).",
-    "Prevents erroneous data entry while providing lifters with comprehensive body composition tracking.",
+    "record dated body measurements for height (50-250 cm), waist (10-300 cm), chest (10-300 cm), and hips (10-300 cm), requiring that at least one measurement field is provided per entry.",
+    "Provides users with body composition tracking across key measurement sites.",
     true
   ));
   elements.push(createRequirement(
     "LI-UR-2.4",
-    "generate dynamic SVG line charts for weight and circumference trends, featuring a calibrated vertical axis zoomed to the user's data range, explicit date markers, and selectable 30-day, 90-day, and all-time filter horizons.",
+    "generate dynamic SVG line charts for weight trends, featuring a calibrated vertical axis zoomed to the user's data range, date markers, and selectable 30-day, 90-day, and all-time filter horizons.",
     "Delivers rapid, visually clear progress visualization without relying on external third-party chart dependencies.",
     true
   ));
   elements.push(createRequirement(
     "LI-UR-2.5",
-    "enable users to formulate quantified fitness goals (e.g. Target Body Weight, Weekly Workout Frequency) and visually display percentage completion progress bars.",
+    "enable users to formulate quantified fitness goals with configurable units (sessions, minutes, km, kg, reps), target values, current progress, and optional deadlines, displaying percentage completion progress bars.",
     "Enhances user adherence and motivation through tangible goal tracking.",
     true
   ));
@@ -744,142 +739,124 @@ function buildDocumentContent(tocData = null) {
   elements.push(createHeading2("4.3", "Daily Food Logging & Macronutrient Tracking"));
   elements.push(createRequirement(
     "LI-UR-3.1",
-    "allow trainees to log consumed daily food items categorized by meal periods (Breakfast, Lunch, Dinner, Snacks), specifying food item name, serving size, calories (kcal), and macronutrient quantities (Protein, Carbohydrates, and Dietary Fat in grams).",
+    "allow trainees to log consumed daily food items specifying food item name, calories (kcal), and macronutrient quantities (Protein, Carbohydrates, and Dietary Fat in grams).",
     "Enables trainees to actively record nutritional intake to complement training regimens.",
     true
   ));
   elements.push(createRequirement(
     "LI-UR-3.2",
-    "display a real-time daily nutrition dashboard summarizing total consumed calories and macronutrient splits against prescribed daily targets with color-coded progress bars.",
+    "display a real-time daily nutrition dashboard summarizing total consumed calories and macronutrient splits against calculated daily targets with color-coded progress bars and a calorie ring visualization.",
     "Provides immediate visual feedback regarding dietary adherence.",
     true
   ));
   elements.push(createRequirement(
     "LI-UR-3.3",
-    "allow users to edit, correct, or delete previously logged food entries, maintaining an auditable chronological food diary accessible across date ranges.",
+    "allow users to delete previously logged food entries, clear the daily log, and maintain a nutrition history displaying recent daily totals accessible across past dates.",
     "Permits users to rectify logging errors and review past nutritional patterns.",
+    true
+  ));
+  elements.push(createRequirement(
+    "LI-UR-3.4",
+    "provide a calorie and macro calculator using the Mifflin-St Jeor equation, accepting user sex, age, height, weight, activity level, and fitness goal to estimate BMR, TDEE, target calories, and suggested macronutrient splits with BMI estimation.",
+    "Offers evidence-based nutritional guidance to help users set appropriate dietary targets.",
     true
   ));
 
   elements.push(createHeading2("4.4", "Exercise Catalog & Interactive Workout Session Engine"));
   elements.push(createRequirement(
     "LI-UR-4.1",
-    "provide a searchable exercise catalog filterable by primary muscle group (Chest, Back, Legs, Shoulders, Arms, Core), required equipment (Barbell, Dumbbell, Cable, Bodyweight), and difficulty level.",
-    "Allows users to rapidly construct workout routines tailored to available equipment.",
+    "provide a searchable exercise catalog filterable by primary muscle group (Chest, Back, Legs, Shoulders, Arms, Core) and equipment type, with a visual muscle group selection grid.",
+    "Allows users to rapidly discover exercises tailored to available equipment and target muscles.",
     true
   ));
   elements.push(createRequirement(
     "LI-UR-4.2",
-    "allow solo trainees to build, name, and save personalized workout routines composed of selected exercises, target sets, rep ranges, and intended rest intervals.",
+    "allow solo trainees to browse, search, and filter pre-built workout routines, and initiate workout sessions from selected routines.",
     "Supports self-guided trainees who do not employ a personal coach.",
     true
   ));
   elements.push(createRequirement(
     "LI-UR-4.3",
-    "provide an active workout session runner that tracks completed sets, target repetitions, actual repetitions, resistance weight, and allows recording an optional Rating of Perceived Exertion (RPE on a 1-10 scale).",
+    "provide an active workout session runner that tracks completed sets, target repetitions, actual repetitions, and resistance weight, with a real-time progress bar and cumulative statistics (total sets, reps, volume in kg, and PR count).",
     "Replaces manual gym notebooks with an interactive digital workout logger.",
     true
   ));
   elements.push(createRequirement(
     "LI-UR-4.4",
-    "execute an automated countdown rest timer upon completion of each workout set, emitting an audible alert chime and high-contrast visual display when the rest window elapses.",
-    "Ensures lifters maintain physiologically optimal rest intervals between heavy resistance sets.",
+    "execute a visual countdown rest timer between workout sets with adjustable duration (+15s / -15s controls), pause functionality, and a skip option, displayed in a high-contrast overlay bar.",
+    "Ensures lifters maintain consistent rest intervals between resistance sets.",
     true
   ));
   elements.push(createRequirement(
     "LI-UR-4.5",
-    "support full offline workout execution, durably caching active workout drafts, set logs, and rest timers in client IndexedDB storage, and automatically synchronizing records with backend services once network connectivity is re-established, maintaining a verifiable recovery rate of at least 99.5% of locally recorded set entries across unexpected tab closures.",
-    "Prevents data loss during mobile gym signal drops or transient browser interruptions.",
-    true
-  ));
-  elements.push(createRequirement(
-    "LI-UR-4.6",
-    "record completed workout sessions into the user's permanent training history, calculating total tonnage lifted and identifying personal record (PR) milestones.",
+    "record completed workout sessions into the user's training history (persisted in browser tab storage), calculating total tonnage lifted and identifying personal record (PR) milestones with a dedicated Records view.",
     "Supports the physiological principle of progressive overload by quantifying cumulative workout volume.",
     true
   ));
 
-  elements.push(createHeading2("4.5", "Professional Coaching & Nutritionist Portal ('Pro Portal')"));
+  elements.push(createHeading2("4.5", "Professional Dashboard & Directory"));
   elements.push(createRequirement(
     "LI-UR-5.1",
-    "require professional applicants to submit verifiable credentials, accredited certification IDs, and specialized service classifications (Coach, Nutritionist, or Dual).",
-    "Guarantees that only legitimate, certified practitioners are authorized to prescribe training and nutrition programs to trainees.",
+    "require professional applicants to submit verifiable credentials including full name, email, role classification (Coach, Nutritionist, or Dual Specialist), certification names, certification IDs, experience level, specialties, and a professional bio.",
+    "Ensures that only practitioners with documented credentials can apply for professional status on the platform.",
     true
   ));
   elements.push(createRequirement(
     "LI-UR-5.2",
-    "provide a coach-client linking lifecycle allowing trainees to browse certified professional profiles, submit coaching requests, and establish an active coaching relationship upon professional acceptance, with either party retaining the right to terminate the relationship.",
-    "Provides a formal, transparent protocol for client acquisition and engagement.",
+    "provide searchable directory pages for coaches and nutritionists, allowing trainees to browse professional profiles filtered by specialty, with search functionality.",
+    "Enables trainees to discover and evaluate potential fitness professionals.",
     true
   ));
   elements.push(createRequirement(
     "LI-UR-5.3",
-    "enable coaches to construct multi-day workout split templates and directly assign them to designated client profiles.",
-    "Streamlines the dissemination of customized training programming.",
+    "provide verified professionals with a dedicated dashboard to manage service plans (create, edit, delete coaching packages with pricing and included features), review client applications (accept or decline), and view an overview of active clients and financials.",
+    "Gives professionals the tools to manage their coaching business within the platform.",
     true
   ));
   elements.push(createRequirement(
     "LI-UR-5.4",
-    "enable nutritionists to calculate total daily energy expenditure (TDEE), configure target caloric thresholds, and assign specific macronutrient ratios to client profiles using a validated grams-per-kilogram and percentage model, requiring that target calories exceed the sum of protein and fat calories to ensure positive carbohydrate quantities (>= 50 g minimum).",
-    "Ensures precision dietary guidance tailored to each client's metabolic profile while mathematically preventing negative carbohydrate allocations.",
+    "allow professionals to edit their profile details (display name, bio, specialties, experience, certifications, profile picture) directly from the Professional Dashboard.",
+    "Ensures professionals can maintain an accurate and up-to-date public profile.",
     true
-  ));
-  elements.push(createRequirement(
-    "LI-UR-5.5",
-    "restrict professional access to trainee weight and measurement charts based on explicit trainee opt-in consent, displaying anonymized compliance indicators if consent is withheld.",
-    "Upholds trainee privacy ethics and regulatory standards.",
-    true
-  ));
-  elements.push(createRequirement(
-    "LI-UR-5.6",
-    "generate client adherence alerts for coaches when an assigned trainee fails to log scheduled workouts or dietary entries for three consecutive days.",
-    "Permits proactive coach intervention to restore client engagement.",
-    false
   ));
 
-  elements.push(createHeading2("4.6", "Community Hub, Social Collaboration & AI Assistant"));
+  elements.push(createHeading2("4.6", "Community Hub & AI Assistant"));
   elements.push(createRequirement(
     "LI-UR-6.1",
-    "provide an interactive community feed where authenticated users can publish text posts, share completed workout summaries, and attach images.",
+    "provide an interactive community feed where authenticated users can publish text posts with category selection (General, Tip, Workout, Nutrition, Progress, Question), and view a live feed of community activity.",
     "Builds an encouraging social ecosystem that boosts long-term platform retention.",
     true
   ));
   elements.push(createRequirement(
     "LI-UR-6.2",
-    "allow community members to interact with posts via likes, threaded comments, and categorized topic tags (#Hypertrophy, #FatLoss, #MealPrep), with an explicit abuse reporting mechanism.",
+    "allow community members to interact with posts via likes and threaded comments, filter posts by category and sort order (newest, most liked, most discussed), with an explicit abuse reporting mechanism via a report modal.",
     "Facilitates peer discovery while maintaining platform safety.",
     true
   ));
   elements.push(createRequirement(
     "LI-UR-6.3",
-    "provide a floating conversational assistant widget accessible from all authenticated pages to answer exercise form, macronutrient, and navigation queries, accompanied by a prominent medical disclaimer.",
-    "Offers instantaneous assistance without replacing licensed clinical advice.",
-    true
-  ));
-  elements.push(createRequirement(
-    "LI-UR-6.4",
-    "provide in-app notifications alerting users to routine assignments, coaching request decisions, missed workout reminders, and community replies.",
-    "Maintains continuous communication across the platform ecosystem.",
+    "provide a floating AI Assistant chat widget accessible from all pages, rendering a conversational interface for user queries with placeholder responses indicating that AI service integration is pending.",
+    "Provides the UI framework for future AI-powered fitness guidance integration.",
     true
   ));
 
   elements.push(createHeading2("4.7", "Administrative Governance & Content Moderation"));
   elements.push(createRequirement(
     "LI-UR-7.1",
-    "provide administrators with a consolidated user management dashboard to search, inspect, suspend, or reactivate user accounts.",
+    "provide administrators with a user management dashboard to search, filter by role/status/validity, inspect user details, and manage account statuses (activate, suspend, or place under review).",
     "Empowers staff to enforce terms of service and protect the community from malicious actors.",
     true
   ));
   elements.push(createRequirement(
     "LI-UR-7.2",
-    "provide an administrative approval queue for reviewing professional licensing submissions, allowing admins to approve, request further documents, or reject applicant credentials.",
-    "Ensures that only vetted professionals are granted access to prescribe regimens on the platform.",
+    "provide an administrative approval queue for reviewing professional credential applications, allowing admins to filter by status (pending, approved, rejected) and take action on each application.",
+    "Ensures that only vetted professionals are granted verified status on the platform.",
     true
   ));
   elements.push(createRequirement(
     "LI-UR-7.3",
-    "maintain an immutable, append-only security audit log recording administrative actions, account suspensions, and role escalations.",
-    "Provides traceability and accountability for regulatory oversight.",
+    "provide a moderation reports dashboard where administrators can review user-submitted content flags (spam, harassment, dangerous advice, bot activity), filter by status (open, under review, resolved), and take appropriate action.",
+    "Maintains community safety by providing administrators with structured moderation tools.",
     true
   ));
 
@@ -895,37 +872,37 @@ function buildDocumentContent(tocData = null) {
   // 5.1 Form-based Structured Specifications
   elements.push(createHeading2("5.1", "Structured Form-Based Specifications"));
 
-  elements.push(createHeading3("5.1.1", "Structured Specification: Log Daily Body Weight & Compute Trend Analytics"));
+  elements.push(createHeading3("5.1.1", "Structured Specification: Log Daily Body Weight & Render Trend Chart"));
   const spec1 = {
-    "Function": "LockedIn/Tracking/5.1.1: Log Daily Body Weight & Compute Trend Analytics",
-    "Description": "Records a daily body weight measurement for an authenticated trainee, updates user metrics, computes rolling 7-day average, and recalculates SVG chart vector coordinates.",
-    "Inputs": "Target user identifier (UID), date of measurement (ISO 8601), weight value (positive float), unit flag (kg or lb), optional textual note (max 200 chars).",
-    "Source": "Client Dashboard input form submitted by authenticated trainee.",
-    "Outputs": "Updated weight history array, 7-day moving average float, percentage change from initial baseline, SVG path definition coordinates.",
-    "Destination": "Client IndexedDB storage, synchronized asynchronously to backend relational database, and Profile SVG chart DOM node.",
-    "Action": "1. Verify user authentication session.\n2. Convert entered weight to canonical kilograms if input unit is lb (kg = lb * 0.45359237).\n3. Validate that weight is within limits (30.0 kg to 350.0 kg / 66.0 lb to 770.0 lb).\n4. Check if an entry already exists for the specified date. If exists, prompt user to overwrite (replacing existing record) or cancel.\n5. Commit record to local IndexedDB and dispatch background API sync.\n6. Re-index chronological dataset and recalculate 7-day rolling average.\n7. Recompute SVG coordinate scale and polyline path.\n8. Emit success confirmation to user interface.",
-    "Requires": "Authenticated trainee profile; active browser DOM; IndexedDB support.",
-    "Pre-condition": "User must be authenticated. Form input must contain valid numeric date and weight within limits.",
-    "Post-condition": "Weight record stored; SVG chart re-rendered reflecting new entry without full page refresh.",
+    "Function": "LockedIn/Tracking/5.1.1: Log Daily Body Weight & Render Trend Chart",
+    "Description": "Records a daily body weight measurement for an authenticated trainee, updates the weight history, and recomputes the SVG chart polyline coordinates.",
+    "Inputs": "User profile identifier, date of measurement (ISO 8601), weight value (positive float), unit flag (kg or lb), optional textual note (max 200 chars).",
+    "Source": "Fitness Dashboard weight entry form submitted by authenticated trainee.",
+    "Outputs": "Updated weight history array, SVG path definition coordinates, chart range filtering.",
+    "Destination": "Browser sessionStorage (tab-scoped), Profile SVG chart DOM node.",
+    "Action": "1. Verify user authentication via demo session.\n2. Convert entered weight to canonical kilograms if input unit is lb (kg = value / 2.2046226218).\n3. Validate that weight is within limits (20.0 kg to 500.0 kg).\n4. Check if an entry already exists for the specified date. If exists, prompt user to edit the existing record or cancel.\n5. Commit record to sessionStorage.\n6. Re-index chronological dataset.\n7. Recompute SVG coordinate scale and polyline path for the active chart range (30d, 90d, or all-time).\n8. Emit success confirmation to user interface.",
+    "Requires": "Authenticated demo session; active browser DOM.",
+    "Pre-condition": "User must be authenticated via demo login. Form input must contain valid numeric date and weight within limits.",
+    "Post-condition": "Weight record stored in sessionStorage; SVG chart re-rendered reflecting new entry without full page refresh.",
     "Side effects": "Recalculates milestone goal completion percentage bar if target weight goal is active."
   };
   elements.push(createFormBasedSpec(spec1));
 
   elements.push(createSpacer(10));
 
-  elements.push(createHeading3("5.1.2", "Structured Specification: Prescribe Customized Nutrition Plan"));
+  elements.push(createHeading3("5.1.2", "Structured Specification: Calculate Nutritional Targets via Mifflin-St Jeor"));
   const spec2 = {
-    "Function": "LockedIn/ProPortal/5.1.2: Prescribe Customized Nutrition Plan",
-    "Description": "Allows a verified sports nutritionist to calculate a trainee's target caloric intake, define macronutrient splits, and publish an active dietary plan to the trainee's dashboard.",
-    "Inputs": "Professional ID (PID), Trainee ID (TID), target caloric ceiling (integer kcal), protein multiplier (float g/kg bodyweight), fat percentage (integer % of calories), hydration target (liters), diet notes (text).",
-    "Source": "Pro Portal Nutrition Plan Builder form submitted by verified Nutritionist.",
-    "Outputs": "Prescribed Nutrition Plan record, daily macro gram targets (Protein, Carbs, Fat in grams), timestamped assignment notification.",
-    "Destination": "Trainee Dashboard Nutrition Widget and Client Profile records.",
-    "Action": "1. Verify that PID possesses the verified 'Nutritionist' or 'Both' role.\n2. Verify that TID exists in the professional's active assigned client roster.\n3. Validate target caloric ceiling >= SafetyFloor (1200 kcal female / 1500 kcal male).\n4. Calculate absolute macro grams:\n   - Protein (g) = Trainee Weight (kg) * protein multiplier\n   - Protein (kcal) = Protein (g) * 4\n   - Fat (kcal) = Target Calories * (fat percentage / 100)\n   - Fat (g) = Fat (kcal) / 9\n   - Carb (kcal) = Target Calories - (Protein kcal + Fat kcal)\n   - Validate that Carb (kcal) >= 200 kcal (50 g minimum carbohydrate floor). If Carb (kcal) < 200, reject submission with error: 'Target calories insufficient for specified protein and fat targets. Increase caloric ceiling or reduce protein/fat allocation.'\n   - Carb (g) = Carb (kcal) / 4\n5. Archive existing active nutrition plan to historical records.\n6. Set new plan state to 'ACTIVE' and dispatch notification to client dashboard.",
-    "Requires": "Active professional-client coaching relationship; verified nutritionist credentials.",
-    "Pre-condition": "Client must be onboarded and active. Fat percentage between 20% and 35%. Target calories must be sufficient to yield >= 50 g carbohydrates.",
-    "Post-condition": "New dietary targets rendered on client dashboard; previous plan archived.",
-    "Side effects": "Updates automated nutrient progress bars on Trainee's daily tracking page."
+    "Function": "LockedIn/Nutrition/5.1.2: Calculate Nutritional Targets via Mifflin-St Jeor",
+    "Description": "Computes a trainee's estimated daily caloric intake and macronutrient split using the Mifflin-St Jeor equation, based on entered biometric data, activity level, and fitness goal.",
+    "Inputs": "Sex (male/female), age (15-100 years), height (100-250 cm), weight (30-300 kg), activity level (PAL multiplier 1.2-1.9), fitness goal (lose/maintain/gain), protein target preference (auto/1.6/2.0/2.2 g/kg), fat percentage (20-35%).",
+    "Source": "Nutrition Tracker calculator form submitted by authenticated trainee.",
+    "Outputs": "BMR (kcal), TDEE (kcal), target daily calories (kcal), macro gram targets (Protein, Carbs, Fat in grams), macro percentage splits, BMI value and category.",
+    "Destination": "Nutrition Tracker results panel and daily macro target bars.",
+    "Action": "1. Validate all input fields against permitted ranges.\n2. Calculate BMR using Mifflin-St Jeor:\n   - Male: BMR = (10 × weight_kg) + (6.25 × height_cm) - (5 × age) + 5\n   - Female: BMR = (10 × weight_kg) + (6.25 × height_cm) - (5 × age) - 161\n3. Calculate TDEE = BMR × activity multiplier.\n4. Apply goal offset:\n   - Lose: Target = TDEE - 500 (floored at 1200 kcal female / 1500 kcal male)\n   - Maintain: Target = TDEE\n   - Gain: Target = TDEE + 300\n5. Calculate macronutrient grams:\n   - Protein (g) = weight_kg × protein_multiplier\n   - Fat (g) = (Target × fat_pct) / 9\n   - Carbs (g) = (Target - Protein_kcal - Fat_kcal) / 4\n   - Validate carbs >= 50 g minimum.\n6. Calculate BMI = weight_kg / (height_m)².\n7. Render results and update daily target bars.",
+    "Requires": "Authenticated trainee session; valid biometric input.",
+    "Pre-condition": "All required calculator fields must contain valid numeric values within permitted ranges.",
+    "Post-condition": "Estimated targets displayed in results panel; daily macro progress bars updated to use new targets.",
+    "Side effects": "Updates the targets badge indicator from 'Targets not set' to 'Targets active'."
   };
   elements.push(createFormBasedSpec(spec2));
 
@@ -937,7 +914,7 @@ function buildDocumentContent(tocData = null) {
 
   elements.push(createHeading3("5.2.1", "Tabular Computation: Daily Caloric Target & Macronutrient Split Determination"));
   elements.push(createParagraph(
-    "The table below formalizes the baseline nutrition calculation logic executed by the AI Assistant and Pro Portal based on trainee goals and Mifflin-St Jeor activity multipliers. The calorie safety floor (minimum 1,200 kcal female / 1,500 kcal male) and positive carbohydrate requirement (minimum 50 g / 200 kcal) apply universally across all conditions:"
+    "The table below formalizes the baseline nutrition calculation logic executed by the Nutrition Calculator based on trainee goals and Mifflin-St Jeor activity multipliers. The calorie safety floor (minimum 1,200 kcal female / 1,500 kcal male) and positive carbohydrate requirement (minimum 50 g / 200 kcal) apply universally across all conditions:"
   ));
 
   const macroHeaders = ["Trainee Goal", "Physical Activity Level (PAL Multiplier)", "Caloric Intake Computation (TDEE Offset)", "Macronutrient Allocation Rule"];
@@ -965,63 +942,18 @@ function buildDocumentContent(tocData = null) {
       "Moderately Active to Extremely Active\n(PAL > 1.375)",
       "Target = TDEE + 300 kcal\n(Lean hypercaloric surplus)",
       "Protein: 2.0 g/kg bodyweight\nDietary Fat: 20% of target calories\nCarbohydrates: Remainder (validated >= 50 g)"
-    ],
-    [
-      "Endurance Performance",
-      "Very Active to Extremely Active\n(PAL > 1.55)",
-      "Target = TDEE ± 0 kcal\n(High-flux energy balance)",
-      "Protein: 1.4 g/kg bodyweight\nDietary Fat: 20% of target calories\nCarbohydrates: Remainder (60%+ for glycogen replenishment)"
     ]
   ];
   elements.push(createStyledTable(macroHeaders, macroRows, [18, 26, 26, 30]));
 
-  elements.push(createSpacer(10));
-
-  elements.push(createHeading3("5.2.2", "Tabular Computation: Progressive Overload & Load Progression Logic"));
-  elements.push(createParagraph(
-    "The workout engine evaluates completed exercise sets to formulate load recommendations for subsequent sessions based on Rep Completion Rate and Perceived Exertion (RPE):"
-  ));
-  elements.push(createParagraph(
-    "Rep Completion Rate = (Total Reps Completed / Total Reps Scheduled) * 100%."
-  ));
-
-  const overloadHeaders = ["Rep Completion Rate", "Set Perceived Exertion (RPE)", "Automated Load Recommendation", "Engine UI Notification"];
-  const overloadRows = [
-    [
-      "Completion Rate >= 100%\n(All target reps achieved)",
-      "RPE <= 8.0\n(2+ reps in reserve)",
-      "Increase resistance load by +2.5 kg (+5 lb) for upper-body; +5.0 kg (+10 lb) for lower-body.",
-      "Green badge: 'Target achieved with reserve. Load increased for next session.'"
-    ],
-    [
-      "Completion Rate >= 100%\n(All target reps achieved)",
-      "RPE > 8.0\n(Near maximal exertion)",
-      "Maintain current resistance load. Focus on technical consolidation and repetition quality.",
-      "Blue badge: 'Target achieved at high intensity. Maintain current weight next session.'"
-    ],
-    [
-      "80.0% <= Completion Rate < 100.0%\n(Minor volume shortfall)",
-      "Any recorded RPE (1.0 to 10.0)",
-      "Maintain current resistance load. Re-attempt target volume prior to advancing load.",
-      "Amber badge: 'Volume near target. Hold load steady to master reps.'"
-    ],
-    [
-      "Completion Rate < 80.0%\n(Substantial volume failure)",
-      "Any recorded RPE (1.0 to 10.0)",
-      "Deload recommendation: reduce resistance load by -10.0% to restore technical form.",
-      "Purple badge: 'Deload recommended. Load adjusted down by 10% for recovery.'"
-    ]
-  ];
-  elements.push(createStyledTable(overloadHeaders, overloadRows, [24, 20, 28, 28]));
-
   // 5.3 Operational Scenarios
   elements.push(createHeading2("5.3", "Operational Scenario: Active Workout Session"));
   const scenario1 = {
-    "INITIAL ASSUMPTION": "Trainee 'Alex' is authenticated on a mobile device at `/exercises/session?id=push-day` inside a gym. Audio is unmuted and IndexedDB storage is available.",
-    "NORMAL FLOW OF EVENTS": "1. Alex taps 'Start Workout Session'. The master workout timer initializes and loads Exercise 1: 'Barbell Incline Bench Press (Target: 4 sets x 10 reps @ 75 kg)'.\n2. Alex performs Set 1, completes 10 reps, enters RPE 8, and taps the checkmark button next to Set 1.\n3. The system records Set 1 (750 kg volume) into local IndexedDB and starts a 90-second countdown rest timer in large high-contrast numerals.\n4. When the countdown reaches 00:00, the system emits an audible Web Audio chime and activates the Set 2 input card.\n5. Alex completes the remaining sets across all 4 scheduled exercises (Incline Bench: 4x10 @ 75kg = 3,000 kg; DB Shoulder Press: 4x10 @ 40kg total = 1,600 kg; Cable Flyes: 3x12 @ 30kg = 1,080 kg; Tricep Pushdowns: 3x12 @ 25kg = 900 kg).\n6. Alex taps 'Finish Workout'. The system calculates exact cumulative volume (6,580 kg) and duration (48 min).\n7. Alex taps 'Save Workout'. The session commits to IndexedDB, dispatches to the server, and redirects to the Profile Overview dashboard.",
-    "WHAT CAN GO WRONG": "• Network disconnection: The session continues seamlessly in offline mode using client IndexedDB; a badge indicates 'Offline Mode - Session Cached Locally'.\n• Accidental tab closure: Upon reopening the session URL, the system detects active cached draft in IndexedDB and prompts: 'Active workout in progress detected (Elapsed: 22:15). Resume session?' Alex taps Resume, successfully restoring completed set logs and elapsed time with at least 99.5% data fidelity.\n• Invalid input: Entering a negative load value (-75 kg) triggers an immediate inline rejection warning.",
-    "OTHER CONCURRENT ACTIVITIES": "Background auto-save persists active workout state to IndexedDB every 15 seconds; rest timer chime plays through standard Web Audio API without muting device playback.",
-    "SYSTEM STATE ON COMPLETION": "The workout session is committed to persistent workout history. The user's weekly workout frequency counter increments by 1. Alex is redirected to the Profile Overview dashboard showing updated statistics."
+    "INITIAL ASSUMPTION": "Trainee 'Alex' is authenticated in the demo session on a device at `/exercises/session`. The browser tab has sessionStorage available.",
+    "NORMAL FLOW OF EVENTS": "1. Alex selects a routine and taps 'Start Workout Session'. The master workout timer initializes and loads Exercise 1: 'Barbell Incline Bench Press (Target: 4 sets x 10 reps @ 75 kg)'.\n2. Alex performs Set 1, completes 10 reps, enters the weight, and taps the checkmark button next to Set 1.\n3. The system records Set 1 (750 kg volume) and starts a countdown rest timer displayed in a high-contrast overlay bar.\n4. Alex can adjust the rest duration (+15s / -15s), pause, or skip the timer.\n5. When the countdown reaches 00:00, the next set input card is activated.\n6. Alex completes the remaining sets across all scheduled exercises.\n7. Alex taps 'Finish'. The system calculates cumulative volume and total duration.\n8. Alex taps 'Save Workout'. The session commits to sessionStorage and is available in the History and Records tabs.",
+    "WHAT CAN GO WRONG": "• Browser tab closure: Since data is persisted in sessionStorage, closing the tab discards unsaved workout data. The user should save completed workouts promptly.\n• Invalid input: Entering a negative load value triggers an immediate inline rejection warning.",
+    "OTHER CONCURRENT ACTIVITIES": "The workout session timer runs continuously; the rest timer overlay provides visual countdown without blocking the UI.",
+    "SYSTEM STATE ON COMPLETION": "The workout session is committed to the History tab. The user's PRs are recalculated and displayed in the Records tab. A workout summary modal shows total sets, reps, volume, duration, and any new PRs achieved."
   };
   elements.push(createFormBasedSpec(scenario1));
 
@@ -1033,24 +965,24 @@ function buildDocumentContent(tocData = null) {
       "UC-01",
       "Authenticate & Initialize Session",
       "Trainee / Pro / Admin",
-      "User holds registered credentials.",
-      "User inputs email and password; system validates credentials; role-based gate renders corresponding dashboard.",
-      "Session initialized; role permissions active."
+      "User holds registered demo credentials.",
+      "User inputs email and password; system verifies credentials via PBKDF2; role-based gate renders corresponding dashboard.",
+      "Demo session initialized in sessionStorage; role permissions active."
     ],
     [
       "UC-02",
-      "Log Daily Weight & Circumference",
+      "Log Daily Weight & Measurements",
       "Trainee",
       "Trainee is authenticated.",
       "Trainee inputs weight and measurements; system validates boundaries and single entry per date; updates dataset; re-renders SVG trend lines.",
-      "Measurement persisted; SVG chart reflects updated trend."
+      "Measurement persisted in sessionStorage; SVG chart reflects updated trend."
     ],
     [
       "UC-03",
       "Log Daily Food Items",
       "Trainee",
       "Trainee is authenticated.",
-      "Trainee selects meal period; inputs food name, calories, and macros; system tallies daily totals and updates target comparison meters.",
+      "Trainee inputs food name, calories, and macros; system tallies daily totals and updates target comparison meters.",
       "Food item persisted; remaining caloric budget recalculated."
     ],
     [
@@ -1058,40 +990,40 @@ function buildDocumentContent(tocData = null) {
       "Execute Active Workout Session",
       "Trainee",
       "Exercise routine selected.",
-      "Trainee launches session; logs sets, reps, and RPE; rest timer alerts lifter; completion summary saved to IndexedDB and synchronized.",
-      "Workout logged to history; volume tonnage recorded."
+      "Trainee launches session; logs sets, reps, and weight; rest timer assists recovery; completion summary saved to sessionStorage.",
+      "Workout logged to history; volume tonnage recorded; PRs updated."
     ],
     [
       "UC-05",
-      "Formulate & Assign Nutrition Plan",
-      "Sports Nutritionist",
-      "Nutritionist verified; client assigned.",
-      "Nutritionist accesses client profile; calculates caloric target; validates positive carb allocation; clicks assign.",
-      "Plan active on client dashboard; client notified."
+      "Apply as Professional",
+      "Aspiring Coach/Nutritionist",
+      "User visits apply page.",
+      "Applicant selects role type; fills credentials, certifications, specialties; submits application; application appears in admin queue.",
+      "Application submitted; visible in admin applications dashboard."
     ],
     [
       "UC-06",
-      "Request Coaching Relationship",
+      "Browse Professional Directory",
       "Trainee",
-      "Trainee authenticated; coach listed.",
-      "Trainee browses coach profile; clicks 'Request Coaching'; coach receives notification; coach accepts; relationship created.",
-      "Client added to coach roster; shared access initialized."
+      "Trainee is authenticated.",
+      "Trainee navigates to coaches or nutritionists page; browses profiles; filters by specialty; views professional details.",
+      "Trainee can view professional profiles and credentials."
     ],
     [
       "UC-07",
       "Moderate Community Content & Reports",
       "Platform Administrator",
       "Admin is authenticated.",
-      "Admin opens `/admin/reports`; inspects flagged post/user; selects action (Dismiss / Delete Post / Suspend Account).",
-      "Flagged post removed; security audit log entry recorded."
+      "Admin opens `/admin/reports`; inspects flagged post/user; selects action (Dismiss / Resolve).",
+      "Flagged content reviewed; report status updated."
     ],
     [
       "UC-08",
-      "Interact in Community & Query AI Assistant",
+      "Interact in Community Feed",
       "Trainee / Member",
       "User is authenticated.",
-      "User posts a workout completion update to feed, likes peer posts, or queries the AI assistant for form cues with medical disclaimer.",
-      "Post published to feed; assistant response rendered."
+      "User posts a fitness update to the community feed with a category tag, likes peer posts, and comments on discussions.",
+      "Post published to feed; engagement recorded."
     ]
   ];
   elements.push(createStyledTable(ucHeaders, ucRows, [10, 18, 14, 16, 26, 16]));
@@ -1102,13 +1034,13 @@ function buildDocumentContent(tocData = null) {
 
   const rtmHeaders = ["User Requirement", "System Specification", "Primary Use Case", "Verification Test Suite"];
   const rtmRows = [
-    ["LI-UR-1.1 to 1.6 (Registration, Auth & Security)", "Auth & Session Controller / RBAC Gate", "UC-01 (Authenticate)", "TC-AUTH-01 (PBKDF2 Hash, Lockout & Token Expiry)"],
-    ["LI-UR-2.1 to 2.5 (Weight & Body Measurements)", "Form Spec 5.1.1 (Weight & Trends)", "UC-02 (Log Metrics)", "TC-METRIC-01 (Boundary Validation & Overwrite Logic)"],
-    ["LI-UR-3.1 to 3.3 (Daily Food Logging)", "Nutrition Dashboard / Macro Calculator", "UC-03 (Log Food)", "TC-NUTRI-01 (Macro Summation & Target Comparison)"],
-    ["LI-UR-4.1 to 4.6 (Workout Execution & Offline Engine)", "Scenario 5.3 / Overload Table 5.2.2", "UC-04 (Execute Workout)", "TC-WORKOUT-01 (IndexedDB Cache & Rest Timer Audio)"],
-    ["LI-UR-5.1 to 5.6 (Pro Portal & Client Linking)", "Form Spec 5.1.2 (Nutrition Plan) / Table 5.2.1", "UC-05 (Assign Plan) & UC-06 (Request Coach)", "TC-PRO-01 (Credential Check & Client Consent Gating)"],
-    ["LI-UR-6.1 to 6.4 (Community, AI Assistant & Alerts)", "Community Feed & Assistant Controller", "UC-08 (Community & AI)", "TC-COMM-01 (Feed Engagement & Medical Disclaimer)"],
-    ["LI-UR-7.1 to 7.3 (Admin Moderation & Audit Logs)", "Audit Logging Service", "UC-07 (Moderate Reports)", "TC-ADMIN-01 (Report Resolution & Append-Only Log)"]
+    ["LI-UR-1.1 to 1.5 (Registration, Auth & Security)", "Auth & Session Controller / RBAC Gate", "UC-01 (Authenticate)", "TC-AUTH-01 (PBKDF2 Verify, Demo Accounts & Route Gates)"],
+    ["LI-UR-2.1 to 2.5 (Weight, Measurements & Goals)", "Form Spec 5.1.1 (Weight & Trends)", "UC-02 (Log Metrics)", "TC-METRIC-01 (Boundary Validation & Duplicate Prevention)"],
+    ["LI-UR-3.1 to 3.4 (Daily Food Logging & Calculator)", "Form Spec 5.1.2 (Nutrition Calculator)", "UC-03 (Log Food)", "TC-NUTRI-01 (Macro Summation & Target Comparison)"],
+    ["LI-UR-4.1 to 4.5 (Workout Execution & Session Runner)", "Scenario 5.3 / Table 5.2.1", "UC-04 (Execute Workout)", "TC-WORKOUT-01 (Session Runner & Rest Timer)"],
+    ["LI-UR-5.1 to 5.4 (Professional Dashboard & Directory)", "Professional Apply & Dashboard", "UC-05 (Apply as Pro) & UC-06 (Browse Directory)", "TC-PRO-01 (Credential Submission & Plan Management)"],
+    ["LI-UR-6.1 to 6.3 (Community & AI Assistant)", "Community Feed & Assistant Widget", "UC-08 (Community Feed)", "TC-COMM-01 (Feed Engagement & Report Modal)"],
+    ["LI-UR-7.1 to 7.3 (Admin Management & Moderation)", "Admin Dashboard Modules", "UC-07 (Moderate Reports)", "TC-ADMIN-01 (User Management & Application Review)"]
   ];
   elements.push(createStyledTable(rtmHeaders, rtmRows, [24, 26, 22, 28]));
 
@@ -1118,7 +1050,7 @@ function buildDocumentContent(tocData = null) {
   elements.push(createHeading1("6", "Non-functional Requirements", true));
 
   elements.push(createParagraph(
-    "Non-functional requirements specify operational constraints, performance properties, and regulatory boundaries governing Locked-In. These criteria define quality attributes that apply across the entire architecture."
+    "Non-functional requirements specify operational constraints, performance properties, and quality boundaries governing Locked-In. These criteria define quality attributes that apply across the entire application."
   ));
 
   elements.push(createHeading2("6.1", "Product Requirements"));
@@ -1132,12 +1064,6 @@ function buildDocumentContent(tocData = null) {
   ));
   elements.push(createRequirement(
     "LI-NFR-1.2",
-    "respond to standard REST API queries (weight logs, food diary updates, exercise filtering) within a 95th percentile latency of 500 milliseconds under normal usage.",
-    "Ensures smooth responsiveness during interactive gym session tracking.",
-    true
-  ));
-  elements.push(createRequirement(
-    "LI-NFR-1.3",
     "render and update dynamic SVG weight and measurement charts within 100 milliseconds upon filtering horizon toggles (30d, 90d, All-time).",
     "Guarantees seamless, flicker-free client interaction.",
     true
@@ -1146,14 +1072,8 @@ function buildDocumentContent(tocData = null) {
   elements.push(createHeading3("6.1.2", "Space and Storage Requirements"));
   elements.push(createRequirement(
     "LI-NFR-2.1",
-    "restrict client-side IndexedDB cache usage to less than 15.0 Megabytes per browser profile.",
-    "Guarantees fluid performance on low-memory mobile devices without exhausting tab storage.",
-    true
-  ));
-  elements.push(createRequirement(
-    "LI-NFR-2.2",
-    "restrict user profile avatar uploads to a maximum file size of 2.0 Megabytes, automatically downscaling images exceeding 800x800 resolution.",
-    "Preserves cloud storage bandwidth and accelerates image delivery across mobile networks.",
+    "restrict browser sessionStorage usage to reasonable limits, enforcing a maximum of 1,000 entries per data list (weights, measurements, goals, food diary) to prevent storage exhaustion.",
+    "Maintains fluid performance and prevents browser tab storage from being overwhelmed.",
     true
   ));
 
@@ -1166,40 +1086,20 @@ function buildDocumentContent(tocData = null) {
   ));
   elements.push(createRequirement(
     "LI-NFR-3.2",
-    "maintain an operational user error rate of fewer than 1.0 user error per hour of active session use among trained users, where a user error is formally defined as an unassisted action resulting in a client-side form validation rejection or navigation to an unintended view followed by an immediate reversal within 5 seconds.",
-    "Ensures UI controls and validation prompts prevent user confusion.",
-    true
-  ));
-  elements.push(createRequirement(
-    "LI-NFR-3.3",
-    "comply with Web Content Accessibility Guidelines (WCAG 2.1 Level AA), providing a minimum color contrast ratio of 4.5:1 for standard text and full keyboard navigability for dashboard tabs.",
+    "comply with Web Content Accessibility Guidelines (WCAG 2.1 Level AA), providing a minimum color contrast ratio of 4.5:1 for standard text, full keyboard navigability for dashboard tabs, and appropriate ARIA attributes for interactive elements.",
     "Guarantees accessibility for visually impaired individuals and assistive technology users.",
     true
   ));
 
-  elements.push(createHeading3("6.1.4", "Reliability, Availability & Recovery"));
+  elements.push(createHeading3("6.1.4", "Portability and Cross-Platform Compatibility"));
   elements.push(createRequirement(
     "LI-NFR-4.1",
-    "maintain a system availability of at least 99.0% uptime during operational academic testing and evaluation periods, excluding scheduled maintenance.",
-    "Ensures dependable platform availability for evaluators and active test cohorts.",
-    true
-  ));
-  elements.push(createRequirement(
-    "LI-NFR-4.2",
-    "preserve at least 99.5% of locally completed workout set entries across unexpected browser tab closures or connectivity interruptions through durable IndexedDB state caching, verified through simulated process-termination crash tests.",
-    "Protects user effort and data integrity against transient browser crashes.",
-    true
-  ));
-
-  elements.push(createHeading3("6.1.5", "Portability and Cross-Platform Compatibility"));
-  elements.push(createRequirement(
-    "LI-NFR-5.1",
     "maintain consistent functionality and acceptable visual presentation across supported major web browsers, including Google Chrome (v100+), Mozilla Firefox (v100+), Apple Safari (v15+), and Microsoft Edge (v100+).",
     "Ensures broad cross-platform reach without proprietary platform lock-in.",
     true
   ));
   elements.push(createRequirement(
-    "LI-NFR-5.2",
+    "LI-NFR-4.2",
     "fully adapt layout presentation across viewport resolutions ranging from 375x667 pixels (mobile smartphones) to 3840x2160 pixels (4K desktop monitors) utilizing responsive fluid grid structures.",
     "Guarantees seamless user experience across mobile phones in the gym and desktop computers at home.",
     true
@@ -1210,55 +1110,37 @@ function buildDocumentContent(tocData = null) {
     "Organisational requirements arise from engineering development policies and imposed technology stack constraints:"
   ));
   elements.push(createRequirement(
-    "LI-NFR-6.1",
+    "LI-NFR-5.1",
     "operate under an Extreme Programming (XP) and Scrum development methodology, executing in two-week timeboxed sprints with prioritized product backlog grooming, daily scrums, and sprint reviews.",
     "Ensures rapid delivery of tangible, potentially shippable product increments.",
     true,
     "The development team"
   ));
   elements.push(createRequirement(
-    "LI-NFR-6.2",
-    "mandate Test-Driven Development (TDD) for all mathematical calculations (caloric targets, TDEE, weight unit conversions, and progressive overload metrics), requiring automated unit tests to pass before merging code.",
+    "LI-NFR-5.2",
+    "mandate Test-Driven Development (TDD) for all mathematical calculations (caloric targets, TDEE, weight unit conversions), requiring automated unit tests to pass before merging code.",
     "Prevents calculation defects from entering releases.",
     true,
     "The development team"
   ));
   elements.push(createRequirement(
-    "LI-NFR-6.3",
-    "be constructed with the frontend presentation layer implemented in modern modular React (JSX) utilizing Vite build tooling, modular CSS, and Bootstrap theme integration, strictly prohibiting unsafe innerHTML injection.",
+    "LI-NFR-5.3",
+    "be constructed with the frontend presentation layer implemented in modern modular React (JSX) utilizing Vite build tooling, modular CSS, and Bootstrap theme integration.",
     "Enforces component modularity, rapid hot-module replacement, and design system consistency.",
     true
   ));
   elements.push(createRequirement(
-    "LI-NFR-6.4",
-    "be constructed with backend services implemented in Python utilizing the Django REST Framework, structured as a modular monolith organized into isolated domain applications.",
-    "Maintains clear separation of concerns and facilitates independent module maintenance.",
+    "LI-NFR-5.4",
+    "include backend scaffolding in Python utilizing the Django framework, structured as a modular monolith organized into domain applications (accounts, coaching, nutrition, workouts, community, messaging, professionals), for future backend development.",
+    "Establishes the architectural foundation for eventual full-stack deployment.",
     true
   ));
 
   elements.push(createHeading2("6.3", "External Requirements"));
   elements.push(createRequirement(
-    "LI-NFR-7.1",
-    "enforce data encryption in transit via TLS 1.3 for all HTTP communications between the client and application server, and apply AES-256 encryption at rest for sensitive health records stored in the database.",
-    "Protects private user physiological data against unauthorized eavesdropping and interception.",
-    true
-  ));
-  elements.push(createRequirement(
-    "LI-NFR-7.2",
-    "comply with general data protection regulations (GDPR), providing users with automated self-service capabilities to export all personal training/nutrition records and delete their account.",
-    "Satisfies statutory right-to-data-portability and right-to-be-forgotten legal mandates.",
-    true
-  ));
-  elements.push(createRequirement(
-    "LI-NFR-7.3",
-    "prominently display an explicit, unskippable health disclaimer during user onboarding stating that Locked-In exercise routines and nutritional advice constitute fitness guidance and do not represent clinical medical treatment or medical diagnosis.",
-    "Protects platform owners from legal liability and prevents users from treating fitness advice as medical prescriptions.",
-    true
-  ));
-  elements.push(createRequirement(
-    "LI-NFR-7.4",
-    "require explicit user opt-in consent before sharing personal body weight or measurement trends with an assigned professional coach or nutritionist.",
-    "Upholds patient and trainee privacy ethics regarding personal bodily data.",
+    "LI-NFR-6.1",
+    "display a health disclaimer on the nutrition tracker page stating that calorie and macronutrient estimates are for general information and are not medical advice, advising users to consult qualified health professionals.",
+    "Protects platform owners from legal liability and prevents users from treating fitness estimates as medical prescriptions.",
     true
   ));
 
@@ -1267,45 +1149,21 @@ function buildDocumentContent(tocData = null) {
   const metricRows = [
     [
       "Speed",
-      "User/event response time",
-      "API response time < 500 ms (95th percentile)",
-      "Automated load testing simulating 50 concurrent active users."
-    ],
-    [
-      "Speed",
       "Screen refresh time",
       "SVG trend chart re-render < 100 ms upon filter toggle",
       "Chrome DevTools Performance profiler measuring DOM paint latency."
     ],
     [
       "Size",
-      "Memory footprint",
-      "Client IndexedDB and cache memory < 15.0 MB",
-      "Memory profiling via browser memory heap snapshots."
+      "Storage footprint",
+      "sessionStorage data < 5 MB per browser tab",
+      "Browser storage inspection via DevTools Application panel."
     ],
     [
       "Ease of use",
       "Training time",
       "Novice completes initial workout log in < 3.0 minutes",
       "Usability laboratory testing with 5 untrained test participants."
-    ],
-    [
-      "Ease of use",
-      "Number of errors",
-      "Operational user error rate < 1.0 error per hour of use",
-      "User session error telemetry logging."
-    ],
-    [
-      "Reliability",
-      "Availability",
-      "System uptime >= 99.0% during testing/demo periods",
-      "Uptime ping monitoring via automated probe."
-    ],
-    [
-      "Robustness",
-      "Data preservation",
-      ">= 99.5% active workout preservation across browser crashes",
-      "Simulated browser process kill during active workout session."
     ],
     [
       "Portability",
@@ -1317,7 +1175,7 @@ function buildDocumentContent(tocData = null) {
       "Portability",
       "Target systems",
       "Supported on Chrome, Edge, Firefox, Safari (Mobile & Desktop)",
-      "Cross-browser automated test matrix via Playwright."
+      "Cross-browser manual test matrix."
     ]
   ];
   elements.push(createStyledTable(metricHeaders, metricRows, [16, 24, 32, 28]));
