@@ -12,7 +12,7 @@ export default function initializePage() {
           { name:'Pro', price:'$110', per:'/mo', featured:true, features:['Weekly program updates','Daily check-ins','Nutrition basics','WhatsApp access'] },
           { name:'Elite', price:'$180', per:'/mo', features:['Fully personalized','Unlimited revisions','Nutrition plan','Video calls 2x/mo'] }
         ]},
-      sarah: { name:'Sarah Lin', title:'ACE-CPT · HIIT & Conditioning · 6 yrs', img:'/assets/coaches/coach2.jpg',
+      sarah: { name:'Sarah Lin', title:'ACE-CPT · Conditioning · 6 yrs', img:'/assets/coaches/coach2.jpg',
         about:'Sarah is a high-energy conditioning coach known for her results-driven HIIT programs and cardio periodization.',
         plans:[
           { name:'Starter', price:'$50', per:'/mo', features:['2 HIIT programs/mo','Video guides','Email support'] },

@@ -16,20 +16,7 @@
    site tokens from variables.css on these pages; the rest of the site keeps
    its own theme. Fonts are loaded by the workouts HTML pages. */
 body[data-page^="workout"] {
-  --color-bg:            #0b0b0c;
-  --color-surface:       #151517;
-  --color-surface-alt:   #202023;
-  --color-primary:       #d4ff3a;
-  --color-primary-hover: #e2ff73;
-  --color-primary-soft:  rgba(212, 255, 58, 0.12);
-  --color-text:          #e6e6e8;
-  --color-text-secondary:#b4b4ba;
-  --color-muted:         #8c8c92;
-  --color-heading:       #f5f5f5;
-  --color-border:        rgba(255, 255, 255, 0.10);
-  --color-border-strong: rgba(255, 255, 255, 0.18);
-  --font-family:         'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display:        'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --font-display:        var(--font-family);
   --radius-sm:           0.125rem;
   --radius-md:           0.25rem;
   --radius-lg:           0.25rem;
@@ -52,8 +39,8 @@ body[data-page^="workout"] {
   --wk-display: var(--font-display);
   --wk-radius: 4px;
   --wk-radius-sm: 2px;
-  --wk-line: rgba(255, 255, 255, 0.1);
-  --wk-ink: #0b0b0c;                       /* photo shadows / overlays */
+  --wk-line: var(--color-border);
+  --wk-ink: var(--color-bg);                /* photo shadows / overlays */
   --wk-ease: cubic-bezier(0.16, 1, 0.3, 1);
   font-synthesis: none;                    /* Anton has one weight: never fake-bold it */
 }

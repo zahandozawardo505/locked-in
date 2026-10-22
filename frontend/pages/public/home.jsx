@@ -15,8 +15,6 @@ export default function Home() {
 <header className="hero-section text-center">
 <div className="hero-glow"></div>
 <div className="container position-relative">
-<div className="hero-tag fade-in-up">
-<i className="bi bi-stars"></i>{" Workouts · Nutrition · Coaching\n      "}</div>
 <h1 className="hero-title fade-in-up fade-in-up-delay-1">{"\n        Train "}<span className="accent">{"Locked"}</span>{" In.\n      "}</h1>
 <p className="hero-subtitle fade-in-up fade-in-up-delay-2">{"\n        Workout plans, nutrition tracking and real coaches in one app. Log every set and watch your records climb.\n      "}</p>
 <div className="d-flex justify-content-center gap-3 flex-wrap fade-in-up fade-in-up-delay-3">
@@ -91,14 +89,14 @@ export default function Home() {
 <div className="pro-card">
 <div className="pro-card-img-wrap">
 <img src="/assets/coaches/coach2.jpg" alt="Coach Sarah Lin" />
-<span className="pro-card-specialty">{"HIIT & Conditioning"}</span>
+<span className="pro-card-specialty">{"Conditioning"}</span>
 <span className="pro-card-rating"><i className="bi bi-star-fill"></i>{" 4.8"}</span>
 </div>
 <div className="pro-card-body">
 <div className="pro-card-name">{"Sarah Lin"}</div>
 <div className="pro-card-title">{"ACE-CPT · 6 yrs exp."}</div>
 <div className="pro-card-tags">
-<span className="pro-tag">{"HIIT"}</span>
+<span className="pro-tag">{"Conditioning"}</span>
 <span className="pro-tag">{"Cardio"}</span>
 <span className="pro-tag">{"Mobility"}</span>
 </div>

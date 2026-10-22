@@ -43,7 +43,6 @@ export default function Coaches() {
 </div>
 <button className="filter-chip active" data-filter="all" id="filter-all">{"All"}</button>
 <button className="filter-chip" data-filter="strength" id="filter-strength">{"Strength"}</button>
-<button className="filter-chip" data-filter="hiit" id="filter-hiit">{"HIIT"}</button>
 <button className="filter-chip" data-filter="powerlifting" id="filter-powerlifting">{"Powerlifting"}</button>
 <button className="filter-chip" data-filter="combat" id="filter-combat">{"Combat"}</button>
 <button className="filter-chip" data-filter="mobility" id="filter-mobility">{"Mobility"}</button>
@@ -112,11 +111,11 @@ export default function Coaches() {
 </div>
 </div>
 
-<div className="col-md-6 col-lg-4 fade-in-up fade-in-up-delay-2" data-specialty="hiit" data-price="50" data-rating="4.8">
+<div className="col-md-6 col-lg-4 fade-in-up fade-in-up-delay-2" data-specialty="conditioning" data-price="50" data-rating="4.8">
 <div className="coach-card">
 <div className="coach-card-img">
 <img src="/assets/coaches/coach2.jpg" alt="Coach Sarah Lin" />
-<span className="coach-specialty-badge">{"HIIT & Conditioning"}</span>
+<span className="coach-specialty-badge">{"Conditioning"}</span>
 <span className="coach-rating-badge"><i className="bi bi-star-fill"></i>{" 4.8"}</span>
 <span className="verified-badge"><i className="bi bi-patch-check-fill"></i>{" Verified"}</span>
 </div>
@@ -138,7 +137,7 @@ export default function Coaches() {
 </div>
 </div>
 <div className="coach-tags">
-<span className="coach-tag">{"HIIT"}</span>
+<span className="coach-tag">{"Conditioning"}</span>
 <span className="coach-tag">{"Cardio"}</span>
 <span className="coach-tag">{"Mobility"}</span>
 <span className="coach-tag">{"Women's Fitness"}</span>

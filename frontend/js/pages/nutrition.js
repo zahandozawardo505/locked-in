@@ -1,4 +1,8 @@
 // Mount the existing tracker controller after its React page has rendered.
+import { getDemoSession } from './demo-session.js';
+import { todayDate } from './fitness-data.js';
+import { loadNutritionHistory, saveNutritionHistory, nutritionTotals } from './nutrition-history.js';
+
 export default function initialize() {
 
 
@@ -44,9 +48,60 @@ export default function initialize() {
 
 
 
-  var targets = null;
-  var diary = [];
-  var nextId = 1;
+  var accountId = getDemoSession()?.profileId;
+  var nutritionData = loadNutritionHistory(accountId);
+  var diaryDate = todayDate();
+  var targets = nutritionData.targets;
+  var diary = nutritionData.days.find(function (day) { return day.date === diaryDate; })?.meals || [];
+  var nextId = Math.max(0, ...diary.map(function (meal) { return meal.id; })) + 1;
+
+  function saveDiary() {
+    var day = { date: diaryDate, sample: false, meals: diary };
+    nutritionData = { targets: targets, days: nutritionData.days.filter(function (entry) { return entry.date !== diaryDate; }).concat(day) };
+    var saved = saveNutritionHistory(accountId, nutritionData);
+    $('nutritionSaveStatus').textContent = saved ? '' : 'Changes could not be saved in this browser tab. Keep this page open to retain your current entries.';
+    renderHistory();
+  }
+
+  function renderHistory() {
+    var root = $('nutritionHistory');
+    root.replaceChildren();
+    var days = nutritionData.days.filter(function (day) { return day.meals.length > 0; }).sort(function (a, b) { return b.date.localeCompare(a.date); });
+    if (!days.length) {
+      var empty = document.createElement('p');
+      empty.className = 'small text-secondary mb-0';
+      empty.textContent = 'No nutrition history yet. Add a meal to start tracking.';
+      root.appendChild(empty);
+    }
+    days.forEach(function (day) {
+      var details = document.createElement('details');
+      details.className = 'nutrition-history-day';
+      var summary = document.createElement('summary');
+      var heading = document.createElement('span');
+      heading.className = 'nutrition-history-date';
+      heading.textContent = (day.date === diaryDate ? 'Today · ' : '') + day.date + (day.sample ? ' · Sample' : '');
+      var totals = nutritionTotals(day.meals);
+      var values = document.createElement('span');
+      values.className = 'nutrition-history-totals';
+      values.textContent = round(totals.cal) + ' kcal · P ' + round1(totals.protein) + 'g · C ' + round1(totals.carbs) + 'g · F ' + round1(totals.fat) + 'g';
+      summary.append(heading, values);
+      details.appendChild(summary);
+      var list = document.createElement('ul');
+      list.className = 'list-unstyled mb-0';
+      day.meals.forEach(function (meal) {
+        var item = document.createElement('li');
+        var name = document.createElement('span');
+        name.textContent = meal.name;
+        var macros = document.createElement('span');
+        macros.className = 'nutrition-history-totals';
+        macros.textContent = round(meal.cal) + ' kcal · P ' + round1(meal.protein) + 'g · C ' + round1(meal.carbs) + 'g · F ' + round1(meal.fat) + 'g';
+        item.append(name, macros);
+        list.appendChild(item);
+      });
+      details.appendChild(list);
+      root.appendChild(details);
+    });
+  }
 
 
 
@@ -210,6 +265,7 @@ export default function initialize() {
     });
 
     updateOverview();
+    saveDiary();
   }
 
   function showResults(r) {
@@ -387,6 +443,7 @@ export default function initialize() {
     });
     renderDiary();
     updateOverview();
+    saveDiary();
   }
 
   function removeFood(id) {
@@ -395,6 +452,7 @@ export default function initialize() {
     });
     renderDiary();
     updateOverview();
+    saveDiary();
   }
 
   function handleFoodSubmit(event) {
@@ -473,6 +531,7 @@ export default function initialize() {
       diary = [];
       renderDiary();
       updateOverview();
+      saveDiary();
     });
 
 
@@ -485,6 +544,7 @@ export default function initialize() {
     renderQuickAdd();
     renderDiary();
     updateOverview();
+    renderHistory();
   }
 
   init();

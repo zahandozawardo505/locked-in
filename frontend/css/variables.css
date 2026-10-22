@@ -8,34 +8,35 @@
 
 :root {
   /* ── Core palette ─────────────────────────────────────────── */
-  --color-bg:            #1a1a2e;      /* deep charcoal / page bg   */
-  --color-surface:       #222240;      /* card / panel bg            */
-  --color-surface-alt:   #2a2a4a;      /* raised surface variant     */
-  --color-primary:       #00e676;      /* energetic green            */
-  --color-primary-hover: #00c864;      /* green on hover             */
-  --color-primary-soft:  rgba(0, 230, 118, 0.12); /* green tint bg  */
-  --color-accent:        #ff9100;      /* warm orange accent         */
-  --color-accent-hover:  #e07e00;      /* orange on hover            */
-  --color-accent-soft:   rgba(255, 145, 0, 0.12); /* orange tint bg */
-  --color-danger:        #ff5252;      /* destructive / error        */
-  --color-danger-hover:  #e04545;
-  --color-danger-soft:   rgba(255, 82, 82, 0.12);
-  --color-warning:       #ffd740;      /* caution                    */
-  --color-warning-soft:  rgba(255, 215, 64, 0.12);
-  --color-info:          #40c4ff;      /* informational              */
-  --color-info-soft:     rgba(64, 196, 255, 0.12);
-  --color-success:       #69f0ae;      /* positive feedback          */
-  --color-success-soft:  rgba(105, 240, 174, 0.12);
+  --color-bg:            #101111;
+  --color-surface:       #252927;
+  --color-surface-alt:   #1b1e1c;
+  --color-primary:       #C8A76A;
+  --color-primary-hover: #d8bc89;
+  --color-primary-soft:  rgba(200, 167, 106, 0.09);
+  --color-accent:        var(--color-primary);
+  --color-accent-hover:  var(--color-primary-hover);
+  --color-accent-soft:   var(--color-primary-soft);
+  /* Restrained semantic colors retain clear validation and status meaning. */
+  --color-danger:        #db9690;
+  --color-danger-hover:  #e8ada8;
+  --color-danger-soft:   rgba(219, 150, 144, 0.09);
+  --color-warning:       #c8b58d;
+  --color-warning-soft:  rgba(200, 181, 141, 0.09);
+  --color-info:          #a8b5ba;
+  --color-info-soft:     rgba(168, 181, 186, 0.09);
+  --color-success:       #a9bda9;
+  --color-success-soft:  rgba(169, 189, 169, 0.09);
 
   /* ── Text ─────────────────────────────────────────────────── */
-  --color-text:          #eaeaea;      /* primary text               */
-  --color-text-secondary:#b0b0cc;      /* secondary / descriptions   */
-  --color-muted:         #7a7a9e;      /* muted / timestamps         */
-  --color-heading:       #ffffff;      /* headings                   */
+  --color-text:          #F2F0E9;
+  --color-text-secondary:#A6A6A2;
+  --color-muted:         #A6A6A2;
+  --color-heading:       #F2F0E9;
 
   /* ── Borders & dividers ───────────────────────────────────── */
-  --color-border:        rgba(255, 255, 255, 0.08);
-  --color-border-strong: rgba(255, 255, 255, 0.15);
+  --color-border:        #373c38;
+  --color-border-strong: #555b54;
 
   /* ── Typography ───────────────────────────────────────────── */
   --font-family:         'Inter', -apple-system, BlinkMacSystemFont,
@@ -71,24 +72,24 @@
 
   /* ── Border radius ────────────────────────────────────────── */
   --radius-sm:  0.375rem;
-  --radius-md:  0.625rem;
-  --radius-lg:  1rem;
-  --radius-xl:  1.25rem;
+  --radius-md:  0.375rem;
+  --radius-lg:  0.5rem;
+  --radius-xl:  0.5rem;
   --radius-pill: 50rem;
   --radius-circle: 50%;
 
   /* ── Shadows ──────────────────────────────────────────────── */
-  --shadow-sm:  0 1px 3px  rgba(0, 0, 0, 0.25);
-  --shadow-md:  0 4px 12px rgba(0, 0, 0, 0.30);
-  --shadow-lg:  0 8px 30px rgba(0, 0, 0, 0.40);
-  --shadow-glow-primary: 0 0 20px rgba(0, 230, 118, 0.25);
-  --shadow-glow-accent:  0 0 20px rgba(255, 145, 0, 0.25);
+  --shadow-sm:  none;
+  --shadow-md:  none;
+  --shadow-lg:  0 12px 32px rgba(0, 0, 0, 0.2);
+  --shadow-glow-primary: none;
+  --shadow-glow-accent:  none;
 
   /* ── Transitions ──────────────────────────────────────────── */
   --transition-fast:   150ms ease;
-  --transition-base:   250ms ease;
-  --transition-slow:   400ms ease;
-  --transition-spring: 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-base:   180ms ease;
+  --transition-slow:   220ms ease;
+  --transition-spring: 180ms ease;
 
   /* ── Z-index layers ───────────────────────────────────────── */
   --z-dropdown:  1000;

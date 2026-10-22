@@ -13,7 +13,7 @@ export default function initializePage() {
         ]
       },
       sarah: {
-        name: 'Sarah Lin', title: 'ACE-CPT · HIIT & Conditioning · 6 yrs',
+        name: 'Sarah Lin', title: 'ACE-CPT · Conditioning · 6 yrs',
         img: '/assets/coaches/coach2.jpg',
         about: 'Sarah is a high-energy conditioning coach known for her results-driven HIIT programs. She helps clients burn fat while maintaining muscle through smart periodization.',
         plans: [

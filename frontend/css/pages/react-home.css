@@ -109,11 +109,11 @@
   transition: all var(--transition-base);
 }
 .page-home .btn-hero-pro:hover {
-  background: rgba(42, 42, 74, 0.95);
-  border-color: rgba(0, 230, 118, 0.45);
-  color: #fff;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 230, 118, 0.18);
+  background: var(--color-surface-alt);
+  border-color: var(--color-primary);
+  color: var(--color-text);
+  transform: none;
+  box-shadow: none;
 }
 .page-home .btn-hero-pro:active {
   transform: translateY(0);
@@ -220,9 +220,9 @@
       flex-direction: column;
     }
 .page-home .pro-card:hover{
-      transform: translateY(-6px);
-      
-      border-color: rgba(0,230,118,0.3);
+      transform: none;
+      box-shadow: none;
+      border-color: var(--color-primary);
     }
 .page-home .pro-card-img-wrap{
       position: relative;

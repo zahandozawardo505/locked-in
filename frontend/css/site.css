@@ -1,26 +1,13 @@
 /* Shared visual rules. Page CSS handles layout only; navigation lives in Navbar. */
 :root {
   --font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --color-bg: #191b24;
-  --color-surface: #232632;
-  --color-surface-alt: #2c3040;
-  --color-border: #3d4255;
-  --color-border-strong: #555d74;
-  --color-text: #e9ecf5;
-  --color-text-secondary: #b8bfd2;
-  --color-muted: #a1abc1;
-  --color-heading: #fff;
-  --color-primary: #69e5b0;
-  --color-primary-hover: #a4f4d1;
-  --color-primary-soft: rgb(105 229 176 / 12%);
   --wk-display: system-ui, -apple-system, "Segoe UI", sans-serif;
   --wk-radius: 8px;
   --wk-radius-sm: 4px;
-  --wk-line: #3d4255;
-  --wk-ink: #191b24;
+  --wk-line: var(--color-border);
+  --wk-ink: var(--color-bg);
   --wk-ease: ease;
 }
-html[data-bs-theme="dark"] { --bs-body-bg: #191b24; --bs-body-color: #e9ecf5; --bs-secondary-color: #b8bfd2; --bs-secondary-bg: #232632; --bs-tertiary-bg: #2c3040; --bs-border-color: #3d4255; }
 html body { font-family: var(--font-family); background: var(--color-bg); color: var(--color-text); padding-top: calc(76px + var(--announcement-height, 0px)); }
 .site-layout .navbar-locked-in { top: var(--announcement-height, 0px); max-height: calc(100vh - var(--announcement-height, 0px)); }
 .site-announcement { position: fixed; inset: 0 0 auto; z-index: 1040; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; background: #223b32; color: #a4f4d1; border-bottom: 1px solid var(--color-border); font-size: 0.8rem; }
@@ -29,8 +16,8 @@ html body { font-family: var(--font-family); background: var(--color-bg); color:
 .site-footer { border-top: 1px solid var(--color-border); color: var(--color-text-secondary); padding: 24px 0; font-size: 0.8rem; margin-top: 32px; }
 .site-layout :is(h1,h2,h3,h4,h5,h6) { font-family: var(--font-family); color: var(--color-heading); letter-spacing: normal; text-transform: none; }
 .site-layout h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
-.site-layout .site-content :is(h1,h2,h3,h4,h5,h6)[class] { font-family: var(--font-family); font-weight: 650; letter-spacing: normal; text-transform: none; line-height: 1.3; }
-.site-layout .site-content h1[class] { font-size: clamp(1.75rem, 4vw, 2.25rem); }
+.site-layout .site-content :is(h1,h2,h3,h4,h5,h6)[class] { font-family: var(--font-family); font-weight: 600; letter-spacing: -0.02em; text-transform: none; line-height: 1.25; }
+.site-layout .site-content h1[class] { font-size: clamp(2rem, 4vw, 3rem); }
 .site-layout .site-content h2[class] { font-size: 1.35rem; }
 .site-layout .site-content h3[class] { font-size: 1.15rem; }
 .site-layout .site-content :is(h4,h5,h6)[class] { font-size: 1rem; }
@@ -41,9 +28,9 @@ html body { font-family: var(--font-family); background: var(--color-bg); color:
 .site-layout .navbar.navbar-locked-in .navbar-brand { white-space: nowrap; font-size: 1.25rem; }
 .site-layout .navbar.navbar-locked-in .btn { white-space: nowrap; }
 .site-layout .page-wrapper { padding-top: 32px; }
-.site-layout :is(.hero-section,.page-hero) { padding: 48px 0; background: var(--color-bg); }
+.site-layout :is(.hero-section,.page-hero) { padding: clamp(40px, 6vw, 80px) 0; background: var(--color-bg); }
 .site-layout :is(.hero-glow,.page-hero-glow,.fab-pulse) { display: none; }
-.site-layout .site-content :is(.pro-card,.post-card,.stat-card,.filter-bar,.fitness-panel,.fitness-stat,.plan-card,.wk-panel,.wk-routine-card) { border-radius: 10px; box-shadow: none; border-color: var(--color-border); background: var(--color-surface); }
+.site-layout .site-content :is(.pro-card,.post-card,.stat-card,.filter-bar,.fitness-panel,.fitness-stat,.plan-card,.wk-panel,.wk-routine-card) { border-radius: 8px; box-shadow: none; border-color: var(--color-border); background: var(--color-surface); }
 .site-layout :is(.pro-card,.post-card,.plan-card):hover { transform: none; box-shadow: none; }
 .site-layout :is(.btn,.btn-li-primary,.btn-li-outline,.btn-li-secondary,.wk-btn,.btn-show-info) { font-family: var(--font-family); border-radius: 6px; box-shadow: none; letter-spacing: normal; text-transform: none; }
 .site-layout .text-secondary { color: var(--color-text-secondary) !important; }
@@ -53,14 +40,14 @@ html body { font-family: var(--font-family); background: var(--color-bg); color:
 .site-layout .fitness-section { scroll-margin-top: calc(100px + var(--announcement-height, 0px)); }
 .site-layout .wk-session-container { padding-top: 120px; }
 .site-layout .profile-dashboard { background: var(--color-bg); }
-.site-layout .btn-primary { background: var(--color-primary); border-color: var(--color-primary); color: #14241d; }
-.site-layout .btn-primary:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); color: #14241d; }
+.site-layout .btn-primary { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-bg); }
+.site-layout .btn-primary:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); color: var(--color-bg); }
 .site-layout :is(.fitness-entry-form,.fitness-measurement,.fitness-avatar,.fitness-stat-icon) { background: var(--color-surface-alt); }
 .assistant-launch { position: fixed; bottom: 20px; right: 20px; z-index: 1040; width: 48px; height: 48px; border-radius: 50%; }
 .assistant-panel { position: fixed; bottom: 80px; right: 20px; width: min(380px, calc(100vw - 32px)); z-index: 1060; }
 .assistant-messages { max-height: 300px; overflow-y: auto; }
 .assistant-message { font-size: 0.85rem; overflow-wrap: anywhere; }
-.assistant-message.user { color: #a5f2d2; }
+.assistant-message.user { color: var(--color-text); }
 
 /* Shared subscription popups: wider plans and aligned actions. */
 .site-layout .modal:has(.plan-card) .modal-dialog {
@@ -87,3 +74,176 @@ html body { font-family: var(--font-family); background: var(--color-bg); color:
   }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Premium finish shared by the existing page-specific components.
+   Keep layout, images, content visibility, and interaction states in page CSS. */
+html body { line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.site-layout .site-content :is(.hero-subtitle, .page-subtitle, .pro-apply-subtitle) { line-height: 1.75; color: var(--color-text-secondary); }
+.site-layout .site-content :is(.hero-title, .page-title, .section-heading h2) :is(span, .accent) { color: var(--color-heading); }
+.site-layout .site-content :is(.hero-stat-value, .stat-value, .spec-stat-value, .pro-card-price strong, .coach-price strong, .nutri-price strong, .plan-price-display) { color: var(--color-text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.site-layout .site-content :is(.section-heading, .spec-panel-header) { gap: 16px; }
+.site-layout .site-content :is(.hero-tag, .pro-badge-header, .btn-hero-pro-badge) { background: transparent; color: var(--color-text-secondary); border-color: var(--color-border-strong); border-radius: 4px; font-weight: 500; }
+.site-layout :is(.spec-glow, .pro-apply-glow) { opacity: 0; }
+
+/* Flat, quiet surfaces; photography and existing charts stay intact. */
+.site-layout .site-content :is(.coach-card, .nutri-card, .card-li, .card-li-flat, .spec-header-card, .spec-panel, .spec-stat-card, .pro-form-card, .pro-benefit-card, .plan-management-card, .spec-modal-box, .sidebar-widget, .community-sidebar-card) {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  border-radius: 8px;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.site-layout .site-content :is(.coach-card, .nutri-card, .card-li, .stat-card, .spec-stat-card, .pro-benefit-card, .plan-management-card):hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--color-border-strong);
+}
+.site-layout .site-content :is(.coach-card:hover .coach-card-img img, .nutri-card:hover .nutri-card-img img, .pro-card:hover .pro-card-img-wrap img) { transform: none; }
+.site-layout .site-content :is(.fitness-goal-card, .fitness-entry-form, .fitness-measurement, .fitness-section-link) { border-radius: 6px; }
+.site-layout .site-content :is(.coach-img-placeholder, .nutri-img-placeholder, .community-placeholder, .spec-client-avatar, .avatar-placeholder) {
+  background: var(--color-surface-alt) !important;
+  color: var(--color-text-secondary) !important;
+  border-color: var(--color-border);
+}
+.site-layout .site-content .spec-header-card::before,
+.site-layout .site-content .post-card::before { background: var(--color-border); }
+.site-layout .site-content .plan-management-card.featured { background: var(--color-surface); border-color: var(--color-primary); }
+.site-layout .site-content .plan-card.featured { border-color: var(--color-primary); }
+.site-layout .site-content :is(.cta-banner, .community-cta) {
+  background: var(--color-surface) !important;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: none;
+}
+.site-layout .site-content .cta-banner :is(h2, p) { color: var(--color-text); }
+.site-layout .site-content .cta-banner p { color: var(--color-text-secondary); }
+
+/* Actions retain their existing sizes and behavior, without lift or glow. */
+.site-layout :is(.btn, .btn-li-primary, .btn-li-accent, .btn-li-outline, .btn-li-danger, .btn-hero-pro, .btn-pro-submit, .btn-show-info, .show-more-btn, .wk-btn) {
+  box-shadow: none;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+.site-layout :is(.btn-li-primary, .btn-li-accent, .btn-pro-submit, .btn-show-info) {
+  background: var(--color-primary);
+  color: var(--color-bg);
+  border-color: var(--color-primary);
+}
+.site-layout :is(.btn-li-primary, .btn-li-accent, .btn-pro-submit, .btn-show-info):hover {
+  background: var(--color-primary-hover);
+  color: var(--color-bg);
+  border-color: var(--color-primary-hover);
+  transform: none;
+  box-shadow: none;
+}
+.site-layout :is(.btn-li-outline, .btn-li-danger, .btn-hero-pro, .show-more-btn, .wk-btn):hover { transform: none; box-shadow: none; }
+.site-layout .site-content :is(.btn-hero-pro, .show-more-btn, .btn-cta-dark) { background: transparent; border: 1px solid var(--color-border-strong); color: var(--color-text); backdrop-filter: none; }
+.site-layout .site-content :is(.btn-hero-pro, .show-more-btn, .btn-cta-dark):hover { background: var(--color-surface-alt); border-color: var(--color-primary); color: var(--color-text); }
+.site-layout .site-content .btn-hero-pro-arrow { transition: none; transform: none; }
+.site-layout .navbar.navbar-locked-in :is(.navbar-brand, .navbar-brand:hover) { color: var(--color-text); font-weight: 650; letter-spacing: -0.04em; }
+.site-layout .navbar.navbar-locked-in .nav-link { border-radius: 4px; font-size: 0.8125rem; }
+.site-layout .navbar.navbar-locked-in .nav-link:not(.active):hover { color: var(--color-text); background: var(--color-surface-alt); }
+.site-layout .navbar.navbar-locked-in .profile-btn { border-radius: 6px; }
+.site-layout .navbar.navbar-locked-in .account-flip-back { color: var(--color-bg); }
+
+/* Filters, forms, and selected states share one visual language. */
+.site-layout .site-content :is(.filter-chip, .specialty-chip, .exp-pill) { border-radius: 5px; }
+.site-layout .site-content :is(.filter-chip, .specialty-chip, .exp-pill):is(.active, .selected, :hover) { border-color: var(--color-primary); color: var(--color-primary); background: var(--color-primary-soft); box-shadow: none; }
+.site-layout .site-content .role-card.selected { background: var(--color-primary-soft); border-color: var(--color-primary); box-shadow: none; }
+.site-layout .site-content :is(.form-control-li, .form-select-li, .filter-bar input) { border-color: var(--color-border-strong); border-radius: 6px; }
+.site-layout .site-content :is(.form-control-li, .form-select-li, .filter-bar input):focus { border-color: var(--color-primary); box-shadow: 0 0 0 2px var(--color-primary-soft); }
+.site-layout .site-content :is(.pro-form-card .form-control, .pro-form-card .form-select):focus { border-color: var(--color-primary); box-shadow: 0 0 0 2px var(--color-primary-soft); }
+.site-layout .site-content :is(.hero-stat-item, .spec-stat-card, .fitness-stat) { font-variant-numeric: tabular-nums; }
+.site-layout .site-content :is(.spec-stat-icon, .pro-benefit-icon, .stat-icon) { color: var(--color-text-secondary); background: var(--color-surface-alt); border: 1px solid var(--color-border); border-radius: 6px; }
+.site-layout .site-content :is(.coach-specialty-badge, .nutri-specialty-badge, .post-category-badge, .pro-tag) { color: var(--color-text-secondary); background: var(--color-surface-alt); border-color: var(--color-border); }
+.site-layout .site-content :is(.coach-rating, .nutri-rating, .pro-card-rating, .contributor-rank.gold) { color: var(--color-primary); }
+.site-layout .site-content .revenue-bar-fill { background: var(--color-primary); border-radius: 3px 3px 0 0; }
+.site-layout .site-content .revenue-bar-fill:hover { background: var(--color-primary-hover); }
+.site-layout .site-content .plan-featured-tag,
+.site-layout .site-content .plan-card.featured::before { background: var(--color-primary); color: var(--color-bg); }
+.site-layout .site-content .nutrition-page { --macro-protein: var(--color-text); --macro-carbs: var(--color-primary); --macro-fat: var(--color-text-secondary); }
+.site-layout .site-content .wk-btn { letter-spacing: 0; text-transform: none; }
+.site-layout .site-content .wk-feature { border-radius: 8px; }
+.site-layout .assistant-launch { background: var(--color-primary); color: var(--color-bg); border-color: var(--color-primary); }
+.site-layout .assistant-panel { border-color: var(--color-border-strong); box-shadow: var(--shadow-lg); }
+.site-layout .site-footer { padding: 32px 0; }
+
+/* Legacy badges and inline swatches use the same quiet finishes. The extra
+   class specificity keeps lazily loaded page sheets from restoring old colors. */
+.site-layout .site-content [class].post-category-badge,
+.site-layout .site-content :is(.verified-badge, .spec-verified-badge, .pro-card-specialty, .coach-specialty, .nutri-specialty, .placeholder-avatar) {
+  background: var(--color-surface-alt) !important;
+  border-color: var(--color-border-strong) !important;
+  color: var(--color-text-secondary) !important;
+  box-shadow: none;
+}
+.site-layout .site-content :is(.pro-card-rating, .coach-rating-badge, .nutri-rating-badge) { background: var(--color-bg); color: var(--color-primary); border-color: var(--color-border); }
+.site-layout .site-content :is(.btn-hero-pro, .show-more-btn)[class] { border-radius: 6px; }
+.site-layout .site-content .spec-avatar-wrap { background: var(--color-surface-alt); box-shadow: none; border-color: var(--color-border-strong); }
+.site-layout .site-content [style*="linear-gradient"]:not([style*="url("]) {
+  background: var(--color-surface-alt) !important;
+}
+.site-layout .site-content .macro-bar-fill.protein { background: var(--color-success) !important; }
+.site-layout .site-content .macro-bar-fill.carbs { background: var(--color-primary) !important; }
+.site-layout .site-content .macro-bar-fill.fat { background: var(--color-info) !important; }
+.site-layout .site-content .macro-dot:is([style*="0, 230, 118"], [style*="#00e676"]) { background: var(--color-success) !important; }
+.site-layout .site-content .macro-dot:is([style*="255, 145, 0"], [style*="#ff9100"]) { background: var(--color-primary) !important; }
+.site-layout .site-content .macro-dot:is([style*="64, 196, 255"], [style*="#40c4ff"]) { background: var(--color-info) !important; }
+.site-layout .site-content :is(h1, h2, h3, h4, h5, h6).fw-bold { font-weight: 600 !important; }
+.site-layout .site-content .btn.rounded-pill { border-radius: 6px !important; }
+.site-layout .page-home #community :is(.text-success, .text-warning, .text-primary, .text-info) { color: var(--color-text) !important; }
+.site-layout .page-home #community [style*="rgba(0, 230, 118"],
+.site-layout .page-home #community [style*="rgba(0,230,118"] { background: transparent !important; border-color: var(--color-border-strong) !important; color: var(--color-text-secondary) !important; border-radius: 4px !important; }
+.site-layout .pro-card-img-wrap [style*="border-radius: 50%"] { background: var(--color-surface) !important; border: 1px solid var(--color-border-strong) !important; color: var(--color-text-secondary) !important; }
+
+/* Champagne specialty and verification labels on professional cards. */
+.site-layout .site-content :is(.nutri-card, .coach-card, .pro-card) :is(.nutri-specialty-badge, .coach-specialty-badge, .pro-card-specialty, .verified-badge) {
+  color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+}
+
+/* Administration shares the same surfaces without losing status distinctions. */
+.site-layout .site-content :is(.admin-hero-banner, .validity-hero-card, .chart-placeholder, .announcement-banner-preview, .admin-table-card, .chart-card) { background: var(--color-surface); border-color: var(--color-border); border-radius: 8px; box-shadow: none; }
+.site-layout .site-content .validity-hero-card::before { background: none; }
+.site-layout .site-content .admin-badge-pulse { background: var(--color-success-soft); border-color: var(--color-border-strong); color: var(--color-success); }
+.site-layout .site-content .pulse-dot { background: var(--color-success); box-shadow: none; animation: none; }
+.site-layout .site-content [class].badge-validity.valid,
+.site-layout .site-content [class].audit-badge.success { background: var(--color-success-soft); color: var(--color-success); }
+.site-layout .site-content [class].badge-validity.pending,
+.site-layout .site-content [class].audit-badge.warning { background: var(--color-warning-soft); color: var(--color-warning); }
+.site-layout .site-content [class].badge-validity.revoked,
+.site-layout .site-content [class].audit-badge.danger { background: var(--color-danger-soft); color: var(--color-danger); }
+.site-layout .site-content [class].audit-badge.info { background: var(--color-info-soft); color: var(--color-info); }
+.site-layout .site-content .trust-high { background: var(--color-success); }
+.site-layout .site-content .trust-med { background: var(--color-warning); }
+.site-layout .site-content .trust-low { background: var(--color-danger); }
+.site-layout .site-content .activity-icon { background: var(--color-surface-alt) !important; color: var(--color-text-secondary) !important; }
+.site-layout .navbar.navbar-locked-in .btn-warning { background: var(--color-primary-soft); border-color: var(--color-border-strong); color: var(--color-primary); }
+.site-layout .navbar.navbar-locked-in .btn-warning:hover { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-bg); }
+
+@media (max-width: 575.98px) {
+  .site-layout .site-content :is(.filter-bar, .spec-header-card, .spec-panel, .pro-form-card) { padding: 20px 16px; }
+  .site-layout .site-content :is(.hero-subtitle, .page-subtitle) { font-size: 0.9375rem; }
+  .site-layout .navbar.navbar-locked-in { padding-inline: 12px; }
+}
+/* Professional cards: restore lift and photo zoom without the old green glow. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .site-layout .site-content :is(.pro-card, .coach-card, .nutri-card) {
+    transition: transform 220ms ease, border-color 220ms ease;
+  }
+  .site-layout .site-content :is(.pro-card, .coach-card, .nutri-card):hover {
+    transform: translateY(-6px);
+    border-color: var(--color-primary);
+    box-shadow: none;
+  }
+  .site-layout .site-content :is(.pro-card-img-wrap, .coach-card-img, .nutri-card-img) img {
+    transition: transform 300ms ease;
+  }
+  .site-layout .site-content :is(.pro-card:hover .pro-card-img-wrap img, .coach-card:hover .coach-card-img img, .nutri-card:hover .nutri-card-img img) {
+    transform: scale(1.07);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-layout *, .site-layout *::before, .site-layout *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

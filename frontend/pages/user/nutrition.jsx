@@ -252,6 +252,12 @@ export default function Nutrition() {
 <div className="empty-state text-center text-secondary" id="diaryEmpty">
 <i className="bi bi-journal-plus fs-2 d-block mb-2" aria-hidden="true"></i>{"\n              No foods logged yet. Add a meal above to get started.\n            "}</div>
 </section>
+<section className="card-li-flat mt-4" aria-labelledby="nutrition-history-title">
+<div className="card-li-header"><h2 className="h5 mb-0" id="nutrition-history-title">Nutrition history</h2></div>
+<p className="text-secondary small">Recent daily totals and meals. Open a day to see its entries.</p>
+<p className="small text-secondary" id="nutritionSaveStatus" role="status"></p>
+<div id="nutritionHistory"></div>
+</section>
 </div>
 </div>
 </div>

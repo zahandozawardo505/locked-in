@@ -1,68 +1,125 @@
-/* Shared dark theme: loaded by Navbar on every page. */
+/* Bootstrap bridge: the same palette as the custom components. */
 html[data-bs-theme="dark"] {
   color-scheme: dark;
-  --bs-body-bg: #1a1a2e;
-  --bs-body-color: #eaeaea;
-  --bs-emphasis-color: #fff;
-  --bs-secondary-color: #b0b0cc;
-  --bs-secondary-bg: #222240;
-  --bs-tertiary-bg: #2a2a4a;
-  --bs-border-color: #41415f;
-  --bs-link-color: #aab8ff;
-  --bs-link-color-rgb: 170, 184, 255;
-  --bs-link-hover-color: #ccd5ff;
-  --bs-link-hover-color-rgb: 204, 213, 255;
+  --bs-body-bg: var(--color-bg);
+  --bs-body-bg-rgb: 16, 17, 17;
+  --bs-body-color: var(--color-text);
+  --bs-body-color-rgb: 242, 240, 233;
+  --bs-emphasis-color: var(--color-heading);
+  --bs-emphasis-color-rgb: 242, 240, 233;
+  --bs-secondary-color: var(--color-text-secondary);
+  --bs-secondary-color-rgb: 166, 166, 162;
+  --bs-secondary-bg: var(--color-surface);
+  --bs-secondary-bg-rgb: 37, 41, 39;
+  --bs-tertiary-bg: var(--color-surface-alt);
+  --bs-tertiary-bg-rgb: 27, 30, 28;
+  --bs-border-color: var(--color-border);
+  --bs-border-color-translucent: var(--color-border);
+  --bs-primary: var(--color-primary);
+  --bs-primary-rgb: 200, 167, 106;
+  --bs-success-rgb: 169, 189, 169;
+  --bs-danger-rgb: 219, 150, 144;
+  --bs-warning-rgb: 200, 181, 141;
+  --bs-info-rgb: 168, 181, 186;
+  --bs-light-rgb: 242, 240, 233;
+  --bs-dark-rgb: 16, 17, 17;
+  --bs-link-color: var(--color-primary);
+  --bs-link-color-rgb: 200, 167, 106;
+  --bs-link-hover-color: var(--color-primary-hover);
+  --bs-link-hover-color-rgb: 216, 188, 137;
+  --bs-primary-text-emphasis: var(--color-primary);
+  --bs-primary-bg-subtle: var(--color-primary-soft);
+  --bs-primary-border-subtle: var(--color-border-strong);
+  --bs-success-text-emphasis: var(--color-success);
+  --bs-success-bg-subtle: var(--color-success-soft);
+  --bs-success-border-subtle: #445247;
+  --bs-danger-text-emphasis: var(--color-danger);
+  --bs-danger-bg-subtle: var(--color-danger-soft);
+  --bs-danger-border-subtle: #664a47;
+  --bs-warning-text-emphasis: var(--color-warning);
+  --bs-warning-bg-subtle: var(--color-warning-soft);
+  --bs-warning-border-subtle: #605642;
+  --bs-info-text-emphasis: var(--color-info);
+  --bs-info-bg-subtle: var(--color-info-soft);
+  --bs-info-border-subtle: #465156;
+  --bs-border-radius: 0.375rem;
+  --bs-border-radius-lg: 0.5rem;
+  --bs-border-radius-xl: 0.5rem;
+  --bs-border-radius-xxl: 0.5rem;
+  --bs-focus-ring-color: rgba(200, 167, 106, 0.22);
 }
 
-body {
-  background-color: var(--bs-body-bg, #1a1a2e);
-  color: var(--bs-body-color, #eaeaea);
-  min-height: 100vh;
-}
+body { background-color: var(--color-bg); color: var(--color-text); min-height: 100vh; }
 
-[data-bs-theme="dark"] .btn-outline-primary {
-  --bs-btn-color: #aab8ff;
-  --bs-btn-border-color: #aab8ff;
-  --bs-btn-hover-bg: #aab8ff;
-  --bs-btn-hover-border-color: #aab8ff;
-  --bs-btn-hover-color: #1a1a2e;
-  --bs-btn-active-bg: #aab8ff;
-  --bs-btn-active-color: #1a1a2e;
+[data-bs-theme="dark"] :is(.btn-primary, .btn-success) {
+  --bs-btn-color: #101111;
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-color: #101111;
+  --bs-btn-hover-bg: var(--color-primary-hover);
+  --bs-btn-hover-border-color: var(--color-primary-hover);
+  --bs-btn-active-color: #101111;
+  --bs-btn-active-bg: var(--color-primary-hover);
+  --bs-btn-active-border-color: var(--color-primary-hover);
+  --bs-btn-disabled-color: #101111;
+  --bs-btn-disabled-bg: var(--color-primary);
+  --bs-btn-disabled-border-color: var(--color-primary);
+  --bs-btn-focus-shadow-rgb: 200, 167, 106;
 }
-
+[data-bs-theme="dark"] :is(.btn-outline-primary, .btn-outline-success) {
+  --bs-btn-color: var(--color-primary);
+  --bs-btn-border-color: var(--color-border-strong);
+  --bs-btn-hover-bg: var(--color-primary-soft);
+  --bs-btn-hover-border-color: var(--color-primary);
+  --bs-btn-hover-color: var(--color-primary-hover);
+  --bs-btn-active-bg: var(--color-primary-soft);
+  --bs-btn-active-border-color: var(--color-primary);
+  --bs-btn-active-color: var(--color-primary);
+  --bs-btn-disabled-color: var(--color-muted);
+  --bs-btn-disabled-border-color: var(--color-border);
+  --bs-btn-focus-shadow-rgb: 200, 167, 106;
+}
 [data-bs-theme="dark"] .btn-outline-secondary {
-  --bs-btn-color: #b0b0cc;
-  --bs-btn-border-color: #8585a3;
-  --bs-btn-hover-bg: #b0b0cc;
-  --bs-btn-hover-border-color: #b0b0cc;
-  --bs-btn-hover-color: #1a1a2e;
+  --bs-btn-color: var(--color-text-secondary);
+  --bs-btn-border-color: var(--color-border-strong);
+  --bs-btn-hover-bg: var(--color-surface-alt);
+  --bs-btn-hover-border-color: var(--color-text-secondary);
+  --bs-btn-hover-color: var(--color-text);
 }
-
 [data-bs-theme="dark"] .btn-outline-danger {
-  --bs-btn-color: #ff96a3;
-  --bs-btn-border-color: #ff96a3;
-  --bs-btn-hover-bg: #ff96a3;
-  --bs-btn-hover-border-color: #ff96a3;
-  --bs-btn-hover-color: #1a1a2e;
+  --bs-btn-color: var(--color-danger);
+  --bs-btn-border-color: #664a47;
+  --bs-btn-hover-bg: var(--color-danger-soft);
+  --bs-btn-hover-border-color: var(--color-danger);
+  --bs-btn-hover-color: var(--color-danger-hover);
+  --bs-btn-active-bg: var(--color-danger-soft);
+  --bs-btn-active-color: var(--color-danger-hover);
 }
-
-[data-bs-theme="dark"] .text-danger {
-  color: #ff96a3 !important;
-}
-
-[data-bs-theme="dark"] .invalid-feedback {
-  color: #ff96a3;
-}
-
-[data-bs-theme="dark"] .card {
-  --bs-card-bg: #222240;
-  --bs-card-border-color: #41415f;
-}
-
+[data-bs-theme="dark"] :is(.invalid-feedback, .text-danger) { color: var(--color-danger) !important; }
+[data-bs-theme="dark"] .card { --bs-card-bg: var(--color-surface); --bs-card-border-color: var(--color-border); }
 [data-bs-theme="dark"] .table {
-  --bs-table-bg: #222240;
-  --bs-table-color: #eaeaea;
-  --bs-table-border-color: #41415f;
-  --bs-table-striped-bg: #2a2a4a;
-  --bs-table-hover-bg: #2a2a4a;
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--color-text);
+  --bs-table-border-color: var(--color-border);
+  --bs-table-striped-bg: var(--color-surface-alt);
+  --bs-table-hover-bg: var(--color-surface-alt);
+  --bs-table-hover-color: var(--color-text);
 }
+[data-bs-theme="dark"] :is(.form-control, .form-select) {
+  background-color: var(--color-surface-alt);
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+  font-size: 0.875rem;
+  border-radius: var(--radius-sm);
+}
+[data-bs-theme="dark"] :is(.form-control, .form-select):focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-primary-soft);
+}
+[data-bs-theme="dark"] .form-control::placeholder { color: var(--color-muted); opacity: 1; }
+[data-bs-theme="dark"] .form-check-input:checked { background-color: var(--color-primary); border-color: var(--color-primary); }
+[data-bs-theme="dark"] .form-check-input:focus { border-color: var(--color-primary); box-shadow: 0 0 0 2px var(--color-primary-soft); }
+[data-bs-theme="dark"] .modal-content { background: var(--color-surface); border: 1px solid var(--color-border-strong); border-radius: var(--radius-lg); }
+[data-bs-theme="dark"] :is(.dropdown-menu, .list-group-item) { background-color: var(--color-surface); border-color: var(--color-border); color: var(--color-text); }
+[data-bs-theme="dark"] .dropdown-item:is(:hover, :focus, .active) { color: var(--color-primary); background: var(--color-primary-soft); }
+[data-bs-theme="dark"] .progress { --bs-progress-bg: var(--color-surface-alt); --bs-progress-bar-bg: var(--color-primary); }
