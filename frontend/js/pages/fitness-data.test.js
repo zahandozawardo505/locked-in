@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  chartEntries, emptyFitnessData, goalProgress, isValidDate, loadFitnessData,
+  accountFitnessData, adjustGoalProgress, chartDateRange, chartEntries, emptyFitnessData, goalProgress, isValidDate, loadFitnessData,
   normalizeGoal, normalizeLog, sampleFitnessData, saveFitnessData, sortedEntries,
   todayDate, toDisplayWeight, toKilograms, validateGoal, validateMeasurement, validateWeight,
 } from './fitness-data.js';
@@ -14,6 +14,25 @@ const storage = () => {
   const entries = new Map();
   return { getItem: (key) => entries.get(key) ?? null, setItem: (key, value) => entries.set(key, value) };
 };
+
+test('chart windows use inclusive calendar-day boundaries and exclude older and future entries', () => {
+  assert.deepEqual(chartDateRange('30', '2026-10-22'), { start: '2026-09-23', end: '2026-10-22' });
+  assert.deepEqual(chartDateRange('90', '2026-10-22'), { start: '2026-07-25', end: '2026-10-22' });
+  assert.equal(chartDateRange('all', today), null);
+  const records = ['2026-07-24', '2026-07-25', '2026-09-22', '2026-09-23', '2026-10-22', '2026-10-23'].map((date) => ({ date }));
+  assert.deepEqual(chartEntries(records, '30', '2026-10-22').map(({ date }) => date), ['2026-09-23', '2026-10-22']);
+  assert.equal(chartEntries(records, '90', '2026-10-22').length, 4);
+  assert.equal(chartEntries(records, 'all', '2026-10-22').length, 6);
+});
+
+test('goal quick controls increment and decrement without negative progress or floating-point drift', () => {
+  assert.equal(adjustGoalProgress(goal, 1).current, 3);
+  assert.equal(adjustGoalProgress(goal, -1).current, 1);
+  assert.equal(adjustGoalProgress({ ...goal, current: 0.3 }, -1).current, 0);
+  assert.equal(adjustGoalProgress({ ...goal, current: 2.3 }, 1).current, 3.3);
+  assert.equal(adjustGoalProgress({ ...goal, current: 100000 }, 1).current, 100000);
+  assert.equal(goal.current, 2);
+});
 
 test('validates calendar dates including leap years', () => {
   assert.equal(isValidDate('2024-02-29'), true);
@@ -80,7 +99,7 @@ test('fitness data persists per user without including credentials', () => {
   const data = { ...emptyFitnessData(), goals: [goal], weights: [weight], measurements: [measurement] };
   assert.equal(saveFitnessData('alex', data, store), true);
   assert.deepEqual(loadFitnessData('alex', store), data);
-  assert.deepEqual(loadFitnessData('sara', store), emptyFitnessData());
+  assert.deepEqual(loadFitnessData('sara', store), accountFitnessData('sara'));
   assert.equal(saveFitnessData('unknown', data, store), false);
 });
 
@@ -111,4 +130,19 @@ test('sample data is valid and all dates are in the past or present', () => {
   assert.equal(saveFitnessData('alex', sample, storage()), true);
   assert.ok(sample.weights.every(({ date }) => date <= todayDate()));
   assert.equal(goalProgress(sample.goals.at(-1)), 100);
+});
+
+test('built-in accounts get distinct starter goals and history only on their first load', () => {
+  const store = storage();
+  for (const id of ['alex', 'sara', 'omar', 'admin', 'professional']) {
+    const initial = loadFitnessData(id, store);
+    assert.equal(initial.goals.length, 3);
+    assert.equal(initial.weights.length, 5);
+    assert.equal(initial.measurements.length, 3);
+    assert.equal(saveFitnessData(id, initial, store), true);
+    assert.deepEqual(loadFitnessData(id, store), initial);
+  }
+  assert.notEqual(loadFitnessData('sara', store).weights[0].weight, loadFitnessData('omar', store).weights[0].weight);
+  saveFitnessData('alex', emptyFitnessData(), store);
+  assert.deepEqual(loadFitnessData('alex', store), emptyFitnessData());
 });

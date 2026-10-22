@@ -90,8 +90,11 @@ and a clearly labelled zoomed vertical axis. Exact values remain available in th
 history tables. Weight-change direction is not classified as good or bad; this is a
 tracking tool, not medical advice. Goal progress is entered manually.
 
-New fitness data starts empty. Use **Settings → Load sample fitness data** to see
-fictional charts. Sample loading and clearing fitness data both ask for confirmation;
+Built-in test accounts start with distinct fictional goals, five weight entries,
+and three measurement logs. These are initialized only when no saved fitness data
+exists, so existing edits and deliberately cleared histories are preserved. Newly
+registered accounts start empty. Use **Settings → Load sample fitness data** to see
+additional fictional charts. Sample loading and clearing fitness data both ask for confirmation;
 they do not change profile details or login credentials.
 
 All fitness records and preferences use per-user `sessionStorage`, survive refresh

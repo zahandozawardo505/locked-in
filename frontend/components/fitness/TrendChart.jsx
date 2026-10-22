@@ -1,6 +1,7 @@
 import { useId } from 'react';
+import { chartDateRange } from '../../js/pages/fitness-data.js';
 
-export default function TrendChart({ title, records, valueKey, unit, color = '#91a5ff' }) {
+export default function TrendChart({ title, records, valueKey, unit, color = '#91a5ff', range = 'all' }) {
   const id = useId();
   const points = records.filter((record) => Number.isFinite(record[valueKey]));
   if (!points.length) return <div className="fitness-chart-empty"><i className="bi bi-graph-up" aria-hidden="true" /><p>No data in this range yet.</p><span>Add an entry below or load the sample data.</span></div>;
@@ -12,8 +13,9 @@ export default function TrendChart({ title, records, valueKey, unit, color = '#9
   const low = Math.max(0, minimum - padding);
   const high = maximum + padding;
   const dates = points.map(({ date }) => new Date(`${date}T12:00:00Z`).getTime());
-  const firstDate = Math.min(...dates);
-  const lastDate = Math.max(...dates);
+  const bounds = chartDateRange(range);
+  const firstDate = bounds ? new Date(`${bounds.start}T12:00:00Z`).getTime() : Math.min(...dates);
+  const lastDate = bounds ? new Date(`${bounds.end}T12:00:00Z`).getTime() : Math.max(...dates);
   const x = (index) => lastDate === firstDate ? 330 : 64 + (dates[index] - firstDate) / (lastDate - firstDate) * 530;
   const y = (value) => 205 - (value - low) / (high - low) * 165;
   const line = points.map((point, index) => `${x(index)},${y(point[valueKey])}`).join(' ');
@@ -27,10 +29,10 @@ export default function TrendChart({ title, records, valueKey, unit, color = '#9
           const value = low + (high - low) * index / 3;
           return <g key={index}><line x1="64" x2="594" y1={y(value)} y2={y(value)} className="fitness-chart-grid" strokeDasharray="4 4" /><text x="54" y={y(value) + 4} textAnchor="end" className="fitness-axis-label">{value.toFixed(1)}</text></g>;
         })}
-        {points.length > 1 && <><polygon points={`64,205 ${line} 594,205`} fill={color} opacity="0.06" /><polyline points={line} fill="none" stroke={color} strokeWidth="3" strokeLinejoin="round" /></>}
+        {points.length > 1 && <><polygon points={`${x(0)},205 ${line} ${x(points.length - 1)},205`} fill={color} opacity="0.06" /><polyline points={line} fill="none" stroke={color} strokeWidth="3" strokeLinejoin="round" /></>}
         {points.map((point, index) => <circle key={point.id} cx={x(index)} cy={y(point[valueKey])} r="4" fill={color}><title>{point.date}: {point[valueKey].toFixed(1)} {unit}</title></circle>)}
-        <text x="64" y="235" className="fitness-axis-label">{points[0].date}</text>
-        <text x="594" y="235" textAnchor="end" className="fitness-axis-label">{points.length > 1 ? points.at(-1).date : ''}</text>
+        <text x="64" y="235" className="fitness-axis-label">{bounds?.start || points[0].date}</text>
+        <text x="594" y="235" textAnchor="end" className="fitness-axis-label">{bounds?.end || (points.length > 1 ? points.at(-1).date : '')}</text>
         <text x="64" y="20" className="fitness-axis-label">{unit}</text>
       </svg>
       <figcaption className="small text-body-secondary">Zoomed vertical scale · exact values in history below.{points.length === 1 ? ' Add another entry to see a trend.' : ''}</figcaption>

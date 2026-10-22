@@ -3,6 +3,8 @@
    Self-contained: all data, rendering, and interactions live here.
    ============================================================ */
 
+import { commentAuthor, requireCommentAuthor } from './community-account.js';
+
 export default function initialize() {
   'use strict';
 
@@ -29,7 +31,7 @@ export default function initialize() {
   const avatarHTML = (user, size = '') => {
     const p = PAL[user.pal ?? 0];
     const cls = size ? `avatar-placeholder ${size}` : 'avatar-placeholder';
-    return `<div class="${cls}" style="background:${p.bg};color:${p.fg};">${user.initials}</div>`;
+    return `<div class="${cls}" style="background:${p.bg};color:${p.fg};">${escHtml(user.initials)}</div>`;
   };
 
   /* ── Category meta ───────────────────────────────────────────── */
@@ -318,7 +320,7 @@ export default function initialize() {
         ${avatarHTML(c.author, 'sm')}
         <div class="comment-body">
           <div class="comment-author">
-            ${c.author.name}${c.author.verified ? ' <i class="bi bi-patch-check-fill" style="color:var(--color-primary);font-size:.65rem;"></i>' : ''}
+            ${escHtml(c.author.name)}${c.author.verified ? ' <i class="bi bi-patch-check-fill" style="color:var(--color-primary);font-size:.65rem;"></i>' : ''}
           </div>
           <p class="comment-text">${escHtml(c.text)}</p>
           <div class="comment-meta">
@@ -400,14 +402,14 @@ export default function initialize() {
 
       <div class="comments-section" id="comments-${post.id}" style="display:none;">
         <div class="comments-list" id="clist-${post.id}">${commentsHTML}</div>
-        <div class="comment-input-wrap">
-          ${avatarHTML(USERS[5], 'sm')}
+        ${commentAuthor() ? `<div class="comment-input-wrap">
+          ${avatarHTML(commentAuthor(), 'sm')}
           <input type="text" class="form-control-li" placeholder="Write a comment… (Enter to post)"
             data-post-id="${post.id}" id="cinput-${post.id}" maxlength="500">
           <button class="btn-li-primary btn-sm send-comment-btn" data-post-id="${post.id}" title="Send">
             <i class="bi bi-send"></i>
           </button>
-        </div>
+        </div>` : '<p class="small mb-0">Please <a href="/login">log in</a> to write a comment.</p>'}
       </div>
     </article>`;
   }
@@ -554,11 +556,13 @@ export default function initialize() {
 
   /* ── Send comment ────────────────────────────────────────────── */
   function sendComment(pid) {
+    const author = requireCommentAuthor();
+    if (!author) return;
     const inp = document.getElementById(`cinput-${pid}`);
     const txt = inp?.value.trim();
     if (!txt) return;
     const nc = {
-      id: Date.now(), author: USERS[5],
+      id: Date.now(), author,
       text: txt, time: 'just now', liked: false,
     };
     const list = document.getElementById(`clist-${pid}`);
@@ -571,9 +575,9 @@ export default function initialize() {
     }
     const post = ALL_POSTS.find(p => p.id === parseInt(pid));
     if (post) {
-      post.comments++;
+      post.comments_data = [...(post.comments_data || []), nc];
       const cstat = document.querySelector(`.cmt-stat-${pid}`);
-      if (cstat) cstat.textContent = `${post.comments} comments`;
+      if (cstat) cstat.textContent = `${post.comments + post.comments_data.length} comments`;
     }
     inp.value = '';
     if (typeof showToast === 'function') showToast('Comment posted!', 'success');
@@ -600,6 +604,7 @@ export default function initialize() {
     }
     const rb = e.target.closest('.comment-reply-btn');
     if (rb) {
+      if (!requireCommentAuthor()) return;
       const citem = rb.closest('.comment-item');
       const name  = citem?.querySelector('.comment-author')?.textContent?.trim().split('\n')[0]?.trim() || '';
       const pid   = rb.closest('.comments-section')?.id?.replace('comments-', '');

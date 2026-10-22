@@ -93,12 +93,6 @@ export default function Login() {
           <div className="col-12 col-md-8 col-lg-6">
             <h1 className="h2">Log in</h1>
             <p className="text-body-secondary">Welcome back to Locked-In.</p>
-            <p className="small text-body-secondary">
-              Frontend demo only. Use a test account below to try logging in.
-              These credentials are public and checked only in your browser, not by
-              a server. A demo session stays in this browser tab until you log out or
-              the tab session ends. Do not use a real password.
-            </p>
 
             {demoUser ? <section className="alert alert-success" aria-labelledby="login-success">
                 <h2 className="h5" id="login-success">You’re logged in to the demo</h2>
@@ -155,7 +149,6 @@ export default function Login() {
                     </tbody>
                   </table>
                 </div>
-                <p className="small text-body-secondary">Regular registration remains a validation-only demo. Professional signup creates a temporary account in this browser tab; log in with the email and password you chose.</p>
                 <p className="small text-body-secondary">These are the default passwords. If you changed yours in Edit Profile during this tab session, use your new password instead.</p>
               </section>}
 

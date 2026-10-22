@@ -1,35 +1,7 @@
+import { initializeDirectory } from './directory-controls.js';
+
 export default function initializePage() {
-
-    /* ── Filter chips ── */
-    document.querySelectorAll('.filter-chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
-        chip.classList.add('active');
-        const filter = chip.dataset.filter;
-        const cards = document.querySelectorAll('#coaches-grid > [data-specialty]');
-        let count = 0;
-        cards.forEach(card => {
-          const show = filter === 'all' || card.dataset.specialty === filter;
-          card.style.display = show ? '' : 'none';
-          if (show) count++;
-        });
-        document.getElementById('results-count').textContent = `Showing ${count} coaches`;
-      });
-    });
-
-    /* ── Search ── */
-    document.getElementById('coach-search').addEventListener('input', function() {
-      const q = this.value.toLowerCase();
-      const cards = document.querySelectorAll('#coaches-grid > div');
-      let count = 0;
-      cards.forEach(card => {
-        const text = card.textContent.toLowerCase();
-        const show = text.includes(q);
-        card.style.display = show ? '' : 'none';
-        if (show) count++;
-      });
-      document.getElementById('results-count').textContent = `Showing ${count} coaches`;
-    });
+    initializeDirectory({ gridId: 'coaches-grid', searchId: 'coach-search', sortId: 'sort-coaches', label: 'coaches' });
 
     /* ── Coach modal data ── */
     const coaches = {

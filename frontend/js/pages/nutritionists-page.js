@@ -1,34 +1,7 @@
+import { initializeDirectory } from './directory-controls.js';
+
 export default function initializePage() {
-
-    /* ── Filter chips ── */
-    document.querySelectorAll('.filter-chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
-        chip.classList.add('active');
-        const filter = chip.dataset.filter;
-        const cards = document.querySelectorAll('#nutri-grid > [data-specialty]');
-        let count = 0;
-        cards.forEach(card => {
-          const show = filter === 'all' || card.dataset.specialty === filter;
-          card.style.display = show ? '' : 'none';
-          if (show) count++;
-        });
-        document.getElementById('results-count').textContent = `Showing ${count} nutritionists`;
-      });
-    });
-
-    /* ── Search ── */
-    document.getElementById('nutri-search').addEventListener('input', function() {
-      const q = this.value.toLowerCase();
-      const cards = document.querySelectorAll('#nutri-grid > div');
-      let count = 0;
-      cards.forEach(card => {
-        const show = card.textContent.toLowerCase().includes(q);
-        card.style.display = show ? '' : 'none';
-        if (show) count++;
-      });
-      document.getElementById('results-count').textContent = `Showing ${count} nutritionists`;
-    });
+    initializeDirectory({ gridId: 'nutri-grid', searchId: 'nutri-search', sortId: 'sort-nutri', label: 'nutritionists' });
 
     /* ── Nutritionist modal data ── */
     const nutritionists = {

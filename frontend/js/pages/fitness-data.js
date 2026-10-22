@@ -59,11 +59,20 @@ export const toKilograms = (value, unit) => unit === 'lb' ? Number(value) / 2.20
 export const goalProgress = (goal) => Math.min(100, Math.max(0, goal.current / goal.target * 100));
 export const sortedEntries = (records) => [...records].sort((a, b) => a.date.localeCompare(b.date));
 
-export function chartEntries(records, range, today = todayDate()) {
-  if (range === 'all') return sortedEntries(records);
+export function chartDateRange(range, today = todayDate()) {
+  if (!['30', '90'].includes(String(range))) return null;
   const start = new Date(`${today}T12:00:00Z`);
   start.setUTCDate(start.getUTCDate() - Number(range) + 1);
-  return sortedEntries(records).filter(({ date }) => date >= start.toISOString().slice(0, 10) && date <= today);
+  return { start: start.toISOString().slice(0, 10), end: today };
+}
+
+export function chartEntries(records, range, today = todayDate()) {
+  const bounds = chartDateRange(range, today);
+  return sortedEntries(records).filter(({ date }) => !bounds || (date >= bounds.start && date <= bounds.end));
+}
+
+export function adjustGoalProgress(goal, direction) {
+  return { ...goal, current: Math.min(100000, Math.max(0, Number((goal.current + direction).toFixed(2)))) };
 }
 
 export function normalizeGoal(values) {
@@ -102,9 +111,17 @@ function cleanState(data) {
 }
 
 export function loadFitnessData(id, storage) {
-  if (!getDemoProfile(id)) return emptyFitnessData();
+  if (!getDemoProfile(id, storage)) return emptyFitnessData();
   try {
-    const data = JSON.parse((storage ?? globalThis.sessionStorage).getItem(`locked-in:fitness:${id}`) || 'null');
+    const store = storage ?? globalThis.sessionStorage;
+    const key = `locked-in:fitness:${id}`;
+    const raw = store.getItem(key);
+    if (raw === null) {
+      const initial = accountFitnessData(id);
+      store.setItem(key, JSON.stringify(initial));
+      return initial;
+    }
+    const data = JSON.parse(raw);
     return validState(data) ? cleanState(data) : emptyFitnessData();
   } catch {
     return emptyFitnessData();
@@ -112,7 +129,7 @@ export function loadFitnessData(id, storage) {
 }
 
 export function saveFitnessData(id, data, storage) {
-  if (!getDemoProfile(id) || !validState(data)) return false;
+  if (!getDemoProfile(id, storage) || !validState(data)) return false;
   try {
     (storage ?? globalThis.sessionStorage).setItem(`locked-in:fitness:${id}`, JSON.stringify(cleanState(data)));
     return true;
@@ -138,4 +155,22 @@ export function sampleFitnessData(today = todayDate()) {
     weights: dates.map((date, index) => ({ id: `sample-weight-${index}`, date, weight: [78.2, 78, 77.7, 77.9, 77.5][index], notes: 'Fictional sample entry' })),
     measurements: [0, 2, 4].map((index) => ({ id: `sample-measurement-${index}`, date: dates[index], height: 175, waist: 84 - index * 0.3, chest: 98 + index * 0.2, hips: 96, notes: 'Fictional sample entry' })),
   };
+}
+
+// Fictional starter history for built-in test accounts; never overwrites saved data.
+export function accountFitnessData(id, today = todayDate()) {
+  const configurations = {
+    alex: { offset: 0, height: 175, goals: [['Complete strength sessions', 'sessions', 12, 8], ['Walk regularly', 'km', 40, 24], ['Practice mobility', 'minutes', 120, 120]] },
+    sara: { offset: -14, height: 165, goals: [['Build a workout routine', 'sessions', 16, 10], ['Improve walking consistency', 'km', 30, 22], ['Stretch after training', 'minutes', 90, 90]] },
+    omar: { offset: 6, height: 181, goals: [['Complete weekly walks', 'km', 50, 32], ['Try strength training', 'sessions', 8, 5], ['Stay active consistently', 'minutes', 300, 210]] },
+    admin: { offset: -5, height: 170, goals: [['Stay consistent with training', 'sessions', 12, 7], ['Build daily movement', 'km', 35, 20], ['Maintain mobility', 'minutes', 100, 100]] },
+    professional: { offset: 3, height: 179, goals: [['Complete training sessions', 'sessions', 20, 16], ['Practice movement drills', 'minutes', 180, 140], ['Add recovery walks', 'km', 25, 25]] },
+  };
+  const configuration = configurations[id];
+  if (!configuration) return emptyFitnessData();
+  const data = sampleFitnessData(today);
+  data.goals = configuration.goals.map(([title, unit, target, current], index) => ({ id: `${id}-goal-${index}`, title, unit, target, current, deadline: '' }));
+  data.weights = data.weights.map((entry, index) => ({ ...entry, id: `${id}-weight-${index}`, weight: Number((entry.weight + configuration.offset).toFixed(1)), notes: 'Morning weigh-in' }));
+  data.measurements = data.measurements.map((entry, index) => ({ ...entry, id: `${id}-measurement-${index}`, height: configuration.height, waist: Number((entry.waist + configuration.offset * 0.3).toFixed(1)), notes: 'Monthly progress check' }));
+  return data;
 }

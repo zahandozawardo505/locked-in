@@ -4,6 +4,7 @@
    ============================================================ */
 
 import { AdminStore } from './admin-store.js';
+import { commentAuthor, requireCommentAuthor } from './community-account.js';
 
 export default function initialize() {
   'use strict';
@@ -103,7 +104,7 @@ export default function initialize() {
   function avatarHTML(user, size = '') {
     const pal = AVATAR_PALETTES[user.palette ?? 0];
     const cls = size ? `avatar-placeholder ${size}` : 'avatar-placeholder';
-    return `<div class="${cls}" style="background:${pal.bg};color:${pal.color};">${user.initials}</div>`;
+    return `<div class="${cls}" style="background:${pal.bg};color:${pal.color};">${escapeHtml(user.initials)}</div>`;
   }
 
   function categoryBadgeHTML(category) {
@@ -118,7 +119,7 @@ export default function initialize() {
       <div class="comment-item" data-comment-id="${c.id}">
         ${avatarHTML(c.author, 'sm')}
         <div class="comment-body">
-          <div class="comment-author">${c.author.name}${c.author.verified ? ' <i class="bi bi-patch-check-fill" style="color:var(--color-primary);font-size:0.65rem;"></i>' : ''}</div>
+          <div class="comment-author">${escapeHtml(c.author.name)}${c.author.verified ? ' <i class="bi bi-patch-check-fill" style="color:var(--color-primary);font-size:0.65rem;"></i>' : ''}</div>
           <p class="comment-text">${escapeHtml(c.text)}</p>
           <div class="comment-meta">
             <span>${c.time}</span>
@@ -215,8 +216,8 @@ export default function initialize() {
           <div class="comments-list" id="comments-list-${post.id}">
             ${commentsHTML}
           </div>
-          <div class="comment-input-wrap">
-            ${avatarHTML(ME, 'sm')}
+          ${commentAuthor() ? `<div class="comment-input-wrap">
+            ${avatarHTML(commentAuthor(), 'sm')}
             <input
               type="text"
               class="form-control-li"
@@ -228,7 +229,7 @@ export default function initialize() {
             <button class="btn-li-primary btn-sm send-comment-btn" data-post-id="${post.id}" title="Post comment">
               <i class="bi bi-send"></i>
             </button>
-          </div>
+          </div>` : '<p class="small mb-0">Please <a href="/login">log in</a> to write a comment.</p>'}
         </div>
       </article>`;
   }
@@ -341,13 +342,15 @@ export default function initialize() {
 
   /* ── Post a comment ──────────────────────────────────────────── */
   function addComment(postId) {
+    const author = requireCommentAuthor();
+    if (!author) return;
     const input = document.getElementById(`commentInput-${postId}`);
     const text  = input?.value.trim();
     if (!text) return;
 
     const newComment = {
       id: Date.now(),
-      author: ME,
+      author,
       text,
       time: 'just now',
       liked: false,
@@ -399,6 +402,7 @@ export default function initialize() {
       return;
     }
     const replyBtn = e.target.closest('.comment-reply-btn');
+    if (replyBtn && !requireCommentAuthor()) return;
     if (replyBtn) {
       const commentItem = replyBtn.closest('.comment-item');
       const authorName  = commentItem?.querySelector('.comment-author')?.textContent?.split('\n')[0]?.trim() || '';

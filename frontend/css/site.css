@@ -61,4 +61,29 @@ html body { font-family: var(--font-family); background: var(--color-bg); color:
 .assistant-messages { max-height: 300px; overflow-y: auto; }
 .assistant-message { font-size: 0.85rem; overflow-wrap: anywhere; }
 .assistant-message.user { color: #a5f2d2; }
+
+/* Shared subscription popups: wider plans and aligned actions. */
+.site-layout .modal:has(.plan-card) .modal-dialog {
+  max-width: min(1200px, calc(100vw - 32px));
+}
+.site-layout .modal .plan-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px 20px;
+}
+.site-layout .modal .plan-card button {
+  margin-top: auto !important;
+  align-self: stretch;
+}
+.site-layout .modal .plan-card .plan-feature:last-of-type {
+  margin-bottom: 24px;
+}
+@media (max-width: 991.98px) {
+  .site-layout .modal .col-md-4:has(> .plan-card) {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
