@@ -98,9 +98,10 @@ export default function Navbar() {
             })}
           </ul>
           <div className="d-flex align-items-center gap-2 mt-3 mt-xxl-0">
-            <button className="btn btn-outline-secondary btn-sm rounded-circle navbar-notifications" type="button" disabled aria-label="Notifications (coming soon)">
+          
+            {/* <button className="btn btn-outline-secondary btn-sm rounded-circle navbar-notifications" type="button" disabled aria-label="Notifications (coming soon)">
               <i className="bi bi-bell text-light" aria-hidden="true" />
-            </button>
+            </button> */}
             {session ? <>
             {canAdmin && (
               <a href="/admin" className="btn btn-warning btn-sm text-dark fw-bold px-2 py-1 text-nowrap" title="Admin Control Center">
