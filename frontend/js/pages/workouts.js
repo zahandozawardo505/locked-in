@@ -50,7 +50,7 @@ export default function initialize() {
   ];
 
   // reps is the target shown to the user; weight is the starting weight in kg (0 = bodyweight).
-  // photo is an Unsplash photo id (see photoUrl below).
+  // photo identifies the local copy of each routine's original Unsplash photo.
   const ROUTINES = [
     {
       id: 'push-day', name: 'Push Day', goal: 'Muscle Gain', level: 'Intermediate', duration: 55,
@@ -183,7 +183,7 @@ export default function initialize() {
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
   ));
 
-  const photoUrl    = (id, w, h) => `https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&fit=crop&q=70&auto=format`;
+  const photoUrl    = id => `/assets/workouts/${id}.jpg`;
   const repsFloor   = reps => parseInt(reps, 10) || 0;                       // '6-8' → 6
   const roundWeight = w => (w >= 20 ? Math.round(w / 2.5) * 2.5 : Math.round(w));
   const fmtNumber   = n => Math.round(n).toLocaleString('en-US');
