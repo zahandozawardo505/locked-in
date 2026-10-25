@@ -27,7 +27,7 @@ function createSpacer(pt = 12) {
 function createHeading1(number, title, breakBefore = false) {
   return new Paragraph({
     pageBreakBefore: breakBefore,
-    spacing: { before: breakBefore ? 120 : 280, after: 120 },
+    spacing: { before: breakBefore ? 100 : 220, after: 90 },
     children: [
       new TextRun({
         text: `${number}  ${title}`,
@@ -42,7 +42,7 @@ function createHeading1(number, title, breakBefore = false) {
 
 function createHeading2(number, title) {
   return new Paragraph({
-    spacing: { before: 200, after: 80 },
+    spacing: { before: 140, after: 50 },
     children: [
       new TextRun({
         text: `${number}  ${title}`,
@@ -57,7 +57,7 @@ function createHeading2(number, title) {
 
 function createHeading3(number, title) {
   return new Paragraph({
-    spacing: { before: 140, after: 50 },
+    spacing: { before: 100, after: 35 },
     children: [
       new TextRun({
         text: `${number}  ${title}`,
@@ -73,7 +73,7 @@ function createHeading3(number, title) {
 function createParagraph(text, options = {}) {
   const children = Array.isArray(text) ? text : [new TextRun({ text, font: FONT, size: 20, color: COLOR_TEXT, ...options })];
   return new Paragraph({
-    spacing: { before: options.spaceBefore || 30, after: options.spaceAfter || 80, line: 250 },
+    spacing: { before: options.spaceBefore || 20, after: options.spaceAfter || 50, line: 235 },
     alignment: options.alignment || AlignmentType.LEFT,
     children: children
   });
@@ -82,7 +82,7 @@ function createParagraph(text, options = {}) {
 function createBullet(boldPrefix, bodyText) {
   return new Paragraph({
     bullet: { level: 0 },
-    spacing: { before: 25, after: 45, line: 240 },
+    spacing: { before: 15, after: 25, line: 220 },
     children: [
       new TextRun({ text: boldPrefix ? boldPrefix + " " : "", bold: !!boldPrefix, font: FONT, size: 20, color: boldPrefix ? COLOR_SECONDARY : COLOR_TEXT }),
       new TextRun({ text: bodyText, font: FONT, size: 20, color: COLOR_TEXT })
@@ -93,7 +93,7 @@ function createBullet(boldPrefix, bodyText) {
 function createSubBullet(boldPrefix, bodyText) {
   return new Paragraph({
     bullet: { level: 1 },
-    spacing: { before: 20, after: 30, line: 230 },
+    spacing: { before: 10, after: 20, line: 215 },
     children: [
       new TextRun({ text: boldPrefix ? boldPrefix + " " : "", bold: !!boldPrefix, font: FONT, size: 19, color: COLOR_MUTED }),
       new TextRun({ text: bodyText, font: FONT, size: 19, color: COLOR_TEXT })
@@ -103,7 +103,7 @@ function createSubBullet(boldPrefix, bodyText) {
 
 function createRequirement(id, requirementText, rationaleText, isMandatory = true, subject = "The system") {
   return new Paragraph({
-    spacing: { before: 50, after: 50, line: 240 },
+    spacing: { before: 30, after: 30, line: 225 },
     children: [
       new TextRun({ text: `[${id}] `, bold: true, color: COLOR_SECONDARY, font: FONT, size: 20 }),
       new TextRun({ text: `${subject} ${isMandatory ? "shall" : "should"} `, bold: true, font: FONT, size: 20, color: COLOR_TEXT }),
@@ -117,7 +117,7 @@ function createCallout(title, body) {
   const cell = new TableCell({
     width: { size: 100, type: WidthType.PERCENTAGE },
     shading: { fill: COLOR_BG_CALLOUT, type: ShadingType.CLEAR },
-    margins: { top: 100, bottom: 100, left: 140, right: 140 },
+    margins: { top: 60, bottom: 60, left: 100, right: 100 },
     borders: {
       left: { style: BorderStyle.SINGLE, size: 20, color: COLOR_PRIMARY },
       top: { style: BorderStyle.NONE, size: 0, color: "auto" },
@@ -126,12 +126,54 @@ function createCallout(title, body) {
     },
     children: [
       new Paragraph({
-        spacing: { before: 0, after: 30 },
+        spacing: { before: 0, after: 20 },
         children: [new TextRun({ text: title, bold: true, color: COLOR_PRIMARY, font: FONT, size: 20 })]
       }),
       new Paragraph({
-        spacing: { before: 0, after: 0, line: 240 },
+        spacing: { before: 0, after: 0, line: 225 },
         children: [new TextRun({ text: body, font: FONT, size: 19, color: COLOR_TEXT })]
+      })
+    ]
+  });
+  return new Table({
+    width: { size: 100, type: WidthType.PERCENTAGE },
+    borders: {
+      top: { style: BorderStyle.NONE, size: 0, color: "auto" },
+      bottom: { style: BorderStyle.NONE, size: 0, color: "auto" },
+      left: { style: BorderStyle.NONE, size: 0, color: "auto" },
+      right: { style: BorderStyle.NONE, size: 0, color: "auto" },
+      insideHorizontal: { style: BorderStyle.NONE, size: 0, color: "auto" },
+      insideVertical: { style: BorderStyle.NONE, size: 0, color: "auto" }
+    },
+    rows: [new TableRow({ cantSplit: true, children: [cell] })]
+  });
+}
+
+function createLinkedFeatureBox(featureNum, featureName, userReqId, userReqText) {
+  const cell = new TableCell({
+    width: { size: 100, type: WidthType.PERCENTAGE },
+    shading: { fill: "F0F7FF", type: ShadingType.CLEAR },
+    margins: { top: 60, bottom: 60, left: 100, right: 100 },
+    borders: {
+      left: { style: BorderStyle.SINGLE, size: 24, color: COLOR_SECONDARY },
+      top: { style: BorderStyle.SINGLE, size: 4, color: "BFDBFE" },
+      right: { style: BorderStyle.SINGLE, size: 4, color: "BFDBFE" },
+      bottom: { style: BorderStyle.SINGLE, size: 4, color: "BFDBFE" }
+    },
+    children: [
+      new Paragraph({
+        spacing: { before: 0, after: 15 },
+        children: [
+          new TextRun({ text: `Feature ${featureNum}: ${featureName} `, bold: true, color: COLOR_PRIMARY, font: FONT, size: 20 }),
+          new TextRun({ text: `[Linked User Requirement: ${userReqId}]`, bold: true, color: COLOR_SECONDARY, font: FONT, size: 19 })
+        ]
+      }),
+      new Paragraph({
+        spacing: { before: 0, after: 0, line: 225 },
+        children: [
+          new TextRun({ text: "User Service Definition: ", bold: true, color: COLOR_TEXT, font: FONT, size: 19 }),
+          new TextRun({ text: userReqText, font: FONT, size: 19, color: COLOR_TEXT, italics: true })
+        ]
       })
     ]
   });
@@ -156,7 +198,7 @@ function createStyledTable(headers, rowsData, colWidths = []) {
     children: headers.map((h, i) => new TableCell({
       width: colWidths[i] ? { size: colWidths[i], type: WidthType.PERCENTAGE } : { size: Math.floor(100 / headers.length), type: WidthType.PERCENTAGE },
       shading: { fill: COLOR_BG_HEADER, type: ShadingType.CLEAR },
-      margins: { top: 80, bottom: 80, left: 100, right: 100 },
+      margins: { top: 60, bottom: 60, left: 80, right: 80 },
       borders: {
         top: { style: BorderStyle.SINGLE, size: 6, color: COLOR_PRIMARY },
         bottom: { style: BorderStyle.SINGLE, size: 12, color: COLOR_PRIMARY },
@@ -165,7 +207,7 @@ function createStyledTable(headers, rowsData, colWidths = []) {
       },
       children: [new Paragraph({
         alignment: AlignmentType.LEFT,
-        children: [new TextRun({ text: h, bold: true, color: "FFFFFF", font: FONT, size: 19 })]
+        children: [new TextRun({ text: h, bold: true, color: "FFFFFF", font: FONT, size: 18 })]
       })]
     }))
   });
@@ -178,8 +220,8 @@ function createStyledTable(headers, rowsData, colWidths = []) {
         let cellParagraphs = [];
         if (typeof cellContent === 'string') {
           cellParagraphs = [new Paragraph({
-            spacing: { before: 15, after: 15, line: 220 },
-            children: [new TextRun({ text: cellContent, font: FONT, size: 18, color: COLOR_TEXT })]
+            spacing: { before: 10, after: 10, line: 210 },
+            children: [new TextRun({ text: cellContent, font: FONT, size: 17, color: COLOR_TEXT })]
           })];
         } else if (Array.isArray(cellContent)) {
           cellParagraphs = cellContent;
@@ -188,7 +230,7 @@ function createStyledTable(headers, rowsData, colWidths = []) {
         return new TableCell({
           width: colWidths[i] ? { size: colWidths[i], type: WidthType.PERCENTAGE } : { size: Math.floor(100 / headers.length), type: WidthType.PERCENTAGE },
           shading: { fill: isEven ? "FFFFFF" : COLOR_BG_ROW_ALT, type: ShadingType.CLEAR },
-          margins: { top: 70, bottom: 70, left: 100, right: 100 },
+          margins: { top: 50, bottom: 50, left: 80, right: 80 },
           borders: {
             top: { style: BorderStyle.SINGLE, size: 4, color: COLOR_BORDER },
             bottom: { style: BorderStyle.SINGLE, size: 4, color: COLOR_BORDER },
@@ -215,7 +257,7 @@ function createFormBasedSpec(fieldValues) {
         new TableCell({
           width: { size: 24, type: WidthType.PERCENTAGE },
           shading: { fill: "F1F5F9", type: ShadingType.CLEAR },
-          margins: { top: 60, bottom: 60, left: 90, right: 90 },
+          margins: { top: 40, bottom: 40, left: 70, right: 70 },
           borders: {
             top: { style: BorderStyle.SINGLE, size: 4, color: COLOR_BORDER },
             bottom: { style: BorderStyle.SINGLE, size: 4, color: COLOR_BORDER },
@@ -223,13 +265,13 @@ function createFormBasedSpec(fieldValues) {
             right: { style: BorderStyle.SINGLE, size: 4, color: COLOR_BORDER }
           },
           children: [new Paragraph({
-            children: [new TextRun({ text: field, bold: true, color: COLOR_PRIMARY, font: FONT, size: 18 })]
+            children: [new TextRun({ text: field, bold: true, color: COLOR_PRIMARY, font: FONT, size: 17 })]
           })]
         }),
         new TableCell({
           width: { size: 76, type: WidthType.PERCENTAGE },
           shading: { fill: "FFFFFF", type: ShadingType.CLEAR },
-          margins: { top: 60, bottom: 60, left: 90, right: 90 },
+          margins: { top: 40, bottom: 40, left: 70, right: 70 },
           borders: {
             top: { style: BorderStyle.SINGLE, size: 4, color: COLOR_BORDER },
             bottom: { style: BorderStyle.SINGLE, size: 4, color: COLOR_BORDER },
@@ -237,8 +279,8 @@ function createFormBasedSpec(fieldValues) {
             right: { style: BorderStyle.SINGLE, size: 4, color: COLOR_BORDER }
           },
           children: [new Paragraph({
-            spacing: { before: 15, after: 15, line: 220 },
-            children: [new TextRun({ text: val, font: FONT, size: 18, color: COLOR_TEXT })]
+            spacing: { before: 10, after: 10, line: 210 },
+            children: [new TextRun({ text: val, font: FONT, size: 17, color: COLOR_TEXT })]
           })]
         })
       ]
@@ -259,37 +301,37 @@ function createTableOfContents(tocData) {
       children: [
         new TableCell({
           width: { size: 8, type: WidthType.PERCENTAGE },
-          margins: { top: 70, bottom: 70, left: 30, right: 30 },
+          margins: { top: 50, bottom: 50, left: 30, right: 30 },
           borders: { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder },
           children: [
             new Paragraph({
               spacing: { before: 0, after: 0 },
-              children: [new TextRun({ text: item.num, bold: true, size: 22, font: FONT })]
+              children: [new TextRun({ text: item.num, bold: true, size: 21, font: FONT })]
             })
           ]
         }),
         new TableCell({
           width: { size: 82, type: WidthType.PERCENTAGE },
-          margins: { top: 70, bottom: 70, left: 30, right: 30 },
+          margins: { top: 50, bottom: 50, left: 30, right: 30 },
           borders: { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder },
           children: [
             new Paragraph({
               spacing: { before: 0, after: 0 },
               children: [
-                new TextRun({ text: item.title, bold: true, size: 22, font: FONT })
+                new TextRun({ text: item.title, bold: true, size: 21, font: FONT })
               ]
             })
           ]
         }),
         new TableCell({
           width: { size: 10, type: WidthType.PERCENTAGE },
-          margins: { top: 70, bottom: 70, left: 30, right: 30 },
+          margins: { top: 50, bottom: 50, left: 30, right: 30 },
           borders: { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder },
           children: [
             new Paragraph({
               alignment: AlignmentType.RIGHT,
               spacing: { before: 0, after: 0 },
-              children: [new TextRun({ text: item.page, bold: true, size: 22, font: FONT })]
+              children: [new TextRun({ text: item.page, bold: true, size: 21, font: FONT })]
             })
           ]
         })
@@ -306,7 +348,6 @@ function createTableOfContents(tocData) {
     rows: rows
   });
 }
-
 
 function buildDocumentContent(tocData = null) {
   const elements = [];
@@ -459,7 +500,7 @@ function buildDocumentContent(tocData = null) {
   // PAGE 2: TABLE OF CONTENTS
   // ==========================================
   elements.push(new Paragraph({
-    spacing: { before: 160, after: 240 },
+    spacing: { before: 140, after: 200 },
     children: [
       new TextRun({
         text: "Contents",
@@ -475,9 +516,9 @@ function buildDocumentContent(tocData = null) {
     { num: "1", title: "Preface", page: "3" },
     { num: "2", title: "Introduction", page: "4" },
     { num: "3", title: "Similar systems", page: "6" },
-    { num: "4", title: "User Requirements", page: "8" },
-    { num: "5", title: "System Requirements", page: "11" },
-    { num: "6", title: "Non-functional Requirements", page: "15" }
+    { num: "4", title: "User Requirements (Feature Definitions)", page: "7" },
+    { num: "5", title: "System Requirements (Feature Explanations & Specifications)", page: "9" },
+    { num: "6", title: "Non-functional Requirements", page: "17" }
   ];
 
   elements.push(createTableOfContents(activeToc));
@@ -505,7 +546,7 @@ function buildDocumentContent(tocData = null) {
   const revHeaders = ["Version", "Date", "Author(s)", "Description of Changes"];
   const revRows = [
     ["1.0-draft", "October 15, 2024", "Development Team", "Initial requirements elicitation and natural language draft."],
-    ["1.0-final", "October 27, 2024", "Engineering Team", "Formal release: aligned SRS with implemented frontend demo, validated against codebase."]
+    ["1.0-final", "October 27, 2024", "Engineering Team", "Formal release: linked User Requirements and System Requirements as feature definitions and detailed technical explanations."]
   ];
   elements.push(createStyledTable(revHeaders, revRows, [14, 18, 22, 46]));
 
@@ -568,9 +609,9 @@ function buildDocumentContent(tocData = null) {
   ];
   elements.push(createStyledTable(stakeholderHeaders, stakeholderRows, [22, 28, 50]));
 
-  elements.push(createHeading2("2.4", "Architecture Baseline: Frontend Demo SPA"));
+  elements.push(createHeading2("2.4", "Architecture Baseline: Modular Monolith Scaffolding & React SPA"));
   elements.push(createParagraph(
-    "Locked-In Version 1.0 is delivered as a frontend-only single-page application (SPA) built with React (JSX) and the Vite build system, styled with Bootstrap and modular CSS. All data is persisted in browser sessionStorage, providing tab-scoped persistence without requiring a backend server or database. The backend directory contains Django scaffolding for future development, but no live API endpoints are operational in this release. The application uses demo accounts with PBKDF2-hashed passwords (via the Web Crypto API) for authentication simulation. Role-Based Access Control (RBAC) is enforced at the route level using React gate components (AdminGate, ProfessionalGate)."
+    "Locked-In Version 1.0 is delivered as a client-side single-page application (SPA) built with React (JSX) and the Vite build system, styled with Bootstrap and modular CSS. All data is persisted in browser sessionStorage, providing tab-scoped persistence without requiring a backend server or database. The backend directory contains Django scaffolding structured as a modular monolith organized into domain applications (accounts, coaching, nutrition, workouts, community, professionals) for future development. The application uses demo accounts with PBKDF2-hashed passwords (via the Web Crypto API) for authentication simulation. Role-Based Access Control (RBAC) is enforced at the route level using React gate components (AdminGate, ProfessionalGate)."
   ));
 
   elements.push(createHeading2("2.5", "Definitions, Acronyms, and Abbreviations"));
@@ -664,217 +705,456 @@ function buildDocumentContent(tocData = null) {
   elements.push(createBullet("[4] Sommerville, Ian (2016):", "Software Engineering, 10th Edition. Pearson Education. Chapters 3 & 4."));
 
   // ==========================================
-  // SECTION 4: USER REQUIREMENTS
+  // SECTION 4: USER REQUIREMENTS (FEATURE DEFINITIONS)
   // ==========================================
-  elements.push(createHeading1("4", "User Requirements", true));
+  elements.push(createHeading1("4", "User Requirements (Feature Definitions)", true));
 
   elements.push(createParagraph(
-    "User Requirements are high-level statements in natural language describing what services the system provides to its users and operational constraints. Requirements are formulated using 'shall' for mandatory implemented services and 'should' for desirable enhancements, accompanied by an explicit engineering rationale."
+    "In accordance with software engineering principles (Sommerville, Chapter 4), requirements are structured into two complementary tiers: User Requirements and System Requirements. User Requirements define WHAT services the system provides from the user perspective (Features). Each User Requirement below represents a primary platform feature, specifying the user persona, operational service, and business goal, and directly links to its detailed technical explanation and system specifications in Section 5."
   ));
 
-  elements.push(createHeading2("4.1", "User Identity, Authentication & Account Security"));
+  // 4.1 Feature 1
+  elements.push(createHeading2("4.1", "Feature 1: User Identity, Authentication & Role Access Control"));
   elements.push(createRequirement(
-    "LI-UR-1.1",
+    "LI-UR-1",
+    "provide a secure user registration, authentication, and role-based access control service supporting distinct trainee and certified professional accounts with real-time field validation, secure credential verification, and role-gated navigation.",
+    "Guarantees data integrity, access authorization, and security isolation across trainee, professional, and administrative users.",
+    true
+  ));
+  elements.push(createBullet("Target User Personas:", "General Trainee (Alex), Certified Coach (David), Platform Administrator (Nina)."));
+  elements.push(createBullet("User-Facing Capability:", "Users register with validated inputs, sign in using secure demo credentials, update personal bios, and navigate role-appropriate portals without unauthorized exposure of professional or admin tools."));
+  elements.push(createBullet("Linked System Requirement:", "Expanded in Section 5.1 with Technical Feature Explanation and detailed specifications [LI-SR-1.1] through [LI-SR-1.5]."));
+
+  // 4.2 Feature 2
+  elements.push(createHeading2("4.2", "Feature 2: Health Metrics, Body Tracking & Goal Analytics"));
+  elements.push(createRequirement(
+    "LI-UR-2",
+    "provide a comprehensive body tracking and goal analytics service enabling users to record daily weights without duplicate date distortion, log anatomical measurements, visualize progress via interactive vector charts, and track quantified milestone goals.",
+    "Empowers trainees to monitor physiological adaptations and quantify body transformation progress objectively.",
+    true
+  ));
+  elements.push(createBullet("Target User Personas:", "General Trainees (Alex, Sara) tracking weight loss and muscular development."));
+  elements.push(createBullet("User-Facing Capability:", "Log daily weight entries with automatic unit toggle (kg/lb), capture circumference measurements (chest, waist, hips), inspect SVG trend graphs across 30d/90d/all-time horizons, and track goals with progress bars."));
+  elements.push(createBullet("Linked System Requirement:", "Expanded in Section 5.2 with Technical Feature Explanation and detailed specifications [LI-SR-2.1] through [LI-SR-2.6]."));
+
+  // 4.3 Feature 3
+  elements.push(createHeading2("4.3", "Feature 3: Daily Food Logging & Macronutrient Tracking"));
+  elements.push(createRequirement(
+    "LI-UR-3",
+    "provide a daily food logging and nutritional guidance service allowing trainees to record consumed meals, track calories and macronutrients against personalized targets, calculate baseline needs via the Mifflin-St Jeor equation, and review past nutrition history.",
+    "Ensures that trainees maintain dietary adherence aligned with their specific fitness objectives.",
+    true
+  ));
+  elements.push(createBullet("Target User Personas:", "Fitness Trainee (Sara) managing caloric deficit; Sports Nutritionist (Elena) guiding clients."));
+  elements.push(createBullet("User-Facing Capability:", "Log daily meal items with macronutrient breakdowns, calculate daily targets (BMR/TDEE) with non-negative carbohydrate floor validation, and inspect daily macro progress meters."));
+  elements.push(createBullet("Linked System Requirement:", "Expanded in Section 5.3 with Technical Feature Explanation and detailed specifications [LI-SR-3.1] through [LI-SR-3.5]."));
+
+  // 4.4 Feature 4
+  elements.push(createHeading2("4.4", "Feature 4: Exercise Catalog & Interactive Workout Runner"));
+  elements.push(createRequirement(
+    "LI-UR-4",
+    "provide an interactive workout execution service featuring a searchable exercise catalog, pre-built routine execution, set-by-set logging with countdown rest timers, and automatic calculation of workout volume and personal records.",
+    "Replaces manual gym notebooks with an interactive digital workout execution tool supporting progressive overload.",
+    true
+  ));
+  elements.push(createBullet("Target User Personas:", "Strength Athlete (Omar) executing heavy compound lifts; Solo Trainee (Alex)."));
+  elements.push(createBullet("User-Facing Capability:", "Search exercises by muscle group and equipment, launch routine sessions, record completed sets with reps and load, manage rest intervals via an adjustable countdown timer, and view total tonnage lifted and new PRs."));
+  elements.push(createBullet("Linked System Requirement:", "Expanded in Section 5.4 with Technical Feature Explanation and detailed specifications [LI-SR-4.1] through [LI-SR-4.6]."));
+
+  // 4.5 Feature 5
+  elements.push(createHeading2("4.5", "Feature 5: Professional Coaching Portal & Directory"));
+  elements.push(createRequirement(
+    "LI-UR-5",
+    "provide a specialized professional coaching portal and public discovery directory allowing certified trainers and nutritionists to submit credentials, publish service packages, review trainee coaching applications, and manage client rosters.",
+    "Bridges the commercial gap between certified practitioners seeking clients and trainees seeking professional guidance.",
+    true
+  ));
+  elements.push(createBullet("Target User Personas:", "Certified Personal Trainer (David), Sports Nutritionist (Elena), Trainee (Alex)."));
+  elements.push(createBullet("User-Facing Capability:", "Professionals submit credential applications, manage coaching packages with pricing, review incoming trainee requests, and manage client overviews, while trainees browse the public directory."));
+  elements.push(createBullet("Linked System Requirement:", "Expanded in Section 5.5 with Technical Feature Explanation and detailed specifications [LI-SR-5.1] through [LI-SR-5.6]."));
+
+  // 4.6 Feature 6
+  elements.push(createHeading2("4.6", "Feature 6: Community Hub, Social Collaboration & AI Assistant"));
+  elements.push(createRequirement(
+    "LI-UR-6",
+    "provide a community social feed and conversational AI widget enabling users to share fitness updates by category, engage through likes and comments, report inappropriate content, and receive fitness advice via a floating chat interface.",
+    "Builds an encouraging social ecosystem that boosts user engagement and retention.",
+    true
+  ));
+  elements.push(createBullet("Target User Personas:", "Active Community Members, Solo Trainees seeking workout tips."));
+  elements.push(createBullet("User-Facing Capability:", "Publish categorized updates, like and comment on peer posts, report community guideline violations, and open the persistent AI Assistant chat widget on any page."));
+  elements.push(createBullet("Linked System Requirement:", "Expanded in Section 5.6 with Technical Feature Explanation and detailed specifications [LI-SR-6.1] through [LI-SR-6.4]."));
+
+  // 4.7 Feature 7
+  elements.push(createHeading2("4.7", "Feature 7: Administrative Governance & Content Moderation"));
+  elements.push(createRequirement(
+    "LI-UR-7",
+    "provide platform administrators with governance consoles to manage user account statuses, audit professional credential applications, and investigate reported community content to maintain platform safety.",
+    "Maintains platform security, content integrity, and compliance across all community and professional interactions.",
+    true
+  ));
+  elements.push(createBullet("Target User Personas:", "Platform Compliance Administrator (Nina)."));
+  elements.push(createBullet("User-Facing Capability:", "Search and filter user accounts (activate/suspend), review and verify professional certificates, and inspect flagged community posts with resolution actions."));
+  elements.push(createBullet("Linked System Requirement:", "Expanded in Section 5.7 with Technical Feature Explanation and detailed specifications [LI-SR-7.1] through [LI-SR-7.3]."));
+
+  // 4.8 Linkage Summary Table
+  elements.push(createHeading2("4.8", "Feature-to-System Requirements Linkage Matrix"));
+  elements.push(createParagraph(
+    "The matrix below establishes the direct linkage between each high-level Feature (User Requirement) and its corresponding technical explanation and detailed System Requirements specified in Section 5:"
+  ));
+
+  const linkHeaders = ["Feature #", "Feature Name (User Requirement)", "User Req ID", "Technical Focus", "Linked System Reqs", "Section Ref"];
+  const linkRows = [
+    ["1", "User Identity & Authentication", "LI-UR-1", "Registration, PBKDF2 verify, RBAC route gates", "LI-SR-1.1 to 1.5", "Section 5.1"],
+    ["2", "Health Metrics & Body Tracking", "LI-UR-2", "Weight validation, SVG vector charts, goals", "LI-SR-2.1 to 2.6", "Section 5.2"],
+    ["3", "Food Logging & Nutrition Tracking", "LI-UR-3", "Daily food diary, Mifflin-St Jeor, carb floor", "LI-SR-3.1 to 3.5", "Section 5.3"],
+    ["4", "Exercise Catalog & Workout Runner", "LI-UR-4", "Routine runner, rest timer, volume, PRs", "LI-SR-4.1 to 4.6", "Section 5.4"],
+    ["5", "Professional Coaching Portal", "LI-UR-5", "Credential submission, plans, application review", "LI-SR-5.1 to 5.6", "Section 5.5"],
+    ["6", "Community Hub & AI Assistant", "LI-UR-6", "Social feed, likes/comments, report modal, AI", "LI-SR-6.1 to 6.4", "Section 5.6"],
+    ["7", "Administrative Governance", "LI-UR-7", "User management, credential queue, reports", "LI-SR-7.1 to 7.3", "Section 5.7"]
+  ];
+  elements.push(createStyledTable(linkHeaders, linkRows, [10, 24, 12, 28, 14, 12]));
+
+  // ==========================================
+  // SECTION 5: SYSTEM REQUIREMENTS (FEATURE EXPLANATIONS & SPECIFICATIONS)
+  // ==========================================
+  elements.push(createHeading1("5", "System Requirements (Feature Explanations & Specifications)", true));
+
+  elements.push(createParagraph(
+    "Following the software engineering model illustrated in Sommerville (Chapter 4, Slide 7), this section provides the detailed technical explanations and formal system requirements specifications implementing each feature defined in Section 4. Each subsection links directly to its corresponding User Requirement, provides a comprehensive Technical Feature Explanation describing data flows, validation algorithms, and state management, and itemizes the exact System Requirements Specifications."
+  ));
+
+  // 5.1 Feature 1
+  elements.push(createHeading2("5.1", "Feature 1: User Identity, Authentication & Role Access Control"));
+  elements.push(createLinkedFeatureBox(
+    "1",
+    "User Identity, Authentication & Role Access Control",
+    "LI-UR-1",
+    "The system shall provide a secure user registration, authentication, and role-based access control service supporting distinct trainee and certified professional accounts with real-time field validation, secure credential verification, and role-gated navigation."
+  ));
+
+  elements.push(createHeading3("5.1.1", "Technical Feature Explanation"));
+  elements.push(createParagraph(
+    "The user identity and authentication subsystem governs account lifecycle and access control within the client-side React architecture. During account creation, registration inputs are validated in real time against strict syntactic rules: email addresses must conform to standard domain formatting, and passwords must have a minimum length of 8 characters containing at least one alphabetical letter and one numeric digit with zero whitespace. For demonstration authentication, passwords are verified using the PBKDF2 key derivation algorithm (utilizing HMAC-SHA256, 10,000 iterations, and a distinct pseudo-random cryptographic salt) executed natively via the Web Crypto API (window.crypto.subtle). Upon successful authentication, user identity and assigned role tokens ('trainee', 'coach', 'nutritionist', or 'admin') are stored in browser sessionStorage. Role-Based Access Control (RBAC) is enforced at the React Router level using wrapper gate components: AdminGate restricts access to administrative management consoles (/admin/*), while ProfessionalGate restricts access to coaching tools (/professionals/*). Unauthenticated or unauthorized navigation attempts trigger immediate redirection to the login route with appropriate contextual messaging."
+  ));
+
+  elements.push(createHeading3("5.1.2", "System Requirements Specification"));
+  elements.push(createRequirement(
+    "LI-SR-1.1",
     "provide separate registration pathways for General Trainees and Certified Professionals (Coaches, Nutritionists, or Dual-Certified).",
     "Ensures that trainees and professionals are immediately provisioned with their respective role permissions upon account creation.",
     true
   ));
   elements.push(createRequirement(
-    "LI-UR-1.2",
+    "LI-SR-1.2",
     "validate all registration input fields in real time, requiring a full name, an email address with valid domain syntax, a minimum password length of 8 characters containing at least one letter and one number with no spaces, and an exact confirmation password match.",
     "Prevents malformed data and minimizes user input errors during account creation.",
     true
   ));
   elements.push(createRequirement(
-    "LI-UR-1.3",
+    "LI-SR-1.3",
     "verify demo account passwords using the PBKDF2 algorithm with SHA-256 via the Web Crypto API and a distinct pseudo-random cryptographic salt.",
     "Demonstrates secure password verification practices even within the frontend demo environment.",
     true
   ));
   elements.push(createRequirement(
-    "LI-UR-1.4",
+    "LI-SR-1.4",
     "enforce Role-Based Access Control (RBAC) across all application routes, denying regular trainees and unauthenticated visitors access to the Professional Dashboard (/professionals/*) and Administrative consoles (/admin/*) via React gate components.",
     "Guarantees security and privacy isolation between regular platform consumers, professional providers, and administrative auditors.",
     true
   ));
   elements.push(createRequirement(
-    "LI-UR-1.5",
+    "LI-SR-1.5",
     "allow authenticated users to modify their personal profile details (display name, email, biography up to 500 characters, activity level) and change their demo password with prior current-password verification.",
     "Empowers users to maintain current contact and fitness readiness information.",
     true
   ));
 
-  elements.push(createHeading2("4.2", "Health Metrics, Body Tracking & Goal Analytics"));
+  // 5.2 Feature 2
+  elements.push(createHeading2("5.2", "Feature 2: Health Metrics, Body Tracking & Goal Analytics"));
+  elements.push(createLinkedFeatureBox(
+    "2",
+    "Health Metrics, Body Tracking & Goal Analytics",
+    "LI-UR-2",
+    "The system shall provide a comprehensive body tracking and goal analytics service enabling users to record daily weights without duplicate date distortion, log anatomical measurements, visualize progress via interactive vector charts, and track quantified milestone goals."
+  ));
+
+  elements.push(createHeading3("5.2.1", "Technical Feature Explanation"));
+  elements.push(createParagraph(
+    "The health metrics engine processes biometric time-series data to deliver objective progress visualization. When a trainee submits a daily weight entry, the system verifies boundary limits (20.0 kg to 500.0 kg) and performs a calendar collision check against existing records. If an entry already exists for the selected date, the system prevents duplicate creation and prompts the user to edit the prior measurement, preserving mathematical integrity for trend calculations. Weight entries are stored in canonical metric kilograms while supporting instantaneous bidirectional UI display in imperial pounds (1 lb = 0.45359237 kg) according to active user preferences. Circumference measurements for waist, chest, hips, and height are recorded with non-negative validation, requiring at least one measurement per entry. For graphical analytics, a client-side SVG charting engine dynamically calculates minimum and maximum coordinate boundaries, normalizes data points, and renders scalable vector paths (<polyline>) within 100 milliseconds without external charting dependencies. The chart interface provides responsive temporal filtering across 30-day, 90-day, and all-time observation horizons. Quantified goals compute real-time completion percentages rendered as color-coded progress bars."
+  ));
+
+  elements.push(createHeading3("5.2.2", "System Requirements Specification"));
   elements.push(createRequirement(
-    "LI-UR-2.1",
-    "allow authenticated users to log their daily body weight with validation between 20.0 kg and 500.0 kg, ensuring that logging an entry on a date with an existing record prompts the user to edit the prior record rather than creating duplicates.",
-    "Prevents mathematical skew in trend graphs while permitting legitimate corrections.",
+    "LI-SR-2.1",
+    "allow authenticated users to log their daily body weight with boundary validation between 20.0 kg and 500.0 kg.",
+    "Prevents physiological outliers and input errors from entering the metric tracking history.",
     true
   ));
   elements.push(createRequirement(
-    "LI-UR-2.2",
+    "LI-SR-2.2",
+    "prevent duplicate weight entries on identical calendar dates, prompting the user to update the existing record rather than inserting a duplicate record.",
+    "Maintains mathematical integrity and prevents time-series skew in longitudinal trend charts.",
+    true
+  ));
+  elements.push(createRequirement(
+    "LI-SR-2.3",
     "automatically convert weight entries between metric (kilograms) and imperial (pounds) units based on active user preferences without corrupting underlying canonical base-unit storage.",
     "Accommodates international user demographics with differing regional measurement standards.",
     true
   ));
   elements.push(createRequirement(
-    "LI-UR-2.3",
+    "LI-SR-2.4",
     "record dated body measurements for height (50-250 cm), waist (10-300 cm), chest (10-300 cm), and hips (10-300 cm), requiring that at least one measurement field is provided per entry.",
-    "Provides users with body composition tracking across key measurement sites.",
+    "Provides users with body composition tracking across key anatomical sites.",
     true
   ));
   elements.push(createRequirement(
-    "LI-UR-2.4",
-    "generate dynamic SVG line charts for weight trends, featuring a calibrated vertical axis zoomed to the user's data range, date markers, and selectable 30-day, 90-day, and all-time filter horizons.",
+    "LI-SR-2.5",
+    "generate dynamic SVG line charts for weight trends, featuring a calibrated vertical axis zoomed to the user's data range, date markers, and selectable 30-day, 90-day, and all-time filter horizons with sub-100 millisecond response times.",
     "Delivers rapid, visually clear progress visualization without relying on external third-party chart dependencies.",
     true
   ));
   elements.push(createRequirement(
-    "LI-UR-2.5",
-    "enable users to formulate quantified fitness goals with configurable units (sessions, minutes, km, kg, reps), target values, current progress, and optional deadlines, displaying percentage completion progress bars.",
+    "LI-SR-2.6",
+    "enable users to formulate quantified fitness goals with configurable units, target values, current progress, and optional deadlines, displaying dynamic percentage completion progress bars.",
     "Enhances user adherence and motivation through tangible goal tracking.",
     true
   ));
 
-  elements.push(createHeading2("4.3", "Daily Food Logging & Macronutrient Tracking"));
+  // 5.3 Feature 3
+  elements.push(createHeading2("5.3", "Feature 3: Daily Food Logging & Macronutrient Tracking"));
+  elements.push(createLinkedFeatureBox(
+    "3",
+    "Daily Food Logging & Macronutrient Tracking",
+    "LI-UR-3",
+    "The system shall provide a daily food logging and nutritional guidance service allowing trainees to record consumed meals, track calories and macronutrients against personalized targets, calculate baseline needs via the Mifflin-St Jeor equation, and review past nutrition history."
+  ));
+
+  elements.push(createHeading3("5.3.1", "Technical Feature Explanation"));
+  elements.push(createParagraph(
+    "The nutrition subsystem provides nutritional accounting and evidence-based intake modeling. In the daily food diary, users log meals with item names, calories, and macronutrient quantities (protein, fat, carbohydrates in grams). The client engine aggregates daily totals and validates macronutrient caloric consistency: Calculated kcal = (Protein × 4) + (Carbohydrates × 4) + (Fat × 9). Baseline energy expenditure is calculated using the clinically validated Mifflin-St Jeor formula, estimating Basal Metabolic Rate (BMR) from biological sex, weight, height, and age, scaled by Physical Activity Level (PAL) multipliers (1.2 to 1.9) to yield Total Daily Energy Expenditure (TDEE). Caloric adjustments are applied according to user goals: a 500 kcal deficit for fat loss, energy balance for maintenance, or a 300 kcal surplus for muscle gain. To ensure physiological safety, the calculation engine enforces two mandatory constraints: an absolute caloric floor (minimum 1,200 kcal for females, 1,500 kcal for males) and a non-negative carbohydrate floor validation rule. Under this rule, carbohydrate allocation must evaluate to at least 50 g (200 kcal); if calculated carbohydrate grams fall below this threshold due to excessive protein or fat parameters, the system automatically rejects the calculation or flags an inline rebalancing alert, preventing physically impossible or dangerous dietary recommendations."
+  ));
+
+  elements.push(createHeading3("5.3.2", "System Requirements Specification"));
   elements.push(createRequirement(
-    "LI-UR-3.1",
+    "LI-SR-3.1",
     "allow trainees to log consumed daily food items specifying food item name, calories (kcal), and macronutrient quantities (Protein, Carbohydrates, and Dietary Fat in grams).",
     "Enables trainees to actively record nutritional intake to complement training regimens.",
     true
   ));
   elements.push(createRequirement(
-    "LI-UR-3.2",
+    "LI-SR-3.2",
     "display a real-time daily nutrition dashboard summarizing total consumed calories and macronutrient splits against calculated daily targets with color-coded progress bars and a calorie ring visualization.",
     "Provides immediate visual feedback regarding dietary adherence.",
     true
   ));
   elements.push(createRequirement(
-    "LI-UR-3.3",
+    "LI-SR-3.3",
     "allow users to delete previously logged food entries, clear the daily log, and maintain a nutrition history displaying recent daily totals accessible across past dates.",
     "Permits users to rectify logging errors and review past nutritional patterns.",
     true
   ));
   elements.push(createRequirement(
-    "LI-UR-3.4",
-    "provide a calorie and macro calculator using the Mifflin-St Jeor equation, accepting user sex, age, height, weight, activity level, and fitness goal to estimate BMR, TDEE, target calories, and suggested macronutrient splits with BMI estimation.",
+    "LI-SR-3.4",
+    "provide a calorie and macro calculator using the Mifflin-St Jeor equation, accepting user sex, age, height, weight, activity level, and fitness goal to estimate BMR, TDEE, target calories, suggested macronutrient splits, and BMI.",
     "Offers evidence-based nutritional guidance to help users set appropriate dietary targets.",
     true
   ));
-
-  elements.push(createHeading2("4.4", "Exercise Catalog & Interactive Workout Session Engine"));
   elements.push(createRequirement(
-    "LI-UR-4.1",
-    "provide a searchable exercise catalog filterable by primary muscle group (Chest, Back, Legs, Shoulders, Arms, Core) and equipment type, with a visual muscle group selection grid.",
+    "LI-SR-3.5",
+    "enforce a non-negative carbohydrate floor validation rule requiring calculated carbohydrate quantities to be at least 50 g (200 kcal), rejecting or prompting revision for any calculation where protein and fat targets exceed the calorie budget.",
+    "Prevents mathematical anomalies, negative nutrient quantities, and nutritionally dangerous deficit targets.",
+    true
+  ));
+
+  // 5.4 Feature 4
+  elements.push(createHeading2("5.4", "Feature 4: Exercise Catalog & Interactive Workout Runner"));
+  elements.push(createLinkedFeatureBox(
+    "4",
+    "Exercise Catalog & Interactive Workout Runner",
+    "LI-UR-4",
+    "The system shall provide an interactive workout execution service featuring a searchable exercise catalog, pre-built routine execution, set-by-set logging with countdown rest timers, and automatic calculation of workout volume and personal records."
+  ));
+
+  elements.push(createHeading3("5.4.1", "Technical Feature Explanation"));
+  elements.push(createParagraph(
+    "The exercise and workout execution engine coordinates resistance training tracking in the browser. The exercise catalog indexes movements across primary muscle groups (Chest, Back, Legs, Shoulders, Arms, Core) and equipment categories (Barbell, Dumbbell, Cable, Machine, Bodyweight), allowing multi-attribute filtering. Trainees can browse curated routines or launch live training sessions. The interactive workout runner manages session state in client memory, tracking elapsed workout time, active exercise index, scheduled sets, completed sets, target repetitions, actual repetitions, and load lifted. Between resistance sets, the runner initiates a visual rest countdown timer with high-contrast UI display, auditory/visual alerts, dynamic interval adjustment (+15s / -15s), pause, and skip controls. Upon completing a session, the system calculates cumulative workout volume (the sum of weight × completed repetitions across all sets), compares individual set performances against historical maxima to detect new personal record (PR) achievements, and commits the completed workout session to sessionStorage, updating the user's History and Records tabs."
+  ));
+
+  elements.push(createHeading3("5.4.2", "System Requirements Specification"));
+  elements.push(createRequirement(
+    "LI-SR-4.1",
+    "provide a searchable exercise catalog filterable by primary muscle group and equipment type, with a visual muscle group selection grid.",
     "Allows users to rapidly discover exercises tailored to available equipment and target muscles.",
     true
   ));
   elements.push(createRequirement(
-    "LI-UR-4.2",
-    "allow solo trainees to browse, search, and filter pre-built workout routines, and initiate workout sessions from selected routines.",
+    "LI-SR-4.2",
+    "allow solo trainees to browse, search, and filter pre-built workout routines, and initiate live workout sessions from selected routines.",
     "Supports self-guided trainees who do not employ a personal coach.",
     true
   ));
   elements.push(createRequirement(
-    "LI-UR-4.3",
-    "provide an active workout session runner that tracks completed sets, target repetitions, actual repetitions, and resistance weight, with a real-time progress bar and cumulative statistics (total sets, reps, volume in kg, and PR count).",
+    "LI-SR-4.3",
+    "provide an active workout session runner that tracks completed sets, target repetitions, actual repetitions, and resistance weight, with a real-time progress bar and cumulative statistics.",
     "Replaces manual gym notebooks with an interactive digital workout logger.",
     true
   ));
   elements.push(createRequirement(
-    "LI-UR-4.4",
+    "LI-SR-4.4",
     "execute a visual countdown rest timer between workout sets with adjustable duration (+15s / -15s controls), pause functionality, and a skip option, displayed in a high-contrast overlay bar.",
     "Ensures lifters maintain consistent rest intervals between resistance sets.",
     true
   ));
   elements.push(createRequirement(
-    "LI-UR-4.5",
-    "record completed workout sessions into the user's training history (persisted in browser tab storage), calculating total tonnage lifted and identifying personal record (PR) milestones with a dedicated Records view.",
+    "LI-SR-4.5",
+    "record completed workout sessions into the user's training history in browser tab storage, calculating total tonnage lifted and identifying personal record (PR) milestones with a dedicated Records view.",
     "Supports the physiological principle of progressive overload by quantifying cumulative workout volume.",
     true
   ));
-
-  elements.push(createHeading2("4.5", "Professional Dashboard & Directory"));
   elements.push(createRequirement(
-    "LI-UR-5.1",
+    "LI-SR-4.6",
+    "preserve active workout session state in sessionStorage throughout browser navigation within the same tab, preventing data loss during active training sessions.",
+    "Protects user effort and ensures reliable set tracking during intense gym sessions.",
+    true
+  ));
+
+  // 5.5 Feature 5
+  elements.push(createHeading2("5.5", "Feature 5: Professional Coaching Portal & Directory"));
+  elements.push(createLinkedFeatureBox(
+    "5",
+    "Professional Coaching Portal & Directory",
+    "LI-UR-5",
+    "The system shall provide a specialized professional coaching portal and public discovery directory allowing certified trainers and nutritionists to submit credentials, publish service packages, review trainee coaching applications, and manage client rosters."
+  ));
+
+  elements.push(createHeading3("5.5.1", "Technical Feature Explanation"));
+  elements.push(createParagraph(
+    "The professional coaching portal supports certified fitness professionals in delivering commercial services on Locked-In. Practitioners apply by submitting structured verification credentials, including governing body certifications (e.g., NASM, ACE, CSCS, CISSN), certification license identifiers, years of experience, coaching specialties, and a professional biography. The public coach and nutritionist directory allows trainees to discover certified professionals, search by name, and filter by specialty tags (e.g., Strength & Conditioning, Hypertrophy, Clinical Nutrition, Fat Loss). Verified professionals access the dedicated Professional Dashboard (/professionals/*) protected by role-gated routes. Through this dashboard, professionals manage service packages (creating, editing, and archiving coaching plans with title, description, monthly pricing, and service entitlements), review pending client applications with applicant goals, accept or decline coaching requests, and view an overview of their active client roster and financial metrics."
+  ));
+
+  elements.push(createHeading3("5.5.2", "System Requirements Specification"));
+  elements.push(createRequirement(
+    "LI-SR-5.1",
     "require professional applicants to submit verifiable credentials including full name, email, role classification (Coach, Nutritionist, or Dual Specialist), certification names, certification IDs, experience level, specialties, and a professional bio.",
     "Ensures that only practitioners with documented credentials can apply for professional status on the platform.",
     true
   ));
   elements.push(createRequirement(
-    "LI-UR-5.2",
-    "provide searchable directory pages for coaches and nutritionists, allowing trainees to browse professional profiles filtered by specialty, with search functionality.",
+    "LI-SR-5.2",
+    "provide searchable directory pages for coaches and nutritionists, allowing trainees to browse professional profiles filtered by specialty, with text search functionality.",
     "Enables trainees to discover and evaluate potential fitness professionals.",
     true
   ));
   elements.push(createRequirement(
-    "LI-UR-5.3",
-    "provide verified professionals with a dedicated dashboard to manage service plans (create, edit, delete coaching packages with pricing and included features), review client applications (accept or decline), and view an overview of active clients and financials.",
+    "LI-SR-5.3",
+    "provide verified professionals with a dedicated dashboard to manage service plans (create, edit, delete coaching packages with pricing and included features), review client applications, and view an overview of active clients.",
     "Gives professionals the tools to manage their coaching business within the platform.",
     true
   ));
   elements.push(createRequirement(
-    "LI-UR-5.4",
+    "LI-SR-5.4",
+    "allow professionals to inspect trainee coaching applications, review applicant health goals and background, and record acceptance or rejection decisions.",
+    "Facilitates deliberate client onboarding and capacity management for trainers.",
+    true
+  ));
+  elements.push(createRequirement(
+    "LI-SR-5.5",
+    "display active client overviews within the Professional Dashboard, detailing trainee contact details, enrolled service package, and coaching duration.",
+    "Provides practitioners with an operational roster of currently managed clients.",
+    true
+  ));
+  elements.push(createRequirement(
+    "LI-SR-5.6",
     "allow professionals to edit their profile details (display name, bio, specialties, experience, certifications, profile picture) directly from the Professional Dashboard.",
     "Ensures professionals can maintain an accurate and up-to-date public profile.",
     true
   ));
 
-  elements.push(createHeading2("4.6", "Community Hub & AI Assistant"));
+  // 5.6 Feature 6
+  elements.push(createHeading2("5.6", "Feature 6: Community Hub, Social Collaboration & AI Assistant"));
+  elements.push(createLinkedFeatureBox(
+    "6",
+    "Community Hub, Social Collaboration & AI Assistant",
+    "LI-UR-6",
+    "The system shall provide a community social feed and conversational AI widget enabling users to share fitness updates by category, engage through likes and comments, report inappropriate content, and receive fitness advice via a floating chat interface."
+  ));
+
+  elements.push(createHeading3("5.6.1", "Technical Feature Explanation"));
+  elements.push(createParagraph(
+    "The community hub establishes a collaborative environment that encourages peer motivation and accountability. Authenticated users publish fitness updates categorized by topic (General, Tip, Workout, Nutrition, Progress, Question). The feed provides dynamic engagement features, allowing users to like posts, author threaded comments, and sort feed items by timestamp, total likes, or discussion activity. To maintain community safety, an abuse reporting modal allows members to flag abusive, misleading, or promotional content with structured violation reasons (spam, harassment, harmful advice, bot activity), submitting reports directly to the administrative moderation queue. Alongside the community feed, a persistent floating AI Assistant widget is accessible across all application routes. The conversational widget provides a responsive chat drawer with message history, simulating interactive fitness coaching advice with contextual guidance."
+  ));
+
+  elements.push(createHeading3("5.6.2", "System Requirements Specification"));
   elements.push(createRequirement(
-    "LI-UR-6.1",
+    "LI-SR-6.1",
     "provide an interactive community feed where authenticated users can publish text posts with category selection (General, Tip, Workout, Nutrition, Progress, Question), and view a live feed of community activity.",
     "Builds an encouraging social ecosystem that boosts long-term platform retention.",
     true
   ));
   elements.push(createRequirement(
-    "LI-UR-6.2",
-    "allow community members to interact with posts via likes and threaded comments, filter posts by category and sort order (newest, most liked, most discussed), with an explicit abuse reporting mechanism via a report modal.",
-    "Facilitates peer discovery while maintaining platform safety.",
+    "LI-SR-6.2",
+    "allow community members to interact with posts via likes and threaded comments, and filter posts by category and sort order (newest, most liked, most discussed).",
+    "Facilitates peer discovery and meaningful social interactions.",
     true
   ));
   elements.push(createRequirement(
-    "LI-UR-6.3",
-    "provide a floating AI Assistant chat widget accessible from all pages, rendering a conversational interface for user queries with placeholder responses indicating that AI service integration is pending.",
+    "LI-SR-6.3",
+    "provide an explicit abuse reporting mechanism via a report modal, capturing violation category and explanatory details, and routing flagged posts to the admin queue.",
+    "Protects community safety and integrity through community-driven content flagging.",
+    true
+  ));
+  elements.push(createRequirement(
+    "LI-SR-6.4",
+    "provide a floating AI Assistant chat widget accessible from all pages, rendering a conversational interface for user queries with simulated fitness guidance responses.",
     "Provides the UI framework for future AI-powered fitness guidance integration.",
     true
   ));
 
-  elements.push(createHeading2("4.7", "Administrative Governance & Content Moderation"));
+  // 5.7 Feature 7
+  elements.push(createHeading2("5.7", "Feature 7: Administrative Governance & Content Moderation"));
+  elements.push(createLinkedFeatureBox(
+    "7",
+    "Administrative Governance & Content Moderation",
+    "LI-UR-7",
+    "The system shall provide platform administrators with governance consoles to manage user account statuses, audit professional credential applications, and investigate reported community content to maintain platform safety."
+  ));
+
+  elements.push(createHeading3("5.7.1", "Technical Feature Explanation"));
+  elements.push(createParagraph(
+    "The administrative governance module equips platform administrators with back-office audit and moderation tools. Protected by AdminGate, the administrative console (/admin/*) restricts access strictly to verified administrator accounts. The user management console allows administrators to search the global user registry, filter accounts by role (trainee, coach, nutritionist, admin) and account state, inspect detailed profile parameters, and execute account status transitions (activate, suspend, or place under review). The professional verification queue presents pending credential applications submitted by prospective coaches and nutritionists, enabling administrators to review certification numbers, verify licensing authority, and either approve or reject professional status. The moderation reports console aggregates community post flags, displaying reporting user, flagged author, post snippet, violation category, and timestamp, allowing administrators to dismiss flags, issue warnings, or remove non-compliant content."
+  ));
+
+  elements.push(createHeading3("5.7.2", "System Requirements Specification"));
   elements.push(createRequirement(
-    "LI-UR-7.1",
+    "LI-SR-7.1",
     "provide administrators with a user management dashboard to search, filter by role/status/validity, inspect user details, and manage account statuses (activate, suspend, or place under review).",
     "Empowers staff to enforce terms of service and protect the community from malicious actors.",
     true
   ));
   elements.push(createRequirement(
-    "LI-UR-7.2",
+    "LI-SR-7.2",
     "provide an administrative approval queue for reviewing professional credential applications, allowing admins to filter by status (pending, approved, rejected) and take action on each application.",
     "Ensures that only vetted professionals are granted verified status on the platform.",
     true
   ));
   elements.push(createRequirement(
-    "LI-UR-7.3",
-    "provide a moderation reports dashboard where administrators can review user-submitted content flags (spam, harassment, dangerous advice, bot activity), filter by status (open, under review, resolved), and take appropriate action.",
+    "LI-SR-7.3",
+    "provide a moderation reports dashboard where administrators can review user-submitted content flags (spam, harassment, dangerous advice, bot activity), filter by status (open, under review, resolved), and execute disciplinary actions.",
     "Maintains community safety by providing administrators with structured moderation tools.",
     true
   ));
 
-  // ==========================================
-  // SECTION 5: SYSTEM REQUIREMENTS
-  // ==========================================
-  elements.push(createHeading1("5", "System Requirements", true));
-
+  // 5.8 Structured Form-based Specifications
+  elements.push(createHeading2("5.8", "Structured Form-Based Specifications"));
   elements.push(createParagraph(
-    "System Requirements provide a detailed technical specification of software functions, operational constraints, and computational models. This section formalizes core platform functions using standard structured specification techniques: Form-Based Specifications, Tabular Decision Specifications, User Scenarios, Key Use Cases, and a Requirements Traceability Matrix."
+    "In accordance with software engineering standards (Sommerville, Chapter 4, Slide 51-52), critical system functions are specified below using standard form-based specification templates:"
   ));
 
-  // 5.1 Form-based Structured Specifications
-  elements.push(createHeading2("5.1", "Structured Form-Based Specifications"));
-
-  elements.push(createHeading3("5.1.1", "Structured Specification: Log Daily Body Weight & Render Trend Chart"));
+  elements.push(createHeading3("5.8.1", "Structured Specification: Log Daily Body Weight & Render Trend Chart"));
   const spec1 = {
-    "Function": "LockedIn/Tracking/5.1.1: Log Daily Body Weight & Render Trend Chart",
+    "Function": "LockedIn/Tracking/5.8.1: Log Daily Body Weight & Render Trend Chart",
     "Description": "Records a daily body weight measurement for an authenticated trainee, updates the weight history, and recomputes the SVG chart polyline coordinates.",
     "Inputs": "User profile identifier, date of measurement (ISO 8601), weight value (positive float), unit flag (kg or lb), optional textual note (max 200 chars).",
     "Source": "Fitness Dashboard weight entry form submitted by authenticated trainee.",
@@ -888,17 +1168,17 @@ function buildDocumentContent(tocData = null) {
   };
   elements.push(createFormBasedSpec(spec1));
 
-  elements.push(createSpacer(10));
+  elements.push(createSpacer(6));
 
-  elements.push(createHeading3("5.1.2", "Structured Specification: Calculate Nutritional Targets via Mifflin-St Jeor"));
+  elements.push(createHeading3("5.8.2", "Structured Specification: Calculate Nutritional Targets via Mifflin-St Jeor"));
   const spec2 = {
-    "Function": "LockedIn/Nutrition/5.1.2: Calculate Nutritional Targets via Mifflin-St Jeor",
+    "Function": "LockedIn/Nutrition/5.8.2: Calculate Nutritional Targets via Mifflin-St Jeor",
     "Description": "Computes a trainee's estimated daily caloric intake and macronutrient split using the Mifflin-St Jeor equation, based on entered biometric data, activity level, and fitness goal.",
     "Inputs": "Sex (male/female), age (15-100 years), height (100-250 cm), weight (30-300 kg), activity level (PAL multiplier 1.2-1.9), fitness goal (lose/maintain/gain), protein target preference (auto/1.6/2.0/2.2 g/kg), fat percentage (20-35%).",
     "Source": "Nutrition Tracker calculator form submitted by authenticated trainee.",
     "Outputs": "BMR (kcal), TDEE (kcal), target daily calories (kcal), macro gram targets (Protein, Carbs, Fat in grams), macro percentage splits, BMI value and category.",
     "Destination": "Nutrition Tracker results panel and daily macro target bars.",
-    "Action": "1. Validate all input fields against permitted ranges.\n2. Calculate BMR using Mifflin-St Jeor:\n   - Male: BMR = (10 × weight_kg) + (6.25 × height_cm) - (5 × age) + 5\n   - Female: BMR = (10 × weight_kg) + (6.25 × height_cm) - (5 × age) - 161\n3. Calculate TDEE = BMR × activity multiplier.\n4. Apply goal offset:\n   - Lose: Target = TDEE - 500 (floored at 1200 kcal female / 1500 kcal male)\n   - Maintain: Target = TDEE\n   - Gain: Target = TDEE + 300\n5. Calculate macronutrient grams:\n   - Protein (g) = weight_kg × protein_multiplier\n   - Fat (g) = (Target × fat_pct) / 9\n   - Carbs (g) = (Target - Protein_kcal - Fat_kcal) / 4\n   - Validate carbs >= 50 g minimum.\n6. Calculate BMI = weight_kg / (height_m)².\n7. Render results and update daily target bars.",
+    "Action": "1. Validate all input fields against permitted ranges.\n2. Calculate BMR using Mifflin-St Jeor:\n   - Male: BMR = (10 × weight_kg) + (6.25 × height_cm) - (5 × age) + 5\n   - Female: BMR = (10 × weight_kg) + (6.25 × height_cm) - (5 × age) - 161\n3. Calculate TDEE = BMR × activity multiplier.\n4. Apply goal offset:\n   - Lose: Target = TDEE - 500 (floored at 1200 kcal female / 1500 kcal male)\n   - Maintain: Target = TDEE\n   - Gain: Target = TDEE + 300\n5. Calculate macronutrient grams:\n   - Protein (g) = weight_kg × protein_multiplier\n   - Fat (g) = (Target × fat_pct) / 9\n   - Carbs (g) = (Target - Protein_kcal - Fat_kcal) / 4\n   - Enforce non-negative carbohydrate floor validation rule (Carbs >= 50 g).\n6. Calculate BMI = weight_kg / (height_m)².\n7. Render results and update daily target bars.",
     "Requires": "Authenticated trainee session; valid biometric input.",
     "Pre-condition": "All required calculator fields must contain valid numeric values within permitted ranges.",
     "Post-condition": "Estimated targets displayed in results panel; daily macro progress bars updated to use new targets.",
@@ -906,13 +1186,13 @@ function buildDocumentContent(tocData = null) {
   };
   elements.push(createFormBasedSpec(spec2));
 
-  // 5.2 Tabular Specifications
-  elements.push(createHeading2("5.2", "Tabular Decision Specifications"));
+  // 5.9 Tabular Specifications
+  elements.push(createHeading2("5.9", "Tabular Decision Specifications"));
   elements.push(createParagraph(
-    "Tabular decision specifications define algorithmic logic across mutually exclusive and collectively exhaustive (MECE) conditions using a consistent computational model."
+    "Tabular decision specifications define algorithmic logic across mutually exclusive and collectively exhaustive (MECE) conditions using a consistent computational model (Sommerville, Chapter 4, Slide 53)."
   ));
 
-  elements.push(createHeading3("5.2.1", "Tabular Computation: Daily Caloric Target & Macronutrient Split Determination"));
+  elements.push(createHeading3("5.9.1", "Tabular Computation: Daily Caloric Target & Macronutrient Split Determination"));
   elements.push(createParagraph(
     "The table below formalizes the baseline nutrition calculation logic executed by the Nutrition Calculator based on trainee goals and Mifflin-St Jeor activity multipliers. The calorie safety floor (minimum 1,200 kcal female / 1,500 kcal male) and positive carbohydrate requirement (minimum 50 g / 200 kcal) apply universally across all conditions:"
   ));
@@ -946,8 +1226,8 @@ function buildDocumentContent(tocData = null) {
   ];
   elements.push(createStyledTable(macroHeaders, macroRows, [18, 26, 26, 30]));
 
-  // 5.3 Operational Scenarios
-  elements.push(createHeading2("5.3", "Operational Scenario: Active Workout Session"));
+  // 5.10 Operational Scenarios
+  elements.push(createHeading2("5.10", "Operational Scenario: Active Workout Session"));
   const scenario1 = {
     "INITIAL ASSUMPTION": "Trainee 'Alex' is authenticated in the demo session on a device at `/exercises/session`. The browser tab has sessionStorage available.",
     "NORMAL FLOW OF EVENTS": "1. Alex selects a routine and taps 'Start Workout Session'. The master workout timer initializes and loads Exercise 1: 'Barbell Incline Bench Press (Target: 4 sets x 10 reps @ 75 kg)'.\n2. Alex performs Set 1, completes 10 reps, enters the weight, and taps the checkmark button next to Set 1.\n3. The system records Set 1 (750 kg volume) and starts a countdown rest timer displayed in a high-contrast overlay bar.\n4. Alex can adjust the rest duration (+15s / -15s), pause, or skip the timer.\n5. When the countdown reaches 00:00, the next set input card is activated.\n6. Alex completes the remaining sets across all scheduled exercises.\n7. Alex taps 'Finish'. The system calculates cumulative volume and total duration.\n8. Alex taps 'Save Workout'. The session commits to sessionStorage and is available in the History and Records tabs.",
@@ -957,8 +1237,8 @@ function buildDocumentContent(tocData = null) {
   };
   elements.push(createFormBasedSpec(scenario1));
 
-  // 5.4 Key Use Cases
-  elements.push(createHeading2("5.4", "Key Use Cases"));
+  // 5.11 Key Use Cases
+  elements.push(createHeading2("5.11", "Key Use Cases"));
   const ucHeaders = ["Use Case ID", "Use Case Name", "Primary Actor", "Pre-conditions", "Main Success Scenario", "Post-conditions"];
   const ucRows = [
     [
@@ -1028,21 +1308,23 @@ function buildDocumentContent(tocData = null) {
   ];
   elements.push(createStyledTable(ucHeaders, ucRows, [10, 18, 14, 16, 26, 16]));
 
-  // 5.5 Requirements Traceability Matrix
-  elements.push(createHeading2("5.5", "Requirements Traceability Matrix (RTM)"));
-  elements.push(createParagraph("The RTM establishes verifiable traceability connecting User Requirements to System Specifications, Use Cases, and Verification Test Suites:"));
+  // 5.12 Requirements Traceability Matrix
+  elements.push(createHeading2("5.12", "Requirements Traceability Matrix (RTM)"));
+  elements.push(createParagraph(
+    "The Requirements Traceability Matrix links each high-level Feature (User Requirement) to its corresponding System Requirements, primary Use Case, and Verification Test Suite, establishing end-to-end auditability:"
+  ));
 
-  const rtmHeaders = ["User Requirement", "System Specification", "Primary Use Case", "Verification Test Suite"];
+  const rtmHeaders = ["Feature & User Req", "Linked System Requirements", "Primary Use Case", "Verification Test Suite"];
   const rtmRows = [
-    ["LI-UR-1.1 to 1.5 (Registration, Auth & Security)", "Auth & Session Controller / RBAC Gate", "UC-01 (Authenticate)", "TC-AUTH-01 (PBKDF2 Verify, Demo Accounts & Route Gates)"],
-    ["LI-UR-2.1 to 2.5 (Weight, Measurements & Goals)", "Form Spec 5.1.1 (Weight & Trends)", "UC-02 (Log Metrics)", "TC-METRIC-01 (Boundary Validation & Duplicate Prevention)"],
-    ["LI-UR-3.1 to 3.4 (Daily Food Logging & Calculator)", "Form Spec 5.1.2 (Nutrition Calculator)", "UC-03 (Log Food)", "TC-NUTRI-01 (Macro Summation & Target Comparison)"],
-    ["LI-UR-4.1 to 4.5 (Workout Execution & Session Runner)", "Scenario 5.3 / Table 5.2.1", "UC-04 (Execute Workout)", "TC-WORKOUT-01 (Session Runner & Rest Timer)"],
-    ["LI-UR-5.1 to 5.4 (Professional Dashboard & Directory)", "Professional Apply & Dashboard", "UC-05 (Apply as Pro) & UC-06 (Browse Directory)", "TC-PRO-01 (Credential Submission & Plan Management)"],
-    ["LI-UR-6.1 to 6.3 (Community & AI Assistant)", "Community Feed & Assistant Widget", "UC-08 (Community Feed)", "TC-COMM-01 (Feed Engagement & Report Modal)"],
-    ["LI-UR-7.1 to 7.3 (Admin Management & Moderation)", "Admin Dashboard Modules", "UC-07 (Moderate Reports)", "TC-ADMIN-01 (User Management & Application Review)"]
+    ["Feature 1: User Identity & Auth\n[LI-UR-1]", "LI-SR-1.1 to 1.5\n(Registration, PBKDF2, RBAC)", "UC-01 (Authenticate & Initialize)", "TC-AUTH-01 (PBKDF2 Verify, Demo Accounts & Route Gates)"],
+    ["Feature 2: Health Metrics & Goals\n[LI-UR-2]", "LI-SR-2.1 to 2.6\n(Weight, Measurements, SVG Charts)", "UC-02 (Log Weight & Metrics)", "TC-METRIC-01 (Boundary Validation & Duplicate Prevention)"],
+    ["Feature 3: Daily Food Logging\n[LI-UR-3]", "LI-SR-3.1 to 3.5\n(Food Diary, Mifflin-St Jeor, Carb Floor)", "UC-03 (Log Daily Food Items)", "TC-NUTRI-01 (Macro Summation & Target Comparison)"],
+    ["Feature 4: Exercise & Workout Runner\n[LI-UR-4]", "LI-SR-4.1 to 4.6\n(Routine Runner, Rest Timer, PRs)", "UC-04 (Execute Active Workout)", "TC-WORKOUT-01 (Session Runner & Rest Timer)"],
+    ["Feature 5: Professional Coaching\n[LI-UR-5]", "LI-SR-5.1 to 5.6\n(Credentials, Plans, Directory, Review)", "UC-05 (Apply Pro) & UC-06 (Browse Directory)", "TC-PRO-01 (Credential Submission & Plan Management)"],
+    ["Feature 6: Community & AI Assistant\n[LI-UR-6]", "LI-SR-6.1 to 6.4\n(Feed, Likes, Reports, AI Widget)", "UC-08 (Interact in Community Feed)", "TC-COMM-01 (Feed Engagement & Report Modal)"],
+    ["Feature 7: Admin Governance\n[LI-UR-7]", "LI-SR-7.1 to 7.3\n(User Mgmt, Credential Queue, Reports)", "UC-07 (Moderate Community Reports)", "TC-ADMIN-01 (User Management & Application Review)"]
   ];
-  elements.push(createStyledTable(rtmHeaders, rtmRows, [24, 26, 22, 28]));
+  elements.push(createStyledTable(rtmHeaders, rtmRows, [26, 26, 22, 26]));
 
   // ==========================================
   // SECTION 6: NON-FUNCTIONAL REQUIREMENTS
