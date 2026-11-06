@@ -1,0 +1,307 @@
+/* Home page in the Galactic Blue brand: full-bleed tinted action photo,
+   motion streaks, a glass headline panel, and thin dashed grid lines. */
+
+.site-layout .page-home .lh-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: min(860px, calc(100vh - 76px));
+  display: flex;
+  background: #0b47a8;
+  border-bottom: 1px solid var(--color-gridline);
+}
+
+/* Photo is desaturated and blended over blue, giving a duotone look. */
+.lh-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(120deg, #0a3d96 0%, #1f7ee0 55%, #0b2a6b 100%);
+}
+.lh-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 40%;
+  filter: grayscale(1) contrast(1.25) brightness(0.95);
+  mix-blend-mode: luminosity;
+  opacity: 0.85;
+}
+.lh-hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(4, 24, 56, 0.94) 0%, rgba(4, 24, 56, 0.6) 42%, rgba(4, 24, 56, 0.15) 75%, rgba(4, 24, 56, 0.35) 100%),
+    linear-gradient(0deg, rgba(4, 24, 56, 0.98) 0%, rgba(4, 24, 56, 0) 38%);
+}
+
+/* Motion-blur light streaks in pink and blue. */
+.lh-hero-streaks {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.lh-hero-streaks span {
+  position: absolute;
+  height: 10px;
+  border-radius: 999px;
+  filter: blur(7px);
+  transform: skewX(-24deg);
+  background: linear-gradient(90deg, transparent, rgba(237, 31, 142, 0.85), rgba(255, 140, 200, 0.6), transparent);
+  animation: lh-streak 7s ease-in-out infinite alternate;
+}
+.lh-hero-streaks span:nth-child(1) { top: 22%; left: 40%; width: 34%; }
+.lh-hero-streaks span:nth-child(2) { top: 31%; left: 52%; width: 26%; height: 6px; animation-delay: -2s; }
+.lh-hero-streaks span:nth-child(3) { top: 40%; left: 34%; width: 40%; height: 14px; opacity: 0.7; animation-delay: -4s; }
+.lh-hero-streaks span:nth-child(4) { top: 50%; left: 58%; width: 22%; height: 5px; animation-delay: -1s;
+  background: linear-gradient(90deg, transparent, rgba(87, 170, 240, 0.9), transparent); }
+.lh-hero-streaks span:nth-child(5) { top: 16%; left: 62%; width: 18%; height: 4px; animation-delay: -3s;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent); }
+@keyframes lh-streak {
+  from { translate: -3% 0; opacity: 0.55; }
+  to { translate: 4% 0; opacity: 1; }
+}
+
+.lh-hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  width: 100%;
+  padding-top: 28px;
+  padding-bottom: 36px;
+}
+/* Dashed hairlines echo the editorial grid. */
+.lh-hero-grid::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: calc(var(--bs-gutter-x, 1.5rem) * 0.5 + 300px);
+  border-left: 1px dashed var(--color-gridline);
+  pointer-events: none;
+}
+.lh-hero-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr 300px;
+  gap: 24px;
+  align-items: start;
+  font-size: 0.8rem;
+  color: rgba(234, 241, 255, 0.8);
+  letter-spacing: 0.02em;
+}
+.lh-hero-links {
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 24px;
+}
+.lh-hero-links a { color: rgba(234, 241, 255, 0.82); text-decoration: none; font-size: 0.8rem; }
+.lh-hero-links a:hover { color: #fff; }
+
+.lh-hero-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: end;
+  padding: 48px 0 32px;
+}
+.site-layout .page-home .lh-hero-panel {
+  max-width: 640px;
+  padding: 32px 32px 28px;
+  border-radius: var(--radius-lg);
+  background: rgba(10, 45, 110, 0.42);
+  border: 1px solid rgba(157, 196, 255, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 30px 80px rgba(1, 8, 22, 0.45);
+}
+.site-layout .page-home .lh-hero-panel .hero-title {
+  margin: 14px 0 18px;
+  font-size: clamp(2.2rem, 4.6vw, 3.7rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-align: left;
+  color: #fff;
+}
+.site-layout .page-home .lh-hero-panel .lh-hero-accent { color: #7EC0FF; }
+.site-layout .page-home .lh-hero-panel .hero-subtitle {
+  margin: 0;
+  max-width: 520px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(237, 31, 142, 0.6);
+  font-size: 1rem;
+  line-height: 1.65;
+  text-transform: none;
+  letter-spacing: 0;
+  color: rgba(234, 241, 255, 0.85);
+}
+.lh-hero-panel .eyebrow { color: #A9D3FF; }
+
+.lh-hero-session {
+  position: relative;
+  display: block;
+  margin-left: 24px;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 20px 50px rgba(1, 8, 22, 0.5);
+  color: #fff;
+  text-decoration: none;
+}
+.lh-hero-session img { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms ease; }
+.lh-hero-session::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(4, 24, 56, 0.9), rgba(4, 24, 56, 0) 60%);
+}
+.lh-hero-session:hover img { transform: scale(1.05); }
+.lh-hero-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  translate: -50% -60%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-bg);
+  font-size: 1.5rem;
+}
+.lh-hero-session-text {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  z-index: 1;
+  display: grid;
+  line-height: 1.3;
+}
+.lh-hero-session-text small { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: #A9D3FF; }
+.lh-hero-session-text strong { font-size: 0.95rem; }
+
+.lh-hero-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-top: 22px;
+  border-top: 1px dashed var(--color-gridline);
+}
+.site-layout .page-home .lh-hero-stats {
+  display: flex;
+  gap: clamp(20px, 4vw, 48px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  flex-wrap: wrap;
+}
+.site-layout .page-home .lh-hero-stats .hero-stat-item { text-align: left; padding: 0; border: 0; }
+.site-layout .page-home .lh-hero-stats .hero-stat-value { font-size: 1.6rem; font-weight: 700; color: #fff; line-height: 1.1; }
+.site-layout .page-home .lh-hero-stats .hero-stat-label { margin-top: 2px; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(234, 241, 255, 0.7); }
+.lh-hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* Slim professional sign-up strip below the hero. */
+.lh-pro-strip { background: var(--color-bg-deep); border-bottom: 1px dashed var(--color-gridline); }
+.site-layout .page-home .lh-pro-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  flex-wrap: wrap;
+}
+.lh-pro-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--color-pink-soft);
+  color: #FF8CC6;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.lh-pro-cta { margin-left: auto; color: #fff; font-weight: 600; }
+.site-layout .page-home .lh-pro-link:hover .lh-pro-cta { color: var(--color-primary-hover); }
+
+/* Sections */
+.site-layout .page-home .lh-home-main { padding-top: 72px; padding-bottom: 24px; }
+.site-layout .page-home .section-heading { align-items: flex-end; margin-bottom: 28px; }
+.site-layout .page-home .section-heading h2 { margin: 6px 0 0; }
+.site-layout .page-home .section-heading h2 span { color: var(--color-primary); }
+.site-layout .page-home section + section { margin-top: 72px; }
+
+/* Community block */
+.lh-community {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  background:
+    radial-gradient(500px 260px at 100% 0%, rgba(237, 31, 142, 0.12), transparent 70%),
+    linear-gradient(135deg, rgba(14, 50, 110, 0.85), rgba(6, 26, 62, 0.9));
+}
+.site-layout .page-home .lh-community-title { margin: 10px 0 14px; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.lh-community-copy p { color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 24px; max-width: 560px; }
+.lh-community-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--color-gridline); border-radius: var(--radius-lg); overflow: hidden; }
+.lh-community-stats div { display: grid; gap: 2px; padding: 20px; background: rgba(4, 24, 56, 0.85); }
+.lh-community-stats strong { font-family: var(--font-display); font-stretch: 115%; font-size: 1.6rem; color: #fff; }
+.lh-community-stats span { font-size: 0.8rem; color: var(--color-text-secondary); }
+
+/* Closing call to action */
+.lh-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: clamp(32px, 5vw, 56px);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(157, 196, 255, 0.25);
+  background: #0b47a8;
+}
+.lh-cta-media { position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, #08337e, #1f7ee0); }
+.lh-cta-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; filter: grayscale(1) contrast(1.2); mix-blend-mode: luminosity; opacity: 0.45; }
+.lh-cta-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(4, 24, 56, 0.9), rgba(4, 24, 56, 0.2)); }
+.site-layout .page-home .lh-cta h2 { margin: 8px 0 6px; font-size: clamp(1.8rem, 4vw, 2.8rem); }
+.lh-cta p { margin: 0; color: rgba(234, 241, 255, 0.85); }
+.lh-cta .eyebrow { color: #A9D3FF; }
+
+@media (max-width: 991.98px) {
+  .lh-hero-grid::before { display: none; }
+  .lh-hero-top { grid-template-columns: 1fr 1fr; }
+  .lh-hero-main { grid-template-columns: 1fr; }
+  .lh-hero-session { margin-left: 0; max-width: 320px; }
+  .lh-community { grid-template-columns: 1fr; }
+}
+@media (max-width: 575.98px) {
+  .site-layout .page-home .lh-hero-panel { padding: 22px 18px; }
+  .lh-hero-top { grid-template-columns: 1fr; }
+  .lh-hero-main { padding-top: 28px; }
+  .lh-hero-actions { width: 100%; }
+  .lh-hero-actions a { flex: 1 1 auto; justify-content: center; }
+  .lh-pro-cta { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lh-hero-streaks span { animation: none; }
+  .lh-hero-session img { transition: none; }
+}

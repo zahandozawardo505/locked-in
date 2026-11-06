@@ -5,7 +5,7 @@ body {
 }
 
 .navbar.navbar-locked-in {
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-family);
   font-size: 15px;
   font-weight: 400;
   line-height: 1.5;

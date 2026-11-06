@@ -1,0 +1,279 @@
+/* ============================================================
+   LOCKED-IN — Brand layer (brand.css)
+   ============================================================
+   Galactic Blue / True Blue / Magenta Pink look, inspired by
+   motion-blur sports photography with glass panels and thin
+   grid lines. Loaded after site.css; selectors are scoped to
+   .site-layout so lazily loaded page sheets cannot override them.
+   ============================================================ */
+
+/* ── Page background: deep navy with a soft blue light at the top ── */
+html body {
+  font-family: var(--font-family);
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(44, 146, 229, 0.18), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(237, 31, 142, 0.06), transparent 60%),
+    var(--color-bg);
+  background-attachment: fixed;
+}
+.site-layout .site-content { position: relative; }
+
+/* ── Typography: Archivo (slightly expanded) for display, Inter for text ── */
+.site-layout :is(h1, h2, h3, h4, h5, h6),
+.site-layout .site-content :is(h1, h2, h3, h4, h5, h6)[class] {
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-heading);
+}
+.site-layout .site-content h1[class] { font-size: clamp(2.2rem, 5vw, 3.6rem); letter-spacing: -0.035em; line-height: 1.02; }
+.site-layout .site-content h2[class] { font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
+.site-layout .site-content :is(h1, h2, h3, h4, h5, h6).fw-bold { font-weight: 700 !important; }
+.site-layout .site-content :is(.hero-stat-value, .stat-value, .spec-stat-value, .wk-number strong, .fitness-stat-value) {
+  font-family: var(--font-display);
+  font-stretch: 115%;
+}
+.site-layout .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+.site-layout .eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  background: var(--color-pink);
+  border-radius: 2px;
+}
+
+/* ── Navbar: translucent navy glass ── */
+.site-layout .navbar.navbar-locked-in {
+  background: rgba(2, 14, 36, 0.72);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid var(--color-gridline);
+}
+.site-layout .navbar.navbar-locked-in :is(.navbar-brand, .navbar-brand:hover) {
+  font-family: var(--font-display);
+  font-stretch: 120%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  font-size: 1.15rem;
+  color: #fff;
+}
+.site-layout .navbar.navbar-locked-in .navbar-brand-icon {
+  color: #fff;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-pink));
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 1rem !important;
+}
+.site-layout .navbar.navbar-locked-in .nav-link {
+  position: relative;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  border-radius: 6px;
+}
+.site-layout .navbar.navbar-locked-in .nav-link:not(.disabled):hover,
+.site-layout .navbar.navbar-locked-in .nav-link:not(.active):hover {
+  color: #fff;
+  background: rgba(44, 146, 229, 0.1);
+}
+.site-layout .navbar.navbar-locked-in .nav-link.active {
+  color: #fff;
+  background: transparent;
+}
+.site-layout .navbar.navbar-locked-in .nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-pink));
+}
+.site-layout .navbar.navbar-locked-in .nav-link.active i { color: var(--color-primary); }
+.site-layout .navbar-locked-in .profile-btn {
+  background: rgba(10, 35, 80, 0.7);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  color: #fff;
+}
+.site-layout .navbar.navbar-locked-in .account-flip:is(:hover, :focus-visible) {
+  background: var(--color-pink-strong);
+  border-color: var(--color-pink-strong);
+  color: #fff;
+}
+.site-layout .navbar.navbar-locked-in .account-flip-back,
+.site-layout .navbar.navbar-locked-in .account-flip-back .navbar-profile-icon { color: #fff; }
+@media (max-width: 1399.98px) {
+  .site-layout .navbar.navbar-locked-in .navbar-collapse {
+    background: rgba(4, 24, 56, 0.96);
+    border-color: var(--color-border-strong);
+    border-radius: var(--radius-lg);
+  }
+  .site-layout .navbar.navbar-locked-in .nav-link.active::after { left: 0; right: auto; top: 8px; bottom: 8px; width: 2px; height: auto; }
+}
+
+/* ── Surfaces: deep blue cards with a hairline border ── */
+.site-layout .site-content :is(.pro-card, .post-card, .stat-card, .filter-bar, .fitness-panel, .fitness-stat, .plan-card, .wk-panel, .wk-routine-card,
+  .coach-card, .nutri-card, .card-li, .card-li-flat, .spec-header-card, .spec-panel, .spec-stat-card, .pro-form-card, .pro-benefit-card,
+  .plan-management-card, .spec-modal-box, .sidebar-widget, .community-sidebar-card, .admin-hero-banner, .validity-hero-card,
+  .admin-table-card, .chart-card, .chart-placeholder) {
+  background: linear-gradient(180deg, rgba(14, 44, 96, 0.72), rgba(8, 30, 70, 0.72));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+.site-layout .site-content :is(.pro-card, .coach-card, .nutri-card) { overflow: hidden; }
+.site-layout .site-content :is(.pro-card, .coach-card, .nutri-card):hover { border-color: var(--color-primary); }
+.site-layout .card { --bs-card-bg: var(--color-surface); --bs-card-border-color: var(--color-border); --bs-card-border-radius: var(--radius-lg); }
+.site-layout .modal-content { background: var(--color-bg); border: 1px solid var(--color-border-strong); border-radius: var(--radius-xl); }
+
+/* Badges on photo cards read as small glass tags. */
+.site-layout .site-content :is(.nutri-card, .coach-card, .pro-card) :is(.nutri-specialty-badge, .coach-specialty-badge, .pro-card-specialty, .verified-badge) {
+  background: rgba(2, 14, 36, 0.72) !important;
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  backdrop-filter: blur(8px);
+  border-radius: 999px;
+}
+.site-layout .site-content :is(.pro-card-rating, .coach-rating-badge, .nutri-rating-badge) {
+  background: rgba(2, 14, 36, 0.72);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  border-radius: 999px;
+}
+.site-layout .site-content :is(.pro-card-rating, .coach-rating-badge, .nutri-rating-badge) i,
+.site-layout .site-content :is(.coach-rating, .nutri-rating) { color: var(--color-pink); }
+.site-layout .site-content :is(.coach-specialty-badge, .nutri-specialty-badge, .post-category-badge, .pro-tag) {
+  background: var(--color-primary-soft);
+  border-color: transparent;
+  color: #CFE4FA;
+  border-radius: 999px;
+}
+
+/* ── Buttons ── */
+.site-layout :is(.btn, .btn-li-primary, .btn-li-accent, .btn-li-outline, .btn-li-danger, .btn-hero-pro, .btn-pro-submit, .btn-show-info, .show-more-btn, .wk-btn, .btn-cta-dark) {
+  border-radius: 999px;
+  font-weight: 600;
+}
+.site-layout .site-content .btn.rounded-pill { border-radius: 999px !important; }
+/* Blue actions use navy labels (5.3:1); white on True Blue would fail contrast. */
+.site-layout :is(.btn-primary, .btn-success, .btn-li-primary, .btn-li-accent, .btn-pro-submit, .btn-show-info) {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-bg-deep);
+}
+.site-layout :is(.btn-primary, .btn-success, .btn-li-primary, .btn-li-accent, .btn-pro-submit, .btn-show-info):hover {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  color: var(--color-bg-deep);
+}
+.site-layout .btn-show-info {
+  background: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-border-strong);
+}
+.site-layout .btn-show-info:hover { background: var(--color-primary); border-color: var(--color-primary); }
+/* Magenta is reserved for the main call to action on a screen. */
+.site-layout :is(.btn-pink, .btn-cta-pink) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: 1px solid var(--color-pink-strong);
+  border-radius: 999px;
+  background: var(--color-pink-strong);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(237, 31, 142, 0.28);
+  transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+.site-layout :is(.btn-pink, .btn-cta-pink):hover {
+  background: var(--color-pink-hover);
+  border-color: var(--color-pink-hover);
+  color: #fff;
+  box-shadow: 0 12px 34px rgba(237, 31, 142, 0.38);
+}
+.site-layout :is(.btn-ghost) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(8px);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.site-layout .btn-ghost:hover { background: rgba(255, 255, 255, 0.1); border-color: #fff; color: #fff; }
+.site-layout .site-content :is(.btn-hero-pro, .show-more-btn, .btn-cta-dark) { border-color: var(--color-border-strong); color: #fff; }
+.site-layout .site-content :is(.btn-hero-pro, .show-more-btn, .btn-cta-dark):hover { background: var(--color-primary-soft); border-color: var(--color-primary); color: #fff; }
+.site-layout .assistant-launch {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-pink-strong));
+  border: 0;
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(44, 146, 229, 0.35);
+}
+.site-layout .assistant-launch:hover { color: #fff; filter: brightness(1.1); }
+
+/* ── Forms ── */
+.site-layout :is(.form-control, .form-select, .form-control-li, .form-select-li) {
+  background-color: rgba(2, 14, 36, 0.55);
+  border-color: var(--color-border-strong);
+  border-radius: 10px;
+}
+.site-layout :is(.form-control, .form-select, .form-control-li, .form-select-li):focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(44, 146, 229, 0.25);
+}
+
+/* ── Filter chips ── */
+.site-layout .site-content :is(.filter-chip, .specialty-chip, .exp-pill) { border-radius: 999px; }
+
+/* ── Footer ── */
+.site-layout .site-footer {
+  border-top: 1px dashed var(--color-gridline);
+  background: var(--color-bg-deep);
+  color: var(--color-text-secondary);
+}
+
+/* ── Hide the old glow decorations; brand glows are applied explicitly ── */
+.site-layout :is(.hero-glow, .page-hero-glow) { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .site-layout :is(.btn-pink, .btn-cta-pink) { transition: none; }
+}
+
+/* Rounded shapes win over the older 6px radius rules in site.css. */
+.site-layout .navbar.navbar-locked-in .profile-btn,
+.site-layout .site-content :is(.btn-hero-pro, .show-more-btn)[class] { border-radius: 999px; }
+
+/* Professional photos: a gentle navy grade so studio lighting matches the palette. */
+.site-layout .site-content :is(.pro-card-img-wrap, .coach-card-img, .nutri-card-img) { position: relative; }
+.site-layout .site-content :is(.pro-card-img-wrap, .coach-card-img, .nutri-card-img) img { filter: saturate(0.7) contrast(1.05); }
+.site-layout .site-content :is(.pro-card-img-wrap, .coach-card-img, .nutri-card-img)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(4, 24, 56, 0.55), rgba(4, 24, 56, 0) 45%), rgba(28, 92, 200, 0.16);
+  mix-blend-mode: normal;
+}
+.site-layout .site-content :is(.pro-card-img-wrap, .coach-card-img, .nutri-card-img) > :not(img) { position: relative; z-index: 1; }

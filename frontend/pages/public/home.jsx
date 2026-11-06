@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import '../../css/pages/react-home.css';
+import '../../css/pages/home-brand.css';
 import initializeInline from '../../js/pages/home-page.js';
 export default function Home() {
   const actions = useRef({});
@@ -12,48 +13,62 @@ export default function Home() {
 
 
 
-<header className="hero-section text-center">
-<div className="hero-glow"></div>
-<div className="container position-relative">
-<h1 className="hero-title fade-in-up fade-in-up-delay-1">{"\n        Train "}<span className="accent">{"Locked"}</span>{" In.\n      "}</h1>
-<p className="hero-subtitle fade-in-up fade-in-up-delay-2">{"\n        Workout plans, nutrition tracking and real coaches in one app. Log every set and watch your records climb.\n      "}</p>
-<div className="d-flex justify-content-center gap-3 flex-wrap fade-in-up fade-in-up-delay-3">
-<a href="/register" className="btn-li-primary" id="hero-start-btn">
-<i className="bi bi-lightning-charge-fill"></i>{" Start Training\n        "}</a>
-<a href="/coaches" className="btn-li-outline" id="hero-coach-btn">{"\n          Find a Coach\n        "}</a>
+<header className="lh-hero" aria-labelledby="lh-hero-title">
+<div className="lh-hero-media" aria-hidden="true">
+<img src="/assets/workouts/1517963879433-6ad2b056d712.jpg" alt="" />
 </div>
-<div className="hero-pro-cta fade-in-up fade-in-up-delay-3">
-  <a href="/professionals/apply" className="btn-hero-pro" id="btn-pro-signup">
-    <span className="btn-hero-pro-badge"><i className="bi bi-briefcase-fill"></i> For Pros</span>
-    <span className="btn-hero-pro-text">Sign Up as a Coach / Nutritionist</span>
-    <i className="bi bi-arrow-right btn-hero-pro-arrow"></i>
-  </a>
+<div className="lh-hero-streaks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+<div className="container lh-hero-grid">
+<div className="lh-hero-top">
+<span>Your training, organised</span>
+<span className="d-none d-md-inline">Progress that lasts</span>
+<nav className="lh-hero-links d-none d-lg-flex" aria-label="Explore">
+<a href="/exercises">Exercises</a>
+<a href="/coaches">Coaches</a>
+<a href="/nutritionists">Nutrition</a>
+<a href="/community/posts">Community</a>
+</nav>
 </div>
-<div className="hero-stats fade-in-up fade-in-up-delay-4">
-<div className="hero-stat-item">
-<div className="hero-stat-value">{"2.4K+"}</div>
-<div className="hero-stat-label">{"Active Members"}</div>
+<div className="lh-hero-main">
+<div className="lh-hero-panel">
+<span className="eyebrow">Workouts · Nutrition · Coaching</span>
+<h1 className="hero-title" id="lh-hero-title">Every set logged.<br /><span className="lh-hero-accent">Every meal tracked.</span><br />Train Locked In.</h1>
+<p className="hero-subtitle">Workout plans, nutrition tracking and real coaches in one app. Log every set and watch your records climb.</p>
 </div>
-<div className="hero-stat-item">
-<div className="hero-stat-value">{"180+"}</div>
-<div className="hero-stat-label">{"Verified Coaches"}</div>
+<a className="lh-hero-session" href="/exercises/details?id=push-day" aria-label="Preview today's session: Push Day">
+<img src="/assets/workouts/1598971639058-fab3c3109a00.jpg" alt="" />
+<span className="lh-hero-play" aria-hidden="true"><i className="bi bi-play-fill"></i></span>
+<span className="lh-hero-session-text"><small>Today&apos;s session</small><strong>Push Day · 45 min</strong></span>
+</a>
 </div>
-<div className="hero-stat-item">
-<div className="hero-stat-value">{"95+"}</div>
-<div className="hero-stat-label">{"Nutritionists"}</div>
+<div className="lh-hero-bottom">
+<div className="hero-stats lh-hero-stats">
+<div className="hero-stat-item"><div className="hero-stat-value">2.4K+</div><div className="hero-stat-label">Active members</div></div>
+<div className="hero-stat-item"><div className="hero-stat-value">180+</div><div className="hero-stat-label">Verified coaches</div></div>
+<div className="hero-stat-item"><div className="hero-stat-value">95+</div><div className="hero-stat-label">Nutritionists</div></div>
+<div className="hero-stat-item"><div className="hero-stat-value">50K+</div><div className="hero-stat-label">Workouts logged</div></div>
 </div>
-<div className="hero-stat-item">
-<div className="hero-stat-value">{"50K+"}</div>
-<div className="hero-stat-label">{"Workouts Logged"}</div>
+<div className="lh-hero-actions">
+<a href="/register" className="btn-pink" id="hero-start-btn"><i className="bi bi-lightning-charge-fill" aria-hidden="true"></i> Start Training</a>
+<a href="/coaches" className="btn-ghost" id="hero-coach-btn">Find a Coach <i className="bi bi-arrow-right" aria-hidden="true"></i></a>
 </div>
 </div>
 </div>
 </header>
-<main className="container py-5">
+<div className="lh-pro-strip">
+<div className="container">
+<a href="/professionals/apply" className="lh-pro-link" id="btn-pro-signup">
+<span className="lh-pro-badge"><i className="bi bi-briefcase-fill" aria-hidden="true"></i> For Pros</span>
+<span>Coach or nutritionist? Build your client list on Locked-In.</span>
+<span className="lh-pro-cta">Sign Up as a Coach / Nutritionist <i className="bi bi-arrow-right" aria-hidden="true"></i></span>
+</a>
+</div>
+</div>
+<main className="container lh-home-main">
 
 <section className="mb-5" id="coaches">
 <div className="section-heading">
-<h2><span>{"Top"}</span>{" Coaches This Month"}</h2>
+<div><span className="eyebrow">Coaching</span><h2><span>{"Top"}</span>{" Coaches This Month"}</h2></div>
 <a href="/coaches" className="show-more-btn" id="coaches-show-more">{"\n          Show More "}<i className="bi bi-arrow-right"></i>
 </a>
 </div>
@@ -167,7 +182,7 @@ export default function Home() {
 
 <section className="mb-5" id="nutritionists">
 <div className="section-heading">
-<h2><span>{"Top"}</span>{" Nutritionists This Month"}</h2>
+<div><span className="eyebrow">Nutrition</span><h2><span>{"Top"}</span>{" Nutritionists This Month"}</h2></div>
 <a href="/nutritionists" className="show-more-btn" id="nutritionists-show-more">{"\n          Show More "}<i className="bi bi-arrow-right"></i>
 </a>
 </div>
@@ -230,7 +245,7 @@ export default function Home() {
 <div className="col-md-6 col-lg-3 fade-in-up fade-in-up-delay-3">
 <div className="pro-card">
 <div className="pro-card-img-wrap" style={{
-                "background": "linear-gradient(135deg, #222240, #2a2a4a)",
+                "background": "linear-gradient(135deg, #0b2a5e, #123a7a)",
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "center"
@@ -283,7 +298,7 @@ export default function Home() {
 <div className="col-md-6 col-lg-3 fade-in-up fade-in-up-delay-4">
 <div className="pro-card">
 <div className="pro-card-img-wrap" style={{
-                "background": "linear-gradient(135deg, #222240, #2a2a4a)",
+                "background": "linear-gradient(135deg, #0b2a5e, #123a7a)",
                 "display": "flex",
                 "alignItems": "center",
                 "justifyContent": "center"
@@ -295,14 +310,14 @@ export default function Home() {
                     "width": "90px",
                     "height": "90px",
                     "borderRadius": "50%",
-                    "background": "rgba(255,145,0,0.12)",
-                    "border": "3px solid var(--color-accent)",
+                    "background": "var(--color-pink-soft)",
+                    "border": "3px solid var(--color-pink)",
                     "display": "flex",
                     "alignItems": "center",
                     "justifyContent": "center",
                     "margin": "0 auto",
                     "fontSize": "2rem",
-                    "color": "var(--color-accent)"
+                    "color": "var(--color-pink)"
                   }}>
 <i className="bi bi-person-fill"></i>
 </div>
@@ -336,91 +351,34 @@ export default function Home() {
 </section>
 
 <section className="mb-5" id="community">
-<div className="section-heading d-flex align-items-center justify-content-between flex-wrap gap-2">
-<h2><span>{"Community"}</span>{" Posts & Stories"}</h2>
-<a href="/community/posts" className="btn btn-outline-primary btn-sm rounded-pill px-3">{"\n          Explore All Posts "}<i className="bi bi-arrow-right ms-1"></i>
-</a>
-</div>
-<div className="card bg-dark border-secondary p-4 rounded-4" style={{
-          "background": "linear-gradient(135deg, rgba(26,26,46,0.9), rgba(15,15,30,0.95))",
-          "borderColor": "rgba(255,255,255,0.08)"
-        }}>
-<div className="row g-4 align-items-center">
-<div className="col-lg-7">
-<div className="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3" style={{
-                "background": "rgba(0,230,118,0.1)",
-                "border": "1px solid rgba(0,230,118,0.25)",
-                "color": "var(--color-primary)",
-                "fontSize": "0.8rem",
-                "fontWeight": "600"
-              }}>
-<i className="bi bi-fire"></i>{" Live Fitness Community\n            "}</div>
-<h3 className="fw-bold mb-3" style={{
-                "color": "var(--color-heading)",
-                "fontSize": "1.75rem"
-              }}>{"Connect, Share & Stay Accountable"}</h3>
-<p className="text-secondary mb-4" style={{
-                "lineHeight": "1.6"
-              }}>{"\n              Join thousands of dedicated athletes and everyday fitness enthusiasts. Browse authentic workouts, high-protein recipes, PR celebrations, poll questions, and expert coaching tips in our dedicated community feed.\n            "}</p>
+<div className="lh-community">
+<div className="lh-community-copy">
+<span className="eyebrow">Live fitness community</span>
+<h2 className="lh-community-title">Connect, share &amp; stay accountable</h2>
+<p>Join dedicated athletes and everyday lifters. Browse real workouts, high-protein recipes, PR celebrations, polls and coaching tips in the community feed.</p>
 <div className="d-flex flex-wrap gap-3">
-<a href="/community/posts" className="btn btn-success fw-semibold px-4 py-2 rounded-pill">
-<i className="bi bi-chat-square-dots-fill me-2"></i>{"Open Community Posts\n              "}</a>
-<a href="/community" className="btn btn-outline-light fw-medium px-3 py-2 rounded-pill">
-<i className="bi bi-pencil-square me-2"></i>{"Create a Post\n              "}</a>
+<a href="/community/posts" className="btn-pink"><i className="bi bi-chat-square-dots-fill" aria-hidden="true"></i> Open Community Posts</a>
+<a href="/community" className="btn-ghost"><i className="bi bi-pencil-square" aria-hidden="true"></i> Create a Post</a>
 </div>
 </div>
-<div className="col-lg-5">
-<div className="row g-3">
-<div className="col-6">
-<div className="p-3 rounded-3" style={{
-                    "background": "rgba(255,255,255,0.03)",
-                    "border": "1px solid rgba(255,255,255,0.06)"
-                  }}>
-<div className="fs-4 fw-bold text-success mb-1">{"12.4K+"}</div>
-<div className="small text-secondary">{"Active Members"}</div>
-</div>
-</div>
-<div className="col-6">
-<div className="p-3 rounded-3" style={{
-                    "background": "rgba(255,255,255,0.03)",
-                    "border": "1px solid rgba(255,255,255,0.06)"
-                  }}>
-<div className="fs-4 fw-bold text-warning mb-1">{"12+"}</div>
-<div className="small text-secondary">{"Featured Stories"}</div>
-</div>
-</div>
-<div className="col-6">
-<div className="p-3 rounded-3" style={{
-                    "background": "rgba(255,255,255,0.03)",
-                    "border": "1px solid rgba(255,255,255,0.06)"
-                  }}>
-<div className="fs-4 fw-bold text-info mb-1">{"6"}</div>
-<div className="small text-secondary">{"Post Categories"}</div>
-</div>
-</div>
-<div className="col-6">
-<div className="p-3 rounded-3" style={{
-                    "background": "rgba(255,255,255,0.03)",
-                    "border": "1px solid rgba(255,255,255,0.06)"
-                  }}>
-<div className="fs-4 fw-bold text-primary mb-1">{"100%"}</div>
-<div className="small text-secondary">{"Supportive Vibes"}</div>
-</div>
-</div>
-</div>
-</div>
+<div className="lh-community-stats">
+<div><strong>12.4K+</strong><span>Active members</span></div>
+<div><strong>12+</strong><span>Featured stories</span></div>
+<div><strong>6</strong><span>Post categories</span></div>
+<div><strong>100%</strong><span>Supportive vibes</span></div>
 </div>
 </div>
 </section>
 
 <section className="mb-5" id="cta-section">
-<div className="cta-banner">
-<div>
-<h2>{"Ready to Lock In?"}</h2>
-<p>{"Join thousands training smarter every day."}</p>
+<div className="lh-cta">
+<div className="lh-cta-media" aria-hidden="true"><img src="/assets/workouts/1605296867304-46d5465a13f1.jpg" alt="" /></div>
+<div className="lh-cta-copy">
+<span className="eyebrow">Start today</span>
+<h2>Ready to lock in?</h2>
+<p>Join thousands training smarter every day.</p>
 </div>
-<a href="/register" className="btn-cta-dark text-decoration-none" id="cta-start-btn">{"\n          Start Training "}<i className="bi bi-arrow-right"></i>
-</a>
+<a href="/register" className="btn-pink" id="cta-start-btn">Start Training <i className="bi bi-arrow-right" aria-hidden="true"></i></a>
 </div>
 </section>
 </main>
