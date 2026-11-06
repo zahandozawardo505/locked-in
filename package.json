@@ -6,10 +6,11 @@
     "frontend"
   ],
   "scripts": {
-    "install:all": "npm --prefix frontend install",
     "dev": "npm --prefix frontend run dev",
     "build": "npm --prefix frontend run build",
-    "preview": "npm --prefix frontend run preview"
+    "preview": "npm --prefix frontend run preview",
+    "srs:full": "node docs/srs/build_full_srs.js",
+    "srs:clean": "node docs/srs/build_clean_srs.js"
   },
   "keywords": [
     "fitness",
@@ -18,5 +19,8 @@
     "django"
   ],
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "devDependencies": {
+    "docx": "9.13.0"
+  }
 }
