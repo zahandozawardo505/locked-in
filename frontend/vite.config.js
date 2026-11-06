@@ -28,5 +28,19 @@ export default defineConfig({
   plugins: [react(), staticImages()],
   server: {
     port: 3000,
+    // The Django backend (python manage.py runserver) answers /api and its admin site.
+    proxy: {
+      '/api': 'http://127.0.0.1:8000',
+      '/django-admin': 'http://127.0.0.1:8000',
+      '/static/admin': 'http://127.0.0.1:8000',
+    },
+  },
+  preview: {
+    port: 3000,
+    proxy: {
+      '/api': 'http://127.0.0.1:8000',
+      '/django-admin': 'http://127.0.0.1:8000',
+      '/static/admin': 'http://127.0.0.1:8000',
+    },
   },
 });

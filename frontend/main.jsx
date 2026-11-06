@@ -12,8 +12,14 @@ import './css/theme.css';
 import './css/site.css';
 import './css/brand.css';
 import App from './App.jsx';
+import { bootSession } from './js/api/sync.js';
 
 // Existing feature controllers use Bootstrap modals, dropdowns, and tooltips.
 window.bootstrap = bootstrap;
+// Load the signed-in user's data from the server into the browser cache before
+// the first render, because page controllers read that cache synchronously.
 // Controllers are initialized once per document by their React page's effect.
-createRoot(document.getElementById('root')).render(<App />);
+bootSession().then((status) => {
+  window.lockedInConnection = status;
+  createRoot(document.getElementById('root')).render(<App connection={status} />);
+});

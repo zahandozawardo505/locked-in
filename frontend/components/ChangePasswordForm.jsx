@@ -1,8 +1,6 @@
 import { useRef, useState } from 'react';
-import { demoAccounts } from '../js/pages/demo-accounts.js';
-import { findProfessionalAccount } from '../js/pages/professional-accounts.js';
-import { getDemoProfile } from '../js/pages/demo-profiles.js';
-import { changeDemoPassword, emptyPasswordChange, validatePasswordChange } from '../js/pages/demo-passwords.js';
+import { changePassword } from '../js/api/auth.js';
+import { emptyPasswordChange, validatePasswordChange } from '../js/pages/demo-passwords.js';
 
 const fields = [
   ['currentPassword', 'Current password', 'current-password'],
@@ -38,23 +36,20 @@ export default function ChangePasswordForm({ profileId }) {
     setErrors(nextErrors);
     setMessage(null);
     if (Object.keys(nextErrors).length) { focusError(nextErrors); return; }
-    // Resolve the original login identity, not the editable profile email.
-    const profile = getDemoProfile(profileId);
-    const account = demoAccounts.find(({ email }) => email === profile?.email) || findProfessionalAccount(profile.email);
     setBusy(true);
     try {
-      const result = await changeDemoPassword(account, values);
-      if (!result.ok) {
-        setErrors(result.errors);
-        requestAnimationFrame(() => focusError(result.errors));
-        return;
-      }
+      await changePassword(values);
       setValues({ ...emptyPasswordChange });
       setShowPasswords(false);
-      setMessage({ type: 'success', text: 'Password changed. Use your new password for demo login in this browser tab. Your existing session remains logged in.' });
+      setMessage({ type: 'success', text: 'Password changed. Use your new password next time you log in.' });
       requestAnimationFrame(() => success.current?.focus());
-    } catch {
-      setMessage({ type: 'danger', text: 'Could not change the password. Browser-tab storage may be blocked or full, or secure browser cryptography is unavailable. Nothing was saved.' });
+    } catch (error) {
+      if (Object.keys(error.errors || {}).length) {
+        setErrors(error.errors);
+        requestAnimationFrame(() => focusError(error.errors));
+      } else {
+        setMessage({ type: 'danger', text: `${error.detail} Your password was not changed.` });
+      }
     } finally {
       setBusy(false);
     }
@@ -63,7 +58,7 @@ export default function ChangePasswordForm({ profileId }) {
   return (
     <section className="border-top mt-5 pt-4" aria-labelledby="change-password-title">
       <h2 className="h4" id="change-password-title">Change password</h2>
-      <p className="small text-body-secondary" id="password-change-help">Demo only—use a sample password, not a real one. Changes last for this browser-tab session. New passwords need 8–128 characters, at least one letter and one number, and no spaces.</p>
+      <p className="small text-body-secondary" id="password-change-help">New passwords need 8–128 characters, at least one letter and one number, and no spaces.</p>
       {message && <div ref={success} tabIndex={-1} className={`alert alert-${message.type}`} role={message.type === 'success' ? 'status' : 'alert'}>{message.text}</div>}
       <form noValidate onSubmit={submit} aria-label="Change password" aria-busy={busy}>
         <fieldset disabled={busy}>

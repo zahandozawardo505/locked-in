@@ -4,6 +4,7 @@
    ============================================================ */
 
 import { commentAuthor, requireCommentAuthor } from './community-account.js';
+import { api } from '../api/client.js';
 
 export default function initialize() {
   'use strict';
@@ -450,6 +451,27 @@ export default function initialize() {
 
   renderFeed();
 
+  /* ── Saved likes and comments from the server ────────────────── */
+  // Sample posts keep their sample counts; real likes and comments are added on top.
+  const toast = (text, type) => { if (typeof showToast === 'function') showToast(text, type); };
+  const serverComment = c => ({
+    id: `s${c.id}`, text: c.text, time: relTime(c.createdAt), liked: false,
+    author: { id: c.author.id, name: c.author.name, initials: c.author.initials, role: c.author.role, verified: false, pal: 0, palette: 0 },
+  });
+  ALL_POSTS.forEach(post => { post.baseLikes = post.likes; post.liked = false; });
+  api(`/community/activity/?posts=${ALL_POSTS.map(post => post.id).join(',')}`)
+    .then(activity => {
+      ALL_POSTS.forEach(post => {
+        const saved = activity[String(post.id)];
+        if (!saved) return;
+        post.likes = post.baseLikes + saved.likes;
+        post.liked = saved.liked;
+        post.comments_data = [...(post.comments_data || []), ...saved.comments.map(serverComment)];
+      });
+      renderFeed();
+    })
+    .catch(() => { /* Sample content still shows if the server is unreachable. */ });
+
   /* ── Sidebar: Top Contributors ───────────────────────────────── */
   const contribEl = document.getElementById('contributor-list');
   if (contribEl) {
@@ -528,16 +550,26 @@ export default function initialize() {
     if (!btn) return;
     const pid = parseInt(btn.dataset.postId);
     const post = ALL_POSTS.find(p => p.id === pid);
-    if (!post) return;
+    if (!post || btn.disabled) return;
+    if (!requireCommentAuthor()) return;
+    const show = () => {
+      btn.classList.toggle('liked', post.liked);
+      const icon = btn.querySelector('i');
+      if (icon) icon.className = post.liked ? 'bi bi-heart-fill' : 'bi bi-heart';
+      const lbl = btn.querySelector('span');
+      if (lbl) lbl.textContent = post.liked ? 'Liked' : 'Like';
+      const stat = document.querySelector(`.like-stat-${pid}`);
+      if (stat) stat.innerHTML = `<i class="bi bi-heart-fill text-danger"></i>${post.likes.toLocaleString()} likes`;
+    };
+    const before = { liked: post.liked, likes: post.likes };
     post.liked = !post.liked;
     post.likes += post.liked ? 1 : -1;
-    btn.classList.toggle('liked', post.liked);
-    const icon = btn.querySelector('i');
-    if (icon) icon.className = post.liked ? 'bi bi-heart-fill' : 'bi bi-heart';
-    const lbl = btn.querySelector('span');
-    if (lbl) lbl.textContent = post.liked ? 'Liked' : 'Like';
-    const stat = document.querySelector(`.like-stat-${pid}`);
-    if (stat) stat.innerHTML = `<i class="bi bi-heart-fill text-danger"></i>${post.likes.toLocaleString()} likes`;
+    show();
+    btn.disabled = true;
+    api(`/community/posts/${pid}/like/`, { method: 'POST' })
+      .then(result => { post.liked = result.liked; post.likes = post.baseLikes + result.likes; })
+      .catch(error => { Object.assign(post, before); toast(error.detail, 'danger'); })
+      .finally(() => { btn.disabled = false; show(); });
   });
 
   /* ── Toggle comments ─────────────────────────────────────────── */
@@ -560,11 +592,15 @@ export default function initialize() {
     if (!author) return;
     const inp = document.getElementById(`cinput-${pid}`);
     const txt = inp?.value.trim();
-    if (!txt) return;
-    const nc = {
-      id: Date.now(), author,
-      text: txt, time: 'just now', liked: false,
-    };
+    if (!txt || inp.disabled) return;
+    inp.disabled = true;
+    api(`/community/posts/${pid}/comments/`, { method: 'POST', body: { text: txt } })
+      .then(saved => { showComment(pid, serverComment(saved)); inp.value = ''; toast('Comment posted!', 'success'); })
+      .catch(error => toast(error.detail, 'danger'))
+      .finally(() => { inp.disabled = false; inp.focus(); });
+  }
+
+  function showComment(pid, nc) {
     const list = document.getElementById(`clist-${pid}`);
     if (list) {
       const div = document.createElement('div');
@@ -579,8 +615,6 @@ export default function initialize() {
       const cstat = document.querySelector(`.cmt-stat-${pid}`);
       if (cstat) cstat.textContent = `${post.comments + post.comments_data.length} comments`;
     }
-    inp.value = '';
-    if (typeof showToast === 'function') showToast('Comment posted!', 'success');
   }
 
   document.addEventListener('click', e => {

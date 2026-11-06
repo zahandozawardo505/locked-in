@@ -92,7 +92,7 @@ export default function FitnessDashboard({ profile }) {
 
   function persist(next, message) {
     if (!saveFitnessData(profile.id, next)) {
-      setNotice({ type: 'danger', text: 'Could not save. Browser-tab storage may be blocked or full, or the entry limit (1,000 per list) was reached. Your saved data has not changed.' });
+      setNotice({ type: 'danger', text: 'Could not save. The entry limit (1,000 per list) may have been reached, or browser storage is blocked. Your saved data has not changed.' });
       return false;
     }
     setData(next);
@@ -103,7 +103,7 @@ export default function FitnessDashboard({ profile }) {
   function upsert(type, entry) {
     const records = data[type];
     const next = records.some(({ id }) => id === entry.id) ? records.map((record) => record.id === entry.id ? entry : record) : [...records, entry];
-    return persist({ ...data, [type]: next }, 'Saved for this browser tab. Your dashboard and charts are up to date.');
+    return persist({ ...data, [type]: next }, 'Saved to your account. Your dashboard and charts are up to date.');
   }
 
   function remove(type, id) {
@@ -126,7 +126,7 @@ export default function FitnessDashboard({ profile }) {
 
   function changeSetting(name, value) {
     if (name === 'weightUnit' && !window.confirm('Change weight units? Any unsaved weight-form input will be reset. Saved entries stay unchanged.')) return;
-    if (persist({ ...data, settings: { ...settings, [name]: value } }, 'Dashboard preference saved for this browser tab.') && name === 'weightUnit') setEditingWeight(null);
+    if (persist({ ...data, settings: { ...settings, [name]: value } }, 'Dashboard preference saved.') && name === 'weightUnit') setEditingWeight(null);
   }
 
   return (
@@ -137,9 +137,9 @@ export default function FitnessDashboard({ profile }) {
             <div className="fitness-avatar mx-auto mb-3" aria-hidden="true">{profile.fullName.split(/\s+/).slice(0, 2).map((part) => part[0]).join('')}</div>
             <h2 className="h5 mb-1">{profile.fullName}</h2>
             <p className="small text-body-secondary text-break mb-2">{profile.email}</p>
-            <span className="badge rounded-pill fitness-sample-badge">Demo member</span>
+            <span className="badge rounded-pill fitness-sample-badge">{profile.role === 'professional' ? 'Professional' : profile.role === 'admin' ? 'Admin' : 'Member'}</span>
             <hr />
-            <dl className="small text-start mb-3"><dt>Activity level</dt><dd>{profile.activityLevel || 'Not provided'}</dd><dt>Member since</dt><dd className="mb-0">{profile.memberSince} (sample)</dd></dl>
+            <dl className="small text-start mb-3"><dt>Activity level</dt><dd>{profile.activityLevel || 'Not provided'}</dd><dt>Member since</dt><dd className="mb-0">{profile.memberSince}</dd></dl>
             {settings.showBio && <p className="small text-body-secondary text-start">{profile.bio || 'No bio added yet.'}</p>}
             <a className="btn btn-outline-primary btn-sm w-100" href="/profile/edit">Edit profile</a>
           </div>
@@ -229,7 +229,7 @@ export default function FitnessDashboard({ profile }) {
         </section>
 
         <section id="settings" role="tabpanel" aria-labelledby="profile-tab-settings" tabIndex={0} hidden={activeSection !== 'settings'} className="fitness-panel fitness-section">
-          <SectionTitle eyebrow="MAKE IT YOURS" title="User settings" description="Preferences are applied immediately and stored only for this demo user in this browser tab." />
+          <SectionTitle eyebrow="MAKE IT YOURS" title="User settings" description="Preferences are applied immediately and saved to your account." />
           <div className="row g-3 mb-4"><div className="col-sm-6"><label className="form-label small fw-semibold" htmlFor="weight-unit">Weight display & input unit</label><select id="weight-unit" className="form-select" value={settings.weightUnit} onChange={(event) => changeSetting('weightUnit', event.target.value)}><option value="kg">Kilograms (kg)</option><option value="lb">Pounds (lb)</option></select><div className="form-text">Saved values stay in kg; measurements stay in cm.</div></div><div className="col-sm-6"><label className="form-label small fw-semibold" htmlFor="history-order">History table order</label><select id="history-order" className="form-select" value={settings.historyOrder} onChange={(event) => changeSetting('historyOrder', event.target.value)}><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></div></div>
           <div className="form-check form-switch mb-4"><input className="form-check-input" type="checkbox" role="switch" id="show-bio" checked={settings.showBio} onChange={(event) => changeSetting('showBio', event.target.checked)} /><label className="form-check-label" htmlFor="show-bio">Show my bio in the profile sidebar</label></div>
           <div className="fitness-demo-tools"><h3 className="h6">Demo data tools</h3><p className="small text-body-secondary">Preview the charts with fictional data, or clear this user’s fitness data. Both actions require confirmation and leave profile details and login credentials untouched.</p><div className="d-flex flex-wrap gap-2"><button className="btn btn-outline-primary btn-sm" type="button" onClick={() => replaceData(true)}>Load sample fitness data</button><button className="btn btn-outline-danger btn-sm" type="button" onClick={() => replaceData(false)}>Clear fitness data</button></div></div>

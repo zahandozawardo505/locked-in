@@ -1,8 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import '../../css/pages/professionals.css';
-import { AdminStore } from '../../js/pages/admin-store.js';
-import { registerProfessional } from '../../js/pages/professional-accounts.js';
-import { demoAccounts } from '../../js/pages/demo-accounts.js';
+import { registerProfessional } from '../../js/api/auth.js';
 import { validateRegistration } from '../../js/pages/registration-validation.js';
 import useDemoSession from '../../hooks/useDemoSession.js';
 import LogoutButton from '../../components/LogoutButton.jsx';
@@ -122,27 +120,24 @@ export default function ProfessionalApply() {
     setIsSubmitting(true);
 
     try {
-      const result = await registerProfessional({ fullName, email, password, confirmPassword, professionalType: roleType, bio }, demoAccounts.map((account) => account.email));
-      if (!result.ok) { setErrors(result.errors); return; }
-      const combinedCertifications = certId
-        ? `${certifications.trim()} (ID: ${certId.trim()})`
-        : certifications.trim();
-
-      const combinedSummary = `${bio.trim()} · Focus: ${selectedSpecialties.join(', ')} · Rate: $${monthlyRate}/mo`;
-
-      try { AdminStore.submitApplication({
-        name: fullName.trim(),
-        email: email.trim(),
-        type: roleType,
-        experience,
-        certifications: combinedCertifications,
-        summary: combinedSummary,
-        phone: phone.trim(),
-      }); } catch { /* Credential review is optional demo metadata; the account is already saved. */ }
+      let user;
+      try {
+        user = await registerProfessional({
+          fullName, email, password, confirmPassword, professionalType: roleType, bio,
+          // Kept with the account for the admin team to review credentials.
+          application: {
+            phone: phone.trim(), experience, specialties: selectedSpecialties,
+            certifications: certifications.trim(), certificationId: certId.trim(), monthlyRate,
+          },
+        });
+      } catch (error) {
+        setErrors(Object.keys(error.errors || {}).length ? error.errors : { form: error.detail });
+        return;
+      }
 
       setIsSubmitting(false);
       setSuccessData({
-        id: result.profile.id,
+        id: user.id,
         name: fullName.trim(),
         email: email.trim(),
         role: roleType,
@@ -150,8 +145,6 @@ export default function ProfessionalApply() {
       });
       setPassword('');
       setConfirmPassword('');
-    } catch {
-      setErrors({ form: 'Could not create the demo account. Allow browser-tab storage and use localhost or HTTPS, then try again.' });
     } finally { setIsSubmitting(false); }
   };
 
@@ -160,7 +153,7 @@ export default function ProfessionalApply() {
       <div className="pro-apply-glow"></div>
 
       <div className="container position-relative">
-        <p className="alert alert-info">Frontend demo only. Use fictional details and a sample password. Accounts last for this browser-tab session. No credentials are professionally verified.</p>
+        <p className="alert alert-info">Your account is created right away. An administrator reviews your credentials before your profile is marked as verified.</p>
         {errors.form && <p className="alert alert-danger" role="alert">{errors.form}</p>}
         {/* Navigation back */}
         <div className="d-flex justify-content-between align-items-center mb-3">

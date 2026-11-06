@@ -652,12 +652,8 @@ export default function initialize() {
       const user = AdminStore.getUser(userId);
       if (!user) return;
 
-      // Set demo session
-      sessionStorage.setItem('locked-in:demo-session', JSON.stringify({ profileId: user.id }));
-      window.showToast(`Switched session to ${user.name}! Redirecting...`, 'info');
-      setTimeout(() => {
-        window.location.assign('../user/profile.html');
-      }, 1000);
+      // Real accounts use server sessions, so signing in as another user is disabled.
+      window.showToast(`Signing in as ${user.name} is not available with real accounts.`, 'warning');
       return;
     }
 

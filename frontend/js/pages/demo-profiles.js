@@ -1,5 +1,6 @@
-import { professionalProfiles } from './professional-accounts.js';
-// Public sample profiles only; independent of login and never include passwords.
+import { readSession } from '../api/sync.js';
+// Public sample profiles matching the seeded test accounts; never include passwords.
+// The signed-in user's real profile comes from the server session cache.
 export const demoProfiles = [
   {
     id: 'alex',
@@ -47,5 +48,7 @@ export const demoProfiles = [
 ];
 
 export function getDemoProfile(id, storage) {
-  return demoProfiles.find((profile) => profile.id === id) ?? professionalProfiles(storage).find((profile) => profile.id === id) ?? null;
+  const saved = readSession(storage ?? globalThis.sessionStorage);
+  if (saved && id && saved.profile.id === id) return { ...saved.profile };
+  return demoProfiles.find((profile) => profile.id === id) ?? null;
 }

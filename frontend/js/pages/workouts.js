@@ -11,6 +11,8 @@
    are kept in localStorage so the three pages share them.
    ============================================================ */
 
+import { push } from '../api/sync.js';
+
 export default function initialize() {
   'use strict';
 
@@ -164,9 +166,14 @@ export default function initialize() {
     },
     set(key, value) {
       try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* not saved */ }
+      // Signed-in users also save to the server (ignored for guests).
+      if (key === STORAGE.history) push('workoutHistory', value);
+      if (key === STORAGE.active) push('workoutActive', value, 1000);
     },
     remove(key) {
       try { localStorage.removeItem(key); } catch { /* nothing to remove */ }
+      if (key === STORAGE.history) push('workoutHistory', []);
+      if (key === STORAGE.active) push('workoutActive', null);
     },
   };
 

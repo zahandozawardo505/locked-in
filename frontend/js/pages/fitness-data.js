@@ -1,4 +1,5 @@
 import { getDemoProfile } from './demo-profiles.js';
+import { push, readSession } from '../api/sync.js';
 
 export const measurementFields = ['height', 'waist', 'chest', 'hips'];
 export const goalUnits = ['sessions', 'minutes', 'km', 'kg', 'reps'];
@@ -131,7 +132,9 @@ export function loadFitnessData(id, storage) {
 export function saveFitnessData(id, data, storage) {
   if (!getDemoProfile(id, storage) || !validState(data)) return false;
   try {
-    (storage ?? globalThis.sessionStorage).setItem(`locked-in:fitness:${id}`, JSON.stringify(cleanState(data)));
+    const clean = cleanState(data);
+    (storage ?? globalThis.sessionStorage).setItem(`locked-in:fitness:${id}`, JSON.stringify(clean));
+    if (!storage && readSession()?.profile.id === id) push('fitness', clean);
     return true;
   } catch {
     return false;

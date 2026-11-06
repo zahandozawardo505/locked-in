@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { initialLoginValues, validateLogin } from '../../js/pages/login-validation.js';
-import { authenticateDemoAccount, demoAccounts } from '../../js/pages/demo-accounts.js';
-import { startDemoSession, getDemoSession, isDemoProfessional } from '../../js/pages/demo-session.js';
+import { demoAccounts } from '../../js/pages/demo-accounts.js';
+import { login } from '../../js/api/auth.js';
 import useDemoSession from '../../hooks/useDemoSession.js';
 import LogoutButton from '../../components/LogoutButton.jsx';
 const fields = [{
@@ -41,46 +41,26 @@ export default function Login() {
       inputRefs.current[firstInvalidField.name]?.focus();
       return;
     }
-    let account;
+    let user;
     setLoggingIn(true);
     try {
-      account = await authenticateDemoAccount(values);
-    } catch {
-      setLoginError('Could not verify the demo password. Check browser-tab storage and use localhost or HTTPS. If demo password data is damaged, close this tab session to reset it.');
+      user = await login(values);
+    } catch (error) {
+      setLoginError(error.status === 400 ? 'Incorrect email or password.' : error.detail);
       setValues({ ...values, password: '' });
       setShowPassword(false);
+      inputRefs.current.password?.focus();
       return;
     } finally {
       setLoggingIn(false);
     }
-    if (!account) {
-      setLoginError('Incorrect email or password. If you changed your demo password in this tab, use the new password.');
-      setValues({
-        ...values,
-        password: ''
-      });
-      setShowPassword(false);
-      inputRefs.current.password?.focus();
-      return;
-    }
-    if (!startDemoSession(account)) {
-      setLoginError('Could not start the demo session. Allow browser-tab storage and try again.');
-      setValues({
-        ...values,
-        password: ''
-      });
-      setShowPassword(false);
-      return;
-    }
-    setValues({
-      ...initialLoginValues
-    });
+    setValues({ ...initialLoginValues });
     setTouched({});
     setSubmitted(false);
     setShowPassword(false);
-    if (account.email === 'admin@lockedin.com') {
+    if (user.role === 'admin') {
       window.location.assign('/admin');
-    } else if (isDemoProfessional(getDemoSession())) {
+    } else if (user.role === 'professional') {
       window.location.assign('/professionals/dashboard');
     } else {
       window.location.assign('/profile');
@@ -95,8 +75,8 @@ export default function Login() {
             <p className="text-body-secondary">Welcome back to Locked-In.</p>
 
             {demoUser ? <section className="alert alert-success" aria-labelledby="login-success">
-                <h2 className="h5" id="login-success">You’re logged in to the demo</h2>
-                <p>Welcome, {demoUser.fullName}! This is a browser-tab demo, not secure authentication.</p>
+                <h2 className="h5" id="login-success">You’re logged in</h2>
+                <p>Welcome back, {demoUser.fullName}!</p>
                 <a className="btn btn-success mb-3" href="/profile">Continue to my profile</a>
                 <LogoutButton className="btn btn-outline-success" label="Log out / Switch account" />
               </section> : <form noValidate onSubmit={handleSubmit} aria-busy={loggingIn}>
@@ -135,7 +115,7 @@ export default function Login() {
                       </div>
                     </div>;
             })}
-                <button className="btn btn-primary w-100" type="submit">{loggingIn ? 'Checking password…' : 'Log in (demo)'}</button>
+                <button className="btn btn-primary w-100" type="submit">{loggingIn ? 'Logging in…' : 'Log in'}</button>
                 </fieldset>
               </form>}
 
@@ -149,7 +129,7 @@ export default function Login() {
                     </tbody>
                   </table>
                 </div>
-                <p className="small text-body-secondary">These are the default passwords. If you changed yours in Edit Profile during this tab session, use your new password instead.</p>
+                <p className="small text-body-secondary">Created by <code>python manage.py seed_demo</code>. If you changed a password in Edit Profile, use the new one.</p>
               </section>}
 
             <p className="small mt-3">Don’t have an account? <a href="/register">Register</a></p>

@@ -1,22 +1,22 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { api } from '../js/api/client.js';
 
-function readAnnouncement() {
-  try {
-    return JSON.parse(localStorage.getItem('lockedin_admin_store_v1') || 'null')?.settings?.announcement || null;
-  } catch {
-    return null;
-  }
-}
-
+// The banner text and switch are stored on the server (SiteSettings) and edited in the admin dashboard.
 export default function Announcement() {
-  const [announcement, setAnnouncement] = useState(readAnnouncement);
+  const [announcement, setAnnouncement] = useState(null);
   const [dismissed, setDismissed] = useState(false);
   const bar = useRef(null);
   const visible = !dismissed && announcement?.enabled && announcement?.text;
   useEffect(() => {
-    const update = () => { setAnnouncement(readAnnouncement()); setDismissed(false); };
-    window.addEventListener('lockedin:admin-store-updated', update);
-    return () => window.removeEventListener('lockedin:admin-store-updated', update);
+    let active = true;
+    const load = () => api('/site/settings/')
+      .then((settings) => { if (active) { setAnnouncement(settings.announcement); setDismissed(false); } })
+      .catch(() => {});
+    load();
+    // After an admin saves, the server copy changes a moment later.
+    const reload = () => setTimeout(load, 1200);
+    window.addEventListener('lockedin:admin-store-updated', reload);
+    return () => { active = false; window.removeEventListener('lockedin:admin-store-updated', reload); };
   }, []);
   useLayoutEffect(() => {
     const update = () => document.documentElement.style.setProperty('--announcement-height', `${bar.current?.offsetHeight || 0}px`);

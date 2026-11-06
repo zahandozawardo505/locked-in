@@ -1,3 +1,4 @@
+import { push } from '../api/sync.js';
 /* ============================================================
    LOCKED-IN — Central Admin Store (admin-store.js)
    ============================================================
@@ -586,6 +587,7 @@ export const AdminStore = {
   saveStore(data) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      push('adminStore', data, 600);
       window.dispatchEvent(new CustomEvent('lockedin:admin-store-updated', { detail: data }));
       return true;
     } catch (e) {

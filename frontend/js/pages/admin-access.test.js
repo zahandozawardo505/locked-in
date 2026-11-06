@@ -3,18 +3,14 @@ import assert from 'node:assert/strict';
 import { isDemoAdmin } from './demo-session.js';
 import { isAdminRoute } from '../routes.js';
 
-test('only the configured demo administrator has admin UI permissions', () => {
-  assert.equal(isDemoAdmin({ profileId: 'admin' }), true);
-  for (const profileId of ['alex', 'sara', 'omar', 'unknown', '']) {
-    assert.equal(isDemoAdmin({ profileId }), false);
+test('admin UI permissions come only from the server role', () => {
+  assert.equal(isDemoAdmin({ profileId: '1', role: 'admin' }), true);
+  for (const role of ['member', 'professional', '', undefined]) {
+    assert.equal(isDemoAdmin({ profileId: '1', role }), false);
   }
+  assert.equal(isDemoAdmin({ profileId: 'admin', email: 'admin@lockedin.com' }), false);
   assert.equal(isDemoAdmin(null), false);
   assert.equal(isDemoAdmin(undefined), false);
-});
-
-test('editable email/name or a caller-supplied role cannot promote regular users', () => {
-  assert.equal(isDemoAdmin({ profileId: 'sara', email: 'admin@lockedin.com', fullName: 'Admin', role: 'admin' }), false);
-  assert.equal(isDemoAdmin({ profileId: 'admin', email: 'edited@example.com', fullName: 'Updated name' }), true);
 });
 
 test('all admin paths and their legacy aliases require the admin gate', () => {

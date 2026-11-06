@@ -3,6 +3,7 @@
    ============================================================ */
 
 import { getDemoSession, isDemoProfessional } from './demo-session.js';
+import { push } from '../api/sync.js';
 import { getDemoProfile } from './demo-profiles.js';
 
 function professionalIdentity() {
@@ -263,6 +264,7 @@ export const SpecialistStore = {
     try {
       const id = professionalIdentity().session.profileId;
       sessionStorage.setItem(`locked-in:pro-portal:${id}`, JSON.stringify(data));
+      push('portal', data, 600);
       return true;
     } catch (e) {
       console.warn('SpecialistStore storage error', e);

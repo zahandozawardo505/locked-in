@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { initialRegistrationValues, validateRegistration } from '../../js/pages/registration-validation.js';
+import { register } from '../../js/api/auth.js';
 const fields = [{
   name: 'fullName',
   label: 'Full name',
@@ -32,13 +33,16 @@ export default function Register() {
   const [touched, setTouched] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [visiblePasswords, setVisiblePasswords] = useState({});
-  const [successName, setSuccessName] = useState('');
+  const [serverErrors, setServerErrors] = useState({});
+  const [formError, setFormError] = useState('');
+  const [saving, setSaving] = useState(false);
   const inputRefs = useRef({});
-  const successRef = useRef(null);
   const errors = validateRegistration(values);
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
+    if (saving) return;
     setSubmitted(true);
+    setFormError('');
     const firstInvalidField = fields.find(({
       name
     }) => errors[name]);
@@ -46,15 +50,19 @@ export default function Register() {
       inputRefs.current[firstInvalidField.name]?.focus();
       return;
     }
-    setSuccessName(values.fullName.trim());
-    // Discard passwords and form data after this in-memory demo submission.
-    setValues({
-      ...initialRegistrationValues
-    });
-    setTouched({});
-    setSubmitted(false);
-    setVisiblePasswords({});
-    requestAnimationFrame(() => successRef.current?.focus());
+    setSaving(true);
+    try {
+      await register(values);
+      window.location.assign('/profile');
+    } catch (error) {
+      setServerErrors(error.errors || {});
+      setFormError(error.detail);
+      setValues({ ...values, password: '', confirmPassword: '' });
+      const field = fields.find(({ name }) => error.errors?.[name]);
+      inputRefs.current[field?.name || 'fullName']?.focus();
+    } finally {
+      setSaving(false);
+    }
   }
   return <>
 
@@ -63,19 +71,8 @@ export default function Register() {
           <div className="col-12 col-md-8 col-lg-6">
             <h1 className="h2">Create your account</h1>
             <p className="text-body-secondary">Start your fitness journey with Locked-In.</p>
-            <p className="small text-body-secondary">
-              Frontend demo only. No account is created and no data is saved.
-              Use a sample password, not a real one.
-            </p>
-
-            {successName ? <section className="alert alert-success" tabIndex={-1} ref={successRef} aria-labelledby="registration-success">
-                <h2 className="h5" id="registration-success">Registration form completed</h2>
-                <p>Thanks, {successName}! Your details passed validation. This demo has not created an account or signed you in.</p>
-                <button className="btn btn-outline-success" type="button" onClick={() => {
-              setSuccessName('');
-              requestAnimationFrame(() => inputRefs.current.fullName?.focus());
-            }}>Try again</button>
-              </section> : <form noValidate onSubmit={handleSubmit}>
+            {formError && <div className="alert alert-danger" role="alert">{formError}</div>}
+            <form noValidate onSubmit={handleSubmit}>
                 <p className="small">All fields are required.</p>
                 {fields.map(({
               name,
@@ -84,17 +81,17 @@ export default function Register() {
               autoComplete,
               maxLength
             }) => {
-              const error = submitted || touched[name] ? errors[name] : undefined;
+              const error = serverErrors[name] || (submitted || touched[name] ? errors[name] : undefined);
               const isPassword = type === 'password';
               return <div className="mb-3" key={name}>
                       <label className="form-label" htmlFor={name}>{label}</label>
                       <div className={isPassword ? 'input-group has-validation' : undefined}>
                         <input id={name} name={name} ref={element => {
                     inputRefs.current[name] = element;
-                  }} className={`form-control${error ? ' is-invalid' : ''}`} type={isPassword && visiblePasswords[name] ? 'text' : type} autoComplete={autoComplete} maxLength={maxLength} required value={values[name]} onChange={event => setValues({
-                    ...values,
-                    [name]: event.target.value
-                  })} onBlur={() => setTouched({
+                  }} className={`form-control${error ? ' is-invalid' : ''}`} type={isPassword && visiblePasswords[name] ? 'text' : type} autoComplete={autoComplete} maxLength={maxLength} required value={values[name]} onChange={event => {
+                    setValues({ ...values, [name]: event.target.value });
+                    setServerErrors({ ...serverErrors, [name]: undefined });
+                  }} onBlur={() => setTouched({
                     ...touched,
                     [name]: true
                   })} aria-invalid={Boolean(error)} aria-describedby={[name === 'password' ? 'password-help' : '', error ? `${name}-error` : ''].filter(Boolean).join(' ') || undefined} />
@@ -111,8 +108,8 @@ export default function Register() {
                         </div>}
                     </div>;
             })}
-                <button className="btn btn-primary w-100" type="submit">Register (demo)</button>
-              </form>}
+                <button className="btn btn-primary w-100" type="submit" disabled={saving}>{saving ? 'Creating your account…' : 'Create account'}</button>
+              </form>
 
             <p className="small mt-3">Already have an account? <a href="/login">Log in</a></p>
             <a className="btn btn-success btn-sm px-3" href="/professionals/apply">Sign up as a Professional</a>

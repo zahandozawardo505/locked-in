@@ -1,6 +1,7 @@
 import { lazy, Suspense, useLayoutEffect } from 'react';
 import Navbar from './components/Navbar.jsx';
 import Assistant from './components/Assistant.jsx';
+import SyncStatus from './components/SyncStatus.jsx';
 import AdminGate from './components/AdminGate.jsx';
 import ProfessionalGate from './components/ProfessionalGate.jsx';
 import initializeShared from './js/main.js';
@@ -36,7 +37,7 @@ const pages = [
   ['/coaching', '/pages/user/coaching.html', 'Coaching', () => import('./pages/user/coaching.jsx')],
 ].map(([path, alias, title, load]) => ({ path, alias, title, Component: lazy(load) }));
 
-export default function App() {
+export default function App({ connection = 'signed-out' }) {
   const pathname = canonicalPathname(window.location.pathname);
   const page = pages.find(({ path, alias }) => path === pathname || alias === pathname);
   const Page = page?.Component;
@@ -53,8 +54,9 @@ export default function App() {
           {Page ? (isAdminRoute(pathname) ? <AdminGate><Page /></AdminGate> : isProfessionalRoute(pathname) ? <ProfessionalGate><Page /></ProfessionalGate> : <Page />) : <main className="container py-5"><h1>Page not found</h1><a href="/">Return home</a></main>}
         </Suspense>
       </div>
-      <footer className="site-footer"><div className="container d-flex justify-content-between flex-wrap gap-2"><span>Locked-In · Fitness, coaching & nutrition</span><span>Frontend demo · no server or database</span></div></footer>
+      <footer className="site-footer"><div className="container d-flex justify-content-between flex-wrap gap-2"><span>Locked-In · Fitness, coaching & nutrition</span><span>Fitness, nutrition &amp; coaching tracker</span></div></footer>
       <Assistant />
+      <SyncStatus connection={connection} />
     </div>
   );
 }

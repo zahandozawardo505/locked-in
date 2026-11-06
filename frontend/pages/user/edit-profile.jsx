@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
-import { activityLevels, loadDemoProfile, saveDemoProfile, validateProfile } from '../../js/pages/profile-editing.js';
+import { activityLevels, loadDemoProfile, validateProfile } from '../../js/pages/profile-editing.js';
+import { updateProfile } from '../../js/api/auth.js';
 import useDemoSession from '../../hooks/useDemoSession.js';
 import DemoAccountGate from '../../components/DemoAccountGate.jsx';
 import { notifySessionChanged } from '../../js/pages/demo-session.js';
@@ -46,8 +47,11 @@ function EditProfileForm({
   const dirty = values && fields.some(({
     name
   }) => values[name] !== savedProfile[name]);
-  function handleSubmit(event) {
+  const [saving, setSaving] = useState(false);
+  const [serverErrors, setServerErrors] = useState({});
+  async function handleSubmit(event) {
     event.preventDefault();
+    if (saving) return;
     setSubmitted(true);
     setMessage(null);
     const invalid = fields.find(({
@@ -57,13 +61,17 @@ function EditProfileForm({
       inputRefs.current[invalid.name]?.focus();
       return;
     }
-    if (!saveDemoProfile(profileId, values)) {
-      setMessage({
-        type: 'danger',
-        text: 'Could not save. Browser-tab storage may be blocked or full. Your changes are still in the form.'
-      });
+    setSaving(true);
+    try {
+      await updateProfile({ fullName: values.fullName, email: values.email, bio: values.bio, activityLevel: values.activityLevel });
+    } catch (error) {
+      setServerErrors(error.errors || {});
+      setMessage({ type: 'danger', text: `${error.detail} Your changes are still in the form.` });
       return;
+    } finally {
+      setSaving(false);
     }
+    setServerErrors({});
     const updated = loadDemoProfile(profileId);
     setSavedProfile(updated);
     setValues({
@@ -73,7 +81,7 @@ function EditProfileForm({
     setSubmitted(false);
     setMessage({
       type: 'success',
-      text: 'Profile saved for this browser tab. View your profile to see the changes.'
+      text: 'Profile saved. View your profile to see the changes.'
     });
     notifySessionChanged();
   }
@@ -91,12 +99,10 @@ function EditProfileForm({
           <div className="col-12 col-md-8 col-lg-6">
             <h1 className="h2">Edit profile</h1>
             <p className="small text-body-secondary">
-              Demo only. Use fictional details. Saved changes stay in this browser tab
-              until it closes; there is no database. Editing your email does not change
-              the test login credentials.
+              Changes are saved to your account. Your email is also your login.
             </p>
             {values ? <>
-                <p>Editing sample profile: <strong>{savedProfile.fullName}</strong></p>
+                <p>Editing profile: <strong>{savedProfile.fullName}</strong></p>
                 {message && <div className={`alert alert-${message.type}`} role={message.type === 'danger' ? 'alert' : 'status'}>{message.text}</div>}
                 <form noValidate onSubmit={handleSubmit}>
                   <p className="small">Name and email are required. Other fields are optional.</p>
@@ -108,7 +114,7 @@ function EditProfileForm({
                 autoComplete,
                 required
               }) => {
-                const error = submitted || touched[name] ? errors[name] : undefined;
+                const error = serverErrors[name] || (submitted || touched[name] ? errors[name] : undefined);
                 const props = {
                   id: name,
                   name,
@@ -142,7 +148,7 @@ function EditProfileForm({
                       </div>;
               })}
                   <div className="d-flex gap-2 flex-wrap">
-                    <button className="btn btn-primary" type="submit">Save changes</button>
+                    <button className="btn btn-primary" type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save changes'}</button>
                     <button className="btn btn-outline-secondary" type="button" onClick={resetForm} disabled={!dirty}>Reset unsaved changes</button>
                     <a className="btn btn-outline-secondary" href={profileHref} onClick={event => {
                   if (dirty && !window.confirm('Discard unsaved changes and return to your profile?')) event.preventDefault();

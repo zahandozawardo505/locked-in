@@ -1,60 +1,38 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { endDemoSession, getDemoSession, startDemoSession } from './demo-session.js';
-import { saveDemoProfile } from './profile-editing.js';
+import { getDemoSession, isDemoAdmin, isDemoProfessional } from './demo-session.js';
 import { getDemoProfile } from './demo-profiles.js';
+import { SESSION_KEY } from '../api/sync.js';
 
-function storage() {
-  const entries = new Map();
+function storage(session) {
+  const entries = new Map(session ? [[SESSION_KEY, JSON.stringify(session)]] : []);
   return { getItem: (key) => entries.get(key) ?? null, setItem: (key, value) => entries.set(key, value), removeItem: (key) => entries.delete(key) };
 }
 
-test('login session maps each demo email to the correct profile', () => {
-  for (const id of ['alex', 'sara', 'omar']) {
+const serverProfile = { id: '7', fullName: 'Lina Park', email: 'lina@example.com', role: 'member', memberSince: 'November 2026', bio: '', activityLevel: '' };
+
+test('the session comes from the cached server profile', () => {
+  const store = storage({ profile: serverProfile, assistant: null });
+  assert.deepEqual(getDemoSession(store), { profileId: '7', fullName: 'Lina Park', email: 'lina@example.com', role: 'member', professionalType: undefined });
+  assert.deepEqual(getDemoProfile('7', store), serverProfile);
+});
+
+test('missing, corrupted or incomplete cache entries mean signed out', () => {
+  assert.equal(getDemoSession(storage()), null);
+  for (const value of ['not JSON', 'null', '{}', '{"profile":{}}', '{"profile":{"id":7}}']) {
     const store = storage();
-    const profile = getDemoProfile(id);
-    assert.equal(startDemoSession({ email: profile.email }, store), true);
-    assert.deepEqual(getDemoSession(store), { profileId: id, fullName: profile.fullName, email: profile.email });
-    assert.deepEqual(JSON.parse(store.getItem('locked-in:demo-session')), { profileId: id });
+    store.setItem(SESSION_KEY, value);
+    assert.equal(getDemoSession(store), null, value);
   }
-});
-
-test('rejects unknown accounts and invalid or corrupted stored sessions', () => {
-  const store = storage();
-  assert.equal(startDemoSession({ email: 'unknown@example.com' }, store), false);
-  for (const value of ['not JSON', 'null', '{}', '{"profileId":"unknown"}']) {
-    store.setItem('locked-in:demo-session', value);
-    assert.equal(getDemoSession(store), null);
-  }
-});
-
-test('profile edits update the displayed account name without changing login identity', () => {
-  const store = storage();
-  startDemoSession({ email: 'alex@example.com' }, store);
-  saveDemoProfile('alex', { ...getDemoProfile('alex'), fullName: 'Updated Name', email: 'edited@example.com' }, store);
-  assert.deepEqual(getDemoSession(store), { profileId: 'alex', fullName: 'Updated Name', email: 'edited@example.com' });
-});
-
-test('logout clears only the identity and preserves profile and fitness records', () => {
-  const store = storage();
-  startDemoSession({ email: 'alex@example.com', password: 'not-stored' }, store);
-  store.setItem('locked-in:fitness:alex', 'sample fitness records');
-  saveDemoProfile('alex', getDemoProfile('alex'), store);
-  assert.equal(endDemoSession(store), true);
-  assert.equal(getDemoSession(store), null);
-  assert.equal(store.getItem('locked-in:fitness:alex'), 'sample fitness records');
-  assert.ok(store.getItem('locked-in:demo-profile:alex'));
-  assert.equal(startDemoSession({ email: 'sara@example.com' }, store), true);
-  assert.equal(getDemoSession(store).profileId, 'sara');
-});
-
-test('blocked session storage cannot report successful login or logout', () => {
-  const blocked = {
-    getItem() { throw new Error('Blocked'); },
-    setItem() { throw new Error('Blocked'); },
-    removeItem() { throw new Error('Blocked'); },
-  };
-  assert.equal(startDemoSession({ email: 'alex@example.com' }, blocked), false);
-  assert.equal(endDemoSession(blocked), false);
+  const blocked = { getItem() { throw new Error('Blocked'); } };
   assert.equal(getDemoSession(blocked), null);
+});
+
+test('UI permissions follow the role the server returned', () => {
+  assert.equal(isDemoAdmin({ role: 'admin' }), true);
+  assert.equal(isDemoProfessional({ role: 'professional' }), true);
+  for (const role of ['member', 'professional', undefined]) assert.equal(isDemoAdmin({ role }), false);
+  for (const role of ['member', 'admin', undefined]) assert.equal(isDemoProfessional({ role }), false);
+  assert.equal(isDemoAdmin(null), false);
+  assert.equal(isDemoProfessional(undefined), false);
 });

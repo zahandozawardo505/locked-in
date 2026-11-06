@@ -1,4 +1,5 @@
 import { todayDate, isValidDate } from './fitness-data.js';
+import { push, readSession } from '../api/sync.js';
 
 const builtInAccounts = ['alex', 'sara', 'omar', 'admin', 'professional'];
 const nutrients = ['cal', 'protein', 'carbs', 'fat'];
@@ -68,6 +69,7 @@ export function saveNutritionHistory(id, data, storage = globalThis.sessionStora
   if (!valid(data)) return false;
   try {
     storage.setItem(key(id), JSON.stringify(data));
+    if (storage === globalThis.sessionStorage && readSession()?.profile.id === id) push('nutrition', data);
     return true;
   } catch { return false; }
 }
