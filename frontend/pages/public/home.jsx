@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react';
 import '../../css/pages/react-home.css';
 import '../../css/pages/home-brand.css';
 import initializeInline from '../../js/pages/home-page.js';
+import LightRibbons from '../../components/LightRibbons.jsx';
+import HeroToday from '../../components/HeroToday.jsx';
 export default function Home() {
   const actions = useRef({});
   useEffect(() => {
@@ -14,33 +16,22 @@ export default function Home() {
 
 
 <header className="lh-hero" aria-labelledby="lh-hero-title">
-<div className="lh-hero-media" aria-hidden="true">
-<img src="/assets/workouts/1517963879433-6ad2b056d712.jpg" alt="" />
-</div>
-<div className="lh-hero-streaks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+<LightRibbons className="lh-hero-ribbons" />
+<div className="lh-hero-shade" aria-hidden="true"></div>
 <div className="container lh-hero-grid">
-<div className="lh-hero-top">
-<span>Your training, organised</span>
-<span className="d-none d-md-inline">Progress that lasts</span>
-<nav className="lh-hero-links d-none d-lg-flex" aria-label="Explore">
-<a href="/exercises">Exercises</a>
-<a href="/coaches">Coaches</a>
-<a href="/nutritionists">Nutrition</a>
-<a href="/community/posts">Community</a>
-</nav>
-</div>
-<div className="lh-hero-main">
-<div className="lh-hero-panel">
-<span className="eyebrow">Workouts · Nutrition · Coaching</span>
-<h1 className="hero-title" id="lh-hero-title">Every set logged.<br /><span className="lh-hero-accent">Every meal tracked.</span><br />Train Locked In.</h1>
+<div className="lh-hero-copy">
+<span className="live-pill"><i className="live-dot" aria-hidden="true"></i>workouts / nutrition / coaching</span>
+<h1 className="hero-title" id="lh-hero-title">Every set logged.<br />Every meal tracked.<br />Train <em className="serif-accent">locked in.</em></h1>
 <p className="hero-subtitle">Workout plans, nutrition tracking and real coaches in one app. Log every set and watch your records climb.</p>
+<div className="lh-hero-actions">
+<a href="/register" className="btn-pink" id="hero-start-btn"><i className="bi bi-lightning-charge-fill" aria-hidden="true"></i> Start Training</a>
+<a href="/coaches" className="btn-ghost" id="hero-coach-btn">Find a Coach <i className="bi bi-arrow-right" aria-hidden="true"></i></a>
 </div>
-<a className="lh-hero-session" href="/exercises/details?id=push-day" aria-label="Preview today's session: Push Day">
-<img src="/assets/workouts/1598971639058-fab3c3109a00.jpg" alt="" />
-<span className="lh-hero-play" aria-hidden="true"><i className="bi bi-play-fill"></i></span>
-<span className="lh-hero-session-text"><small>Today&apos;s session</small><strong>Push Day · 45 min</strong></span>
-</a>
+<p className="lh-hero-note mono">one account / every set, meal and goal</p>
 </div>
+<HeroToday />
+</div>
+<div className="container">
 <div className="lh-hero-bottom">
 <div className="hero-stats lh-hero-stats">
 <div className="hero-stat-item"><div className="hero-stat-value">2.4K+</div><div className="hero-stat-label">Active members</div></div>
@@ -48,10 +39,7 @@ export default function Home() {
 <div className="hero-stat-item"><div className="hero-stat-value">95+</div><div className="hero-stat-label">Nutritionists</div></div>
 <div className="hero-stat-item"><div className="hero-stat-value">50K+</div><div className="hero-stat-label">Workouts logged</div></div>
 </div>
-<div className="lh-hero-actions">
-<a href="/register" className="btn-pink" id="hero-start-btn"><i className="bi bi-lightning-charge-fill" aria-hidden="true"></i> Start Training</a>
-<a href="/coaches" className="btn-ghost" id="hero-coach-btn">Find a Coach <i className="bi bi-arrow-right" aria-hidden="true"></i></a>
-</div>
+<span className="live-pill"><i className="live-dot is-blue" aria-hidden="true"></i>progress you can see, day by day</span>
 </div>
 </div>
 </header>
@@ -354,7 +342,7 @@ export default function Home() {
 <div className="lh-community">
 <div className="lh-community-copy">
 <span className="eyebrow">Live fitness community</span>
-<h2 className="lh-community-title">Connect, share &amp; stay accountable</h2>
+<h2 className="lh-community-title">Connect, share &amp; stay <em className="serif-accent">accountable</em></h2>
 <p>Join dedicated athletes and everyday lifters. Browse real workouts, high-protein recipes, PR celebrations, polls and coaching tips in the community feed.</p>
 <div className="d-flex flex-wrap gap-3">
 <a href="/community/posts" className="btn-pink"><i className="bi bi-chat-square-dots-fill" aria-hidden="true"></i> Open Community Posts</a>
@@ -372,10 +360,10 @@ export default function Home() {
 
 <section className="mb-5" id="cta-section">
 <div className="lh-cta">
-<div className="lh-cta-media" aria-hidden="true"><img src="/assets/workouts/1605296867304-46d5465a13f1.jpg" alt="" /></div>
+<div className="lh-cta-media" aria-hidden="true"><img src="/assets/workouts/1605296867304-46d5465a13f1.jpg" alt="" /><LightRibbons variant="band" /></div>
 <div className="lh-cta-copy">
 <span className="eyebrow">Start today</span>
-<h2>Ready to lock in?</h2>
+<h2>Ready to <em className="serif-accent">lock in?</em></h2>
 <p>Join thousands training smarter every day.</p>
 </div>
 <a href="/register" className="btn-pink" id="cta-start-btn">Start Training <i className="bi bi-arrow-right" aria-hidden="true"></i></a>

@@ -48,6 +48,7 @@ export default function App({ connection = 'signed-out' }) {
 
   return (
     <div className="site-layout">
+      <div className="ambient-light" aria-hidden="true"><span /><span /><span /></div>
       <Navbar />
       <div className="site-content">
         <Suspense fallback={<main className="container py-5" role="status">Loading page…</main>}>

@@ -1,0 +1,137 @@
+/* ============================================================
+   LOCKED-IN — Motion & glass layer (motion.css)
+   ============================================================
+   Scroll reveals, count-up numbers (js/motion), drifting ambient
+   light, frosted-glass cards that lift on hover, growing bars,
+   self-drawing chart lines, live status pills, and an italic
+   serif accent for headings. Loaded after brand.css.
+   ============================================================ */
+
+:root {
+  --font-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --glass-bg: linear-gradient(180deg, rgba(18, 52, 110, 0.55), rgba(8, 30, 70, 0.5));
+  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* ── Ambient light: soft blue and pink glows drifting behind the page ── */
+.ambient-light {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ambient-light span {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  opacity: 0.55;
+  animation: li-drift 38s ease-in-out infinite alternate;
+}
+.ambient-light span:nth-child(1) { top: -30vmax; right: -18vmax; background: radial-gradient(closest-side, rgba(44, 146, 229, 0.32), transparent); }
+.ambient-light span:nth-child(2) { bottom: -34vmax; left: -22vmax; background: radial-gradient(closest-side, rgba(237, 31, 142, 0.16), transparent); animation-duration: 46s; animation-delay: -12s; }
+.ambient-light span:nth-child(3) { top: 30%; left: 35%; width: 40vmax; height: 40vmax; background: radial-gradient(closest-side, rgba(87, 170, 240, 0.12), transparent); animation-duration: 52s; animation-delay: -24s; }
+@keyframes li-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-8vmax, 6vmax, 0) scale(1.12); }
+}
+
+/* ── Scroll reveal (js/motion/motion.js tags the elements) ── */
+.motion-ready [data-reveal]:not([data-reveal="in"]) { opacity: 0; }
+.motion-ready [data-reveal="in"] { animation: li-reveal 760ms var(--ease-out) var(--reveal-delay, 0ms) backwards; }
+@keyframes li-reveal {
+  from { opacity: 0; transform: translateY(22px) scale(0.985); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+/* Pages arrive with a short fade, like a panel settling into place. */
+.motion-ready .site-content > * { animation: li-page-in 520ms ease-out backwards; }
+@keyframes li-page-in { from { opacity: 0; } }
+
+/* Bars and chart lines grow once their card has been revealed. */
+.motion-ready [data-reveal="in"] :is(.progress-bar, .lh-bar > span) {
+  transform-origin: left center;
+  animation: li-grow-x 1100ms var(--ease-out) calc(var(--reveal-delay, 0ms) + 250ms) backwards;
+}
+@keyframes li-grow-x { from { transform: scaleX(0); } }
+.fitness-trend-chart polyline, .lh-spark polyline { stroke-dasharray: 1; }
+.motion-ready [data-reveal="in"] :is(.fitness-trend-chart, .lh-spark) polyline { animation: li-draw 1500ms var(--ease-out) calc(var(--reveal-delay, 0ms) + 200ms) backwards; }
+.motion-ready [data-reveal="in"] .fitness-trend-chart :is(circle, polygon) { animation: li-fade 600ms ease calc(var(--reveal-delay, 0ms) + 1100ms) backwards; }
+@keyframes li-draw { from { stroke-dashoffset: 1; } }
+@keyframes li-fade { from { opacity: 0; } }
+
+/* ── Frosted glass cards that lift on hover ── */
+.site-layout .site-content :is(.fitness-stat, .fitness-panel, .stat-card, .chart-card, .spec-stat-card, .spec-panel, .lh-community) {
+  background: var(--glass-bg);
+  border-color: rgba(120, 170, 240, 0.2);
+  box-shadow: var(--glass-edge), 0 18px 50px rgba(1, 8, 22, 0.28);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+.site-layout .site-content :is(.pro-card, .coach-card, .nutri-card, .fitness-stat, .stat-card, .spec-stat-card, .plan-card, .wk-routine-card, .fitness-goal-card) {
+  transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out), border-color 260ms ease;
+}
+.site-layout .site-content :is(.pro-card, .coach-card, .nutri-card, .fitness-stat, .stat-card, .spec-stat-card, .plan-card, .wk-routine-card, .fitness-goal-card):hover {
+  transform: translateY(-5px);
+  border-color: rgba(87, 170, 240, 0.65);
+  box-shadow: var(--glass-edge), 0 22px 48px rgba(1, 8, 22, 0.45), 0 0 0 1px rgba(44, 146, 229, 0.25), 0 10px 40px rgba(44, 146, 229, 0.18);
+}
+
+/* ── Live status pill: mono text with a pulsing dot ── */
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 14px 7px 12px;
+  border: 1px solid rgba(157, 196, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(2, 14, 36, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #CFE4FA;
+  white-space: nowrap;
+}
+.live-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-pink);
+  animation: li-ping 2.2s ease-out infinite;
+}
+.live-dot.is-blue { background: var(--color-primary); animation-name: li-ping-blue; }
+@keyframes li-ping {
+  0% { box-shadow: 0 0 0 0 rgba(237, 31, 142, 0.6); }
+  70%, 100% { box-shadow: 0 0 0 8px rgba(237, 31, 142, 0); }
+}
+@keyframes li-ping-blue {
+  0% { box-shadow: 0 0 0 0 rgba(44, 146, 229, 0.65); }
+  70%, 100% { box-shadow: 0 0 0 8px rgba(44, 146, 229, 0); }
+}
+.mono { font-family: var(--font-mono); }
+
+/* ── Italic serif accent inside headings ("Train locked in.") ── */
+.site-layout .serif-accent,
+.site-layout .site-content .section-heading h2 > span:first-child {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: normal;
+  letter-spacing: -0.005em;
+  font-size: 1.12em;
+  line-height: 0.9;
+}
+
+.light-ribbons { display: block; width: 100%; height: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-light span, .live-dot { animation: none; }
+  .site-layout .site-content :is(.pro-card, .coach-card, .nutri-card, .fitness-stat, .stat-card, .spec-stat-card, .plan-card, .wk-routine-card, .fitness-goal-card) { transition: none; }
+  .site-layout .site-content :is(.pro-card, .coach-card, .nutri-card, .fitness-stat, .stat-card, .spec-stat-card, .plan-card, .wk-routine-card, .fitness-goal-card):hover { transform: none; }
+}

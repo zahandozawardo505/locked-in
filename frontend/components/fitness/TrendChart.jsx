@@ -29,7 +29,7 @@ export default function TrendChart({ title, records, valueKey, unit, color = '#9
           const value = low + (high - low) * index / 3;
           return <g key={index}><line x1="64" x2="594" y1={y(value)} y2={y(value)} className="fitness-chart-grid" strokeDasharray="4 4" /><text x="54" y={y(value) + 4} textAnchor="end" className="fitness-axis-label">{value.toFixed(1)}</text></g>;
         })}
-        {points.length > 1 && <><polygon points={`${x(0)},205 ${line} ${x(points.length - 1)},205`} fill={color} opacity="0.06" /><polyline points={line} fill="none" stroke={color} strokeWidth="3" strokeLinejoin="round" /></>}
+        {points.length > 1 && <><polygon points={`${x(0)},205 ${line} ${x(points.length - 1)},205`} fill={color} opacity="0.06" /><polyline points={line} pathLength="1" fill="none" stroke={color} strokeWidth="3" strokeLinejoin="round" /></>}
         {points.map((point, index) => <circle key={point.id} cx={x(index)} cy={y(point[valueKey])} r="4" fill={color}><title>{point.date}: {point[valueKey].toFixed(1)} {unit}</title></circle>)}
         <text x="64" y="235" className="fitness-axis-label">{bounds?.start || points[0].date}</text>
         <text x="594" y="235" textAnchor="end" className="fitness-axis-label">{bounds?.end || (points.length > 1 ? points.at(-1).date : '')}</text>

@@ -8,14 +8,16 @@
     "build": "vite build",
     "preview": "vite preview",
     "test:registration": "node --test js/pages/registration-validation.test.js",
-    "test:login": "node --test js/pages/login-validation.test.js js/pages/demo-accounts.test.js js/pages/demo-session.test.js",
+    "test:login": "node --test js/pages/login-validation.test.js js/pages/demo-session.test.js",
     "test:profile": "node --test js/pages/demo-profiles.test.js js/pages/profile-editing.test.js js/pages/fitness-data.test.js",
     "test:password": "node --test js/pages/demo-passwords.test.js",
-    "test": "node --test js/pages/*.test.js"
+    "test": "node --test js/pages/*.test.js js/motion/*.test.js"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "5.2.8",
     "@fontsource-variable/inter": "5.2.8",
+    "@fontsource-variable/jetbrains-mono": "5.2.8",
+    "@fontsource/instrument-serif": "5.2.8",
     "bootstrap": "^5.3.3",
     "bootstrap-icons": "^1.11.3",
     "react": "^18.3.1",
