@@ -164,8 +164,8 @@ export default function Assistant() {
           </div>)}
         </div>}
         <div className="assistant-messages card-body" role="log" aria-live="polite" ref={logRef}>
-          {!session ? <p className="small mb-0"><a href="/login">Log in</a> to chat with your companion. It can read and update your tracker when you allow it.</p>
-            : !chat.messages.length && <p className="text-body-secondary small">Try “I lost 2 kg”, “I weigh 78 kg”, “show my progress” or “take me to the tracker”. The real AI model is still being built.</p>}
+          {!session ? <p className="small mb-0"><a href="/login">Log in</a> to chat with your companion.</p>
+            : !chat.messages.length && <p className="text-body-secondary small">The AI companion isn’t connected yet. It will answer here once the AI team’s model is plugged in.</p>}
           {session && chat.messages.map((message, index) => <div className={`assistant-message ${message.role}`} key={index}>
             <p className={`mb-1${message.role === 'error' ? ' text-danger' : ''}`}><strong>{message.role === 'user' ? 'You' : message.role === 'error' ? 'Problem' : 'Companion'}: </strong>{message.text}</p>
             {message.actions?.map((action) => <div className="assistant-action border rounded p-2 mb-2 small" key={action.id}>

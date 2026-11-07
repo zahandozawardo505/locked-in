@@ -1,3 +1,4 @@
+import re
 from datetime import date, timedelta
 
 from django.test import TestCase, override_settings
@@ -10,17 +11,22 @@ from apps.progress import services as progress
 from .engine import AssistantEngine, EngineReply, ToolCall
 
 
-class EchoToolEngine(AssistantEngine):
-    """Test engine: asks for one read tool, then answers with what it got back."""
-    name = 'test'
+class ScriptedEngine(AssistantEngine):
+    """Test engine: turns a few fixed sentences into tool calls so the
+    permission, confirmation and saving pipeline can be tested without a model."""
+    name = 'scripted'
 
     def reply(self, context):
-        if context.history and context.history[-1].role == 'tool':
-            return EngineReply(text=f'Tool said: {context.history[-1].content}')
-        return EngineReply(text='Checking', tool_calls=[ToolCall('get_today_nutrition', {}), ToolCall('not_a_tool', {})])
+        text = context.message
+        if match := re.search(r'lost (\d+(?:\.\d+)?) kg', text):
+            return EngineReply(text='Updating', tool_calls=[ToolCall('change_weight', {'delta_kg': -float(match.group(1))}), ToolCall('navigate', {'page': 'weight_history'})])
+        if match := re.search(r'weigh (\d+(?:\.\d+)?) kg', text):
+            return EngineReply(text='Logging', tool_calls=[ToolCall('log_weight', {'weight_kg': float(match.group(1))})])
+        return EngineReply(text='OK')
 
 
-class AssistantTests(TestCase):
+@override_settings(AI_ASSISTANT_ENGINE='apps.ai_assistant.tests.ScriptedEngine')
+class PipelineTests(TestCase):
     def setUp(self):
         self.user = User.objects.create_user(email='a@example.com', password='Training42', full_name='A User')
         progress.log_weight(self.user, 80, day=date.today() - timedelta(days=3))
@@ -63,6 +69,37 @@ class AssistantTests(TestCase):
         self.client.patch('/api/assistant/settings/', {'canEditData': True, 'confirmChanges': False}, format='json')
         action = self.chat('I weigh 900 kg')['actions'][0]
         self.assertEqual(action['status'], 'failed')
+
+
+class EchoToolEngine(AssistantEngine):
+    """Test engine: asks for one read tool, then answers with what it got back."""
+    name = 'test'
+
+    def reply(self, context):
+        if context.history and context.history[-1].role == 'tool':
+            return EngineReply(text=f'Tool said: {context.history[-1].content}')
+        return EngineReply(text='Checking', tool_calls=[ToolCall('get_today_nutrition', {}), ToolCall('not_a_tool', {})])
+
+
+class AssistantTests(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(email='a@example.com', password='Training42', full_name='A User')
+        progress.log_weight(self.user, 80, day=date.today() - timedelta(days=3))
+        self.client = APIClient()
+        self.client.force_authenticate(self.user)
+
+    def chat(self, message, **extra):
+        return self.client.post('/api/assistant/chat/', {'message': message, 'page': '/profile', **extra}, format='json').json()
+
+    def test_default_engine_does_nothing(self):
+        self.client.patch('/api/assistant/settings/', {'canEditData': True, 'confirmChanges': False}, format='json')
+        for message in ['I lost 2 kg', 'I weigh 79 kg', 'show my progress', 'take me to the tracker']:
+            result = self.chat(message)
+            self.assertIn("isn't connected yet", result['reply']['text'])
+            self.assertEqual(result['actions'], [])
+            self.assertFalse(result.get('navigate'))
+            self.assertFalse(result.get('refresh'))
+        self.assertEqual(progress.latest_weight(self.user).weight_kg, 80)
 
     @override_settings(AI_ASSISTANT_ENGINE='apps.ai_assistant.tests.EchoToolEngine')
     def test_custom_engine_gets_read_tool_results(self):

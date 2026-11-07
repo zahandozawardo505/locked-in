@@ -2,8 +2,9 @@
 
 This is the contract between the website and the AI team's model. The website
 side is finished: chat storage, permissions, confirmations, tools that change
-user data, navigation and page refresh all work today with a placeholder
-engine. The AI team replaces one class.
+user data, navigation and page refresh are built and covered by tests. The
+default engine (`NotConnectedEngine`) does nothing: it answers every message
+with "not connected yet" and calls no tools. The AI team replaces one class.
 
 ```
  Browser (components/Assistant.jsx)

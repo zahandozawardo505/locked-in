@@ -125,7 +125,7 @@ REST_FRAMEWORK = {
 }
 
 # ── AI assistant ───────────────────────────────────────────────────────────
-# Dotted path to the class that answers chat messages. The default engine is a
-# placeholder that only recognises a few fixed phrases; the AI team replaces it.
+# Dotted path to the class that answers chat messages. The default engine does
+# nothing (same reply to everything, no tools); the AI team replaces it.
 # See docs/ai/INTEGRATION.md.
-AI_ASSISTANT_ENGINE = os.getenv('AI_ASSISTANT_ENGINE', 'apps.ai_assistant.engine.PlaceholderEngine')
+AI_ASSISTANT_ENGINE = os.getenv('AI_ASSISTANT_ENGINE', 'apps.ai_assistant.engine.NotConnectedEngine')

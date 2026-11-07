@@ -110,9 +110,9 @@ The chat panel (robot button, bottom right) is connected to
 read / change my data?"), Confirm/Cancel for every change, saving the change,
 and opening the right page afterwards.
 
-The "brain" is a placeholder that only understands a few fixed sentences
-("I lost 2 kg", "I weigh 78 kg", "show my progress", "take me to the tracker").
-The AI team replaces it with their own model by writing one engine class; see
+There is no "brain" yet: the default engine gives the same "not connected yet"
+answer to every message and never reads or changes anything. The AI team plugs
+in their own model by writing one engine class; see
 [docs/ai/INTEGRATION.md](docs/ai/INTEGRATION.md). The plan for building the
 model, the data it needs and how to evaluate it is in
 [docs/ai/ROADMAP.md](docs/ai/ROADMAP.md).
