@@ -40,3 +40,94 @@
 .site-layout .site-content .page-specialist-dashboard .spec-header-card { padding: 24px; margin-bottom: 24px; }
 .site-layout .site-content .page-specialist-dashboard .spec-panel { padding: 24px; margin-bottom: 24px; }
 .site-layout .site-content .page-specialist-dashboard .spec-stat-card { padding: 20px; }
+
+/* ── 2. Color & icons: color marks problems only ─────────── */
+/* Scope helper: every admin page wrapper is .page-admin-* */
+
+/* Stat cards are numbers: no hover lift, captions in the muted role */
+.site-layout .site-content :is(.stat-card, .spec-stat-card):hover { transform: none; box-shadow: none; }
+.site-layout .site-content .stat-card .stat-change,
+.site-layout .site-content .stat-card .stat-change.up,
+.site-layout .site-content .spec-stat-trend,
+.site-layout .site-content .spec-stat-trend.up { color: var(--color-muted); }
+.site-layout .site-content .stat-card .stat-change.attention { color: var(--color-warning); }
+.site-layout .site-content .stat-card .stat-change.attention-danger { color: var(--color-danger); }
+
+/* Neutral states become quiet text; warning and danger keep their color */
+.site-layout .site-content [class*="page-admin-"] :is(.badge-li.badge-success, .badge-li.badge-primary, .badge-li.badge-info, .badge-li.badge-accent, .badge-li.badge-muted),
+.site-layout .site-content [class*="page-admin-"] :is(.badge-validity.valid, .badge-validity.unverified) {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-text-secondary);
+  padding-left: 0;
+  padding-right: 0;
+}
+.site-layout .site-content [class*="page-admin-"] :is(.badge-li.badge-success, .badge-li.badge-primary, .badge-li.badge-info, .badge-li.badge-accent, .badge-li.badge-muted).badge-dot::before {
+  background: var(--color-border-strong);
+}
+.site-layout .site-content [class*="page-admin-"] .badge-validity.valid i { color: var(--color-primary); }
+.site-layout .site-content [class*="page-admin-"] .badge-validity.pending { background: var(--color-warning-soft); color: var(--color-warning); border-color: transparent; }
+.site-layout .site-content [class*="page-admin-"] .badge-validity.revoked { background: var(--color-danger-soft); color: var(--color-danger); border-color: transparent; }
+
+/* Trust meter: a healthy score is neutral, low scores carry the color */
+.site-layout .site-content [class*="page-admin-"] .trust-fill.trust-high { background: var(--color-text-secondary); opacity: .55; }
+.site-layout .site-content [class*="page-admin-"] .trust-fill.trust-med  { background: var(--color-warning); }
+.site-layout .site-content [class*="page-admin-"] .trust-fill.trust-low  { background: var(--color-danger); }
+
+/* Avatars: one neutral chip instead of per-user tints */
+.site-layout .site-content [class*="page-admin-"] .avatar-placeholder {
+  background: var(--color-surface-alt) !important;
+  color: var(--color-text-secondary) !important;
+  border: 1px solid var(--color-border);
+}
+
+/* Activity log icons: neutral, sanctions tinted */
+.site-layout .site-content [class*="page-admin-"] .activity-icon {
+  background: var(--color-surface-alt);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+}
+.site-layout .site-content [class*="page-admin-"] .activity-icon.is-danger { background: var(--color-danger-soft); color: var(--color-danger); border-color: transparent; }
+
+/* Tab counts: quiet numbers; only open reports stay red */
+.site-layout .site-content [class*="page-admin-"] .admin-subnav .subnav-badge {
+  background: var(--color-surface-alt);
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.site-layout .site-content [class*="page-admin-"] .admin-subnav .subnav-badge#badge-nav-reports { background: var(--color-danger-soft); color: var(--color-danger); }
+
+/* Platform health: values in the text color, not five greens */
+.site-layout .site-content .page-admin-dashboard .card-li-flat :is(.text-success, .text-primary) { color: var(--color-text) !important; }
+.site-layout .site-content .page-admin-dashboard .card-li-flat .badge-validity.valid i { color: var(--color-success); }
+
+/* Destructive actions in cards: outline, so one filled button leads */
+.site-layout .site-content [class*="page-admin-"] :is(.report-actions, .application-actions) .btn-li-danger {
+  background: transparent;
+  color: var(--color-danger);
+  border: 1px solid color-mix(in srgb, var(--color-danger) 45%, transparent);
+}
+.site-layout .site-content [class*="page-admin-"] :is(.report-actions, .application-actions) .btn-li-danger:hover {
+  background: var(--color-danger-soft);
+}
+
+/* Pro portal: no glow, no tri-color stripe, plain raised surfaces */
+.site-layout .site-content .page-specialist-dashboard .spec-glow,
+.site-layout .site-content .pro-apply-glow { display: none; }
+.site-layout .site-content .page-specialist-dashboard .spec-header-card { background: var(--color-surface); box-shadow: none; }
+.site-layout .site-content .page-specialist-dashboard .spec-header-card::before { content: none; }
+.site-layout .site-content .page-specialist-dashboard .spec-avatar-wrap { border: 1px solid var(--color-border-strong); box-shadow: none; }
+.site-layout .site-content .page-specialist-dashboard .spec-panel { box-shadow: none; }
+.site-layout .site-content .page-specialist-dashboard .spec-stat-card:hover { border-color: var(--color-border-strong); }
+.site-layout .site-content .page-specialist-dashboard .spec-verified-badge {
+  background: var(--color-surface-alt);
+  border-color: var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+/* Coach sign-up: selected states use the brand blue, not leftover green glows */
+.site-layout .site-content :is(.role-card.selected, .exp-pill.selected) { box-shadow: none; }
+
+/* Community sidebar: figures in the text color, ranks muted */
+.site-layout .site-content .community-stat-value { color: var(--color-heading); }
+.site-layout .site-content .trending-rank { color: var(--color-muted); background: transparent; }

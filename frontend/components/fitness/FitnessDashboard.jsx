@@ -171,11 +171,11 @@ export default function FitnessDashboard({ profile }) {
           <SectionTitle title="Overview" description="Your latest entries, goal completion, and trends in one place." />
           <div className="row g-3 mb-4">
             {[
-              { label: 'Latest weight', value: latest ? `${number(toDisplayWeight(latest.weight, settings.weightUnit))} ${settings.weightUnit}` : '—', detail: latest?.date || 'Log your first entry', icon: 'speedometer2' },
-              { label: 'Weight change', value: change == null ? '—' : `${change > 0 ? '+' : ''}${number(toDisplayWeight(change, settings.weightUnit))} ${settings.weightUnit}`, detail: 'Latest minus first entry · all time', icon: 'arrow-left-right' },
-              { label: 'Goals achieved', value: `${completed} / ${goals.length}`, detail: 'Based on manually entered progress', icon: 'trophy' },
-              { label: 'Measurement logs', value: measurements.length, detail: latestMeasurement ? `Latest: ${latestMeasurement.date}` : 'Start your measurement history', icon: 'rulers' },
-            ].map(({ label, value, detail, icon }) => <div className="col-12 col-sm-6 col-lg-3" key={label}><div className="fitness-stat h-100"><div className="d-flex justify-content-between align-items-center mb-3"><span className="small text-body-secondary">{label}</span><i className={`bi bi-${icon} fitness-stat-icon`} aria-hidden="true" /></div><div className="fitness-stat-value">{value}</div><p className="fitness-stat-detail mb-0 mt-2">{detail}</p></div></div>)}
+              { label: 'Latest weight', value: latest ? `${number(toDisplayWeight(latest.weight, settings.weightUnit))} ${settings.weightUnit}` : '—', detail: latest?.date || 'Log your first entry' },
+              { label: 'Weight change', value: change == null ? '—' : `${change > 0 ? '+' : ''}${number(toDisplayWeight(change, settings.weightUnit))} ${settings.weightUnit}`, detail: 'Latest minus first entry · all time' },
+              { label: 'Goals achieved', value: `${completed} / ${goals.length}`, detail: 'Based on manually entered progress' },
+              { label: 'Measurement logs', value: measurements.length, detail: latestMeasurement ? `Latest: ${latestMeasurement.date}` : 'Start your measurement history' },
+            ].map(({ label, value, detail }) => <div className="col-12 col-sm-6 col-lg-3" key={label}><div className="fitness-stat h-100"><div className="d-flex justify-content-between align-items-center mb-3"><span className="small text-body-secondary">{label}</span></div><div className="fitness-stat-value">{value}</div><p className="fitness-stat-detail mb-0 mt-2">{detail}</p></div></div>)}
           </div>
           <div className="fitness-panel mb-3">
             <div className="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"><div><h3 className="h6 mb-1">Weight trend</h3><p className="small text-body-secondary mb-0">Changes over time, without judging direction.</p></div><div><label className="visually-hidden" htmlFor="chart-range">Chart date range</label><select id="chart-range" className="form-select form-select-sm" value={settings.chartRange} onChange={(event) => changeSetting('chartRange', event.target.value)}><option value="all">All time</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></div></div>

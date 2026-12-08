@@ -169,7 +169,7 @@ export default function ProfessionalApply() {
             <i className="bi bi-patch-check-fill" aria-hidden="true"></i> Locked-In professional network
           </div>
           <h1 className="pro-apply-title">
-            Sign up as a <span className="accent">Coach</span> or <span className="accent">Nutritionist</span>
+            Sign up as a coach or nutritionist
           </h1>
           <p className="pro-apply-subtitle">
             Monetize your fitness expertise, publish workout programs, track real client progress, and get discovered by thousands of active trainees.

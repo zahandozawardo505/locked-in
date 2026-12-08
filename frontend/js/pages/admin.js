@@ -188,8 +188,8 @@ export default function initialize() {
 
     container.innerHTML = list.map(item => `
       <li class="activity-item">
-        <div class="activity-icon" style="background:${item.severity === 'success' ? 'rgba(0,230,118,0.15)' : item.severity === 'danger' ? 'rgba(255,82,82,0.15)' : 'rgba(64,196,255,0.15)'};color:${item.severity === 'success' ? '#00e676' : item.severity === 'danger' ? '#ff5252' : '#40c4ff'};">
-          <i class="bi ${item.severity === 'success' ? 'bi-shield-check' : item.severity === 'danger' ? 'bi-shield-x' : 'bi-gear'}"></i>
+        <div class="activity-icon${item.severity === 'danger' ? ' is-danger' : ''}">
+          <i class="bi ${item.severity === 'success' ? 'bi-shield-check' : item.severity === 'danger' ? 'bi-shield-x' : 'bi-gear'}" aria-hidden="true"></i>
         </div>
         <div class="activity-text">
           <strong>${item.action}</strong>: ${item.target}

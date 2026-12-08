@@ -281,9 +281,6 @@ export default function SpecialistDashboard() {
             <div className="row g-3 mb-4">
               <div className="col-sm-6 col-lg-3">
                 <div className="spec-stat-card">
-                  <div className="spec-stat-icon green">
-                    <i className="bi bi-graph-up-arrow" aria-hidden="true"></i>
-                  </div>
                   <div>
                     <div className="spec-stat-value">${financials.mrr.toLocaleString()}</div>
                     <div className="spec-stat-label">Monthly revenue (MRR)</div>
@@ -296,9 +293,6 @@ export default function SpecialistDashboard() {
 
               <div className="col-sm-6 col-lg-3">
                 <div className="spec-stat-card">
-                  <div className="spec-stat-icon orange">
-                    <i className="bi bi-people-fill" aria-hidden="true"></i>
-                  </div>
                   <div>
                     <div className="spec-stat-value">{clients.length}</div>
                     <div className="spec-stat-label">Active trainees</div>
@@ -311,9 +305,6 @@ export default function SpecialistDashboard() {
 
               <div className="col-sm-6 col-lg-3">
                 <div className="spec-stat-card">
-                  <div className="spec-stat-icon blue">
-                    <i className="bi bi-person-lines-fill" aria-hidden="true"></i>
-                  </div>
                   <div>
                     <div className="spec-stat-value">{totalApplicantsCount}</div>
                     <div className="spec-stat-label">Total course applicants</div>
@@ -326,9 +317,6 @@ export default function SpecialistDashboard() {
 
               <div className="col-sm-6 col-lg-3">
                 <div className="spec-stat-card">
-                  <div className="spec-stat-icon purple">
-                    <i className="bi bi-wallet2" aria-hidden="true"></i>
-                  </div>
                   <div>
                     <div className="spec-stat-value">${financials.availableBalance.toLocaleString()}</div>
                     <div className="spec-stat-label">Available payout</div>
@@ -369,7 +357,7 @@ export default function SpecialistDashboard() {
                 <div className="spec-panel">
                   <div className="spec-panel-header">
                     <h3 className="spec-panel-title">
-                      <i className="bi bi-bar-chart-fill" aria-hidden="true"></i> Monthly revenue growth (last 6 months)
+                      Monthly revenue growth (last 6 months)
                     </h3>
                     <span className="text-muted small">Updated in real-time</span>
                   </div>
@@ -402,7 +390,7 @@ export default function SpecialistDashboard() {
                 <div className="spec-panel">
                   <div className="spec-panel-header">
                     <h3 className="spec-panel-title">
-                      <i className="bi bi-journal-check" aria-hidden="true"></i> Active coaching courses &amp; pricing
+                      Active coaching courses &amp; pricing
                     </h3>
                     <button
                       type="button"
@@ -458,7 +446,7 @@ export default function SpecialistDashboard() {
                 <div className="spec-panel">
                   <div className="spec-panel-header">
                     <h3 className="spec-panel-title">
-                      <i className="bi bi-calendar-event" aria-hidden="true"></i> Upcoming Check-Ins
+                      Upcoming Check-Ins
                     </h3>
                     <span className="badge bg-surface-alt text-muted">{clients.length}</span>
                   </div>
@@ -492,7 +480,7 @@ export default function SpecialistDashboard() {
                 <div className="spec-panel">
                   <div className="spec-panel-header">
                     <h3 className="spec-panel-title">
-                      <i className="bi bi-envelope-open" aria-hidden="true"></i> Recent inquiries
+                      Recent inquiries
                     </h3>
                   </div>
 
@@ -804,9 +792,6 @@ export default function SpecialistDashboard() {
             <div className="row g-3 mb-4">
               <div className="col-md-4">
                 <div className="spec-stat-card">
-                  <div className="spec-stat-icon green">
-                    <i className="bi bi-cash-coin" aria-hidden="true"></i>
-                  </div>
                   <div>
                     <div className="spec-stat-value">${financials.mrr.toLocaleString()}</div>
                     <div className="spec-stat-label">Monthly recurring revenue</div>
@@ -817,9 +802,6 @@ export default function SpecialistDashboard() {
 
               <div className="col-md-4">
                 <div className="spec-stat-card">
-                  <div className="spec-stat-icon orange">
-                    <i className="bi bi-bank" aria-hidden="true"></i>
-                  </div>
                   <div>
                     <div className="spec-stat-value">${financials.availableBalance.toLocaleString()}</div>
                     <div className="spec-stat-label">Available to cash out</div>
@@ -830,9 +812,6 @@ export default function SpecialistDashboard() {
 
               <div className="col-md-4">
                 <div className="spec-stat-card">
-                  <div className="spec-stat-icon blue">
-                    <i className="bi bi-trophy" aria-hidden="true"></i>
-                  </div>
                   <div>
                     <div className="spec-stat-value">${financials.totalLifetime.toLocaleString()}</div>
                     <div className="spec-stat-label">Lifetime platform volume</div>

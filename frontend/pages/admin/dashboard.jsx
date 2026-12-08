@@ -57,53 +57,45 @@ export default function AdminDashboard() {
 
 <div className="stats-grid fade-in-up">
 <div className="stat-card">
-<div className="stat-icon bg-primary-soft text-primary"><i className="bi bi-people-fill" aria-hidden="true"></i></div>
 <div>
 <div className="stat-value" id="stat-total-users">{"10"}</div>
 <div className="stat-label">{"Total users"}</div>
-<div className="stat-change up"><i className="bi bi-arrow-up-short" aria-hidden="true"></i>{"100% active database"}</div>
+<div className="stat-change up">{"100% active database"}</div>
 </div>
 </div>
 <div className="stat-card">
-<div className="stat-icon bg-success-soft text-success"><i className="bi bi-patch-check-fill" aria-hidden="true"></i></div>
 <div>
 <div className="stat-value" id="stat-validity-rate">{"80%"}</div>
 <div className="stat-label">{"Validity verification rate"}</div>
-<div className="stat-change up"><i className="bi bi-check-circle" aria-hidden="true"></i>{"Audited by admin"}</div>
+<div className="stat-change up">{"Audited by admin"}</div>
 </div>
 </div>
 <div className="stat-card">
-<div className="stat-icon bg-accent-soft text-accent"><i className="bi bi-person-badge-fill" aria-hidden="true"></i></div>
 <div>
 <div className="stat-value" id="stat-verified-pros">{"3"}</div>
 <div className="stat-label">{"Verified coaches & pros"}</div>
-<div className="stat-change up"><i className="bi bi-star" aria-hidden="true"></i>{"Active coaches"}</div>
+<div className="stat-change up">{"Active coaches"}</div>
 </div>
 </div>
 <div className="stat-card">
-<div className="stat-icon bg-warning-soft text-warning"><i className="bi bi-hourglass-split" aria-hidden="true"></i></div>
 <div>
 <div className="stat-value" id="stat-pending-apps">{"4"}</div>
 <div className="stat-label">{"Pending applications"}</div>
-<div className="stat-change" style={{
-                "color": "var(--color-warning)"
-              }}><i className="bi bi-clock" aria-hidden="true"></i>{"Needs review"}</div>
+<div className="stat-change attention">{"Needs review"}</div>
 </div>
 </div>
 <div className="stat-card">
-<div className="stat-icon bg-info-soft text-info"><i className="bi bi-chat-square-text-fill" aria-hidden="true"></i></div>
 <div>
 <div className="stat-value" id="stat-total-posts">{"5"}</div>
 <div className="stat-label">{"Community posts"}</div>
-<div className="stat-change up"><i className="bi bi-chat" aria-hidden="true"></i>{"Live discussions"}</div>
+<div className="stat-change up">{"Live discussions"}</div>
 </div>
 </div>
 <div className="stat-card">
-<div className="stat-icon bg-danger-soft text-danger"><i className="bi bi-flag-fill" aria-hidden="true"></i></div>
 <div>
 <div className="stat-value" id="stat-open-reports">{"3"}</div>
 <div className="stat-label">{"Open reports"}</div>
-<div className="stat-change down"><i className="bi bi-shield-exclamation" aria-hidden="true"></i>{"Pending action"}</div>
+<div className="stat-change attention-danger">{"Pending action"}</div>
 </div>
 </div>
 </div>
