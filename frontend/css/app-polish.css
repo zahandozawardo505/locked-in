@@ -146,3 +146,17 @@
 }
 @media (max-width: 575.98px) { .site-layout .site-content .post-input-hint { display: none; } }
 .site-layout .site-content .app-empty-page p { max-width: 36rem; }
+
+/* ── 4. Type: weight for hierarchy only where it earns it ─── */
+.site-layout .site-content :is([class*="page-admin-"], .page-specialist-dashboard) :is(h2, h3, h4, h5, h6).fw-bold { font-weight: 600 !important; }
+.site-layout .site-content :is([class*="page-admin-"], .page-specialist-dashboard) :is(.fw-bold, strong, b):not(h1, h2, h3, h4, h5, h6) { font-weight: 600 !important; }
+.site-layout .site-content [class*="page-admin-"] :is(.user-cell .user-name, .applicant-name, .activity-text strong) { font-weight: 500 !important; }
+.site-layout .site-content [class*="page-admin-"] .avatar-placeholder { font-weight: 500 !important; }
+.site-layout .site-content [class*="page-admin-"] :is(.fw-semibold.small) { font-weight: 500 !important; }
+.site-layout .site-content .page-specialist-dashboard :is(.spec-name, .spec-stat-value, .plan-title-lg) { font-weight: 600; }
+.site-layout .site-content .page-specialist-dashboard .spec-stat-label { font-size: var(--fs-sm); font-weight: 400; }
+.site-layout .site-content :is(.community-stat-value, .trending-rank) { font-weight: 600; }
+
+/* Figures line up */
+.site-layout .site-content :is(.stat-value, .spec-stat-value, .community-stat-value, .trust-meter, .subnav-badge, .spec-tab-badge, .activity-time, .revenue-bar-val, .plan-price-display),
+.site-layout .site-content [class*="page-admin-"] .admin-table td { font-variant-numeric: tabular-nums; }

@@ -103,11 +103,6 @@ export default function Navbar() {
               <i className="bi bi-bell text-light" aria-hidden="true" />
             </button> */}
             {session ? <>
-            {canAdmin && (
-              <a href="/admin" className="btn btn-warning btn-sm text-dark fw-bold px-2 py-1 text-nowrap" title="Admin control center">
-                <i className="bi bi-shield-lock-fill me-1" aria-hidden="true"></i>Admin panel
-              </a>
-            )}
             <a className="profile-btn" href="/profile" title="View my profile" aria-label={`My profile: ${session.fullName}`} aria-current={isProfile ? 'page' : undefined} onClick={() => setExpanded(false)}>
                <i className="bi bi-person-circle fs-5 navbar-profile-icon" aria-hidden="true" />
                <span className="d-none d-sm-inline small navbar-account-name">{session.fullName}</span>
