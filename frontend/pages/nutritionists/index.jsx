@@ -22,7 +22,7 @@ export default function Nutritionists() {
 <i className="bi bi-chevron-right" style={{
             "color": "var(--color-muted)",
             "fontSize": "0.7rem"
-          }}></i>
+          }} aria-hidden="true"></i>
 <span style={{
             "color": "var(--color-primary)",
             "fontSize": "var(--fs-sm)"
@@ -33,7 +33,7 @@ export default function Nutritionists() {
 <p className="page-subtitle">{"Registered dietitians and sports nutrition experts. Compare specialties, experience and prices."}</p>
 <div className="stats-strip">
 <div className="stat-pill">
-<div className="stat-pill-icon"><i className="bi bi-patch-check-fill"></i></div>
+<div className="stat-pill-icon"><i className="bi bi-patch-check-fill" aria-hidden="true"></i></div>
 <div>
 <div className="stat-pill-val">{"95+"}</div>
 <div className="stat-pill-lbl">{"Verified nutritionists"}</div>
@@ -42,14 +42,14 @@ export default function Nutritionists() {
 <div className="stat-pill">
 <div className="stat-pill-icon"><i className="bi bi-star-fill" style={{
                 "color": "#ffd740"
-              }}></i></div>
+              }} aria-hidden="true"></i></div>
 <div>
 <div className="stat-pill-val">{"4.8"}</div>
 <div className="stat-pill-lbl">{"Average rating"}</div>
 </div>
 </div>
 <div className="stat-pill">
-<div className="stat-pill-icon"><i className="bi bi-people-fill"></i></div>
+<div className="stat-pill-icon"><i className="bi bi-people-fill" aria-hidden="true"></i></div>
 <div>
 <div className="stat-pill-val">{"8,200+"}</div>
 <div className="stat-pill-lbl">{"Plans delivered"}</div>
@@ -63,13 +63,13 @@ export default function Nutritionists() {
 
 <div className="filter-bar fade-in-up">
 <div className="search-wrap">
-<i className="bi bi-search"></i>
+<i className="bi bi-search" aria-hidden="true"></i>
 <input type="text" id="nutri-search" placeholder="Search nutritionists by name or specialty…" aria-label="Search nutritionists" />
 </div>
 <button className="filter-chip active" data-filter="all" id="filter-all">{"All"}</button>
 <button className="filter-chip" data-filter="sports" id="filter-sports">{"Sports nutrition"}</button>
 <button className="filter-chip" data-filter="weight" id="filter-weight">{"Weight management"}</button>
-<button className="filter-chip" data-filter="plant" id="filter-plant">{"Plant-Based"}</button>
+<button className="filter-chip" data-filter="plant" id="filter-plant">{"Plant-based"}</button>
 <button className="filter-chip" data-filter="performance" id="filter-performance">{"Performance"}</button>
 <button className="filter-chip" data-filter="clinical" id="filter-clinical">{"Clinical"}</button>
 </div>
@@ -97,8 +97,8 @@ export default function Nutritionists() {
 <div className="nutri-card-img">
 <img width="1024" height="1024" loading="lazy" decoding="async" src="/assets/nutritionists/nutri1.jpg" alt="Dr. James Chen" />
 <span className="nutri-specialty-badge">{"Sports nutrition"}</span>
-<span className="nutri-rating-badge"><i className="bi bi-star-fill"></i>{" 4.9"}</span>
-<span className="verified-badge"><i className="bi bi-patch-check-fill"></i>{" Verified"}</span>
+<span className="nutri-rating-badge"><i className="bi bi-star-fill" aria-hidden="true"></i>{" 4.9"}</span>
+<span className="verified-badge"><i className="bi bi-patch-check-fill" aria-hidden="true"></i>{" Verified"}</span>
 </div>
 <div className="nutri-card-body">
 <div className="nutri-name">{"Dr. James Chen"}</div>
@@ -130,7 +130,7 @@ export default function Nutritionists() {
 <button className="btn-show-info" onClick={event => {
                   actions.current.openModal('james');
                 }} id="btn-page-nutri-james">
-<i className="bi bi-info-circle"></i>{" Show info\n              "}</button>
+<i className="bi bi-info-circle" aria-hidden="true"></i>{" Show info\n              "}</button>
 </div>
 </div>
 </div>
@@ -141,8 +141,8 @@ export default function Nutritionists() {
 <div className="nutri-card-img">
 <img width="1024" height="1024" loading="lazy" decoding="async" src="/assets/nutritionists/nutri2.jpg" alt="Emma Clarke" />
 <span className="nutri-specialty-badge">{"Weight management"}</span>
-<span className="nutri-rating-badge"><i className="bi bi-star-fill"></i>{" 4.8"}</span>
-<span className="verified-badge"><i className="bi bi-patch-check-fill"></i>{" Verified"}</span>
+<span className="nutri-rating-badge"><i className="bi bi-star-fill" aria-hidden="true"></i>{" 4.8"}</span>
+<span className="verified-badge"><i className="bi bi-patch-check-fill" aria-hidden="true"></i>{" Verified"}</span>
 </div>
 <div className="nutri-card-body">
 <div className="nutri-name">{"Emma Clarke"}</div>
@@ -174,7 +174,7 @@ export default function Nutritionists() {
 <button className="btn-show-info" onClick={event => {
                   actions.current.openModal('emma');
                 }} id="btn-page-nutri-emma">
-<i className="bi bi-info-circle"></i>{" Show info\n              "}</button>
+<i className="bi bi-info-circle" aria-hidden="true"></i>{" Show info\n              "}</button>
 </div>
 </div>
 </div>
@@ -186,9 +186,9 @@ export default function Nutritionists() {
 <div className="nutri-img-placeholder">
 <div className="placeholder-avatar" aria-hidden="true">PM</div>
 </div>
-<span className="nutri-specialty-badge">{"Plant-Based"}</span>
-<span className="nutri-rating-badge"><i className="bi bi-star-fill"></i>{" 4.7"}</span>
-<span className="verified-badge"><i className="bi bi-patch-check-fill"></i>{" Verified"}</span>
+<span className="nutri-specialty-badge">{"Plant-based"}</span>
+<span className="nutri-rating-badge"><i className="bi bi-star-fill" aria-hidden="true"></i>{" 4.7"}</span>
+<span className="verified-badge"><i className="bi bi-patch-check-fill" aria-hidden="true"></i>{" Verified"}</span>
 </div>
 <div className="nutri-card-body">
 <div className="nutri-name">{"Priya Mehta"}</div>
@@ -220,7 +220,7 @@ export default function Nutritionists() {
 <button className="btn-show-info" onClick={event => {
                   actions.current.openModal('priya');
                 }} id="btn-page-nutri-priya">
-<i className="bi bi-info-circle"></i>{" Show info\n              "}</button>
+<i className="bi bi-info-circle" aria-hidden="true"></i>{" Show info\n              "}</button>
 </div>
 </div>
 </div>
@@ -233,8 +233,8 @@ export default function Nutritionists() {
 <div className="placeholder-avatar" aria-hidden="true">AN</div>
 </div>
 <span className="nutri-specialty-badge">{"Athletic performance"}</span>
-<span className="nutri-rating-badge"><i className="bi bi-star-fill"></i>{" 4.8"}</span>
-<span className="verified-badge"><i className="bi bi-patch-check-fill"></i>{" Verified"}</span>
+<span className="nutri-rating-badge"><i className="bi bi-star-fill" aria-hidden="true"></i>{" 4.8"}</span>
+<span className="verified-badge"><i className="bi bi-patch-check-fill" aria-hidden="true"></i>{" Verified"}</span>
 </div>
 <div className="nutri-card-body">
 <div className="nutri-name">{"Alex Novak"}</div>
@@ -266,7 +266,7 @@ export default function Nutritionists() {
 <button className="btn-show-info" onClick={event => {
                   actions.current.openModal('alex');
                 }} id="btn-page-nutri-alex">
-<i className="bi bi-info-circle"></i>{" Show info\n              "}</button>
+<i className="bi bi-info-circle" aria-hidden="true"></i>{" Show info\n              "}</button>
 </div>
 </div>
 </div>
@@ -279,8 +279,8 @@ export default function Nutritionists() {
 <div className="placeholder-avatar" aria-hidden="true">SH</div>
 </div>
 <span className="nutri-specialty-badge">{"Clinical nutrition"}</span>
-<span className="nutri-rating-badge"><i className="bi bi-star-fill"></i>{" 4.9"}</span>
-<span className="verified-badge"><i className="bi bi-patch-check-fill"></i>{" Verified"}</span>
+<span className="nutri-rating-badge"><i className="bi bi-star-fill" aria-hidden="true"></i>{" 4.9"}</span>
+<span className="verified-badge"><i className="bi bi-patch-check-fill" aria-hidden="true"></i>{" Verified"}</span>
 </div>
 <div className="nutri-card-body">
 <div className="nutri-name">{"Dr. Sara Hassan"}</div>
@@ -312,7 +312,7 @@ export default function Nutritionists() {
 <button className="btn-show-info" onClick={event => {
                   actions.current.openModal('sara');
                 }} id="btn-page-nutri-sara">
-<i className="bi bi-info-circle"></i>{" Show info\n              "}</button>
+<i className="bi bi-info-circle" aria-hidden="true"></i>{" Show info\n              "}</button>
 </div>
 </div>
 </div>
@@ -325,8 +325,8 @@ export default function Nutritionists() {
 <div className="placeholder-avatar" aria-hidden="true">NA</div>
 </div>
 <span className="nutri-specialty-badge">{"Lifestyle & wellness"}</span>
-<span className="nutri-rating-badge"><i className="bi bi-star-fill"></i>{" 4.6"}</span>
-<span className="verified-badge"><i className="bi bi-patch-check-fill"></i>{" Verified"}</span>
+<span className="nutri-rating-badge"><i className="bi bi-star-fill" aria-hidden="true"></i>{" 4.6"}</span>
+<span className="verified-badge"><i className="bi bi-patch-check-fill" aria-hidden="true"></i>{" Verified"}</span>
 </div>
 <div className="nutri-card-body">
 <div className="nutri-name">{"Nour Abdallah"}</div>
@@ -358,7 +358,7 @@ export default function Nutritionists() {
 <button className="btn-show-info" onClick={event => {
                   actions.current.openModal('nour');
                 }} id="btn-page-nutri-nour">
-<i className="bi bi-info-circle"></i>{" Show info\n              "}</button>
+<i className="bi bi-info-circle" aria-hidden="true"></i>{" Show info\n              "}</button>
 </div>
 </div>
 </div>
@@ -376,7 +376,7 @@ export default function Nutritionists() {
 <div className="modal-content">
 <div className="modal-header">
 <h5 className="modal-title" id="nutriModalLabel">{"Nutritionist profile"}</h5>
-<button type="button" className="btn-close" data-bs-dismiss="modal"></button>
+<button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 </div>
 <div className="modal-body" id="nutriModalBody"></div>
 </div>

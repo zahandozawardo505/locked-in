@@ -52,7 +52,7 @@ export default function Workouts() {
 <input type="search" id="routine-search" placeholder="Search routines or exercises" aria-label="Search routines" />
 </label>
 <button type="button" className="wk-filter-toggle" data-bs-toggle="collapse" data-bs-target="#routine-filters" aria-expanded="false" aria-controls="routine-filters">
-<i className="bi bi-sliders2"></i>{"Filters"}<span className="wk-filter-count" id="routine-filter-count" hidden={true}></span>
+<i className="bi bi-sliders2" aria-hidden="true"></i>{"Filters"}<span className="wk-filter-count" id="routine-filter-count" hidden={true}></span>
 </button>
 </div>
 <div className="collapse" id="routine-filters">
@@ -74,7 +74,7 @@ export default function Workouts() {
 <input type="search" id="exercise-search" placeholder="Search exercises" aria-label="Search exercises" />
 </label>
 <button type="button" className="wk-filter-toggle" data-bs-toggle="collapse" data-bs-target="#exercise-filters" aria-expanded="false" aria-controls="exercise-filters">
-<i className="bi bi-sliders2"></i>{"Filters"}<span className="wk-filter-count" id="exercise-filter-count" hidden={true}></span>
+<i className="bi bi-sliders2" aria-hidden="true"></i>{"Filters"}<span className="wk-filter-count" id="exercise-filter-count" hidden={true}></span>
 </button>
 </div>
 <div className="collapse" id="exercise-filters">
@@ -100,7 +100,7 @@ export default function Workouts() {
 </div>
 <div id="history-list"></div>
 <div className="text-center mt-4">
-<button type="button" className="wk-link-btn" id="reset-demo"><i className="bi bi-arrow-counterclockwise"></i>{"Reset demo data"}</button>
+<button type="button" className="wk-link-btn" id="reset-demo"><i className="bi bi-arrow-counterclockwise" aria-hidden="true"></i>{"Reset demo data"}</button>
 </div>
 </section>
 

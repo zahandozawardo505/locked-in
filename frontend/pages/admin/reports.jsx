@@ -17,15 +17,15 @@ export default function AdminReports() {
 <div className="admin-subnav">
 <div className="container-fluid px-3 px-lg-4 d-flex gap-1">
 <a href="/admin" className="subnav-link">
-<i className="bi bi-speedometer2"></i>{" Dashboard\n        "}</a>
+<i className="bi bi-speedometer2" aria-hidden="true"></i>{" Dashboard\n        "}</a>
 <a href="/admin/users" className="subnav-link">
-<i className="bi bi-people"></i>{" Users\n          "}<span className="subnav-badge" id="badge-nav-users">{"10"}</span>
+<i className="bi bi-people" aria-hidden="true"></i>{" Users\n          "}<span className="subnav-badge" id="badge-nav-users">{"10"}</span>
 </a>
 <a href="/admin/applications" className="subnav-link">
-<i className="bi bi-person-badge"></i>{" Applications\n          "}<span className="subnav-badge" id="badge-nav-apps">{"4"}</span>
+<i className="bi bi-person-badge" aria-hidden="true"></i>{" Applications\n          "}<span className="subnav-badge" id="badge-nav-apps">{"4"}</span>
 </a>
 <a href="/admin/reports" className="subnav-link active">
-<i className="bi bi-flag"></i>{" Reports\n          "}<span className="subnav-badge" id="badge-nav-reports">{"3"}</span>
+<i className="bi bi-flag" aria-hidden="true"></i>{" Reports\n          "}<span className="subnav-badge" id="badge-nav-reports">{"3"}</span>
 </a>
 </div>
 </div>

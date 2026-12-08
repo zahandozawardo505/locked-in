@@ -17,15 +17,15 @@ export default function AdminUsers() {
 <div className="admin-subnav">
 <div className="container-fluid px-3 px-lg-4 d-flex gap-1">
 <a href="/admin" className="subnav-link">
-<i className="bi bi-speedometer2"></i>{" Dashboard\n        "}</a>
+<i className="bi bi-speedometer2" aria-hidden="true"></i>{" Dashboard\n        "}</a>
 <a href="/admin/users" className="subnav-link active">
-<i className="bi bi-people"></i>{" Users\n          "}<span className="subnav-badge" id="badge-nav-users">{"10"}</span>
+<i className="bi bi-people" aria-hidden="true"></i>{" Users\n          "}<span className="subnav-badge" id="badge-nav-users">{"10"}</span>
 </a>
 <a href="/admin/applications" className="subnav-link">
-<i className="bi bi-person-badge"></i>{" Applications\n          "}<span className="subnav-badge" id="badge-nav-apps">{"4"}</span>
+<i className="bi bi-person-badge" aria-hidden="true"></i>{" Applications\n          "}<span className="subnav-badge" id="badge-nav-apps">{"4"}</span>
 </a>
 <a href="/admin/reports" className="subnav-link">
-<i className="bi bi-flag"></i>{" Reports\n          "}<span className="subnav-badge" id="badge-nav-reports">{"3"}</span>
+<i className="bi bi-flag" aria-hidden="true"></i>{" Reports\n          "}<span className="subnav-badge" id="badge-nav-reports">{"3"}</span>
 </a>
 </div>
 </div>
@@ -39,7 +39,7 @@ export default function AdminUsers() {
 <p className="text-body-secondary mb-0">{"Search, filter, review credentials, grant/revoke validity badges, and manage account statuses."}</p>
 </div>
 <button className="btn-li-primary" data-bs-toggle="modal" data-bs-target="#addUserModal">
-<i className="bi bi-person-plus-fill me-1"></i>{" Add new user\n      "}</button>
+<i className="bi bi-person-plus-fill me-1" aria-hidden="true"></i>{" Add new user\n      "}</button>
 </div>
 
 <div className="admin-table-card fade-in-up fade-in-up-delay-1">
@@ -49,7 +49,7 @@ export default function AdminUsers() {
 <div className="input-group" style={{
               "maxWidth": "320px"
             }}>
-<span className="input-group-text bg-transparent border-end-0 text-muted"><i className="bi bi-search"></i></span>
+<span className="input-group-text bg-transparent border-end-0 text-muted"><i className="bi bi-search" aria-hidden="true"></i></span>
 <input type="text" id="user-search" className="form-control border-start-0 ps-0" placeholder="Search by name, email, role…" />
 </div>
 <select id="role-filter" className="form-select form-select-sm" style={{
@@ -104,7 +104,7 @@ export default function AdminUsers() {
 </div>
 <div className="admin-table-footer">
 <span className="table-info" id="users-table-info">{"Loading users…"}</span>
-<small className="text-muted">{"Click the shield icon "}<i className="bi bi-shield-check text-primary"></i>{" to open the full user audit & validity dossier."}</small>
+<small className="text-muted">{"Click the shield icon "}<i className="bi bi-shield-check text-primary" aria-hidden="true"></i>{" to open the full user audit & validity dossier."}</small>
 </div>
 </div>
 </main>
@@ -135,23 +135,23 @@ export default function AdminUsers() {
 <ul className="nav nav-pills-admin mb-4" id="dossierTabs" role="tablist">
 <li className="nav-item">
 <button className="nav-link active" data-bs-toggle="pill" data-bs-target="#dossier-tab-validity" type="button">
-<i className="bi bi-patch-check me-1"></i>{" Validity & identity\n              "}</button>
+<i className="bi bi-patch-check me-1" aria-hidden="true"></i>{" Validity & identity\n              "}</button>
 </li>
 <li className="nav-item">
 <button className="nav-link" data-bs-toggle="pill" data-bs-target="#dossier-tab-reviews" type="button">
-<i className="bi bi-star me-1"></i>{" User reviews\n              "}</button>
+<i className="bi bi-star me-1" aria-hidden="true"></i>{" User reviews\n              "}</button>
 </li>
 <li className="nav-item">
 <button className="nav-link" data-bs-toggle="pill" data-bs-target="#dossier-tab-permissions" type="button">
-<i className="bi bi-shield-lock me-1"></i>{" Permissions\n              "}</button>
+<i className="bi bi-shield-lock me-1" aria-hidden="true"></i>{" Permissions\n              "}</button>
 </li>
 <li className="nav-item">
 <button className="nav-link" data-bs-toggle="pill" data-bs-target="#dossier-tab-edit" type="button">
-<i className="bi bi-pencil-square me-1"></i>{" Edit profile\n              "}</button>
+<i className="bi bi-pencil-square me-1" aria-hidden="true"></i>{" Edit profile\n              "}</button>
 </li>
 <li className="nav-item">
 <button className="nav-link" data-bs-toggle="pill" data-bs-target="#dossier-tab-disciplinary" type="button">
-<i className="bi bi-exclamation-triangle me-1"></i>{" Disciplinary\n              "}</button>
+<i className="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>{" Disciplinary\n              "}</button>
 </li>
 </ul>
 <div className="tab-content">
@@ -162,7 +162,7 @@ export default function AdminUsers() {
 <div>
 <div className="text-muted small fw-semibold">{"Current validity status"}</div>
 <div id="dossierValidityBadge" className="badge-validity valid mt-1 fs-6">
-<i className="bi bi-patch-check-fill"></i>{" Verified & valid\n                    "}</div>
+<i className="bi bi-patch-check-fill" aria-hidden="true"></i>{" Verified & valid\n                    "}</div>
 </div>
 <div className="text-end">
 <div className="text-muted small fw-semibold">{"Validity expiry"}</div>
@@ -199,7 +199,7 @@ export default function AdminUsers() {
 <textarea id="dossierValidityNotes" className="form-control form-control-sm" rows="2" placeholder="Record verification rationale, certificate checks…"></textarea>
 </div>
 <button type="button" id="btnSaveValidityDecision" className="btn-li-primary btn-sm">
-<i className="bi bi-check-lg me-1"></i>{" Apply validity determination\n                "}</button>
+<i className="bi bi-check-lg me-1" aria-hidden="true"></i>{" Apply validity determination\n                "}</button>
 </div>
 </div>
 
@@ -227,7 +227,7 @@ export default function AdminUsers() {
 </div>
 </div>
 <button type="button" id="btnAddAdminReview" className="btn-li-primary btn-sm">
-<i className="bi bi-send me-1"></i>{" Publish admin review\n                "}</button>
+<i className="bi bi-send me-1" aria-hidden="true"></i>{" Publish admin review\n                "}</button>
 </div>
 </div>
 
@@ -280,7 +280,7 @@ export default function AdminUsers() {
 </div>
 </div>
 <button type="button" id="btnSavePermissions" className="btn-li-primary btn-sm mt-3">
-<i className="bi bi-check2 me-1"></i>{" Save permissions\n              "}</button>
+<i className="bi bi-check2 me-1" aria-hidden="true"></i>{" Save permissions\n              "}</button>
 </div>
 
 <div className="tab-pane fade" id="dossier-tab-edit">
@@ -317,7 +317,7 @@ export default function AdminUsers() {
 </div>
 </div>
 <button type="button" id="btnSaveUserEdits" className="btn-li-primary btn-sm mt-3">
-<i className="bi bi-save me-1"></i>{" Save profile changes\n              "}</button>
+<i className="bi bi-save me-1" aria-hidden="true"></i>{" Save profile changes\n              "}</button>
 </div>
 
 <div className="tab-pane fade" id="dossier-tab-disciplinary">
@@ -344,7 +344,7 @@ export default function AdminUsers() {
 <form id="formAddUser">
 <div className="modal-header">
 <h5 className="modal-title fw-bold">{"Provision new user"}</h5>
-<button type="button" className="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+<button type="button" className="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
 </div>
 <div className="modal-body p-4">
 <div className="mb-3">

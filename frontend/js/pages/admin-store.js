@@ -922,7 +922,7 @@ export const AdminStore = {
     if (!comment) return false;
 
     store.comments = store.comments.filter(c => c.id !== Number(commentId));
-    this.log('Deleted Comment', `Author: ${comment.authorName}`, `Comment: "${comment.text.substring(0, 50)}..."`, 'warning');
+    this.log('Deleted Comment', `Author: ${comment.authorName}`, `Comment: “${comment.text.substring(0, 50)}…”`, 'warning');
     this.saveStore(store);
     return true;
   },

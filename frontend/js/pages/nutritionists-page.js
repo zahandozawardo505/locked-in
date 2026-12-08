@@ -53,7 +53,7 @@ export default function initializePage() {
       const n = nutritionists[id];
       document.getElementById('nutriModalLabel').textContent = n.name;
       const imgHtml = n.img
-        ? `<img src="${n.img}" alt="${n.name}" class="w-100 rounded-3" style="object-fit:cover;height:220px;object-position:top;">`
+        ? `<img src="${n.img}" alt="${n.name}" width="400" height="220" loading="lazy" decoding="async" class="w-100 rounded-3" style="object-fit:cover;height:220px;object-position:top;">`
         : `<div class="w-100 rounded-3 d-flex align-items-center justify-content-center" style="height:220px;background:var(--color-surface-alt);"><i class="bi bi-person-fill" style="font-size:4rem;color:var(--color-muted);"></i></div>`;
       document.getElementById('nutriModalBody').innerHTML = `
         <div class="row g-4">

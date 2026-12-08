@@ -58,7 +58,7 @@ export default function Home() {
 <section className="mb-5" id="coaches">
 <div className="section-heading">
 <div><span className="eyebrow">Coaching</span><h2><span>{"Top"}</span>{" coaches this month"}</h2></div>
-<a href="/coaches" className="show-more-btn" id="coaches-show-more">{"\n          Show more "}<i className="bi bi-arrow-right"></i>
+<a href="/coaches" className="show-more-btn" id="coaches-show-more">{"\n          Show more "}<i className="bi bi-arrow-right" aria-hidden="true"></i>
 </a>
 </div>
 <div className="row g-4">
@@ -68,7 +68,7 @@ export default function Home() {
 <div className="pro-card-img-wrap">
 <img width="1024" height="1024" loading="lazy" decoding="async" src="/assets/coaches/coach1.jpg" alt="Coach Marcus Reid" />
 <span className="pro-card-specialty">{"Strength & hypertrophy"}</span>
-<span className="pro-card-rating"><i className="bi bi-star-fill"></i>{" 4.9"}</span>
+<span className="pro-card-rating"><i className="bi bi-star-fill" aria-hidden="true"></i>{" 4.9"}</span>
 </div>
 <div className="pro-card-body">
 <div className="pro-card-name">{"Marcus Reid"}</div>
@@ -83,7 +83,7 @@ export default function Home() {
 <button className="btn-show-info" onClick={event => {
                     actions.current.openCoachModal('marcus');
                   }} id="btn-coach-marcus">
-<i className="bi bi-info-circle"></i>{" Show info\n                "}</button>
+<i className="bi bi-info-circle" aria-hidden="true"></i>{" Show info\n                "}</button>
 </div>
 </div>
 </div>
@@ -94,7 +94,7 @@ export default function Home() {
 <div className="pro-card-img-wrap">
 <img width="1024" height="1024" loading="lazy" decoding="async" src="/assets/coaches/coach2.jpg" alt="Coach Sarah Lin" />
 <span className="pro-card-specialty">{"Conditioning"}</span>
-<span className="pro-card-rating"><i className="bi bi-star-fill"></i>{" 4.8"}</span>
+<span className="pro-card-rating"><i className="bi bi-star-fill" aria-hidden="true"></i>{" 4.8"}</span>
 </div>
 <div className="pro-card-body">
 <div className="pro-card-name">{"Sarah Lin"}</div>
@@ -109,7 +109,7 @@ export default function Home() {
 <button className="btn-show-info" onClick={event => {
                     actions.current.openCoachModal('sarah');
                   }} id="btn-coach-sarah">
-<i className="bi bi-info-circle"></i>{" Show info\n                "}</button>
+<i className="bi bi-info-circle" aria-hidden="true"></i>{" Show info\n                "}</button>
 </div>
 </div>
 </div>
@@ -120,7 +120,7 @@ export default function Home() {
 <div className="pro-card-img-wrap">
 <img width="1024" height="1024" loading="lazy" decoding="async" src="/assets/coaches/coach3.jpg" alt="Coach Jake Torres" />
 <span className="pro-card-specialty">{"Powerlifting"}</span>
-<span className="pro-card-rating"><i className="bi bi-star-fill"></i>{" 4.7"}</span>
+<span className="pro-card-rating"><i className="bi bi-star-fill" aria-hidden="true"></i>{" 4.7"}</span>
 </div>
 <div className="pro-card-body">
 <div className="pro-card-name">{"Jake Torres"}</div>
@@ -135,7 +135,7 @@ export default function Home() {
 <button className="btn-show-info" onClick={event => {
                     actions.current.openCoachModal('jake');
                   }} id="btn-coach-jake">
-<i className="bi bi-info-circle"></i>{" Show info\n                "}</button>
+<i className="bi bi-info-circle" aria-hidden="true"></i>{" Show info\n                "}</button>
 </div>
 </div>
 </div>
@@ -146,7 +146,7 @@ export default function Home() {
 <div className="pro-card-img-wrap">
 <img width="1024" height="1024" loading="lazy" decoding="async" src="/assets/coaches/coach4.jpg" alt="Coach Dre Williams" />
 <span className="pro-card-specialty">{"Combat & cardio"}</span>
-<span className="pro-card-rating"><i className="bi bi-star-fill"></i>{" 4.9"}</span>
+<span className="pro-card-rating"><i className="bi bi-star-fill" aria-hidden="true"></i>{" 4.9"}</span>
 </div>
 <div className="pro-card-body">
 <div className="pro-card-name">{"Dre Williams"}</div>
@@ -161,7 +161,7 @@ export default function Home() {
 <button className="btn-show-info" onClick={event => {
                     actions.current.openCoachModal('dre');
                   }} id="btn-coach-dre">
-<i className="bi bi-info-circle"></i>{" Show info\n                "}</button>
+<i className="bi bi-info-circle" aria-hidden="true"></i>{" Show info\n                "}</button>
 </div>
 </div>
 </div>
@@ -172,7 +172,7 @@ export default function Home() {
 <section className="mb-5" id="nutritionists">
 <div className="section-heading">
 <div><span className="eyebrow">Nutrition</span><h2><span>{"Top"}</span>{" nutritionists this month"}</h2></div>
-<a href="/nutritionists" className="show-more-btn" id="nutritionists-show-more">{"\n          Show more "}<i className="bi bi-arrow-right"></i>
+<a href="/nutritionists" className="show-more-btn" id="nutritionists-show-more">{"\n          Show more "}<i className="bi bi-arrow-right" aria-hidden="true"></i>
 </a>
 </div>
 <div className="row g-4">
@@ -184,7 +184,7 @@ export default function Home() {
                   "objectPosition": "center top"
                 }} />
 <span className="pro-card-specialty">{"Sports nutrition"}</span>
-<span className="pro-card-rating"><i className="bi bi-star-fill"></i>{" 4.9"}</span>
+<span className="pro-card-rating"><i className="bi bi-star-fill" aria-hidden="true"></i>{" 4.9"}</span>
 </div>
 <div className="pro-card-body">
 <div className="pro-card-name">{"Dr. James Chen"}</div>
@@ -198,7 +198,7 @@ export default function Home() {
 <button className="btn-show-info" onClick={event => {
                     actions.current.openNutriModal('james');
                   }} id="btn-nutri-james">
-<i className="bi bi-info-circle"></i>{" Show info\n                "}</button>
+<i className="bi bi-info-circle" aria-hidden="true"></i>{" Show info\n                "}</button>
 </div>
 </div>
 </div>
@@ -211,7 +211,7 @@ export default function Home() {
                   "objectPosition": "center top"
                 }} />
 <span className="pro-card-specialty">{"Weight management"}</span>
-<span className="pro-card-rating"><i className="bi bi-star-fill"></i>{" 4.8"}</span>
+<span className="pro-card-rating"><i className="bi bi-star-fill" aria-hidden="true"></i>{" 4.8"}</span>
 </div>
 <div className="pro-card-body">
 <div className="pro-card-name">{"Emma Clarke"}</div>
@@ -225,7 +225,7 @@ export default function Home() {
 <button className="btn-show-info" onClick={event => {
                     actions.current.openNutriModal('emma');
                   }} id="btn-nutri-emma">
-<i className="bi bi-info-circle"></i>{" Show info\n                "}</button>
+<i className="bi bi-info-circle" aria-hidden="true"></i>{" Show info\n                "}</button>
 </div>
 </div>
 </div>
@@ -235,8 +235,8 @@ export default function Home() {
 <div className="pro-card">
 <div className="pro-card-img-wrap is-placeholder">
 <div className="pro-card-monogram" aria-hidden="true">PM</div>
-<span className="pro-card-specialty">{"Plant-Based"}</span>
-<span className="pro-card-rating"><i className="bi bi-star-fill"></i>{" 4.7"}</span>
+<span className="pro-card-specialty">{"Plant-based"}</span>
+<span className="pro-card-rating"><i className="bi bi-star-fill" aria-hidden="true"></i>{" 4.7"}</span>
 </div>
 <div className="pro-card-body">
 <div className="pro-card-name">{"Priya Mehta"}</div>
@@ -250,7 +250,7 @@ export default function Home() {
 <button className="btn-show-info" onClick={event => {
                     actions.current.openNutriModal('priya');
                   }} id="btn-nutri-priya">
-<i className="bi bi-info-circle"></i>{" Show info\n                "}</button>
+<i className="bi bi-info-circle" aria-hidden="true"></i>{" Show info\n                "}</button>
 </div>
 </div>
 </div>
@@ -261,7 +261,7 @@ export default function Home() {
 <div className="pro-card-img-wrap is-placeholder">
 <div className="pro-card-monogram" aria-hidden="true">AN</div>
 <span className="pro-card-specialty">{"Athletic performance"}</span>
-<span className="pro-card-rating"><i className="bi bi-star-fill"></i>{" 4.8"}</span>
+<span className="pro-card-rating"><i className="bi bi-star-fill" aria-hidden="true"></i>{" 4.8"}</span>
 </div>
 <div className="pro-card-body">
 <div className="pro-card-name">{"Alex Novak"}</div>
@@ -275,7 +275,7 @@ export default function Home() {
 <button className="btn-show-info" onClick={event => {
                     actions.current.openNutriModal('alex');
                   }} id="btn-nutri-alex">
-<i className="bi bi-info-circle"></i>{" Show info\n                "}</button>
+<i className="bi bi-info-circle" aria-hidden="true"></i>{" Show info\n                "}</button>
 </div>
 </div>
 </div>
@@ -328,7 +328,7 @@ export default function Home() {
 <div className="modal-content">
 <div className="modal-header">
 <h5 className="modal-title" id="coachModalLabel">{"Coach profile"}</h5>
-<button type="button" className="btn-close" data-bs-dismiss="modal"></button>
+<button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 </div>
 <div className="modal-body" id="coachModalBody">
 
@@ -342,7 +342,7 @@ export default function Home() {
 <div className="modal-content">
 <div className="modal-header">
 <h5 className="modal-title" id="nutriModalLabel">{"Nutritionist profile"}</h5>
-<button type="button" className="btn-close" data-bs-dismiss="modal"></button>
+<button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 </div>
 <div className="modal-body" id="nutriModalBody">
 

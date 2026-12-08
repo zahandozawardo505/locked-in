@@ -158,7 +158,7 @@ export default function ProfessionalApply() {
         {/* Navigation back */}
         <div className="d-flex justify-content-between align-items-center mb-3">
           <a href="/" className="pro-back-btn">
-            <i className="bi bi-arrow-left"></i> Back to home
+            <i className="bi bi-arrow-left" aria-hidden="true"></i> Back to home
           </a>
           <span className="badge bg-surface border text-muted">Verified Pro roster</span>
         </div>
@@ -166,7 +166,7 @@ export default function ProfessionalApply() {
         {/* Header */}
         <header className="pro-apply-header fade-in-up">
           <div className="pro-badge-header">
-            <i className="bi bi-patch-check-fill"></i> Locked-In professional network
+            <i className="bi bi-patch-check-fill" aria-hidden="true"></i> Locked-In professional network
           </div>
           <h1 className="pro-apply-title">
             Sign up as a <span className="accent">Coach</span> or <span className="accent">Nutritionist</span>
@@ -182,7 +182,7 @@ export default function ProfessionalApply() {
             <div className="col-md-4">
               <div className="pro-benefit-card">
                 <div className="pro-benefit-icon green">
-                  <i className="bi bi-people-fill"></i>
+                  <i className="bi bi-people-fill" aria-hidden="true"></i>
                 </div>
                 <div>
                   <div className="pro-benefit-title">Active trainee client flow</div>
@@ -195,7 +195,7 @@ export default function ProfessionalApply() {
             <div className="col-md-4">
               <div className="pro-benefit-card">
                 <div className="pro-benefit-icon orange">
-                  <i className="bi bi-sliders"></i>
+                  <i className="bi bi-sliders" aria-hidden="true"></i>
                 </div>
                 <div>
                   <div className="pro-benefit-title">Full workout & macro tools</div>
@@ -208,7 +208,7 @@ export default function ProfessionalApply() {
             <div className="col-md-4">
               <div className="pro-benefit-card">
                 <div className="pro-benefit-icon blue">
-                  <i className="bi bi-shield-check"></i>
+                  <i className="bi bi-shield-check" aria-hidden="true"></i>
                 </div>
                 <div>
                   <div className="pro-benefit-title">Verified credential badge</div>
@@ -227,7 +227,7 @@ export default function ProfessionalApply() {
             {successData ? (
               <div className="pro-form-card pro-success-card fade-in-up">
                 <div className="pro-success-icon">
-                  <i className="bi bi-check-lg"></i>
+                  <i className="bi bi-check-lg" aria-hidden="true"></i>
                 </div>
                 <h2 className="pro-success-title">Professional demo account created!</h2>
                 <p className="pro-success-text">
@@ -256,13 +256,13 @@ export default function ProfessionalApply() {
                 <div className="d-flex gap-3 justify-content-center flex-wrap">
                   {session && <LogoutButton label="Log out to use your new account" />}
                   <a href="/login" className="btn-li-primary">
-                    <i className="bi bi-speedometer2 me-1"></i> Log in to Pro Portal
+                    <i className="bi bi-speedometer2 me-1" aria-hidden="true"></i> Log in to Pro Portal
                   </a>
                   <a href="/" className="btn-li-outline">
-                    <i className="bi bi-house-door-fill me-1"></i> Return to home
+                    <i className="bi bi-house-door-fill me-1" aria-hidden="true"></i> Return to home
                   </a>
                   <a href="/coaches" className="btn-li-outline">
-                    <i className="bi bi-person-workspace me-1"></i> Browse coaches directory
+                    <i className="bi bi-person-workspace me-1" aria-hidden="true"></i> Browse coaches directory
                   </a>
                   <button
                     type="button"
@@ -287,7 +287,7 @@ export default function ProfessionalApply() {
                   {/* Section 1: Role Type */}
                   <div className="pro-form-section">
                     <div className="pro-section-title">
-                      <i className="bi bi-person-badge"></i> Step 1: Select your professional role
+                      <i className="bi bi-person-badge" aria-hidden="true"></i> Step 1: Select your professional role
                     </div>
                     <p className="pro-section-desc">
                       Choose your primary domain so we can match you with the right trainees and feature your profile in our directory.
@@ -312,7 +312,7 @@ export default function ProfessionalApply() {
                             <div className="role-card-header">
                               <i className={`bi ${opt.icon} role-icon`}></i>
                               <div className="role-radio-check">
-                                <i className="bi bi-check"></i>
+                                <i className="bi bi-check" aria-hidden="true"></i>
                               </div>
                             </div>
                             <div className="role-card-name">{opt.name}</div>
@@ -326,7 +326,7 @@ export default function ProfessionalApply() {
                   {/* Section 2: Personal & Contact Details */}
                   <div className="pro-form-section">
                     <div className="pro-section-title">
-                      <i className="bi bi-person-vcard"></i> Step 2: Contact & account information
+                      <i className="bi bi-person-vcard" aria-hidden="true"></i> Step 2: Contact & account information
                     </div>
                     <p className="pro-section-desc">
                       Your public profile name and verified email address for client communications.
@@ -405,7 +405,7 @@ export default function ProfessionalApply() {
                   {/* Section 3: Credentials & Experience */}
                   <div className="pro-form-section">
                     <div className="pro-section-title">
-                      <i className="bi bi-award"></i> Step 3: Credentials & specialties
+                      <i className="bi bi-award" aria-hidden="true"></i> Step 3: Credentials & specialties
                     </div>
                     <p className="pro-section-desc">
                       Highlight your certified background to pass our credential review and earn your verified badge.
@@ -525,7 +525,7 @@ export default function ProfessionalApply() {
                   {/* Section 4: Bio & Philosophy */}
                   <div className="pro-form-section">
                     <div className="pro-section-title">
-                      <i className="bi bi-chat-square-quote"></i> Step 4: Coaching philosophy & bio
+                      <i className="bi bi-chat-square-quote" aria-hidden="true"></i> Step 4: Coaching philosophy & bio
                     </div>
                     <p className="pro-section-desc">
                       Introduce yourself to future clients. Share your training methodology and who you best serve.
@@ -574,7 +574,7 @@ export default function ProfessionalApply() {
                         </>
                       ) : (
                         <>
-                          <i className="bi bi-lightning-charge-fill"></i> Submit Pro application &amp; join roster
+                          <i className="bi bi-lightning-charge-fill" aria-hidden="true"></i> Submit Pro application &amp; join roster
                         </>
                       )}
                     </button>

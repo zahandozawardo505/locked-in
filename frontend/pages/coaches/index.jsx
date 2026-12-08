@@ -22,7 +22,7 @@ export default function Coaches() {
 <i className="bi bi-chevron-right" style={{
             "color": "var(--color-muted)",
             "fontSize": "0.7rem"
-          }}></i>
+          }} aria-hidden="true"></i>
 <span style={{
             "color": "var(--color-primary)",
             "fontSize": "var(--fs-sm)"
@@ -38,7 +38,7 @@ export default function Coaches() {
 
 <div className="filter-bar fade-in-up">
 <div className="search-wrap">
-<i className="bi bi-search"></i>
+<i className="bi bi-search" aria-hidden="true"></i>
 <input type="text" id="coach-search" placeholder="Search coaches by name or specialty…" aria-label="Search coaches" />
 </div>
 <button className="filter-chip active" data-filter="all" id="filter-all">{"All"}</button>
@@ -71,8 +71,8 @@ export default function Coaches() {
 <div className="coach-card-img">
 <img width="1024" height="1024" loading="lazy" decoding="async" src="/assets/coaches/coach1.jpg" alt="Coach Marcus Reid" />
 <span className="coach-specialty-badge">{"Strength & hypertrophy"}</span>
-<span className="coach-rating-badge"><i className="bi bi-star-fill"></i>{" 4.9"}</span>
-<span className="verified-badge"><i className="bi bi-patch-check-fill"></i>{" Verified"}</span>
+<span className="coach-rating-badge"><i className="bi bi-star-fill" aria-hidden="true"></i>{" 4.9"}</span>
+<span className="verified-badge"><i className="bi bi-patch-check-fill" aria-hidden="true"></i>{" Verified"}</span>
 </div>
 <div className="coach-card-body">
 <div className="coach-name">{"Marcus Reid"}</div>
@@ -105,7 +105,7 @@ export default function Coaches() {
 <button className="btn-show-info" onClick={event => {
                   actions.current.openModal('marcus');
                 }} id="btn-page-coach-marcus">
-<i className="bi bi-info-circle"></i>{" Show info\n              "}</button>
+<i className="bi bi-info-circle" aria-hidden="true"></i>{" Show info\n              "}</button>
 </div>
 </div>
 </div>
@@ -116,8 +116,8 @@ export default function Coaches() {
 <div className="coach-card-img">
 <img width="1024" height="1024" loading="lazy" decoding="async" src="/assets/coaches/coach2.jpg" alt="Coach Sarah Lin" />
 <span className="coach-specialty-badge">{"Conditioning"}</span>
-<span className="coach-rating-badge"><i className="bi bi-star-fill"></i>{" 4.8"}</span>
-<span className="verified-badge"><i className="bi bi-patch-check-fill"></i>{" Verified"}</span>
+<span className="coach-rating-badge"><i className="bi bi-star-fill" aria-hidden="true"></i>{" 4.8"}</span>
+<span className="verified-badge"><i className="bi bi-patch-check-fill" aria-hidden="true"></i>{" Verified"}</span>
 </div>
 <div className="coach-card-body">
 <div className="coach-name">{"Sarah Lin"}</div>
@@ -150,7 +150,7 @@ export default function Coaches() {
 <button className="btn-show-info" onClick={event => {
                   actions.current.openModal('sarah');
                 }} id="btn-page-coach-sarah">
-<i className="bi bi-info-circle"></i>{" Show info\n              "}</button>
+<i className="bi bi-info-circle" aria-hidden="true"></i>{" Show info\n              "}</button>
 </div>
 </div>
 </div>
@@ -161,8 +161,8 @@ export default function Coaches() {
 <div className="coach-card-img">
 <img width="1024" height="1024" loading="lazy" decoding="async" src="/assets/coaches/coach3.jpg" alt="Coach Jake Torres" />
 <span className="coach-specialty-badge">{"Powerlifting elite"}</span>
-<span className="coach-rating-badge"><i className="bi bi-star-fill"></i>{" 4.7"}</span>
-<span className="verified-badge"><i className="bi bi-patch-check-fill"></i>{" Verified"}</span>
+<span className="coach-rating-badge"><i className="bi bi-star-fill" aria-hidden="true"></i>{" 4.7"}</span>
+<span className="verified-badge"><i className="bi bi-patch-check-fill" aria-hidden="true"></i>{" Verified"}</span>
 </div>
 <div className="coach-card-body">
 <div className="coach-name">{"Jake Torres"}</div>
@@ -195,7 +195,7 @@ export default function Coaches() {
 <button className="btn-show-info" onClick={event => {
                   actions.current.openModal('jake');
                 }} id="btn-page-coach-jake">
-<i className="bi bi-info-circle"></i>{" Show info\n              "}</button>
+<i className="bi bi-info-circle" aria-hidden="true"></i>{" Show info\n              "}</button>
 </div>
 </div>
 </div>
@@ -206,8 +206,8 @@ export default function Coaches() {
 <div className="coach-card-img">
 <img width="1024" height="1024" loading="lazy" decoding="async" src="/assets/coaches/coach4.jpg" alt="Coach Dre Williams" />
 <span className="coach-specialty-badge">{"Combat & cardio"}</span>
-<span className="coach-rating-badge"><i className="bi bi-star-fill"></i>{" 4.9"}</span>
-<span className="verified-badge"><i className="bi bi-patch-check-fill"></i>{" Verified"}</span>
+<span className="coach-rating-badge"><i className="bi bi-star-fill" aria-hidden="true"></i>{" 4.9"}</span>
+<span className="verified-badge"><i className="bi bi-patch-check-fill" aria-hidden="true"></i>{" Verified"}</span>
 </div>
 <div className="coach-card-body">
 <div className="coach-name">{"Dre Williams"}</div>
@@ -240,7 +240,7 @@ export default function Coaches() {
 <button className="btn-show-info" onClick={event => {
                   actions.current.openModal('dre');
                 }} id="btn-page-coach-dre">
-<i className="bi bi-info-circle"></i>{" Show info\n              "}</button>
+<i className="bi bi-info-circle" aria-hidden="true"></i>{" Show info\n              "}</button>
 </div>
 </div>
 </div>
@@ -253,8 +253,8 @@ export default function Coaches() {
 <div className="placeholder-avatar" aria-hidden="true">LO</div>
 </div>
 <span className="coach-specialty-badge">{"Mobility & flexibility"}</span>
-<span className="coach-rating-badge"><i className="bi bi-star-fill"></i>{" 4.6"}</span>
-<span className="verified-badge"><i className="bi bi-patch-check-fill"></i>{" Verified"}</span>
+<span className="coach-rating-badge"><i className="bi bi-star-fill" aria-hidden="true"></i>{" 4.6"}</span>
+<span className="verified-badge"><i className="bi bi-patch-check-fill" aria-hidden="true"></i>{" Verified"}</span>
 </div>
 <div className="coach-card-body">
 <div className="coach-name">{"Leila Osman"}</div>
@@ -286,7 +286,7 @@ export default function Coaches() {
 <button className="btn-show-info" onClick={event => {
                   actions.current.openModal('leila');
                 }} id="btn-page-coach-leila">
-<i className="bi bi-info-circle"></i>{" Show info\n              "}</button>
+<i className="bi bi-info-circle" aria-hidden="true"></i>{" Show info\n              "}</button>
 </div>
 </div>
 </div>
@@ -299,8 +299,8 @@ export default function Coaches() {
 <div className="placeholder-avatar" aria-hidden="true">OK</div>
 </div>
 <span className="coach-specialty-badge">{"Olympic lifting"}</span>
-<span className="coach-rating-badge"><i className="bi bi-star-fill"></i>{" 4.8"}</span>
-<span className="verified-badge"><i className="bi bi-patch-check-fill"></i>{" Verified"}</span>
+<span className="coach-rating-badge"><i className="bi bi-star-fill" aria-hidden="true"></i>{" 4.8"}</span>
+<span className="verified-badge"><i className="bi bi-patch-check-fill" aria-hidden="true"></i>{" Verified"}</span>
 </div>
 <div className="coach-card-body">
 <div className="coach-name">{"Omar Khalil"}</div>
@@ -332,7 +332,7 @@ export default function Coaches() {
 <button className="btn-show-info" onClick={event => {
                   actions.current.openModal('omar');
                 }} id="btn-page-coach-omar">
-<i className="bi bi-info-circle"></i>{" Show info\n              "}</button>
+<i className="bi bi-info-circle" aria-hidden="true"></i>{" Show info\n              "}</button>
 </div>
 </div>
 </div>
@@ -350,7 +350,7 @@ export default function Coaches() {
 <div className="modal-content">
 <div className="modal-header">
 <h5 className="modal-title" id="coachModalLabel">{"Coach profile"}</h5>
-<button type="button" className="btn-close" data-bs-dismiss="modal"></button>
+<button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 </div>
 <div className="modal-body" id="coachModalBody"></div>
 </div>

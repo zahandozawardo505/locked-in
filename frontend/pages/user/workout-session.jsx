@@ -14,7 +14,7 @@ export default function WorkoutSession() {
 <header className="wk-session-bar">
 <div className="container wk-session-bar-inner">
 <button type="button" className="wk-icon-btn" id="session-leave" aria-label="Leave workout (progress is saved)" title="Leave, your progress is saved">
-<i className="bi bi-chevron-left"></i>
+<i className="bi bi-chevron-left" aria-hidden="true"></i>
 </button>
 <div className="wk-session-title">
 <div className="wk-session-name" id="session-name">{"Workout"}</div>
@@ -38,7 +38,7 @@ export default function WorkoutSession() {
 
 <div id="session-exercises"></div>
 <div className="text-center mt-4" id="session-discard-wrap">
-<button type="button" className="wk-link-btn" id="session-discard"><i className="bi bi-trash3"></i>{"Discard workout"}</button>
+<button type="button" className="wk-link-btn" id="session-discard"><i className="bi bi-trash3" aria-hidden="true"></i>{"Discard workout"}</button>
 </div>
 </main>
 
@@ -53,7 +53,7 @@ export default function WorkoutSession() {
 <div className="wk-rest-controls">
 <button type="button" className="wk-rest-btn" data-rest-adjust="-15" aria-label="Remove 15 seconds">{"-15"}</button>
 <button type="button" className="wk-rest-btn" data-rest-adjust="15" aria-label="Add 15 seconds">{"+15"}</button>
-<button type="button" className="wk-rest-btn" id="rest-pause" aria-label="Pause rest timer"><i className="bi bi-pause-fill"></i></button>
+<button type="button" className="wk-rest-btn" id="rest-pause" aria-label="Pause rest timer"><i className="bi bi-pause-fill" aria-hidden="true"></i></button>
 <button type="button" className="wk-rest-btn wk-rest-skip" id="rest-skip">{"Skip"}</button>
 </div>
 </div>
@@ -68,7 +68,7 @@ export default function WorkoutSession() {
 <div className="modal-body" id="finish-body"></div>
 <div className="modal-footer wk-modal-footer" id="finish-actions">
 <button type="button" className="wk-btn wk-btn-ghost" data-bs-dismiss="modal">{"Keep training"}</button>
-<button type="button" className="wk-btn wk-btn-primary" id="finish-save"><i className="bi bi-check2"></i>{"Save workout"}</button>
+<button type="button" className="wk-btn wk-btn-primary" id="finish-save"><i className="bi bi-check2" aria-hidden="true"></i>{"Save workout"}</button>
 </div>
 <div className="modal-footer wk-modal-footer" id="finish-done-actions" hidden={true}>
 <a href="/exercises" className="wk-btn wk-btn-ghost">{"Done"}</a>

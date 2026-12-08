@@ -76,7 +76,10 @@
 .motion-ready .lh-line:nth-child(2) > span { animation-delay: 200ms; }
 .motion-ready .lh-line:nth-child(3) > span { animation-delay: 320ms; }
 .motion-ready .lh-hero-copy > :not(h1) { animation: li-rise var(--dur-hero) var(--ease) backwards; }
-.motion-ready .lh-hero-copy > .hero-subtitle { animation-delay: 380ms; }
+/* The subtitle is the page's largest text block (its LCP element), so it
+   slides without fading: it counts as painted from the first frame. */
+@keyframes li-rise-solid { from { transform: translate3d(0, 12px, 0); } }
+.motion-ready .lh-hero-copy > .hero-subtitle { animation-name: li-rise-solid; animation-delay: 380ms; }
 .motion-ready .lh-hero-copy > .lh-hero-actions { animation-delay: 440ms; }
 .motion-ready .lh-hero-copy > .lh-hero-note { animation-delay: 500ms; }
 .motion-ready .lh-hero-bottom { animation: li-rise var(--dur-hero) var(--ease) 560ms backwards; }

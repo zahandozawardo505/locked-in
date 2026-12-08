@@ -283,3 +283,11 @@ html body { padding-top: calc(var(--navbar-height) + var(--announcement-height, 
 
 /* Community filter bar: the chips sit centered in their bar. */
 .site-layout .site-content .posts-filters-inner .feed-filters { margin-bottom: 0; }
+
+/* Scrolling inside a modal, the assistant panel or the open mobile menu
+   does not drag the page behind it. */
+.site-layout :is(.modal, .modal-body, .assistant-panel, .spec-modal-overlay, .spec-modal-box, .navbar-collapse) { overscroll-behavior: contain; }
+
+/* Pages load as separate chunks. Until one arrives the content area keeps
+   a screen's height, so the footer never paints in view and then jumps. */
+.site-layout .site-content { min-height: calc(100svh - var(--navbar-height) - var(--announcement-height, 0px)); }

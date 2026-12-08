@@ -145,7 +145,7 @@ export default function Nutrition() {
 </div>
 </div>
 <button className="btn-li-primary w-100 justify-content-center mt-4" type="submit">
-<i className="bi bi-clipboard2-pulse"></i>{"Calculate my targets\n              "}</button>
+<i className="bi bi-clipboard2-pulse" aria-hidden="true"></i>{"Calculate my targets\n              "}</button>
 </form>
 </section>
 <section className="card-li-flat" aria-labelledby="results-title">
@@ -200,7 +200,7 @@ export default function Nutrition() {
 <p className="text-secondary small mb-0">{"Add meals and snacks to today's log."}</p>
 </div>
 <button className="btn-li-outline" id="clearDiaryBtn" type="button" disabled={true}>
-<i className="bi bi-trash3"></i><span className="d-none d-sm-inline">{"Clear log"}</span>
+<i className="bi bi-trash3" aria-hidden="true"></i><span className="d-none d-sm-inline">{"Clear log"}</span>
 </button>
 </div>
 <div className="diary-summary" aria-label="Today's totals">
@@ -237,7 +237,7 @@ export default function Nutrition() {
 <div className="invalid-feedback" id="foodFatError"></div>
 </div>
 </div>
-<button className="btn-li-primary mt-3" type="submit"><i className="bi bi-plus-lg"></i>{"Add to diary"}</button>
+<button className="btn-li-primary mt-3" type="submit"><i className="bi bi-plus-lg" aria-hidden="true"></i>{"Add to diary"}</button>
 </form>
 <div className="mt-4">
 <h3 className="h6 mb-2">{"Quick add"}</h3>

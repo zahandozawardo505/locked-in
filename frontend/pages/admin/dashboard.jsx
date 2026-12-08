@@ -17,24 +17,24 @@ export default function AdminDashboard() {
 <div className="admin-subnav">
 <div className="container-fluid px-3 px-lg-4 d-flex gap-1">
 <a href="#overview" data-tab="overview" className="subnav-link active">
-<i className="bi bi-speedometer2"></i>{" Overview\n        "}</a>
+<i className="bi bi-speedometer2" aria-hidden="true"></i>{" Overview\n        "}</a>
 <a href="#users" data-tab="users" className="subnav-link">
-<i className="bi bi-people"></i>{" Users & validity review\n          "}<span className="subnav-badge" id="badge-nav-users">{"10"}</span>
+<i className="bi bi-people" aria-hidden="true"></i>{" Users & validity review\n          "}<span className="subnav-badge" id="badge-nav-users">{"10"}</span>
 </a>
 <a href="#content" data-tab="content" className="subnav-link">
-<i className="bi bi-chat-square-text"></i>{" Community content\n        "}</a>
+<i className="bi bi-chat-square-text" aria-hidden="true"></i>{" Community content\n        "}</a>
 <a href="#applications" data-tab="applications" className="subnav-link">
-<i className="bi bi-person-badge"></i>{" Applications\n          "}<span className="subnav-badge" id="badge-nav-apps">{"4"}</span>
+<i className="bi bi-person-badge" aria-hidden="true"></i>{" Applications\n          "}<span className="subnav-badge" id="badge-nav-apps">{"4"}</span>
 </a>
 <a href="#workouts" data-tab="workouts" className="subnav-link">
-<i className="bi bi-activity"></i>{" Workouts & exercises\n        "}</a>
+<i className="bi bi-activity" aria-hidden="true"></i>{" Workouts & exercises\n        "}</a>
 <a href="#reports" data-tab="reports" className="subnav-link">
-<i className="bi bi-flag"></i>{" Moderation & reports\n          "}<span className="subnav-badge" id="badge-nav-reports">{"3"}</span>
+<i className="bi bi-flag" aria-hidden="true"></i>{" Moderation & reports\n          "}<span className="subnav-badge" id="badge-nav-reports">{"3"}</span>
 </a>
 <a href="#settings" data-tab="settings" className="subnav-link">
-<i className="bi bi-sliders"></i>{" Global settings\n        "}</a>
+<i className="bi bi-sliders" aria-hidden="true"></i>{" Global settings\n        "}</a>
 <a href="#audit" data-tab="audit" className="subnav-link">
-<i className="bi bi-journal-text"></i>{" Audit trail\n        "}</a>
+<i className="bi bi-journal-text" aria-hidden="true"></i>{" Audit trail\n        "}</a>
 </div>
 </div>
 </div>
@@ -51,61 +51,61 @@ export default function AdminDashboard() {
 <a href="#users" className="btn-li-primary btn-sm" onClick={event => {
               document.querySelector('[data-tab=\'users\']').click();
             }}>
-<i className="bi bi-shield-check me-1"></i>{" Review users & validity\n          "}</a>
+<i className="bi bi-shield-check me-1" aria-hidden="true"></i>{" Review users & validity\n          "}</a>
 <button className="btn-li-outline btn-sm" data-bs-toggle="modal" data-bs-target="#createBroadcastModal">
-<i className="bi bi-megaphone me-1"></i>{" Broadcast announcement\n          "}</button>
+<i className="bi bi-megaphone me-1" aria-hidden="true"></i>{" Broadcast announcement\n          "}</button>
 </div>
 </div>
 
 <div className="stats-grid fade-in-up">
 <div className="stat-card">
-<div className="stat-icon bg-primary-soft text-primary"><i className="bi bi-people-fill"></i></div>
+<div className="stat-icon bg-primary-soft text-primary"><i className="bi bi-people-fill" aria-hidden="true"></i></div>
 <div>
 <div className="stat-value" id="stat-total-users">{"10"}</div>
 <div className="stat-label">{"Total users"}</div>
-<div className="stat-change up"><i className="bi bi-arrow-up-short"></i>{"100% active database"}</div>
+<div className="stat-change up"><i className="bi bi-arrow-up-short" aria-hidden="true"></i>{"100% active database"}</div>
 </div>
 </div>
 <div className="stat-card">
-<div className="stat-icon bg-success-soft text-success"><i className="bi bi-patch-check-fill"></i></div>
+<div className="stat-icon bg-success-soft text-success"><i className="bi bi-patch-check-fill" aria-hidden="true"></i></div>
 <div>
 <div className="stat-value" id="stat-validity-rate">{"80%"}</div>
 <div className="stat-label">{"Validity verification rate"}</div>
-<div className="stat-change up"><i className="bi bi-check-circle"></i>{"Audited by admin"}</div>
+<div className="stat-change up"><i className="bi bi-check-circle" aria-hidden="true"></i>{"Audited by admin"}</div>
 </div>
 </div>
 <div className="stat-card">
-<div className="stat-icon bg-accent-soft text-accent"><i className="bi bi-person-badge-fill"></i></div>
+<div className="stat-icon bg-accent-soft text-accent"><i className="bi bi-person-badge-fill" aria-hidden="true"></i></div>
 <div>
 <div className="stat-value" id="stat-verified-pros">{"3"}</div>
 <div className="stat-label">{"Verified coaches & pros"}</div>
-<div className="stat-change up"><i className="bi bi-star"></i>{"Active coaches"}</div>
+<div className="stat-change up"><i className="bi bi-star" aria-hidden="true"></i>{"Active coaches"}</div>
 </div>
 </div>
 <div className="stat-card">
-<div className="stat-icon bg-warning-soft text-warning"><i className="bi bi-hourglass-split"></i></div>
+<div className="stat-icon bg-warning-soft text-warning"><i className="bi bi-hourglass-split" aria-hidden="true"></i></div>
 <div>
 <div className="stat-value" id="stat-pending-apps">{"4"}</div>
 <div className="stat-label">{"Pending applications"}</div>
 <div className="stat-change" style={{
                 "color": "var(--color-warning)"
-              }}><i className="bi bi-clock"></i>{"Needs review"}</div>
+              }}><i className="bi bi-clock" aria-hidden="true"></i>{"Needs review"}</div>
 </div>
 </div>
 <div className="stat-card">
-<div className="stat-icon bg-info-soft text-info"><i className="bi bi-chat-square-text-fill"></i></div>
+<div className="stat-icon bg-info-soft text-info"><i className="bi bi-chat-square-text-fill" aria-hidden="true"></i></div>
 <div>
 <div className="stat-value" id="stat-total-posts">{"5"}</div>
 <div className="stat-label">{"Community posts"}</div>
-<div className="stat-change up"><i className="bi bi-chat"></i>{"Live discussions"}</div>
+<div className="stat-change up"><i className="bi bi-chat" aria-hidden="true"></i>{"Live discussions"}</div>
 </div>
 </div>
 <div className="stat-card">
-<div className="stat-icon bg-danger-soft text-danger"><i className="bi bi-flag-fill"></i></div>
+<div className="stat-icon bg-danger-soft text-danger"><i className="bi bi-flag-fill" aria-hidden="true"></i></div>
 <div>
 <div className="stat-value" id="stat-open-reports">{"3"}</div>
 <div className="stat-label">{"Open reports"}</div>
-<div className="stat-change down"><i className="bi bi-shield-exclamation"></i>{"Pending action"}</div>
+<div className="stat-change down"><i className="bi bi-shield-exclamation" aria-hidden="true"></i>{"Pending action"}</div>
 </div>
 </div>
 </div>
@@ -153,11 +153,11 @@ export default function AdminDashboard() {
             }}>
 <h5 className="fw-bold mb-3 d-flex align-items-center justify-content-between">
 <span>{"Platform health"}</span>
-<span className="badge-validity valid"><i className="bi bi-check-circle-fill"></i>{" 100% Operational"}</span>
+<span className="badge-validity valid"><i className="bi bi-check-circle-fill" aria-hidden="true"></i>{" 100% Operational"}</span>
 </h5>
 <div className="d-flex justify-content-between py-2 border-bottom">
 <span className="text-muted small">{"Auto-Moderation filter"}</span>
-<span className="fw-semibold small text-success"><i className="bi bi-shield-check me-1"></i>{"Active (moderate)"}</span>
+<span className="fw-semibold small text-success"><i className="bi bi-shield-check me-1" aria-hidden="true"></i>{"Active (moderate)"}</span>
 </div>
 <div className="d-flex justify-content-between py-2 border-bottom">
 <span className="text-muted small">{"New user registration"}</span>
@@ -169,7 +169,7 @@ export default function AdminDashboard() {
 </div>
 <div className="d-flex justify-content-between py-2 border-bottom">
 <span className="text-muted small">{"AI fitness assistant"}</span>
-<span className="fw-semibold small text-primary"><i className="bi bi-robot me-1"></i>{"Online"}</span>
+<span className="fw-semibold small text-primary"><i className="bi bi-robot me-1" aria-hidden="true"></i>{"Online"}</span>
 </div>
 <div className="d-flex justify-content-between py-2">
 <span className="text-muted small">{"Maintenance mode"}</span>
@@ -178,17 +178,17 @@ export default function AdminDashboard() {
 <a href="#settings" className="btn btn-outline-secondary btn-sm w-100 mt-3" onClick={event => {
                 document.querySelector('[data-tab=\'settings\']').click();
               }}>
-<i className="bi bi-gear me-1"></i>{" Change system settings\n            "}</a>
+<i className="bi bi-gear me-1" aria-hidden="true"></i>{" Change system settings\n            "}</a>
 </div>
 </div>
 </div>
 
 <div className="admin-table-card fade-in-up">
 <div className="admin-table-header">
-<h5><i className="bi bi-journal-check text-primary me-2"></i>{"Recent administrative activity"}</h5>
+<h5><i className="bi bi-journal-check text-primary me-2" aria-hidden="true"></i>{"Recent administrative activity"}</h5>
 <a href="#audit" className="btn btn-link btn-sm text-decoration-none text-primary" onClick={event => {
               document.querySelector('[data-tab=\'audit\']').click();
-            }}>{"\n            View full audit trail "}<i className="bi bi-arrow-right"></i>
+            }}>{"\n            View full audit trail "}<i className="bi bi-arrow-right" aria-hidden="true"></i>
 </a>
 </div>
 <div className="p-3">
@@ -208,7 +208,7 @@ export default function AdminDashboard() {
 <p className="text-body-secondary mb-0">{"Inspect user accounts, grant or revoke validity, audit trust scores, and edit user privileges."}</p>
 </div>
 <button className="btn-li-primary" data-bs-toggle="modal" data-bs-target="#addUserModal">
-<i className="bi bi-person-plus-fill me-1"></i>{" Add new user\n        "}</button>
+<i className="bi bi-person-plus-fill me-1" aria-hidden="true"></i>{" Add new user\n        "}</button>
 </div>
 <div className="admin-table-card">
 
@@ -217,7 +217,7 @@ export default function AdminDashboard() {
 <div className="input-group" style={{
                 "maxWidth": "320px"
               }}>
-<span className="input-group-text bg-transparent border-end-0 text-muted"><i className="bi bi-search"></i></span>
+<span className="input-group-text bg-transparent border-end-0 text-muted"><i className="bi bi-search" aria-hidden="true"></i></span>
 <input type="text" id="user-search" className="form-control border-start-0 ps-0" placeholder="Search by name, email, role…" />
 </div>
 <select id="role-filter" className="form-select form-select-sm" style={{
@@ -272,7 +272,7 @@ export default function AdminDashboard() {
 </div>
 <div className="admin-table-footer">
 <span className="table-info" id="users-table-info">{"Loading users…"}</span>
-<small className="text-muted">{"Click the shield icon "}<i className="bi bi-shield-check text-primary"></i>{" to open the full user audit & validity dossier."}</small>
+<small className="text-muted">{"Click the shield icon "}<i className="bi bi-shield-check text-primary" aria-hidden="true"></i>{" to open the full user audit & validity dossier."}</small>
 </div>
 </div>
 </div>
@@ -286,14 +286,14 @@ export default function AdminDashboard() {
 <p className="text-body-secondary mb-0">{"Curate user posts, moderate comments, pin platform announcements, and remove policy-violating discussions."}</p>
 </div>
 <button className="btn-li-primary" data-bs-toggle="modal" data-bs-target="#createBroadcastModal">
-<i className="bi bi-pin-angle me-1"></i>{" Post pinned announcement\n        "}</button>
+<i className="bi bi-pin-angle me-1" aria-hidden="true"></i>{" Post pinned announcement\n        "}</button>
 </div>
 <div className="admin-table-card mb-4">
 <div className="admin-table-header">
 <div className="input-group" style={{
               "maxWidth": "320px"
             }}>
-<span className="input-group-text bg-transparent border-end-0 text-muted"><i className="bi bi-search"></i></span>
+<span className="input-group-text bg-transparent border-end-0 text-muted"><i className="bi bi-search" aria-hidden="true"></i></span>
 <input type="text" id="post-search" className="form-control border-start-0 ps-0" placeholder="Filter posts…" />
 </div>
 <small className="text-muted">{"Use pin icon to feature posts, lock icon to freeze comments."}</small>
@@ -317,7 +317,7 @@ export default function AdminDashboard() {
 </div>
 </div>
 <div className="card-li-flat">
-<h5 className="fw-bold mb-3"><i className="bi bi-chat-left-dots text-primary me-2"></i>{"Recent comments moderation"}</h5>
+<h5 className="fw-bold mb-3"><i className="bi bi-chat-left-dots text-primary me-2" aria-hidden="true"></i>{"Recent comments moderation"}</h5>
 <div id="admin-comments-list">
 
 </div>
@@ -360,7 +360,7 @@ export default function AdminDashboard() {
             document.getElementById('formExercise').reset();
             document.getElementById('modalExerciseId').value = '';
           }}>
-<i className="bi bi-plus-lg me-1"></i>{" Add exercise\n        "}</button>
+<i className="bi bi-plus-lg me-1" aria-hidden="true"></i>{" Add exercise\n        "}</button>
 </div>
 <div className="admin-table-card">
 <div className="admin-table-header">
@@ -430,10 +430,10 @@ export default function AdminDashboard() {
 <form id="formSiteSettings">
 
 <div className="card-li-flat mb-4">
-<h5 className="fw-bold mb-3"><i className="bi bi-megaphone-fill text-warning me-2"></i>{"Site announcement bar"}</h5>
+<h5 className="fw-bold mb-3"><i className="bi bi-megaphone-fill text-warning me-2" aria-hidden="true"></i>{"Site announcement bar"}</h5>
 <p className="text-muted small">{"Broadcast an alert or banner message at the top of every page across the website."}</p>
 <div id="bannerPreviewBox" className="announcement-banner-preview primary mb-3">
-<span><i className="bi bi-megaphone-fill me-2"></i>{"Banner message preview…"}</span>
+<span><i className="bi bi-megaphone-fill me-2" aria-hidden="true"></i>{"Banner message preview…"}</span>
 <span className="badge bg-dark text-light">{"Live preview"}</span>
 </div>
 <div className="row g-3">
@@ -460,7 +460,7 @@ export default function AdminDashboard() {
 </div>
 
 <div className="card-li-flat mb-4">
-<h5 className="fw-bold mb-3"><i className="bi bi-toggles text-primary me-2"></i>{"Platform feature controls"}</h5>
+<h5 className="fw-bold mb-3"><i className="bi bi-toggles text-primary me-2" aria-hidden="true"></i>{"Platform feature controls"}</h5>
 <p className="text-muted small">{"Instantly enable or restrict website features platform-wide."}</p>
 <div className="row g-3">
 <div className="col-md-6">
@@ -536,9 +536,9 @@ export default function AdminDashboard() {
 </div>
 <div className="mt-4 d-flex justify-content-between align-items-center">
 <button type="submit" className="btn-li-primary">
-<i className="bi bi-check2-circle me-1"></i>{" Save platform settings\n            "}</button>
+<i className="bi bi-check2-circle me-1" aria-hidden="true"></i>{" Save platform settings\n            "}</button>
 <button type="button" className="btn btn-outline-danger btn-sm" id="btnResetStore">
-<i className="bi bi-arrow-counterclockwise me-1"></i>{" Reset demo database to factory defaults\n            "}</button>
+<i className="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>{" Reset demo database to factory defaults\n            "}</button>
 </div>
 </div>
 </form>
@@ -553,7 +553,7 @@ export default function AdminDashboard() {
 <p className="text-body-secondary mb-0">{"Tamper-evident record of all administrative actions, validity decisions, disciplinary sanctions, and content edits."}</p>
 </div>
 <button className="btn-li-outline" id="btnExportAudit">
-<i className="bi bi-download me-1"></i>{" Export audit log (JSON)\n        "}</button>
+<i className="bi bi-download me-1" aria-hidden="true"></i>{" Export audit log (JSON)\n        "}</button>
 </div>
 <div className="admin-table-card">
 <div className="admin-table-header">
@@ -607,23 +607,23 @@ export default function AdminDashboard() {
 <ul className="nav nav-pills-admin mb-4" id="dossierTabs" role="tablist">
 <li className="nav-item">
 <button className="nav-link active" data-bs-toggle="pill" data-bs-target="#dossier-tab-validity" type="button">
-<i className="bi bi-patch-check me-1"></i>{" Validity & identity\n              "}</button>
+<i className="bi bi-patch-check me-1" aria-hidden="true"></i>{" Validity & identity\n              "}</button>
 </li>
 <li className="nav-item">
 <button className="nav-link" data-bs-toggle="pill" data-bs-target="#dossier-tab-reviews" type="button">
-<i className="bi bi-star me-1"></i>{" User reviews\n              "}</button>
+<i className="bi bi-star me-1" aria-hidden="true"></i>{" User reviews\n              "}</button>
 </li>
 <li className="nav-item">
 <button className="nav-link" data-bs-toggle="pill" data-bs-target="#dossier-tab-permissions" type="button">
-<i className="bi bi-shield-lock me-1"></i>{" Permissions\n              "}</button>
+<i className="bi bi-shield-lock me-1" aria-hidden="true"></i>{" Permissions\n              "}</button>
 </li>
 <li className="nav-item">
 <button className="nav-link" data-bs-toggle="pill" data-bs-target="#dossier-tab-edit" type="button">
-<i className="bi bi-pencil-square me-1"></i>{" Edit profile\n              "}</button>
+<i className="bi bi-pencil-square me-1" aria-hidden="true"></i>{" Edit profile\n              "}</button>
 </li>
 <li className="nav-item">
 <button className="nav-link" data-bs-toggle="pill" data-bs-target="#dossier-tab-disciplinary" type="button">
-<i className="bi bi-exclamation-triangle me-1"></i>{" Disciplinary\n              "}</button>
+<i className="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>{" Disciplinary\n              "}</button>
 </li>
 </ul>
 <div className="tab-content">
@@ -634,7 +634,7 @@ export default function AdminDashboard() {
 <div>
 <div className="text-muted small fw-semibold">{"Current validity status"}</div>
 <div id="dossierValidityBadge" className="badge-validity valid mt-1 fs-6">
-<i className="bi bi-patch-check-fill"></i>{" Verified & valid\n                    "}</div>
+<i className="bi bi-patch-check-fill" aria-hidden="true"></i>{" Verified & valid\n                    "}</div>
 </div>
 <div className="text-end">
 <div className="text-muted small fw-semibold">{"Validity expiry"}</div>
@@ -671,7 +671,7 @@ export default function AdminDashboard() {
 <textarea id="dossierValidityNotes" className="form-control form-control-sm" rows="2" placeholder="Record verification rationale, certificate checks…"></textarea>
 </div>
 <button type="button" id="btnSaveValidityDecision" className="btn-li-primary btn-sm">
-<i className="bi bi-check-lg me-1"></i>{" Apply validity determination\n                "}</button>
+<i className="bi bi-check-lg me-1" aria-hidden="true"></i>{" Apply validity determination\n                "}</button>
 </div>
 </div>
 
@@ -699,7 +699,7 @@ export default function AdminDashboard() {
 </div>
 </div>
 <button type="button" id="btnAddAdminReview" className="btn-li-primary btn-sm">
-<i className="bi bi-send me-1"></i>{" Publish admin review\n                "}</button>
+<i className="bi bi-send me-1" aria-hidden="true"></i>{" Publish admin review\n                "}</button>
 </div>
 </div>
 
@@ -752,7 +752,7 @@ export default function AdminDashboard() {
 </div>
 </div>
 <button type="button" id="btnSavePermissions" className="btn-li-primary btn-sm mt-3">
-<i className="bi bi-check2 me-1"></i>{" Save permissions\n              "}</button>
+<i className="bi bi-check2 me-1" aria-hidden="true"></i>{" Save permissions\n              "}</button>
 </div>
 
 <div className="tab-pane fade" id="dossier-tab-edit">
@@ -789,7 +789,7 @@ export default function AdminDashboard() {
 </div>
 </div>
 <button type="button" id="btnSaveUserEdits" className="btn-li-primary btn-sm mt-3">
-<i className="bi bi-save me-1"></i>{" Save profile changes\n              "}</button>
+<i className="bi bi-save me-1" aria-hidden="true"></i>{" Save profile changes\n              "}</button>
 </div>
 
 <div className="tab-pane fade" id="dossier-tab-disciplinary">
@@ -816,7 +816,7 @@ export default function AdminDashboard() {
 <form id="formAddUser">
 <div className="modal-header">
 <h5 className="modal-title fw-bold">{"Provision new user"}</h5>
-<button type="button" className="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+<button type="button" className="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
 </div>
 <div className="modal-body p-4">
 <div className="mb-3">
@@ -867,7 +867,7 @@ export default function AdminDashboard() {
 <input type="hidden" id="modalEditPostId" />
 <div className="modal-header">
 <h5 className="modal-title fw-bold">{"Edit community post"}</h5>
-<button type="button" className="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+<button type="button" className="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
 </div>
 <div className="modal-body p-4">
 <div className="mb-3">
@@ -918,8 +918,8 @@ export default function AdminDashboard() {
 <div className="modal-content">
 <form id="formCreateBroadcast">
 <div className="modal-header">
-<h5 className="modal-title fw-bold"><i className="bi bi-megaphone-fill text-primary me-2"></i>{"Publish pinned announcement"}</h5>
-<button type="button" className="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+<h5 className="modal-title fw-bold"><i className="bi bi-megaphone-fill text-primary me-2" aria-hidden="true"></i>{"Publish pinned announcement"}</h5>
+<button type="button" className="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
 </div>
 <div className="modal-body p-4">
 <div className="mb-3">
@@ -959,7 +959,7 @@ export default function AdminDashboard() {
 <input type="hidden" id="modalExerciseId" />
 <div className="modal-header">
 <h5 className="modal-title fw-bold">{"Exercise details"}</h5>
-<button type="button" className="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+<button type="button" className="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
 </div>
 <div className="modal-body p-4">
 <div className="mb-3">

@@ -14,7 +14,7 @@ export default function WorkoutDetails() {
 
 <main className="page-wrapper wk-page">
 <div className="container">
-<a href="/exercises" className="wk-back-link"><i className="bi bi-arrow-left"></i>{"All routines"}</a>
+<a href="/exercises" className="wk-back-link"><i className="bi bi-arrow-left" aria-hidden="true"></i>{"All routines"}</a>
 
 <div id="detail-root"></div>
 </div>

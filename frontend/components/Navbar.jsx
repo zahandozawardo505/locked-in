@@ -105,7 +105,7 @@ export default function Navbar() {
             {session ? <>
             {canAdmin && (
               <a href="/admin" className="btn btn-warning btn-sm text-dark fw-bold px-2 py-1 text-nowrap" title="Admin control center">
-                <i className="bi bi-shield-lock-fill me-1"></i>Admin panel
+                <i className="bi bi-shield-lock-fill me-1" aria-hidden="true"></i>Admin panel
               </a>
             )}
             <a className="profile-btn" href="/profile" title="View my profile" aria-label={`My profile: ${session.fullName}`} aria-current={isProfile ? 'page' : undefined} onClick={() => setExpanded(false)}>
@@ -116,11 +116,11 @@ export default function Navbar() {
                <a className="profile-btn account-flip" href="/register" title="Create your account" aria-label="Profile — get started" onClick={() => setExpanded(false)}>
                 <span className="account-flip-inner" aria-hidden="true">
                   <span className="account-flip-face account-flip-front">
-                    <i className="bi bi-person-circle fs-5 navbar-profile-icon" />
+                    <i className="bi bi-person-circle fs-5 navbar-profile-icon" aria-hidden="true" />
                     <span className="fw-semibold small">Profile</span>
                   </span>
                   <span className="account-flip-face account-flip-back">
-                    <i className="bi bi-plus-circle fs-5 navbar-profile-icon" />
+                    <i className="bi bi-plus-circle fs-5 navbar-profile-icon" aria-hidden="true" />
                     <span className="fw-semibold small">Get started</span>
                   </span>
                 </span>
