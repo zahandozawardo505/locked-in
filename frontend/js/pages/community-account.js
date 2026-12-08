@@ -15,3 +15,9 @@ export function requireCommentAuthor() {
   if (!author && window.confirm('Please log in before writing a comment. Go to Login now?')) window.location.assign('/login');
   return author;
 }
+
+export function requirePostAuthor() {
+  const author = commentAuthor();
+  if (!author && window.confirm('Please log in before publishing a post. Go to Login now?')) window.location.assign('/login');
+  return author;
+}

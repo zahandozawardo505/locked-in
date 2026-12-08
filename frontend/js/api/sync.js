@@ -18,6 +18,8 @@ export const syncErrorEvent = 'locked-in:sync-error';
 export const dataRefreshedEvent = 'locked-in:data-refreshed';
 export const WORKOUT_KEYS = { history: 'lockedin.workouts.history', active: 'lockedin.workouts.active' };
 export const ADMIN_STORE_KEY = 'lockedin_admin_store_v1';
+export const ADMIN_USERS_KEY = 'lockedin_admin_users_v1';
+export const SITE_SETTINGS_KEY = 'lockedin_site_settings_v1';
 
 export const cacheKeys = {
   fitness: (id) => `locked-in:fitness:${id}`,
@@ -52,7 +54,11 @@ export function hydrate(bootstrap) {
   const local = globalThis.localStorage;
   const previous = readSession();
   if (previous && previous.profile.id !== user.id) clearCache();
-  writeJson(session, SESSION_KEY, { profile: user, assistant: bootstrap.assistant ?? null });
+  writeJson(session, SESSION_KEY, {
+    profile: user,
+    assistant: bootstrap.assistant ?? null,
+    impersonator: bootstrap.impersonator ?? null,
+  });
   writeJson(session, cacheKeys.fitness(user.id), bootstrap.fitness);
   writeJson(session, cacheKeys.nutrition(user.id), bootstrap.nutrition);
   if ('portal' in bootstrap) writeJson(session, cacheKeys.portal(user.id), bootstrap.portal);
@@ -61,6 +67,8 @@ export function hydrate(bootstrap) {
     writeJson(local, WORKOUT_KEYS.active, bootstrap.workouts.active);
   }
   if ('adminStore' in bootstrap) writeJson(local, ADMIN_STORE_KEY, bootstrap.adminStore);
+  if ('adminUsers' in bootstrap) writeJson(session, ADMIN_USERS_KEY, bootstrap.adminUsers);
+  if ('siteSettings' in bootstrap) writeJson(session, SITE_SETTINGS_KEY, bootstrap.siteSettings);
   emit(sessionEvent);
   emit(dataRefreshedEvent);
 }
@@ -83,6 +91,8 @@ function clearCache() {
     if (saved) Object.values(cacheKeys).forEach((key) => globalThis.sessionStorage.removeItem(key(saved.profile.id)));
     globalThis.sessionStorage.removeItem(SESSION_KEY);
     globalThis.sessionStorage.removeItem('locked-in:assistant-chat');
+    globalThis.sessionStorage.removeItem(ADMIN_USERS_KEY);
+    globalThis.sessionStorage.removeItem(SITE_SETTINGS_KEY);
     Object.values(WORKOUT_KEYS).forEach((key) => globalThis.localStorage.removeItem(key));
     globalThis.localStorage.removeItem(ADMIN_STORE_KEY);
   });
@@ -165,6 +175,11 @@ function flush(kind) {
 }
 
 // Pages navigate with full page loads, so send anything still waiting.
+export async function flushPendingSaves() {
+  [...pending.keys()].forEach(flush);
+  await Promise.allSettled([...chains.values()]);
+}
+
 if (typeof window !== 'undefined') {
   window.addEventListener('pagehide', () => [...pending.keys()].forEach(flush));
 }

@@ -3,7 +3,17 @@
    Self-contained: all data, rendering, and interactions live here.
    ============================================================ */
 
+import { AdminStore } from './admin-store.js';
 import { commentAuthor, requireCommentAuthor } from './community-account.js';
+import {
+  escapeHtml as escHtml,
+  formatMemberPostHtml,
+  isImeConfirmingEnter,
+  mapServerPost,
+  mergePosts,
+  paletteIndexFor,
+  totalCommentCount,
+} from './community-feed-helpers.js';
 import { api } from '../api/client.js';
 
 export default function initialize() {
@@ -12,10 +22,6 @@ export default function initialize() {
   /* ── Helpers ─────────────────────────────────────────────────── */
   const relTime = iso =>
     typeof formatRelativeTime === 'function' ? formatRelativeTime(iso) : 'recently';
-
-  const escHtml = s => s
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
   /* ── Avatar palettes ─────────────────────────────────────────── */
   const PAL = [
@@ -341,23 +347,28 @@ export default function initialize() {
     const liked = post.liked;
     const cd    = post.comments_data || [];
     const commentsHTML = cd.map(renderComment).join('');
+    const commentTotal = totalCommentCount(post);
+    const authorFirstName = escHtml((post.author.name || '').split(' ')[0] || 'author');
 
-    // Build body
-    let bodyHTML = `<p class="post-content-text">${(post.content || '').replace(/\n/g,'<br>')}</p>`;
+    // Build body: member posts are plain text and must be escaped; sample posts contain trusted markup.
+    const renderedContent = post.isMemberPost
+      ? formatMemberPostHtml(post.content || '')
+      : (post.content || '').replace(/\n/g, '<br>');
+    let bodyHTML = `<p class="post-content-text">${renderedContent}</p>`;
     if (post.widget) bodyHTML += post.widget;
     if (post.extra)  bodyHTML += `<p style="margin-top:var(--space-sm);color:var(--color-text);font-size:var(--fs-base);line-height:var(--lh-relaxed);">${post.extra.replace(/\n/g,'<br>')}</p>`;
 
     return `
-    <article class="post-card fade-in-up" data-post-id="${post.id}" data-category="${post.category}">
+    <article class="post-card fade-in-up" data-post-id="${escHtml(post.id)}" data-category="${escHtml(post.category)}">
       <div class="post-header">
         ${avatarHTML(post.author)}
         <div class="post-author-info">
           <div class="post-author-name">
-            ${post.author.name}
+            ${escHtml(post.author.name)}
             ${post.author.verified ? '<i class="bi bi-patch-check-fill verified-badge"></i>' : ''}
           </div>
           <div class="post-author-role">
-            ${post.author.role}
+            ${escHtml(post.author.role)}
             <span>·</span>
             <span>${relTime(post.timestamp)}</span>
             <span>·</span>
@@ -365,15 +376,15 @@ export default function initialize() {
           </div>
         </div>
         <div class="dropdown">
-          <button class="post-menu-btn" data-bs-toggle="dropdown" aria-label="Post options" id="menu-${post.id}">
+          <button class="post-menu-btn" data-bs-toggle="dropdown" aria-label="Post options" id="menu-${escHtml(post.id)}">
             <i class="bi bi-three-dots"></i>
           </button>
-          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="menu-${post.id}">
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="menu-${escHtml(post.id)}">
             <li><a class="dropdown-item" href="#" data-action="save"><i class="bi bi-bookmark me-2"></i>Save post</a></li>
-            <li><a class="dropdown-item" href="#" data-action="follow"><i class="bi bi-person-plus me-2"></i>Follow ${post.author.name.split(' ')[0]}</a></li>
+            <li><a class="dropdown-item" href="#" data-action="follow"><i class="bi bi-person-plus me-2"></i>Follow ${authorFirstName}</a></li>
             <li><a class="dropdown-item" href="#" data-action="copy"><i class="bi bi-share me-2"></i>Copy link</a></li>
             <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item text-danger report-post-btn" href="#" data-post-id="${post.id}"><i class="bi bi-flag me-2"></i>Report post</a></li>
+            <li><a class="dropdown-item text-danger report-post-btn" href="#" data-post-id="${escHtml(post.id)}"><i class="bi bi-flag me-2"></i>Report post</a></li>
           </ul>
         </div>
       </div>
@@ -381,10 +392,10 @@ export default function initialize() {
       <div class="post-body">${bodyHTML}</div>
 
       <div class="post-stats">
-        <span class="post-stat like-stat-${post.id}">
+        <span class="post-stat like-stat-${escHtml(post.id)}">
           <i class="bi bi-heart-fill text-danger"></i>${post.likes.toLocaleString()} likes
         </span>
-        <span class="post-stat cmt-stat-${post.id}">${post.comments + cd.length} comments</span>
+        <span class="post-stat cmt-stat-${escHtml(post.id)}">${commentTotal} comment${commentTotal === 1 ? '' : 's'}</span>
         <span class="post-stat">${post.shares} shares</span>
       </div>
 
@@ -426,7 +437,7 @@ export default function initialize() {
   function applySort(arr) {
     const copy = [...arr];
     if (sortMode === 'popular')  return copy.sort((a,b) => b.likes - a.likes);
-    if (sortMode === 'comments') return copy.sort((a,b) => b.comments - a.comments);
+    if (sortMode === 'comments') return copy.sort((a,b) => totalCommentCount(b) - totalCommentCount(a));
     return copy.sort((a,b) => new Date(b.timestamp) - new Date(a.timestamp));
   }
 
@@ -451,22 +462,53 @@ export default function initialize() {
 
   renderFeed();
 
-  /* ── Saved likes and comments from the server ────────────────── */
-  // Sample posts keep their sample counts; real likes and comments are added on top.
+  /* ── Member posts + saved likes and comments from the server ─── */
+  // Member-written posts from /api/community/posts/ appear alongside sample posts.
   const toast = (text, type) => { if (typeof showToast === 'function') showToast(text, type); };
-  const serverComment = c => ({
-    id: `s${c.id}`, text: c.text, time: relTime(c.createdAt), liked: false,
-    author: { id: c.author.id, name: c.author.name, initials: c.author.initials, role: c.author.role, verified: false, pal: 0, palette: 0 },
-  });
-  ALL_POSTS.forEach(post => { post.baseLikes = post.likes; post.liked = false; });
-  api(`/community/activity/?posts=${ALL_POSTS.map(post => post.id).join(',')}`)
+  const serverComment = c => {
+    const pal = paletteIndexFor(c.author.id || c.author.name, PAL.length);
+    return {
+      id: `s${c.id}`, text: c.text, time: relTime(c.createdAt), liked: false,
+      author: {
+        id: c.author.id,
+        name: c.author.name,
+        initials: c.author.initials,
+        role: c.author.role,
+        verified: Boolean(c.author.verified),
+        pal,
+        palette: pal,
+      },
+    };
+  };
+  const samplePosts = ALL_POSTS.map(post => ({
+    ...post,
+    baseLikes: post.likes,
+    baseComments: post.comments,
+    liked: false,
+    initialComments: [...(post.comments_data || [])],
+  }));
+  ALL_POSTS = [...samplePosts];
+  renderFeed();
+
+  api('/community/posts/')
+    .catch(() => [])
+    .then(rawPosts => {
+      const memberPosts = Array.isArray(rawPosts)
+        ? rawPosts.map(raw => ({ ...mapServerPost(raw, PAL.length), initialComments: [] }))
+        : [];
+      ALL_POSTS = mergePosts(memberPosts, samplePosts);
+      renderFeed();
+      const keys = ALL_POSTS.map(post => post.id).join(',');
+      return keys ? api(`/community/activity/?posts=${encodeURIComponent(keys)}`) : null;
+    })
     .then(activity => {
+      if (!activity) return;
       ALL_POSTS.forEach(post => {
         const saved = activity[String(post.id)];
         if (!saved) return;
-        post.likes = post.baseLikes + saved.likes;
+        post.likes = (post.baseLikes ?? 0) + saved.likes;
         post.liked = saved.liked;
-        post.comments_data = [...(post.comments_data || []), ...saved.comments.map(serverComment)];
+        post.comments_data = [...(post.initialComments || []), ...saved.comments.map(serverComment)];
       });
       renderFeed();
     })
@@ -548,8 +590,8 @@ export default function initialize() {
   document.addEventListener('click', e => {
     const btn = e.target.closest('.like-btn');
     if (!btn) return;
-    const pid = parseInt(btn.dataset.postId);
-    const post = ALL_POSTS.find(p => p.id === pid);
+    const pid = btn.dataset.postId;
+    const post = ALL_POSTS.find(p => String(p.id) === String(pid));
     if (!post || btn.disabled) return;
     if (!requireCommentAuthor()) return;
     const show = () => {
@@ -567,7 +609,7 @@ export default function initialize() {
     show();
     btn.disabled = true;
     api(`/community/posts/${pid}/like/`, { method: 'POST' })
-      .then(result => { post.liked = result.liked; post.likes = post.baseLikes + result.likes; })
+      .then(result => { post.liked = result.liked; post.likes = (post.baseLikes ?? 0) + result.likes; })
       .catch(error => { Object.assign(post, before); toast(error.detail, 'danger'); })
       .finally(() => { btn.disabled = false; show(); });
   });
@@ -609,11 +651,12 @@ export default function initialize() {
       item.classList.add('fade-in-up');
       list.appendChild(item);
     }
-    const post = ALL_POSTS.find(p => p.id === parseInt(pid));
+    const post = ALL_POSTS.find(p => String(p.id) === String(pid));
     if (post) {
       post.comments_data = [...(post.comments_data || []), nc];
+      const total = totalCommentCount(post);
       const cstat = document.querySelector(`.cmt-stat-${pid}`);
-      if (cstat) cstat.textContent = `${post.comments + post.comments_data.length} comments`;
+      if (cstat) cstat.textContent = `${total} comment${total === 1 ? '' : 's'}`;
     }
   }
 
@@ -623,6 +666,8 @@ export default function initialize() {
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Enter' && e.target.matches('.comment-input-wrap input')) {
+      if (isImeConfirmingEnter(e)) return;
+      e.preventDefault();
       sendComment(e.target.dataset.postId);
     }
   });
@@ -670,10 +715,12 @@ export default function initialize() {
   });
 
   /* ── Report modal ────────────────────────────────────────────── */
+  let reportingPostId = null;
   document.addEventListener('click', e => {
     const btn = e.target.closest('.report-post-btn');
     if (!btn) return;
     e.preventDefault();
+    reportingPostId = btn.dataset.postId;
     document.querySelectorAll('#report-reason-list li').forEach(li => li.classList.remove('selected'));
     const modalEl = document.getElementById('reportModal');
     if (modalEl) new bootstrap.Modal(modalEl).show();
@@ -690,7 +737,27 @@ export default function initialize() {
       if (typeof showToast === 'function') showToast('Please select a reason.', 'warning');
       return;
     }
+    const reasonText = sel.textContent.trim();
+    if (reportingPostId) {
+      const post = ALL_POSTS.find(p => String(p.id) === String(reportingPostId));
+      const reporter = commentAuthor();
+      if (post) {
+        const plainPreview = String(post.content || '').replace(/<[^>]+>/g, '');
+        AdminStore.fileReport({
+          type: 'Post',
+          targetName: post.author.name,
+          targetInitials: post.author.initials,
+          targetId: post.id,
+          reason: reasonText,
+          description: `Community member flagged this post for ${reasonText}.`,
+          contentPreview: plainPreview.length > 120 ? plainPreview.slice(0, 120) + '…' : plainPreview,
+          reportedBy: reporter ? reporter.name : 'Community Member',
+          priority: reasonText.toLowerCase().includes('dangerous') || reasonText.toLowerCase().includes('harassment') ? 'high' : 'medium',
+        });
+      }
+    }
     bootstrap.Modal.getInstance(document.getElementById('reportModal'))?.hide();
+    reportingPostId = null;
     if (typeof showToast === 'function')
       showToast('Report submitted. Thanks for keeping the community safe.', 'info');
   });

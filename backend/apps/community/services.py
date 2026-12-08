@@ -7,6 +7,10 @@ from rest_framework.exceptions import ValidationError
 from .models import CATEGORIES, Comment, Like, Post
 
 POST_KEY = re.compile(r'^(p\d{1,10}|\d{1,10})$')
+CATEGORY_ALIASES = {
+    'workout': 'workouts',
+    'question': 'questions',
+}
 
 
 def check_key(post_key):
@@ -22,7 +26,16 @@ def initials(name):
 
 
 def author_of(user):
-    return {'id': str(user.pk), 'name': user.full_name, 'initials': initials(user.full_name), 'role': user.get_role_display()}
+    pro_profile = getattr(user, 'professional_profile', None) if user.is_professional else None
+    role = pro_profile.professional_type if pro_profile else user.get_role_display()
+    verified = bool(user.is_platform_admin or (pro_profile and pro_profile.verified))
+    return {
+        'id': str(user.pk),
+        'name': user.full_name,
+        'initials': initials(user.full_name),
+        'role': role,
+        'verified': verified,
+    }
 
 
 def comment_json(comment):
@@ -36,7 +49,7 @@ def activity(post_keys, user):
     if user.is_authenticated:
         liked = set(Like.objects.filter(post_key__in=keys, user=user).values_list('post_key', flat=True))
     comments = {}
-    for comment in Comment.objects.filter(post_key__in=keys).select_related('author'):
+    for comment in Comment.objects.filter(post_key__in=keys).select_related('author', 'author__professional_profile'):
         comments.setdefault(comment.post_key, []).append(comment_json(comment))
     return {key: {'likes': likes.get(key, 0), 'liked': key in liked, 'comments': comments.get(key, [])} for key in keys}
 
@@ -63,11 +76,12 @@ def add_comment(user, post_key, text):
 
 def create_post(user, category, content):
     content = (content or '').strip()
-    if category not in CATEGORIES:
+    normalized_category = CATEGORY_ALIASES.get((category or '').strip().lower(), (category or '').strip().lower())
+    if normalized_category not in CATEGORIES:
         raise ValidationError({'category': 'Choose a category.'})
     if not content or len(content) > 3000:
         raise ValidationError({'content': 'Write a post of up to 3,000 characters.'})
-    return Post.objects.create(author=user, category=category, content=content)
+    return Post.objects.create(author=user, category=normalized_category, content=content)
 
 
 def post_json(post):

@@ -4,7 +4,19 @@
    ============================================================ */
 
 import { AdminStore } from './admin-store.js';
-import { commentAuthor, requireCommentAuthor } from './community-account.js';
+import { commentAuthor, requireCommentAuthor, requirePostAuthor } from './community-account.js';
+import {
+  escapeHtml,
+  formatMemberPostHtml,
+  isImeConfirmingEnter,
+  mapServerPost,
+  mergePosts,
+  paletteIndexFor,
+  toApiCategory,
+  totalCommentCount,
+} from './community-feed-helpers.js';
+import { api } from '../api/client.js';
+import { sessionEvent } from '../api/sync.js';
 
 export default function initialize() {
   'use strict';
@@ -25,13 +37,14 @@ export default function initialize() {
 
   /* ── Category meta (icon + label) ───────────────────────────── */
   const CATEGORY_META = {
-    tips:      { icon: 'bi-lightbulb',   label: 'Tip' },
-    workout:   { icon: 'bi-stopwatch',   label: 'Workout' },
-    nutrition: { icon: 'bi-egg-fried',   label: 'Nutrition' },
-    progress:  { icon: 'bi-graph-up',    label: 'Progress' },
-    question:  { icon: 'bi-question-circle', label: 'Question' },
-    all:       { icon: 'bi-chat-dots',   label: 'General' },
-    general:   { icon: 'bi-chat-dots',   label: 'General' },
+    tips:       { icon: 'bi-lightbulb',       label: 'Tip' },
+    workout:    { icon: 'bi-stopwatch',       label: 'Workout' },
+    nutrition:  { icon: 'bi-egg-fried',       label: 'Nutrition' },
+    progress:   { icon: 'bi-graph-up',        label: 'Progress' },
+    question:   { icon: 'bi-question-circle', label: 'Question' },
+    motivation: { icon: 'bi-fire',            label: 'Motivation' },
+    all:        { icon: 'bi-chat-dots',       label: 'General' },
+    general:    { icon: 'bi-chat-dots',       label: 'General' },
   };
 
   /* ── Demo users ──────────────────────────────────────────────── */
@@ -136,38 +149,44 @@ export default function initialize() {
 
   const MAX_PREVIEW = 300; // chars before "read more"
 
+  function formatPostContent(post, text) {
+    return post.isMemberPost ? formatMemberPostHtml(text) : text.replace(/\n/g, '<br>');
+  }
+
   function renderPost(post) {
     const likedClass = post.liked ? 'liked' : '';
     const heartIcon  = post.liked ? 'bi-heart-fill' : 'bi-heart';
-    const commentsData = postComments[post.id] || [];
+    const commentsData = post.comments_data || postComments[post.id] || [];
     const commentsHTML = commentsData.map(renderComment).join('');
+    const commentTotal = totalCommentCount({ ...post, comments_data: commentsData });
+    const firstName = escapeHtml((post.author.name || '').split(' ')[0] || 'creator');
 
     // Truncate long posts
-    const fullContent = post.content;
+    const fullContent = post.content || '';
     let bodyHTML;
     if (fullContent.length > MAX_PREVIEW) {
       const preview = fullContent.slice(0, MAX_PREVIEW).trim();
       bodyHTML = `
-        <p class="post-content-text">${preview.replace(/\n/g, '<br>')}…</p>
-        <button class="post-read-more" data-post-id="${post.id}" data-expanded="false">
+        <p class="post-content-text">${formatPostContent(post, preview)}…</p>
+        <button class="post-read-more" data-post-id="${escapeHtml(post.id)}" data-expanded="false">
           Show more <i class="bi bi-chevron-down"></i>
         </button>
-        <p class="post-content-full" style="display:none;">${fullContent.replace(/\n/g, '<br>')}</p>`;
+        <p class="post-content-full" style="display:none;">${formatPostContent(post, fullContent)}</p>`;
     } else {
-      bodyHTML = `<p class="post-content-text">${fullContent.replace(/\n/g, '<br>')}</p>`;
+      bodyHTML = `<p class="post-content-text">${formatPostContent(post, fullContent)}</p>`;
     }
 
     return `
-      <article class="post-card fade-in-up" data-post-id="${post.id}" data-category="${post.category}">
+      <article class="post-card fade-in-up" data-post-id="${escapeHtml(post.id)}" data-category="${escapeHtml(post.category)}">
         <div class="post-header">
           ${avatarHTML(post.author)}
           <div class="post-author-info">
             <div class="post-author-name">
-              ${post.author.name}
+              ${escapeHtml(post.author.name)}
               ${post.author.verified ? '<i class="bi bi-patch-check-fill verified-badge"></i>' : ''}
             </div>
             <div class="post-author-role">
-              ${post.author.role}
+              ${escapeHtml(post.author.role)}
               <span>·</span>
               <span>${relTime(post.timestamp)}</span>
               <span>·</span>
@@ -175,15 +194,15 @@ export default function initialize() {
             </div>
           </div>
           <div class="dropdown">
-            <button class="post-menu-btn" data-bs-toggle="dropdown" aria-label="Post options" id="postMenu-${post.id}">
+            <button class="post-menu-btn" data-bs-toggle="dropdown" aria-label="Post options" id="postMenu-${escapeHtml(post.id)}">
               <i class="bi bi-three-dots"></i>
             </button>
-            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="postMenu-${post.id}">
-              <li><a class="dropdown-item" href="#" data-action="save" data-post-id="${post.id}"><i class="bi bi-bookmark me-2"></i>Save post</a></li>
-              <li><a class="dropdown-item" href="#" data-action="follow-author" data-post-id="${post.id}"><i class="bi bi-person-plus me-2"></i>Follow ${post.author.name.split(' ')[0]}</a></li>
-              <li><a class="dropdown-item" href="#" data-action="share" data-post-id="${post.id}"><i class="bi bi-share me-2"></i>Copy link</a></li>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="postMenu-${escapeHtml(post.id)}">
+              <li><a class="dropdown-item" href="#" data-action="save" data-post-id="${escapeHtml(post.id)}"><i class="bi bi-bookmark me-2"></i>Save post</a></li>
+              <li><a class="dropdown-item" href="#" data-action="follow-author" data-post-id="${escapeHtml(post.id)}"><i class="bi bi-person-plus me-2"></i>Follow ${firstName}</a></li>
+              <li><a class="dropdown-item" href="#" data-action="share" data-post-id="${escapeHtml(post.id)}"><i class="bi bi-share me-2"></i>Copy link</a></li>
               <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item text-danger report-post-btn" href="#" data-post-id="${post.id}"><i class="bi bi-flag me-2"></i>Report post</a></li>
+              <li><a class="dropdown-item text-danger report-post-btn" href="#" data-post-id="${escapeHtml(post.id)}"><i class="bi bi-flag me-2"></i>Report post</a></li>
             </ul>
           </div>
         </div>
@@ -193,27 +212,27 @@ export default function initialize() {
         </div>
 
         <div class="post-stats">
-          <span class="post-stat like-stat-${post.id}">
+          <span class="post-stat like-stat-${escapeHtml(post.id)}">
             <i class="bi bi-heart-fill text-danger"></i>${post.likes} likes
           </span>
-          <span class="post-stat comment-stat-${post.id}">${post.comments} comments</span>
+          <span class="post-stat comment-stat-${escapeHtml(post.id)}">${commentTotal} comment${commentTotal === 1 ? '' : 's'}</span>
           <span class="post-stat">${post.shares} shares</span>
         </div>
 
         <div class="post-actions">
-          <button class="post-action-btn like-btn ${likedClass}" data-post-id="${post.id}" id="likeBtn-${post.id}">
-            <i class="bi ${heartIcon}"></i> Like
+          <button class="post-action-btn like-btn ${likedClass}" data-post-id="${escapeHtml(post.id)}" id="likeBtn-${escapeHtml(post.id)}">
+            <i class="bi ${heartIcon}"></i> <span>${post.liked ? 'Liked' : 'Like'}</span>
           </button>
-          <button class="post-action-btn comment-toggle-btn" data-post-id="${post.id}">
+          <button class="post-action-btn comment-toggle-btn" data-post-id="${escapeHtml(post.id)}">
             <i class="bi bi-chat"></i> Comment
           </button>
-          <button class="post-action-btn share-post-btn" data-post-id="${post.id}">
+          <button class="post-action-btn share-post-btn" data-post-id="${escapeHtml(post.id)}">
             <i class="bi bi-share"></i> Share
           </button>
         </div>
 
-        <div class="comments-section" id="comments-${post.id}" style="display:none;">
-          <div class="comments-list" id="comments-list-${post.id}">
+        <div class="comments-section" id="comments-${escapeHtml(post.id)}" style="display:none;">
+          <div class="comments-list" id="comments-list-${escapeHtml(post.id)}">
             ${commentsHTML}
           </div>
           ${commentAuthor() ? `<div class="comment-input-wrap">
@@ -222,11 +241,11 @@ export default function initialize() {
               type="text"
               class="form-control-li"
               placeholder="Write a comment… (Enter to post)"
-              data-post-id="${post.id}"
-              id="commentInput-${post.id}"
+              data-post-id="${escapeHtml(post.id)}"
+              id="commentInput-${escapeHtml(post.id)}"
               maxlength="500"
             >
-            <button class="btn-li-primary btn-sm send-comment-btn" data-post-id="${post.id}" title="Post comment">
+            <button class="btn-li-primary btn-sm send-comment-btn" data-post-id="${escapeHtml(post.id)}" title="Post comment">
               <i class="bi bi-send"></i>
             </button>
           </div>` : '<p class="small mb-0">Please <a href="/login">log in</a> to write a comment.</p>'}
@@ -234,30 +253,60 @@ export default function initialize() {
       </article>`;
   }
 
-  /* ── Escape helper ───────────────────────────────────────────── */
-  function escapeHtml(str) {
-    return str
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
   /* ── State ───────────────────────────────────────────────────── */
   let activeFilter = 'all';
-  let visiblePosts = [...posts];
+  let sortMode = 'newest';
+  const samplePosts = posts.map(post => ({
+    ...post,
+    baseLikes: post.likes,
+    baseComments: post.comments,
+    liked: false,
+    initialComments: [...(postComments[post.id] || [])],
+    comments_data: [...(postComments[post.id] || [])],
+  }));
+  let visiblePosts = [...samplePosts];
+
+  /* ── Sync composer avatar with signed-in user ────────────────── */
+  function syncComposerAvatar() {
+    const avatarEl = document.getElementById('composer-avatar');
+    if (!avatarEl) return;
+    const author = commentAuthor();
+    if (author) {
+      const pal = AVATAR_PALETTES[paletteIndexFor(author.id || author.name, AVATAR_PALETTES.length)];
+      avatarEl.style.background = pal.bg;
+      avatarEl.style.color = pal.color;
+      avatarEl.textContent = author.initials;
+    } else {
+      avatarEl.style.background = 'rgba(200, 240, 74, 0.15)';
+      avatarEl.style.color = '#C8F04A';
+      avatarEl.innerHTML = '<i class="bi bi-person" aria-hidden="true"></i>';
+    }
+  }
+  syncComposerAvatar();
+  window.addEventListener(sessionEvent, () => {
+    syncComposerAvatar();
+    renderFeed();
+  });
 
   /* ── Render feed ─────────────────────────────────────────────── */
   const feedContainer  = document.getElementById('community-feed');
   const feedCountEl    = document.getElementById('feed-count');
+
+  function sortPosts(list) {
+    const copy = [...list];
+    if (sortMode === 'popular') return copy.sort((a, b) => b.likes - a.likes);
+    if (sortMode === 'comments') return copy.sort((a, b) => totalCommentCount(b) - totalCommentCount(a));
+    return copy.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+  }
 
   function renderFeed() {
     if (!feedContainer) return;
     const filtered = activeFilter === 'all'
       ? visiblePosts
       : visiblePosts.filter(p => p.category === activeFilter);
+    const ordered = sortPosts(filtered);
 
-    if (filtered.length === 0) {
+    if (ordered.length === 0) {
       feedContainer.innerHTML = `
         <div class="feed-empty-state">
           <span class="empty-icon">🔍</span>
@@ -265,13 +314,58 @@ export default function initialize() {
           <p>Be the first to post in this category!</p>
         </div>`;
     } else {
-      feedContainer.innerHTML = filtered.map(renderPost).join('');
+      feedContainer.innerHTML = ordered.map(renderPost).join('');
     }
 
-    if (feedCountEl) feedCountEl.textContent = `${filtered.length} post${filtered.length !== 1 ? 's' : ''}`;
+    if (feedCountEl) feedCountEl.textContent = `${ordered.length} post${ordered.length !== 1 ? 's' : ''}`;
   }
 
   renderFeed();
+
+  /* ── Load member posts & saved likes/comments from server ───── */
+  const toast = (text, type) => { if (typeof showToast === 'function') showToast(text, type); };
+  const serverComment = c => {
+    const pal = paletteIndexFor(c.author.id || c.author.name, AVATAR_PALETTES.length);
+    return {
+      id: `s${c.id}`,
+      text: c.text,
+      time: relTime(c.createdAt),
+      liked: false,
+      author: {
+        id: c.author.id,
+        name: c.author.name,
+        initials: c.author.initials,
+        role: c.author.role,
+        verified: Boolean(c.author.verified),
+        pal,
+        palette: pal,
+      },
+    };
+  };
+
+  api('/community/posts/')
+    .catch(() => [])
+    .then(rawPosts => {
+      const memberPosts = Array.isArray(rawPosts)
+        ? rawPosts.map(raw => ({ ...mapServerPost(raw, AVATAR_PALETTES.length), initialComments: [] }))
+        : [];
+      visiblePosts = mergePosts(memberPosts, samplePosts);
+      renderFeed();
+      const keys = visiblePosts.map(post => post.id).join(',');
+      return keys ? api(`/community/activity/?posts=${encodeURIComponent(keys)}`) : null;
+    })
+    .then(activity => {
+      if (!activity) return;
+      visiblePosts.forEach(post => {
+        const saved = activity[String(post.id)];
+        if (!saved) return;
+        post.likes = (post.baseLikes ?? 0) + saved.likes;
+        post.liked = saved.liked;
+        post.comments_data = [...(post.initialComments || []), ...saved.comments.map(serverComment)];
+      });
+      renderFeed();
+    })
+    .catch(() => {});
 
   /* ── Category selector in create-post ───────────────────────── */
   const categorySelect = document.getElementById('post-category-select');
@@ -290,14 +384,7 @@ export default function initialize() {
   const sortSelect = document.getElementById('feed-sort');
   if (sortSelect) {
     sortSelect.addEventListener('change', () => {
-      const val = sortSelect.value;
-      if (val === 'newest') {
-        visiblePosts.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-      } else if (val === 'popular') {
-        visiblePosts.sort((a, b) => b.likes - a.likes);
-      } else if (val === 'comments') {
-        visiblePosts.sort((a, b) => b.comments - a.comments);
-      }
+      sortMode = sortSelect.value;
       renderFeed();
     });
   }
@@ -306,23 +393,39 @@ export default function initialize() {
   document.addEventListener('click', e => {
     const btn = e.target.closest('.like-btn');
     if (!btn) return;
-    const postId = parseInt(btn.dataset.postId);
-    const post   = visiblePosts.find(p => p.id === postId);
-    if (!post) return;
+    const postId = btn.dataset.postId;
+    const post   = visiblePosts.find(p => String(p.id) === String(postId));
+    if (!post || btn.disabled) return;
+    if (!requireCommentAuthor()) return;
 
+    const show = () => {
+      btn.classList.toggle('liked', post.liked);
+      const icon = btn.querySelector('i');
+      if (icon) icon.className = post.liked ? 'bi bi-heart-fill' : 'bi bi-heart';
+      const lbl = btn.querySelector('span');
+      if (lbl) lbl.textContent = post.liked ? 'Liked' : 'Like';
+      const statEl = document.querySelector(`.like-stat-${postId}`);
+      if (statEl) statEl.innerHTML = `<i class="bi bi-heart-fill text-danger"></i>${post.likes} likes`;
+    };
+
+    const before = { liked: post.liked, likes: post.likes };
     post.liked = !post.liked;
     post.likes += post.liked ? 1 : -1;
-
-    btn.classList.toggle('liked', post.liked);
-    const icon = btn.querySelector('i');
-    if (icon) icon.className = post.liked ? 'bi bi-heart-fill' : 'bi bi-heart';
-
-    // Update stat display
-    const statEl = document.querySelector(`.like-stat-${postId}`);
-    if (statEl) statEl.innerHTML = `<i class="bi bi-heart-fill text-danger"></i>${post.likes} likes`;
-
-    // Button label
-    btn.childNodes[btn.childNodes.length - 1].textContent = ` ${post.liked ? 'Liked' : 'Like'}`;
+    show();
+    btn.disabled = true;
+    api(`/community/posts/${postId}/like/`, { method: 'POST' })
+      .then(result => {
+        post.liked = result.liked;
+        post.likes = (post.baseLikes ?? 0) + result.likes;
+      })
+      .catch(error => {
+        Object.assign(post, before);
+        toast(error.detail, 'danger');
+      })
+      .finally(() => {
+        btn.disabled = false;
+        show();
+      });
   });
 
   /* ── Toggle comments ─────────────────────────────────────────── */
@@ -346,40 +449,35 @@ export default function initialize() {
     if (!author) return;
     const input = document.getElementById(`commentInput-${postId}`);
     const text  = input?.value.trim();
-    if (!text) return;
+    if (!text || input.disabled) return;
 
-    const newComment = {
-      id: Date.now(),
-      author,
-      text,
-      time: 'just now',
-      liked: false,
-    };
-
-    // Add to data store
-    if (!postComments[postId]) postComments[postId] = [];
-    postComments[postId].push(newComment);
-
-    // Update comment count
-    const post = visiblePosts.find(p => p.id === parseInt(postId));
-    if (post) {
-      post.comments++;
-      const statEl = document.querySelector(`.comment-stat-${postId}`);
-      if (statEl) statEl.textContent = `${post.comments} comments`;
-    }
-
-    // Insert into DOM
-    const list = document.getElementById(`comments-list-${postId}`);
-    if (list) {
-      const commentEl = document.createElement('div');
-      commentEl.innerHTML = renderComment(newComment);
-      const item = commentEl.firstElementChild;
-      item.classList.add('fade-in-up');
-      list.appendChild(item);
-    }
-
-    input.value = '';
-    if (typeof showToast === 'function') showToast('Comment posted!', 'success');
+    input.disabled = true;
+    api(`/community/posts/${postId}/comments/`, { method: 'POST', body: { text } })
+      .then(saved => {
+        const newComment = serverComment(saved);
+        const post = visiblePosts.find(p => String(p.id) === String(postId));
+        if (post) {
+          post.comments_data = [...(post.comments_data || []), newComment];
+          const total = totalCommentCount(post);
+          const statEl = document.querySelector(`.comment-stat-${postId}`);
+          if (statEl) statEl.textContent = `${total} comment${total === 1 ? '' : 's'}`;
+        }
+        const list = document.getElementById(`comments-list-${postId}`);
+        if (list) {
+          const commentEl = document.createElement('div');
+          commentEl.innerHTML = renderComment(newComment);
+          const item = commentEl.firstElementChild;
+          item.classList.add('fade-in-up');
+          list.appendChild(item);
+        }
+        input.value = '';
+        toast('Comment posted!', 'success');
+      })
+      .catch(error => toast(error.detail, 'danger'))
+      .finally(() => {
+        input.disabled = false;
+        input.focus();
+      });
   }
 
   document.addEventListener('click', e => {
@@ -388,6 +486,8 @@ export default function initialize() {
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Enter' && e.target.matches('.comment-input-wrap input')) {
+      if (isImeConfirmingEnter(e)) return;
+      e.preventDefault();
       addComment(e.target.dataset.postId);
     }
   });
@@ -475,48 +575,57 @@ export default function initialize() {
   const createPostBtn = document.getElementById('create-post-btn');
   const postInput     = document.getElementById('post-input');
 
-  function doCreatePost() {
+  async function doCreatePost() {
+    if (!requirePostAuthor()) return;
     const text = postInput?.value.trim();
     if (!text) {
-      if (typeof showToast === 'function') showToast('Please write something first!', 'warning');
+      toast('Please write something first!', 'warning');
       postInput?.focus();
       return;
     }
-    const category = categorySelect?.value || 'all';
-    const newPost = {
-      id: Date.now(),
-      author: ME,
-      category,
-      content: text,
-      likes: 0, comments: 0, shares: 0,
-      timestamp: new Date().toISOString(),
-      liked: false,
-    };
-    visiblePosts.unshift(newPost);
-    posts.unshift(newPost);
+    if (createPostBtn?.disabled) return;
+    const apiCategory = toApiCategory(categorySelect?.value);
+    if (createPostBtn) createPostBtn.disabled = true;
+    try {
+      const saved = await api('/community/posts/', {
+        method: 'POST',
+        body: { category: apiCategory, content: text },
+      });
+      const newPost = { ...mapServerPost(saved, AVATAR_PALETTES.length), initialComments: [] };
+      visiblePosts = mergePosts([newPost], visiblePosts);
 
-    // Reset filter to 'all' so the new post is always visible
-    activeFilter = 'all';
-    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
-    document.querySelector('.filter-chip[data-filter="all"]')?.classList.add('active');
+      // Reset filter to 'all' and sort to 'newest' so the new post is always visible at the top
+      activeFilter = 'all';
+      sortMode = 'newest';
+      if (sortSelect) sortSelect.value = 'newest';
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      document.querySelector('.filter-chip[data-filter="all"]')?.classList.add('active');
 
-    // Re-render feed then highlight the top post
-    renderFeed();
-    const topCard = feedContainer.querySelector('.post-card');
-    if (topCard) {
-      topCard.classList.add('new-post');
-      setTimeout(() => topCard.classList.remove('new-post'), 3000);
-      topCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      renderFeed();
+      const topCard = feedContainer?.querySelector('.post-card');
+      if (topCard) {
+        topCard.classList.add('new-post');
+        setTimeout(() => topCard.classList.remove('new-post'), 3000);
+        topCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      postInput.value = '';
+      postInput.style.height = 'auto';
+      toast('Post published!', 'success');
+    } catch (error) {
+      toast(error.detail || 'Could not publish your post.', 'danger');
+    } finally {
+      if (createPostBtn) createPostBtn.disabled = false;
     }
-
-    postInput.value = '';
-    if (typeof showToast === 'function') showToast('Post published! 🎉', 'success');
   }
 
   if (createPostBtn) createPostBtn.addEventListener('click', doCreatePost);
 
-  // Ctrl/Cmd + Enter to post
+  // Ctrl/Cmd + Enter to post, auto-focus when arriving via #compose
   if (postInput) {
+    if (window.location.hash === '#compose') {
+      setTimeout(() => postInput.focus(), 100);
+    }
     postInput.addEventListener('keydown', e => {
       if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') doCreatePost();
     });
@@ -560,8 +669,10 @@ export default function initialize() {
       const reasonText = selected.textContent.trim();
 
       if (reportingPostId) {
-        const post = visiblePosts.find(p => p.id === parseInt(reportingPostId));
+        const post = visiblePosts.find(p => String(p.id) === String(reportingPostId));
+        const reporter = commentAuthor();
         if (post) {
+          const plainPreview = String(post.content || '').replace(/<[^>]+>/g, '');
           AdminStore.fileReport({
             type: 'Post',
             targetName: post.author.name,
@@ -569,8 +680,8 @@ export default function initialize() {
             targetId: post.id,
             reason: reasonText,
             description: `Community member flagged this post for ${reasonText}.`,
-            contentPreview: post.content.length > 120 ? post.content.slice(0, 120) + '…' : post.content,
-            reportedBy: 'Jordan Lee (You)',
+            contentPreview: plainPreview.length > 120 ? plainPreview.slice(0, 120) + '…' : plainPreview,
+            reportedBy: reporter ? reporter.name : 'Community Member',
             priority: reasonText.toLowerCase().includes('dangerous') || reasonText.toLowerCase().includes('harassment') ? 'high' : 'medium',
           });
         }

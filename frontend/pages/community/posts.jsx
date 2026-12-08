@@ -22,7 +22,7 @@ export default function CommunityPosts() {
 {"Community posts\n          "}</h1>
 <p className="posts-header-sub">{"Real stories, real results. Browse the latest from our fitness family."}</p>
 </div>
-<a href="/community" className="btn-li-primary">
+<a href="/community#compose" className="btn-li-primary">
 <i className="bi bi-plus-lg" aria-hidden="true"></i>{" Create post\n        "}</a>
 </div>
 

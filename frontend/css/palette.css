@@ -50,6 +50,7 @@ html body { background: var(--color-bg); background-attachment: scroll; }
 
 /* Announcement bar on volt */
 .site-announcement, .site-announcement :is(a, button, i) { color: var(--color-on-primary); }
+.site-layout .site-announcement .site-announcement-close:focus-visible { outline: 2px solid var(--color-on-primary) !important; outline-offset: 2px; }
 
 /* Photos: neutral grade instead of a blue cast */
 .site-layout .site-content :is(.pro-card-img-wrap, .coach-card-img, .nutri-card-img)::after {

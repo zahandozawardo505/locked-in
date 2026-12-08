@@ -23,6 +23,7 @@ test('all pages are real JSX modules, not HTML documents or copied navbars', () 
 test('one app entry and one navbar in the shared layout', () => {
   const app = readFileSync(join(root, 'App.jsx'), 'utf8');
   assert.equal((app.match(/<Navbar\s*\/>/g) || []).length, 1);
+  assert.equal((app.match(/<Announcement\s*\/>/g) || []).length, 1);
   assert.match(readFileSync(join(root, 'index.html'), 'utf8'), /src="\/main.jsx"/);
 });
 

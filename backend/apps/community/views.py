@@ -14,7 +14,7 @@ class PostListView(APIView):
         return [AllowAny()] if self.request.method == 'GET' else [IsAuthenticated()]
 
     def get(self, request):
-        posts = Post.objects.filter(is_hidden=False).select_related('author')[:100]
+        posts = Post.objects.filter(is_hidden=False).select_related('author', 'author__professional_profile')[:100]
         return Response([services.post_json(post) for post in posts])
 
     def post(self, request):

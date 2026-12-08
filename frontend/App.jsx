@@ -1,5 +1,6 @@
 import { lazy, Suspense, useLayoutEffect } from 'react';
 import Navbar from './components/Navbar.jsx';
+import Announcement from './components/Announcement.jsx';
 import Assistant from './components/Assistant.jsx';
 import SyncStatus from './components/SyncStatus.jsx';
 import AdminGate from './components/AdminGate.jsx';
@@ -50,6 +51,7 @@ export default function App({ connection = 'signed-out' }) {
     <div className="site-layout">
       <div className="ambient-light" aria-hidden="true"><span /><span /><span /></div>
       <a className="skip-link" href="#main-content">Skip to content</a>
+      <Announcement />
       <Navbar />
       <div className="site-content" id="main-content" tabIndex={-1}>
         <Suspense fallback={<main className="container py-5" role="status">Loading page…</main>}>

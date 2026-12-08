@@ -5,7 +5,10 @@
    workouts, applications, moderation, and site configuration.
    ============================================================ */
 
+import { impersonateUser } from '../api/auth.js';
+import { readSession } from '../api/sync.js';
 import { AdminStore } from './admin-store.js';
+import { escapeHtml as escHtml } from './community-feed-helpers.js';
 
 export default function initialize() {
   'use strict';
@@ -23,17 +26,7 @@ export default function initialize() {
 
     // If no tab sections, we are on a standalone page (users.html, applications.html, reports.html)
     if (!sections.length) {
-      renderDashboardStats();
-      renderRecentAuditLogs();
-      renderUsersTable();
-      renderCommunityPosts();
-      renderCommentsList();
-      renderApplicationsList();
-      renderWorkoutsTable();
-      renderReportsList();
-      renderSettingsView();
-      renderFullAuditTrail();
-      updateSubnavBadges();
+      renderAllPresentViews();
       return;
     }
 
@@ -105,6 +98,28 @@ export default function initialize() {
         break;
     }
     updateSubnavBadges();
+  }
+
+  function renderAllPresentViews() {
+    renderDashboardStats();
+    renderRecentAuditLogs();
+    renderUsersTable();
+    renderCommunityPosts();
+    renderCommentsList();
+    renderApplicationsList();
+    renderWorkoutsTable();
+    renderReportsList();
+    renderSettingsView();
+    renderFullAuditTrail();
+    updateSubnavBadges();
+  }
+
+  function refreshCurrentView() {
+    if (!document.querySelectorAll('.admin-tab-section').length) {
+      renderAllPresentViews();
+    } else {
+      renderActiveTab(currentActiveTab);
+    }
   }
 
   /* ───────────────────────────────────────────────────────────
@@ -260,35 +275,43 @@ export default function initialize() {
       return;
     }
 
+    const currentAdminId = readSession()?.profile?.id;
     usersTableBody.innerHTML = filtered.map(u => {
       const vClass = validityBadgeClass(u.validity);
       const vIcon = validityIcon(u.validity);
       const trustScore = u.trustScore ?? 85;
       const trustClass = trustScore >= 80 ? 'trust-high' : trustScore >= 50 ? 'trust-med' : 'trust-low';
+      const isSelf = currentAdminId && String(u.id) === String(currentAdminId);
+      const canImpersonate = !isSelf && u.status !== 'Suspended' && u.status !== 'Banned';
+      const joinedDate = u.joined ? new Date(u.joined) : new Date();
+      const joinedText = Number.isNaN(joinedDate.getTime())
+        ? escHtml(u.joined || '')
+        : joinedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
       return `
-        <tr data-user-id="${u.id}">
+        <tr data-user-id="${escHtml(u.id)}">
           <td>
             <div class="user-cell">
               <div class="avatar-placeholder sm" style="background:${u.avatarColor || 'rgba(200, 240, 74,0.2)'};color:${u.textColor || '#C8F04A'};font-weight:700;">
-                ${u.initials || u.name.substring(0, 2).toUpperCase()}
+                ${escHtml(u.initials || (u.name || 'U').substring(0, 2).toUpperCase())}
               </div>
               <div>
                 <div class="user-name d-flex align-items-center gap-1">
-                  ${u.name}
+                  ${escHtml(u.name)}
                   ${u.validity === 'Verified & Valid' ? '<i class="bi bi-patch-check-fill text-primary" title="Verified & valid account" style="font-size:12px;"></i>' : ''}
+                  ${isSelf ? '<span class="badge-li badge-primary ms-1" style="font-size:10px;">You</span>' : ''}
                 </div>
-                <div class="user-email">${u.email}</div>
+                <div class="user-email">${escHtml(u.email)}</div>
               </div>
             </div>
           </td>
-          <td><span class="badge-li badge-dot ${roleClass(u.role)}">${u.role}</span></td>
+          <td><span class="badge-li badge-dot ${roleClass(u.role)}">${escHtml(u.role)}</span></td>
           <td>
             <span class="badge-validity ${vClass}">
-              <i class="bi ${vIcon}"></i> ${u.validity}
+              <i class="bi ${vIcon}"></i> ${escHtml(u.validity)}
             </span>
           </td>
-          <td><span class="badge-li badge-dot ${statusClass(u.status)}">${u.status}</span></td>
+          <td><span class="badge-li badge-dot ${statusClass(u.status)}">${escHtml(u.status)}</span></td>
           <td>
             <div class="trust-meter" title="Trust & Compliance Score: ${trustScore}%">
               <div class="trust-track">
@@ -300,38 +323,42 @@ export default function initialize() {
           </td>
           <td>
             <span class="text-muted" style="font-size:var(--fs-xs);">
-              ${new Date(u.joined).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+              ${joinedText}
             </span>
           </td>
           <td>
             <div class="d-flex align-items-center gap-1">
               <!-- Review Dossier Button -->
-              <button class="btn-action-icon primary review-user-btn" title="Audit user & validity dossier" data-user-id="${u.id}">
-                <i class="bi bi-shield-check"></i>
+              <button type="button" class="btn-action-icon primary review-user-btn" title="Audit user & validity dossier" aria-label="Audit dossier for ${escHtml(u.name)}" data-user-id="${escHtml(u.id)}">
+                <i class="bi bi-shield-check" aria-hidden="true"></i>
               </button>
               <!-- Quick Validity Toggle -->
-              <button class="btn-action-icon ${u.validity === 'Verified & Valid' ? 'warning' : 'primary'} toggle-validity-quick-btn" title="${u.validity === 'Verified & Valid' ? 'Revoke Validity' : 'Grant Validity'}" data-user-id="${u.id}">
-                <i class="bi ${u.validity === 'Verified & Valid' ? 'bi-shield-slash' : 'bi-award'}"></i>
+              <button type="button" class="btn-action-icon ${u.validity === 'Verified & Valid' ? 'warning' : 'primary'} toggle-validity-quick-btn" title="${u.validity === 'Verified & Valid' ? 'Revoke Validity' : 'Grant Validity'}" aria-label="${u.validity === 'Verified & Valid' ? 'Revoke validity from' : 'Grant validity to'} ${escHtml(u.name)}" data-user-id="${escHtml(u.id)}">
+                <i class="bi ${u.validity === 'Verified & Valid' ? 'bi-shield-slash' : 'bi-award'}" aria-hidden="true"></i>
               </button>
               <!-- Edit User Button -->
-              <button class="btn-action-icon edit-user-btn" title="Edit user details" data-user-id="${u.id}">
-                <i class="bi bi-pencil-square"></i>
+              <button type="button" class="btn-action-icon edit-user-btn" title="Edit user details" aria-label="Edit details for ${escHtml(u.name)}" data-user-id="${escHtml(u.id)}">
+                <i class="bi bi-pencil-square" aria-hidden="true"></i>
               </button>
+              ${!isSelf ? `<!-- Log in as this user -->
+              <button type="button" class="btn-action-icon impersonate-user-btn" title="Log in as ${escHtml(u.name)}" aria-label="Log in as ${escHtml(u.name)}" data-user-id="${escHtml(u.id)}" ${!canImpersonate ? 'aria-disabled="true"' : ''}>
+                <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
+              </button>` : ''}
               <!-- Dropdown Menu -->
               <div class="dropdown">
-                <button class="btn-action-icon" data-bs-toggle="dropdown" title="More actions">
-                  <i class="bi bi-three-dots-vertical"></i>
+                <button type="button" class="btn-action-icon" data-bs-toggle="dropdown" title="More actions" aria-label="More actions for ${escHtml(u.name)}">
+                  <i class="bi bi-three-dots-vertical" aria-hidden="true"></i>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end">
-                  <li><a class="dropdown-item review-user-btn" href="#" data-user-id="${u.id}"><i class="bi bi-file-earmark-person me-2"></i>Full review dossier</a></li>
-                  <li><a class="dropdown-item impersonate-user-btn" href="#" data-user-id="${u.id}"><i class="bi bi-box-arrow-in-right me-2"></i>Log in as this user</a></li>
-                  <li><hr class="dropdown-divider"></li>
-                  ${u.status === 'Active' ? `<li><a class="dropdown-item suspend-user-btn text-warning" href="#" data-user-id="${u.id}"><i class="bi bi-pause-circle me-2"></i>Suspend account</a></li>` : ''}
-                  ${u.status === 'Suspended' ? `<li><a class="dropdown-item activate-user-btn text-success" href="#" data-user-id="${u.id}"><i class="bi bi-play-circle me-2"></i>Reactivate account</a></li>` : ''}
-                  ${u.status !== 'Banned' ? `<li><a class="dropdown-item ban-user-btn text-danger" href="#" data-user-id="${u.id}"><i class="bi bi-slash-circle me-2"></i>Ban account</a></li>` : ''}
-                  <li><a class="dropdown-item warn-user-btn text-warning" href="#" data-user-id="${u.id}"><i class="bi bi-exclamation-triangle me-2"></i>Issue warning</a></li>
-                  <li><hr class="dropdown-divider"></li>
-                  <li><a class="dropdown-item delete-user-btn text-danger" href="#" data-user-id="${u.id}"><i class="bi bi-trash me-2"></i>Delete user</a></li>
+                  <li><a class="dropdown-item review-user-btn" href="#" data-user-id="${escHtml(u.id)}"><i class="bi bi-file-earmark-person me-2" aria-hidden="true"></i>Full review dossier</a></li>
+                  ${!isSelf ? `<li><a class="dropdown-item impersonate-user-btn" href="#" data-user-id="${escHtml(u.id)}"><i class="bi bi-box-arrow-in-right me-2" aria-hidden="true"></i>Log in as this user</a></li>` : ''}
+                  ${!isSelf ? '<li><hr class="dropdown-divider"></li>' : ''}
+                  ${!isSelf && u.status === 'Active' ? `<li><a class="dropdown-item suspend-user-btn text-warning" href="#" data-user-id="${escHtml(u.id)}"><i class="bi bi-pause-circle me-2" aria-hidden="true"></i>Suspend account</a></li>` : ''}
+                  ${!isSelf && u.status === 'Suspended' ? `<li><a class="dropdown-item activate-user-btn text-success" href="#" data-user-id="${escHtml(u.id)}"><i class="bi bi-play-circle me-2" aria-hidden="true"></i>Reactivate account</a></li>` : ''}
+                  ${!isSelf && u.status !== 'Banned' ? `<li><a class="dropdown-item ban-user-btn text-danger" href="#" data-user-id="${escHtml(u.id)}"><i class="bi bi-slash-circle me-2" aria-hidden="true"></i>Ban account</a></li>` : ''}
+                  <li><a class="dropdown-item warn-user-btn text-warning" href="#" data-user-id="${escHtml(u.id)}"><i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i>Issue warning</a></li>
+                  ${!isSelf ? `<li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item delete-user-btn text-danger" href="#" data-user-id="${escHtml(u.id)}"><i class="bi bi-trash me-2" aria-hidden="true"></i>Delete user</a></li>` : ''}
                 </ul>
               </div>
             </div>
@@ -407,6 +434,15 @@ export default function initialize() {
     renderDossierWarnings(user);
     document.getElementById('dossierCurrentStatus').textContent = user.status;
     document.getElementById('dossierCurrentStatus').className = `badge-li badge-dot ${statusClass(user.status)}`;
+
+    // Impersonate button in Dossier footer
+    const dossierImpersonateBtn = document.getElementById('dossierImpersonateBtn');
+    if (dossierImpersonateBtn) {
+      const currentAdminId = readSession()?.profile?.id;
+      const isSelf = currentAdminId && String(user.id) === String(currentAdminId);
+      dossierImpersonateBtn.style.display = isSelf ? 'none' : '';
+      dossierImpersonateBtn.dataset.userId = String(user.id);
+    }
 
     // Reset tabs to Tab 1
     const firstTabBtn = document.querySelector('#dossierTabs .nav-link[data-bs-target="#dossier-tab-validity"]');
@@ -555,10 +591,14 @@ export default function initialize() {
         type: 'danger',
       });
       if (confirmed) {
-        AdminStore.setUserStatus(userId, 'Suspended');
-        renderUsersTable();
-        renderDashboardStats();
-        window.showToast(`${user.name} has been suspended.`, 'warning');
+        try {
+          await AdminStore.setUserStatusServer(userId, 'Suspended');
+          renderUsersTable();
+          renderDashboardStats();
+          window.showToast(`${user.name} has been suspended.`, 'warning');
+        } catch (error) {
+          window.showToast(error.detail || 'Could not suspend this user.', 'danger');
+        }
       }
       return;
     }
@@ -578,10 +618,14 @@ export default function initialize() {
         type: 'success',
       });
       if (confirmed) {
-        AdminStore.setUserStatus(userId, 'Active');
-        renderUsersTable();
-        renderDashboardStats();
-        window.showToast(`${user.name} is now Active.`, 'success');
+        try {
+          await AdminStore.setUserStatusServer(userId, 'Active');
+          renderUsersTable();
+          renderDashboardStats();
+          window.showToast(`${user.name} is now Active.`, 'success');
+        } catch (error) {
+          window.showToast(error.detail || 'Could not reactivate this user.', 'danger');
+        }
       }
       return;
     }
@@ -601,11 +645,15 @@ export default function initialize() {
         type: 'danger',
       });
       if (confirmed) {
-        AdminStore.setUserStatus(userId, 'Banned');
-        AdminStore.revokeValidity(userId, 'Account banned by administrator.');
-        renderUsersTable();
-        renderDashboardStats();
-        window.showToast(`${user.name} has been banned from the platform.`, 'danger');
+        try {
+          await AdminStore.setUserStatusServer(userId, 'Banned');
+          AdminStore.revokeValidity(userId, 'Account banned by administrator.');
+          renderUsersTable();
+          renderDashboardStats();
+          window.showToast(`${user.name} has been banned from the platform.`, 'danger');
+        } catch (error) {
+          window.showToast(error.detail || 'Could not ban this user.', 'danger');
+        }
       }
       return;
     }
@@ -642,10 +690,15 @@ export default function initialize() {
         type: 'danger',
       });
       if (confirmed) {
-        AdminStore.deleteUser(userId);
-        renderUsersTable();
-        renderDashboardStats();
-        window.showToast(`${user.name}'s account deleted.`, 'danger');
+        try {
+          await AdminStore.deleteServerUser(userId);
+          renderUsersTable();
+          renderDashboardStats();
+          updateSubnavBadges();
+          window.showToast(`${user.name}'s account deleted.`, 'danger');
+        } catch (error) {
+          window.showToast(error.detail || 'Could not delete this user.', 'danger');
+        }
       }
       return;
     }
@@ -658,8 +711,41 @@ export default function initialize() {
       const user = AdminStore.getUser(userId);
       if (!user) return;
 
-      // Real accounts use server sessions, so signing in as another user is disabled.
-      window.showToast(`Signing in as ${user.name} is not available with real accounts.`, 'warning');
+      const currentAdminId = readSession()?.profile?.id;
+      if (currentAdminId && String(user.id) === String(currentAdminId)) {
+        window.showToast('You are already signed in as this account.', 'info');
+        return;
+      }
+      if (user.status === 'Suspended' || user.status === 'Banned') {
+        window.showToast(`Reactivate ${user.name}'s account before logging in as them.`, 'warning');
+        return;
+      }
+
+      const openDossier = document.getElementById('userReviewModal');
+      if (openDossier && openDossier.classList.contains('show')) {
+        bootstrap.Modal.getInstance(openDossier)?.hide();
+      }
+
+      const confirmed = await window.confirmAction({
+        title: 'Log in as this user',
+        message: `Switch your active session to ${user.name} (${user.email})? You can return to your admin account at any time from the top navigation bar.`,
+        confirmText: 'Log in as user',
+        type: 'primary',
+      });
+      if (!confirmed) return;
+
+      try {
+        const targetProfile = await impersonateUser(user.id);
+        if (targetProfile.role === 'admin') {
+          window.location.assign('/admin');
+        } else if (targetProfile.role === 'professional') {
+          window.location.assign('/professionals/dashboard');
+        } else {
+          window.location.assign('/profile');
+        }
+      } catch (error) {
+        window.showToast(error.detail || `Could not log in as ${user.name}.`, 'danger');
+      }
       return;
     }
 
@@ -786,7 +872,7 @@ export default function initialize() {
   // Add New User Form
   const formAddUser = document.getElementById('formAddUser');
   if (formAddUser) {
-    formAddUser.addEventListener('submit', (e) => {
+    formAddUser.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('newUserName').value.trim();
       const email = document.getElementById('newUserEmail').value.trim();
@@ -799,20 +885,25 @@ export default function initialize() {
         return;
       }
 
-      AdminStore.saveUser({
-        name,
-        email,
-        role,
-        validity,
-        bio,
-      });
-
-      formAddUser.reset();
-      const modalEl = document.getElementById('addUserModal');
-      bootstrap.Modal.getInstance(modalEl)?.hide();
-      renderUsersTable();
-      renderDashboardStats();
-      window.showToast(`User ${name} successfully created!`, 'success');
+      try {
+        await AdminStore.createServerUser({
+          name,
+          email,
+          role,
+          validity,
+          bio,
+        });
+        formAddUser.reset();
+        const modalEl = document.getElementById('addUserModal');
+        bootstrap.Modal.getInstance(modalEl)?.hide();
+        renderUsersTable();
+        renderDashboardStats();
+        updateSubnavBadges();
+        window.showToast(`User ${name} successfully created!`, 'success');
+      } catch (error) {
+        const fieldMsg = Object.values(error.errors || {})[0];
+        window.showToast(fieldMsg || error.detail || 'Could not create user.', 'danger');
+      }
     });
   }
 
@@ -1274,7 +1365,7 @@ export default function initialize() {
     const approveBtn = e.target.closest('.approve-app-btn');
     if (approveBtn) {
       const appId = approveBtn.dataset.appId;
-      const app = AdminStore.getApplications().find(a => a.id === Number(appId));
+      const app = AdminStore.getApplications().find(a => String(a.id) === String(appId));
       if (!app) return;
 
       const confirmed = await window.confirmAction({
@@ -1313,7 +1404,7 @@ export default function initialize() {
     if (reevalBtn) {
       const appId = reevalBtn.dataset.appId;
       const store = AdminStore.getStore();
-      const app = store.applications.find(a => a.id === Number(appId));
+      const app = store.applications.find(a => String(a.id) === String(appId));
       if (app) {
         app.status = 'pending';
         AdminStore.saveStore(store);
@@ -1541,10 +1632,17 @@ export default function initialize() {
   if (formSiteSettings) {
     formSiteSettings.addEventListener('submit', (e) => {
       e.preventDefault();
+      const bannerEnabled = document.getElementById('settingBannerEnabled').checked;
+      const bannerText = document.getElementById('settingBannerText').value.trim();
+      if (bannerEnabled && !bannerText) {
+        window.showToast('Enter announcement banner text, or switch off "Display banner".', 'warning');
+        document.getElementById('settingBannerText')?.focus();
+        return;
+      }
       const updates = {
         announcement: {
-          enabled: document.getElementById('settingBannerEnabled').checked,
-          text: document.getElementById('settingBannerText').value.trim(),
+          enabled: bannerEnabled,
+          text: bannerText,
           type: document.getElementById('settingBannerType').value,
         },
         allowRegistration: document.getElementById('settingAllowRegistration').checked,
@@ -1643,11 +1741,22 @@ export default function initialize() {
     return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   }
 
-  // Listen for storage changes from other windows/tabs
+  // Listen for storage changes and live server user syncs
   window.addEventListener('lockedin:admin-store-updated', () => {
-    renderActiveTab(currentActiveTab);
+    refreshCurrentView();
+  });
+  window.addEventListener('lockedin:admin-users-synced', () => {
+    refreshCurrentView();
   });
 
-  // Initialize
+  // Initialize synchronously from hydrated cache, then refresh real accounts from server
   initTabNavigation();
+  AdminStore.syncUsersFromServer().catch(() => {});
+
+  // Keep users table fresh if another browser tab registers an account while admin is open
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      AdminStore.syncUsersFromServer().catch(() => {});
+    }
+  });
 }

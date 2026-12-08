@@ -4,8 +4,9 @@ import '../css/variables.css';
 import '../css/theme.css';
 import '../css/navbar.css';
 import useDemoSession from '../hooks/useDemoSession.js';
+import { stopImpersonating } from '../js/api/auth.js';
 import { canonicalPathname } from '../js/routes.js';
-import { isDemoAdmin, isDemoProfessional } from '../js/pages/demo-session.js';
+import { getImpersonator, isDemoAdmin, isDemoProfessional } from '../js/pages/demo-session.js';
 
 const navigation = [
   { label: 'Home', href: '/', icon: 'house' },
@@ -28,9 +29,25 @@ const navigation = [
 // Default navigation for all pages. Unimplemented destinations stay disabled.
 export default function Navbar() {
   const [expanded, setExpanded] = useState(false);
+  const [returningToAdmin, setReturningToAdmin] = useState(false);
   const session = useDemoSession();
+  const impersonator = session ? getImpersonator() : null;
   const canAdmin = isDemoAdmin(session);
   const canProfessional = isDemoProfessional(session);
+
+  async function handleReturnToAdmin() {
+    if (returningToAdmin) return;
+    setReturningToAdmin(true);
+    try {
+      await stopImpersonating();
+      window.location.assign('/admin/users');
+    } catch (error) {
+      setReturningToAdmin(false);
+      if (typeof window.showToast === 'function') {
+        window.showToast(error.detail || 'Could not return to admin session.', 'danger');
+      }
+    }
+  }
   const path = canonicalPathname(window.location.pathname);
   const isHome = path === '/';
   const isCoaches = path.startsWith('/coaches') || path.includes('/pages/coaches');
@@ -103,6 +120,18 @@ export default function Navbar() {
               <i className="bi bi-bell text-light" aria-hidden="true" />
             </button> */}
             {session ? <>
+            {impersonator && (
+              <button
+                type="button"
+                className="btn btn-warning btn-sm fw-semibold"
+                title={`Signed in as ${session.fullName} — return to ${impersonator.fullName}`}
+                onClick={handleReturnToAdmin}
+                disabled={returningToAdmin}
+              >
+                <i className="bi bi-shield-lock me-1" aria-hidden="true" />
+                {returningToAdmin ? 'Returning…' : 'Return to admin'}
+              </button>
+            )}
             <a className="profile-btn" href="/profile" title="View my profile" aria-label={`My profile: ${session.fullName}`} aria-current={isProfile ? 'page' : undefined} onClick={() => setExpanded(false)}>
                <i className="bi bi-person-circle fs-5 navbar-profile-icon" aria-hidden="true" />
                <span className="d-none d-sm-inline small navbar-account-name">{session.fullName}</span>

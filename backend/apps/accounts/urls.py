@@ -9,5 +9,6 @@ urlpatterns = [
     path('logout/', views.LogoutView.as_view()),
     path('me/', views.MeView.as_view()),
     path('password/', views.PasswordView.as_view()),
+    path('stop-impersonating/', views.StopImpersonatingView.as_view()),
     path('bootstrap/', views.BootstrapView.as_view()),
 ]

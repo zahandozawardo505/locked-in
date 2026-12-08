@@ -1,4 +1,5 @@
 from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
+from django.middleware.csrf import get_token
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import ensure_csrf_cookie
 from rest_framework import status
@@ -8,6 +9,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .bootstrap import bootstrap_for
+from .models import User
 from .serializers import LoginSerializer, PasswordChangeSerializer, ProfileUpdateSerializer, RegistrationSerializer
 from .services import create_account, profile_for
 
@@ -96,6 +98,26 @@ class PasswordView(APIView):
         return Response({'ok': True})
 
 
+class StopImpersonatingView(APIView):
+    """Return to the original administrator session after 'Log in as this user'."""
+
+    def post(self, request):
+        impersonator_id = request.session.get('impersonator_id')
+        if not impersonator_id:
+            raise PermissionDenied('There is no active administrator session to return to.')
+        admin_user = User.objects.filter(
+            pk=impersonator_id,
+            is_active=True,
+            role=User.Role.ADMIN,
+        ).first()
+        if admin_user is None:
+            request.session.pop('impersonator_id', None)
+            raise PermissionDenied('The administrator account is no longer active.')
+        login(request, admin_user, backend='django.contrib.auth.backends.ModelBackend')
+        get_token(request)
+        return Response(bootstrap_for(admin_user, request=request))
+
+
 @method_decorator(ensure_csrf_cookie, name='dispatch')
 class BootstrapView(APIView):
     """The signed-in user's data, or {"user": null} for guests (so page loads never 403)."""
@@ -104,4 +126,4 @@ class BootstrapView(APIView):
     def get(self, request):
         if not request.user.is_authenticated:
             return Response({'user': None})
-        return Response(bootstrap_for(request.user))
+        return Response(bootstrap_for(request.user, request=request))

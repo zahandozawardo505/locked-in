@@ -783,6 +783,8 @@ export default function AdminDashboard() {
 </div>
 </div>
 <div className="modal-footer">
+<button type="button" id="dossierImpersonateBtn" className="btn-li-primary btn-sm me-auto impersonate-user-btn">
+<i className="bi bi-box-arrow-in-right me-1" aria-hidden="true"></i>{" Log in as this user\n              "}</button>
 <button type="button" className="btn-li-outline btn-sm" data-bs-dismiss="modal">{"Close"}</button>
 </div>
 </div>

@@ -23,26 +23,27 @@ export default function Community() {
 <p className="page-subtitle">{"Workouts, meals and progress from members and coaches"}</p>
 </div>
 <a href="/community/posts" className="btn-li-outline">
-<i className="bi bi-collection-play me-2" aria-hidden="true"></i>{"Browse demo posts\n            "}</a>
+<i className="bi bi-collection-play me-2" aria-hidden="true"></i>{"All community posts\n            "}</a>
 </div>
 
 <div className="create-post-card fade-in-up fade-in-up-delay-1">
 <div className="d-flex gap-3">
-<div className="avatar-placeholder" style={{
-                  "background": "rgba(255,145,0,0.15)",
-                  "color": "#ff9100"
-                }}>{"JL"}</div>
+<div className="avatar-placeholder" id="composer-avatar" style={{
+                  "background": "rgba(200, 240, 74, 0.15)",
+                  "color": "#C8F04A"
+                }}>{"LI"}</div>
 <div className="flex-grow-1">
-<textarea className="post-input" id="post-input" placeholder="Share a workout, tip or progress update" aria-describedby="post-input-hint"></textarea>
+<label htmlFor="post-input" className="visually-hidden">{"Write a community post"}</label>
+<textarea className="post-input" id="post-input" maxLength={3000} placeholder="Share a workout, tip or progress update" aria-describedby="post-input-hint"></textarea>
 <div className="post-category-row">
 <label htmlFor="post-category-select"><i className="bi bi-tag me-1" aria-hidden="true"></i>{"Category"}</label>
 <select className="post-category-select" id="post-category-select">
-<option value="all">{"General"}</option>
 <option value="tips">{"Tip"}</option>
 <option value="workout">{"Workout"}</option>
 <option value="nutrition">{"Nutrition"}</option>
 <option value="progress">{"Progress"}</option>
 <option value="question">{"Question"}</option>
+<option value="motivation">{"Motivation"}</option>
 </select>
 </div>
 <div className="create-post-toolbar">
@@ -68,6 +69,7 @@ export default function Community() {
 <button className="filter-chip" data-filter="nutrition"><i className="bi bi-egg-fried" aria-hidden="true"></i>{"Nutrition"}</button>
 <button className="filter-chip" data-filter="progress"><i className="bi bi-graph-up" aria-hidden="true"></i>{"Progress"}</button>
 <button className="filter-chip" data-filter="question"><i className="bi bi-question-circle" aria-hidden="true"></i>{"Questions"}</button>
+<button className="filter-chip" data-filter="motivation"><i className="bi bi-fire" aria-hidden="true"></i>{"Motivation"}</button>
 </div>
 
 <div className="feed-meta-row fade-in-up fade-in-up-delay-2">
@@ -87,15 +89,15 @@ export default function Community() {
 <div className="widget fade-in-up fade-in-up-delay-1">
 <div className="widget-title" style={{
                 "color": "var(--color-heading)"
-              }}><i className="bi bi-collection" aria-hidden="true"></i>{" Demo posts page"}</div>
+              }}><i className="bi bi-collection" aria-hidden="true"></i>{" Full community feed"}</div>
 <p style={{
                 "fontSize": "var(--fs-sm)",
                 "color": "var(--color-text-secondary)",
                 "marginBottom": "var(--space-md)",
                 "lineHeight": "var(--lh-base)"
-              }}>{"\n              Explore the dedicated demo feed with 12 curated fitness stories, workouts, polls, macros, and comments.\n            "}</p>
+              }}>{"\n              Browse every member post alongside featured fitness stories, workouts, polls, macros, and discussions.\n            "}</p>
 <a href="/community/posts" className="btn-li-outline btn-sm w-100 text-center d-inline-block">
-<i className="bi bi-arrow-right-circle me-1" aria-hidden="true"></i>{" Open demo posts page\n            "}</a>
+<i className="bi bi-arrow-right-circle me-1" aria-hidden="true"></i>{" Open community feed\n            "}</a>
 </div>
 
 <div className="widget fade-in-up fade-in-up-delay-2">

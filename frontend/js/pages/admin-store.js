@@ -1,4 +1,6 @@
-import { push } from '../api/sync.js';
+import { api } from '../api/client.js';
+import { ADMIN_USERS_KEY, SITE_SETTINGS_KEY, push, readSession } from '../api/sync.js';
+import { mapServerUserToAdminUser, mergeServerUsersIntoStore } from './admin-users-sync.js';
 /* ============================================================
    LOCKED-IN — Central Admin Store (admin-store.js)
    ============================================================
@@ -569,25 +571,75 @@ const DEFAULT_SEED_DATA = {
   ],
 };
 
+function readCachedJson(storage, key) {
+  try {
+    const raw = storage?.getItem(key);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedJson(storage, key, value) {
+  try {
+    if (value === null || value === undefined) storage?.removeItem(key);
+    else storage?.setItem(key, JSON.stringify(value));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+function currentAdminLabel() {
+  const saved = readSession();
+  return saved?.profile?.fullName ? `${saved.profile.fullName} (Admin)` : 'Nina Rossi (Admin)';
+}
+
+function recordAudit(store, action, target, details, severity = 'info') {
+  if (!Array.isArray(store.auditLog)) store.auditLog = [];
+  const entry = {
+    id: Date.now(),
+    timestamp: new Date().toISOString(),
+    admin: currentAdminLabel(),
+    action,
+    target,
+    details,
+    severity,
+  };
+  store.auditLog.unshift(entry);
+  if (store.auditLog.length > 150) store.auditLog.length = 150;
+  return entry;
+}
+
 // Store Manager
 export const AdminStore = {
   getStore() {
+    let base;
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) {
-        this.saveStore(DEFAULT_SEED_DATA);
-        return JSON.parse(JSON.stringify(DEFAULT_SEED_DATA));
-      }
-      return JSON.parse(raw);
+      base = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_SEED_DATA));
     } catch {
-      return JSON.parse(JSON.stringify(DEFAULT_SEED_DATA));
+      base = JSON.parse(JSON.stringify(DEFAULT_SEED_DATA));
     }
+    const cachedUsers = readCachedJson(globalThis.sessionStorage, ADMIN_USERS_KEY);
+    const cachedSettings = readCachedJson(globalThis.sessionStorage, SITE_SETTINGS_KEY);
+    if (Array.isArray(cachedUsers) || cachedSettings) {
+      return mergeServerUsersIntoStore(base, cachedUsers, cachedSettings);
+    }
+    return base;
   },
 
-  saveStore(data) {
+  saveStore(data, delay = 600) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      push('adminStore', data, 600);
+      if (data?.settings) {
+        writeCachedJson(globalThis.sessionStorage, SITE_SETTINGS_KEY, {
+          announcement: data.settings.announcement,
+          allowRegistration: data.settings.allowRegistration,
+          aiAssistantEnabled: data.settings.aiAssistantEnabled,
+          siteName: data.settings.siteName,
+        });
+      }
+      push('adminStore', data, delay);
       window.dispatchEvent(new CustomEvent('lockedin:admin-store-updated', { detail: data }));
       return true;
     } catch (e) {
@@ -596,25 +648,60 @@ export const AdminStore = {
     }
   },
 
+  async syncUsersFromServer() {
+    const [serverUsers, siteSettings] = await Promise.all([
+      api('/site/users/'),
+      api('/site/settings/').catch(() => null),
+    ]);
+    writeCachedJson(globalThis.sessionStorage, ADMIN_USERS_KEY, serverUsers);
+    if (siteSettings) {
+      writeCachedJson(globalThis.sessionStorage, SITE_SETTINGS_KEY, siteSettings);
+    }
+    const merged = this.getStore();
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+    } catch {
+      // Ignore localStorage quota issues
+    }
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('lockedin:admin-users-synced', { detail: merged }));
+    }
+    return merged.users;
+  },
+
+  updateCachedServerUser(serverUser) {
+    const list = readCachedJson(globalThis.sessionStorage, ADMIN_USERS_KEY);
+    if (!Array.isArray(list)) return;
+    const idx = list.findIndex((item) => String(item.id) === String(serverUser.id));
+    if (idx !== -1) list[idx] = serverUser;
+    else list.unshift(serverUser);
+    writeCachedJson(globalThis.sessionStorage, ADMIN_USERS_KEY, list);
+  },
+
+  removeCachedServerUser(userId) {
+    const list = readCachedJson(globalThis.sessionStorage, ADMIN_USERS_KEY);
+    if (!Array.isArray(list)) return;
+    writeCachedJson(
+      globalThis.sessionStorage,
+      ADMIN_USERS_KEY,
+      list.filter((item) => String(item.id) !== String(userId))
+    );
+  },
+
   resetStore() {
-    this.saveStore(DEFAULT_SEED_DATA);
-    return JSON.parse(JSON.stringify(DEFAULT_SEED_DATA));
+    const cachedUsers = readCachedJson(globalThis.sessionStorage, ADMIN_USERS_KEY);
+    const fresh = mergeServerUsersIntoStore(
+      JSON.parse(JSON.stringify(DEFAULT_SEED_DATA)),
+      cachedUsers,
+      null
+    );
+    this.saveStore(fresh, 100);
+    return fresh;
   },
 
   log(action, target, details, severity = 'info') {
     const store = this.getStore();
-    const entry = {
-      id: Date.now(),
-      timestamp: new Date().toISOString(),
-      admin: 'Nina Rossi (Admin)',
-      action,
-      target,
-      details,
-      severity,
-    };
-    store.auditLog.unshift(entry);
-    // Keep max 150 entries
-    if (store.auditLog.length > 150) store.auditLog.pop();
+    const entry = recordAudit(store, action, target, details, severity);
     this.saveStore(store);
     return entry;
   },
@@ -625,66 +712,121 @@ export const AdminStore = {
   },
 
   getUser(id) {
-    return this.getStore().users.find(u => u.id === Number(id)) || null;
+    return this.getStore().users.find(u => String(u.id) === String(id)) || null;
+  },
+
+  async createServerUser(userData) {
+    const created = await api('/site/users/', {
+      method: 'POST',
+      body: {
+        fullName: userData.name,
+        email: userData.email,
+        adminRole: userData.role,
+        bio: userData.bio || '',
+        password: userData.password || '',
+        verified: userData.validity === 'Verified & Valid',
+      },
+    });
+    this.updateCachedServerUser(created);
+    const store = this.getStore();
+    const idx = store.users.findIndex((u) => String(u.id) === String(created.id));
+    const mapped = {
+      ...mapServerUserToAdminUser(created, idx !== -1 ? store.users[idx] : null),
+      validity: userData.validity || 'Verified & Valid',
+    };
+    if (idx !== -1) store.users[idx] = mapped;
+    else store.users.unshift(mapped);
+    recordAudit(store, 'Created User Account', `${mapped.name} (${mapped.role})`, 'Directly provisioned by administrator.', 'success');
+    this.saveStore(store);
+    return mapped;
   },
 
   saveUser(userData) {
     const store = this.getStore();
-    const idx = store.users.findIndex(u => u.id === Number(userData.id));
+    const idx = store.users.findIndex(u => String(u.id) === String(userData.id));
     if (idx !== -1) {
-      store.users[idx] = { ...store.users[idx], ...userData };
-      this.log('Updated User Details', `${userData.name} (${userData.role})`, `Admin edited user profile and permissions.`, 'info');
-    } else {
-      const newUser = {
-        id: Date.now(),
-        initials: userData.name ? userData.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() : 'U',
-        avatarColor: 'rgba(200, 240, 74,0.2)',
-        textColor: '#C8F04A',
-        joined: new Date().toISOString().split('T')[0],
-        status: 'Active',
-        validity: 'Verified & Valid',
-        validityExpiry: '2027-10-15',
-        trustScore: 90,
-        stats: { posts: 0, workouts: 0, clients: 0, reviewsReceived: 0 },
-        warnings: [],
-        reviews: [],
-        permissions: {
-          canPost: true,
-          canComment: true,
-          canCreateWorkouts: true,
-          canAcceptBookings: userData.role === 'Coach' || userData.role === 'Nutritionist',
-          canMessage: true,
-        },
+      const target = store.users[idx];
+      store.users[idx] = {
+        ...target,
         ...userData,
+        initials: userData.name
+          ? userData.name.trim().split(/\s+/).map(n => n[0]).join('').substring(0, 2).toUpperCase()
+          : target.initials,
       };
-      store.users.unshift(newUser);
-      this.log('Created User Account', `${newUser.name} (${newUser.role})`, `Directly provisioned by administrator.`, 'success');
+      recordAudit(store, 'Updated User Details', `${userData.name} (${userData.role})`, 'Admin edited user profile and permissions.', 'info');
+      this.saveStore(store);
+      if (target.isRealAccount) {
+        api(`/site/users/${encodeURIComponent(target.id)}/`, {
+          method: 'PATCH',
+          body: {
+            fullName: userData.name,
+            email: userData.email,
+            adminRole: userData.role,
+            bio: userData.bio ?? '',
+          },
+        }).then((updated) => this.updateCachedServerUser(updated)).catch(() => {});
+      }
+      return true;
     }
+    const newUser = {
+      id: Date.now(),
+      initials: userData.name ? userData.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() : 'U',
+      avatarColor: 'rgba(200, 240, 74,0.2)',
+      textColor: '#C8F04A',
+      joined: new Date().toISOString().split('T')[0],
+      status: 'Active',
+      validity: 'Verified & Valid',
+      validityExpiry: '2027-10-15',
+      trustScore: 90,
+      stats: { posts: 0, workouts: 0, clients: 0, reviewsReceived: 0 },
+      warnings: [],
+      reviews: [],
+      permissions: {
+        canPost: true,
+        canComment: true,
+        canCreateWorkouts: true,
+        canAcceptBookings: userData.role === 'Coach' || userData.role === 'Nutritionist',
+        canMessage: true,
+      },
+      ...userData,
+    };
+    store.users.unshift(newUser);
+    recordAudit(store, 'Created User Account', `${newUser.name} (${newUser.role})`, 'Directly provisioned by administrator.', 'success');
     this.saveStore(store);
     return true;
   },
 
   grantValidity(userId, { validity = 'Verified & Valid', expiry = '2027-10-15', notes = '', trustScore = 95 } = {}) {
     const store = this.getStore();
-    const user = store.users.find(u => u.id === Number(userId));
+    const user = store.users.find(u => String(u.id) === String(userId));
     if (!user) return false;
 
     user.validity = validity;
     user.validityExpiry = expiry;
     user.validityNotes = notes || 'Validity granted and verified by platform administrator.';
     user.trustScore = Math.min(100, Math.max(0, Number(trustScore) || 95));
-    if (user.status === 'Suspended' || user.status === 'Under Review') {
+    const reactivated = user.status === 'Suspended' || user.status === 'Under Review';
+    if (reactivated) {
       user.status = 'Active';
     }
 
-    this.log('Granted Validity Badge', `${user.name} (${user.role})`, `Status: ${validity}, Expiry: ${expiry}. Notes: ${user.validityNotes}`, 'success');
+    recordAudit(store, 'Granted Validity Badge', `${user.name} (${user.role})`, `Status: ${validity}, Expiry: ${expiry}. Notes: ${user.validityNotes}`, 'success');
     this.saveStore(store);
+    if (user.isRealAccount) {
+      api(`/site/users/${encodeURIComponent(user.id)}/`, {
+        method: 'PATCH',
+        body: {
+          verified: validity === 'Verified & Valid',
+          ...(reactivated ? { isActive: true } : {}),
+        },
+      }).then((updated) => this.updateCachedServerUser(updated)).catch(() => {});
+    }
     return user;
   },
 
   revokeValidity(userId, reason = 'Administrative review / policy enforcement') {
     const store = this.getStore();
-    const user = store.users.find(u => u.id === Number(userId));
+    const user = store.users.find(u => String(u.id) === String(userId));
     if (!user) return false;
 
     user.validity = 'Validity Revoked';
@@ -698,14 +840,35 @@ export const AdminStore = {
       user.permissions.canPost = false;
     }
 
-    this.log('Revoked Validity Badge', `${user.name} (${user.role})`, `Reason: ${reason}`, 'danger');
+    recordAudit(store, 'Revoked Validity Badge', `${user.name} (${user.role})`, `Reason: ${reason}`, 'danger');
     this.saveStore(store);
+    if (user.isRealAccount) {
+      api(`/site/users/${encodeURIComponent(user.id)}/`, {
+        method: 'PATCH',
+        body: { verified: false },
+      }).then((updated) => this.updateCachedServerUser(updated)).catch(() => {});
+    }
     return user;
+  },
+
+  async setUserStatusServer(userId, status) {
+    const store = this.getStore();
+    const user = store.users.find(u => String(u.id) === String(userId));
+    if (!user) return false;
+    if (user.isRealAccount) {
+      const isActive = status !== 'Suspended' && status !== 'Banned';
+      const updated = await api(`/site/users/${encodeURIComponent(user.id)}/`, {
+        method: 'PATCH',
+        body: { isActive },
+      });
+      this.updateCachedServerUser(updated);
+    }
+    return this.setUserStatus(userId, status);
   },
 
   setUserStatus(userId, status) {
     const store = this.getStore();
-    const user = store.users.find(u => u.id === Number(userId));
+    const user = store.users.find(u => String(u.id) === String(userId));
     if (!user) return false;
 
     const prevStatus = user.status;
@@ -729,25 +892,25 @@ export const AdminStore = {
     }
 
     const severity = status === 'Active' ? 'success' : 'danger';
-    this.log(`Changed User Status: ${status}`, `${user.name} (${user.role})`, `Status updated from ${prevStatus} to ${status}.`, severity);
+    recordAudit(store, `Changed User Status: ${status}`, `${user.name} (${user.role})`, `Status updated from ${prevStatus} to ${status}.`, severity);
     this.saveStore(store);
     return user;
   },
 
   updatePermissions(userId, permissions) {
     const store = this.getStore();
-    const user = store.users.find(u => u.id === Number(userId));
+    const user = store.users.find(u => String(u.id) === String(userId));
     if (!user) return false;
 
     user.permissions = { ...user.permissions, ...permissions };
-    this.log('Updated User Permissions', `${user.name}`, `Set permissions: ${JSON.stringify(permissions)}`, 'info');
+    recordAudit(store, 'Updated User Permissions', `${user.name}`, `Set permissions: ${JSON.stringify(permissions)}`, 'info');
     this.saveStore(store);
     return user;
   },
 
   issueWarning(userId, note) {
     const store = this.getStore();
-    const user = store.users.find(u => u.id === Number(userId));
+    const user = store.users.find(u => String(u.id) === String(userId));
     if (!user) return false;
 
     if (!user.warnings) user.warnings = [];
@@ -755,27 +918,37 @@ export const AdminStore = {
       id: Date.now(),
       date: new Date().toISOString().split('T')[0],
       note,
-      issuedBy: 'Nina Rossi (Admin)',
+      issuedBy: currentAdminLabel(),
     };
     user.warnings.push(warningObj);
     user.trustScore = Math.max(10, user.trustScore - 15);
 
-    this.log('Issued Official Warning', `${user.name}`, `Warning: ${note}`, 'warning');
+    recordAudit(store, 'Issued Official Warning', `${user.name}`, `Warning: ${note}`, 'warning');
     this.saveStore(store);
     return user;
   },
 
+  async deleteServerUser(userId) {
+    const store = this.getStore();
+    const user = store.users.find(u => String(u.id) === String(userId));
+    if (!user) return false;
+    if (user.isRealAccount) {
+      await api(`/site/users/${encodeURIComponent(user.id)}/`, { method: 'DELETE' });
+      this.removeCachedServerUser(user.id);
+    }
+    return this.deleteUser(userId);
+  },
+
   deleteUser(userId) {
     const store = this.getStore();
-    const user = store.users.find(u => u.id === Number(userId));
+    const user = store.users.find(u => String(u.id) === String(userId));
     if (!user) return false;
 
-    store.users = store.users.filter(u => u.id !== Number(userId));
-    // Also remove their posts or comments
-    store.posts = store.posts.filter(p => p.authorId !== Number(userId));
-    store.comments = store.comments.filter(c => c.authorId !== Number(userId));
+    store.users = store.users.filter(u => String(u.id) !== String(userId));
+    store.posts = store.posts.filter(p => String(p.authorId) !== String(userId));
+    store.comments = store.comments.filter(c => String(c.authorId) !== String(userId));
 
-    this.log('Deleted User Account', `${user.name}`, `User account and associated content permanently removed.`, 'danger');
+    recordAudit(store, 'Deleted User Account', `${user.name}`, 'User account and associated content permanently removed.', 'danger');
     this.saveStore(store);
     return true;
   },
@@ -799,32 +972,32 @@ export const AdminStore = {
 
   updateReview(targetUserId, reviewId, updates) {
     const store = this.getStore();
-    const user = store.users.find(u => u.id === Number(targetUserId));
+    const user = store.users.find(u => String(u.id) === String(targetUserId));
     if (!user || !user.reviews) return false;
 
-    const r = user.reviews.find(item => item.id === Number(reviewId));
+    const r = user.reviews.find(item => String(item.id) === String(reviewId));
     if (!r) return false;
 
     Object.assign(r, updates);
-    this.log('Moderated User Review', `Review for ${user.name}`, `Status: ${updates.status || r.status}, Rating: ${updates.rating || r.rating}`, 'info');
+    recordAudit(store, 'Moderated User Review', `Review for ${user.name}`, `Status: ${updates.status || r.status}, Rating: ${updates.rating || r.rating}`, 'info');
     this.saveStore(store);
     return true;
   },
 
   deleteReview(targetUserId, reviewId) {
     const store = this.getStore();
-    const user = store.users.find(u => u.id === Number(targetUserId));
+    const user = store.users.find(u => String(u.id) === String(targetUserId));
     if (!user || !user.reviews) return false;
 
-    user.reviews = user.reviews.filter(item => item.id !== Number(reviewId));
-    this.log('Deleted User Review', `Review for ${user.name}`, `Review #${reviewId} removed by administrator.`, 'warning');
+    user.reviews = user.reviews.filter(item => String(item.id) !== String(reviewId));
+    recordAudit(store, 'Deleted User Review', `Review for ${user.name}`, `Review #${reviewId} removed by administrator.`, 'warning');
     this.saveStore(store);
     return true;
   },
 
   addReview(targetUserId, reviewData) {
     const store = this.getStore();
-    const user = store.users.find(u => u.id === Number(targetUserId));
+    const user = store.users.find(u => String(u.id) === String(targetUserId));
     if (!user) return false;
     if (!user.reviews) user.reviews = [];
 
@@ -837,7 +1010,7 @@ export const AdminStore = {
       status: 'Approved',
     };
     user.reviews.unshift(newRev);
-    this.log('Added Official Review', `Review for ${user.name}`, `Admin commended/reviewed user with ${newRev.rating} stars.`, 'success');
+    recordAudit(store, 'Added Official Review', `Review for ${user.name}`, `Admin commended/reviewed user with ${newRev.rating} stars.`, 'success');
     this.saveStore(store);
     return newRev;
   },
@@ -1012,67 +1185,51 @@ export const AdminStore = {
 
   approveApplication(appId, notes = '') {
     const store = this.getStore();
-    const app = store.applications.find(a => a.id === Number(appId));
+    const app = store.applications.find(a => String(a.id) === String(appId));
     if (!app) return false;
 
     app.status = 'approved';
     app.notes = notes || 'Approved with verified coaching credentials.';
 
     // Check if user exists or provision user as verified coach
-    let user = store.users.find(u => u.email.toLowerCase() === app.email.toLowerCase());
+    let user = store.users.find(u =>
+      (app.realUserId && String(u.id) === String(app.realUserId)) ||
+      u.email.toLowerCase() === app.email.toLowerCase()
+    );
     if (user) {
       user.role = app.type.includes('Nutritionist') ? 'Nutritionist' : 'Coach';
       user.validity = 'Verified & Valid';
       user.validityExpiry = '2027-10-15';
       user.validityNotes = `Approved application: ${app.certifications}`;
       user.trustScore = 98;
-      user.permissions.canAcceptBookings = true;
-    } else {
-      user = {
-        id: Date.now(),
-        name: app.name,
-        email: app.email,
-        initials: app.initials,
-        avatarColor: 'rgba(200, 240, 74,0.2)',
-        textColor: '#C8F04A',
-        role: app.type.includes('Nutritionist') ? 'Nutritionist' : 'Coach',
-        status: 'Active',
-        validity: 'Verified & Valid',
-        validityExpiry: '2027-10-15',
-        validityNotes: `Approved application: ${app.certifications}`,
-        trustScore: 98,
-        joined: new Date().toISOString().split('T')[0],
-        bio: app.summary,
-        activityLevel: 'Professional',
-        specialty: app.type,
-        hourlyRate: 85,
-        permissions: {
-          canPost: true,
-          canComment: true,
-          canCreateWorkouts: true,
-          canAcceptBookings: true,
-          canMessage: true,
-        },
-        stats: { posts: 0, workouts: 0, clients: 0, reviewsReceived: 0 },
-        warnings: [],
-        reviews: [],
-      };
-      store.users.unshift(user);
+      if (user.permissions) user.permissions.canAcceptBookings = true;
+      if (user.isRealAccount) {
+        api(`/site/users/${encodeURIComponent(user.id)}/`, {
+          method: 'PATCH',
+          body: { verified: true },
+        }).then((updated) => this.updateCachedServerUser(updated)).catch(() => {});
+      }
     }
 
-    this.log('Approved Professional Application', `${app.name} (${app.type})`, `Granted Coach Validity & verified credentials: ${app.certifications}`, 'success');
+    recordAudit(store, 'Approved Professional Application', `${app.name} (${app.type})`, `Granted Coach Validity & verified credentials: ${app.certifications}`, 'success');
     this.saveStore(store);
     return true;
   },
 
   rejectApplication(appId, reason = '') {
     const store = this.getStore();
-    const app = store.applications.find(a => a.id === Number(appId));
+    const app = store.applications.find(a => String(a.id) === String(appId));
     if (!app) return false;
 
     app.status = 'rejected';
     app.notes = reason || 'Certifications could not be verified.';
-    this.log('Rejected Application', `${app.name} (${app.type})`, `Reason: ${app.notes}`, 'danger');
+    if (app.realUserId) {
+      api(`/site/users/${encodeURIComponent(app.realUserId)}/`, {
+        method: 'PATCH',
+        body: { verified: false },
+      }).then((updated) => this.updateCachedServerUser(updated)).catch(() => {});
+    }
+    recordAudit(store, 'Rejected Application', `${app.name} (${app.type})`, `Reason: ${app.notes}`, 'danger');
     this.saveStore(store);
     return true;
   },
@@ -1136,8 +1293,8 @@ export const AdminStore = {
   updateSettings(newSettings) {
     const store = this.getStore();
     store.settings = { ...store.settings, ...newSettings };
-    this.log('Updated Platform Settings', 'Global Configuration', `Settings updated: ${Object.keys(newSettings).join(', ')}`, 'info');
-    this.saveStore(store);
+    recordAudit(store, 'Updated Platform Settings', 'Global Configuration', `Settings updated: ${Object.keys(newSettings).join(', ')}`, 'info');
+    this.saveStore(store, 50);
     return store.settings;
   },
 

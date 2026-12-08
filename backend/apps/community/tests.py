@@ -30,3 +30,33 @@ class CommunityTests(TestCase):
         created = self.client.post('/api/community/posts/', {'category': 'tips', 'content': '<b>Sleep</b> more'}, format='json').json()
         self.assertEqual(created['content'], '<b>Sleep</b> more')  # stored as text; the page escapes it
         self.assertEqual(self.client.post(f"/api/community/posts/{created['id']}/like/").json()['likes'], 1)
+
+    def test_singular_ui_categories_and_feed_listing_with_activity(self):
+        workout_post = self.client.post(
+            '/api/community/posts/',
+            {'category': 'workout', 'content': 'Hit a new squat PR today! #LegDay'},
+            format='json',
+        )
+        self.assertEqual(workout_post.status_code, 201)
+        post_data = workout_post.json()
+        self.assertEqual(post_data['category'], 'workouts')
+        self.assertEqual(post_data['author']['name'], 'Alex Smith')
+        self.assertFalse(post_data['author']['verified'])
+
+        question_post = self.client.post(
+            '/api/community/posts/',
+            {'category': 'question', 'content': 'Best warm-up for overhead press?'},
+            format='json',
+        )
+        self.assertEqual(question_post.status_code, 201)
+        self.assertEqual(question_post.json()['category'], 'questions')
+
+        listed = APIClient().get('/api/community/posts/').json()
+        self.assertEqual([item['id'] for item in listed], [question_post.json()['id'], post_data['id']])
+
+        self.client.post(f"/api/community/posts/{post_data['id']}/like/")
+        self.client.post(f"/api/community/posts/{post_data['id']}/comments/", {'text': 'Strong lift!'}, format='json')
+        act = self.client.get(f"/api/community/activity/?posts=101,{post_data['id']}").json()
+        self.assertEqual(act[post_data['id']]['likes'], 1)
+        self.assertTrue(act[post_data['id']]['liked'])
+        self.assertEqual(act[post_data['id']]['comments'][0]['text'], 'Strong lift!')

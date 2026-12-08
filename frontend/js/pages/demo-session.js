@@ -11,6 +11,12 @@ export function getDemoSession(storage) {
   return { profileId: id, fullName, email, role: role || 'member', professionalType };
 }
 
+export function getImpersonator(storage) {
+  const saved = readSession(storage ?? globalThis.sessionStorage);
+  if (!saved?.impersonator?.id) return null;
+  return { id: String(saved.impersonator.id), fullName: String(saved.impersonator.fullName || 'Admin') };
+}
+
 export function isDemoAdmin(session) {
   return session?.role === 'admin';
 }

@@ -10,7 +10,15 @@
 }
 html body { font-family: var(--font-family); background: var(--color-bg); color: var(--color-text); padding-top: calc(76px + var(--announcement-height, 0px)); }
 .site-layout .navbar-locked-in { top: var(--announcement-height, 0px); max-height: calc(100vh - var(--announcement-height, 0px)); }
-.site-announcement { position: fixed; inset: 0 0 auto; z-index: 1040; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; background: var(--color-pink-strong); color: var(--color-on-primary); border-bottom: 1px solid var(--color-border); font-size: 0.8rem; }
+.site-announcement { position: fixed; inset: 0 0 auto; z-index: 1040; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 16px; background: var(--color-primary); color: var(--color-on-primary); border-bottom: 1px solid var(--color-border); font-size: 0.8125rem; font-weight: 500; line-height: 1.35; text-align: center; }
+.site-announcement--primary { background: var(--color-primary); }
+.site-announcement--warning { background: var(--color-warning); }
+.site-announcement--danger { background: var(--color-danger); }
+.site-announcement--info { background: #6EC6FF; }
+.site-announcement-text { max-width: 960px; overflow-wrap: anywhere; }
+.site-announcement-close { display: inline-grid; place-items: center; min-width: 28px; min-height: 28px; margin-left: 4px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--color-on-primary); opacity: 0.78; transition: opacity var(--transition-fast), background-color var(--transition-fast); }
+.site-announcement-close:hover { opacity: 1; background: rgba(14, 16, 19, 0.12); }
+.site-announcement-close:focus-visible { opacity: 1; outline: 2px solid var(--color-on-primary); outline-offset: 2px; }
 .site-layout { min-height: calc(100vh - 76px); display: flex; flex-direction: column; }
 .site-content { flex: 1; }
 .site-footer { border-top: 1px solid var(--color-border); color: var(--color-text-secondary); padding: 24px 0; font-size: 0.8rem; margin-top: 32px; }

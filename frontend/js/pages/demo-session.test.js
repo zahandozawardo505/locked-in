@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getDemoSession, isDemoAdmin, isDemoProfessional } from './demo-session.js';
+import { getDemoSession, getImpersonator, isDemoAdmin, isDemoProfessional } from './demo-session.js';
 import { getDemoProfile } from './demo-profiles.js';
 import { SESSION_KEY } from '../api/sync.js';
 
@@ -35,4 +35,14 @@ test('UI permissions follow the role the server returned', () => {
   for (const role of ['member', 'admin', undefined]) assert.equal(isDemoProfessional({ role }), false);
   assert.equal(isDemoAdmin(null), false);
   assert.equal(isDemoProfessional(undefined), false);
+});
+
+test('impersonator metadata is exposed only during an active admin impersonation session', () => {
+  assert.equal(getImpersonator(storage({ profile: serverProfile, assistant: null })), null);
+  const impersonated = storage({
+    profile: serverProfile,
+    assistant: null,
+    impersonator: { id: '4', fullName: 'Nina Rossi (Admin)' },
+  });
+  assert.deepEqual(getImpersonator(impersonated), { id: '4', fullName: 'Nina Rossi (Admin)' });
 });
