@@ -15,11 +15,11 @@ export default function initialize() {
 
   /* ── Avatar color palette ────────────────────────────────────── */
   const AVATAR_PALETTES = [
-    { bg: 'rgba(0, 230, 118, 0.15)',  color: '#00e676' },  // green   (primary)
+    { bg: 'rgba(200, 240, 74, 0.15)',  color: '#C8F04A' },  // green   (primary)
     { bg: 'rgba(255, 145, 0, 0.15)',  color: '#ff9100' },  // orange
     { bg: 'rgba(64, 196, 255, 0.15)', color: '#40c4ff' },  // blue
     { bg: 'rgba(255, 82, 82, 0.15)',  color: '#ff5252' },  // red
-    { bg: 'rgba(105, 240, 174, 0.15)',color: '#69f0ae' },  // mint
+    { bg: 'rgba(214, 245, 122, 0.15)',color: '#D6F57A' },  // mint
     { bg: 'rgba(192, 132, 252, 0.15)',color: '#c084fc' },  // purple
   ];
 

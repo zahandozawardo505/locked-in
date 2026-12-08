@@ -7,14 +7,10 @@
    .site-layout so lazily loaded page sheets cannot override them.
    ============================================================ */
 
-/* ── Page background: deep navy with a soft blue light at the top ── */
+/* ── Page background: flat graphite ── */
 html body {
   font-family: var(--font-family);
-  background:
-    radial-gradient(1200px 600px at 85% -10%, rgba(44, 146, 229, 0.18), transparent 60%),
-    radial-gradient(900px 500px at -10% 30%, rgba(237, 31, 142, 0.06), transparent 60%),
-    var(--color-bg);
-  background-attachment: fixed;
+  background: var(--color-bg);
 }
 .site-layout .site-content { position: relative; }
 
@@ -52,9 +48,9 @@ html body {
   border-radius: 2px;
 }
 
-/* ── Navbar: translucent navy glass ── */
+/* ── Navbar: translucent graphite ── */
 .site-layout .navbar.navbar-locked-in {
-  background: rgba(2, 14, 36, 0.72);
+  background: rgba(10, 11, 13, 0.72);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   border-bottom: 1px solid var(--color-gridline);
@@ -69,8 +65,8 @@ html body {
   color: #fff;
 }
 .site-layout .navbar.navbar-locked-in .navbar-brand-icon {
-  color: #fff;
-  background: linear-gradient(135deg, var(--color-primary), var(--color-pink));
+  color: var(--color-on-primary);
+  background: var(--color-primary);
   width: 30px;
   height: 30px;
   border-radius: 8px;
@@ -87,7 +83,7 @@ html body {
 .site-layout .navbar.navbar-locked-in .nav-link:not(.disabled):hover,
 .site-layout .navbar.navbar-locked-in .nav-link:not(.active):hover {
   color: #fff;
-  background: rgba(44, 146, 229, 0.1);
+  background: rgba(200, 240, 74, 0.1);
 }
 .site-layout .navbar.navbar-locked-in .nav-link.active {
   color: #fff;
@@ -101,11 +97,11 @@ html body {
   bottom: -2px;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--color-primary), var(--color-pink));
+  background: var(--color-primary);
 }
 .site-layout .navbar.navbar-locked-in .nav-link.active i { color: var(--color-primary); }
 .site-layout .navbar-locked-in .profile-btn {
-  background: rgba(10, 35, 80, 0.7);
+  background: rgba(22, 25, 30, 0.7);
   border: 1px solid var(--color-border-strong);
   border-radius: 999px;
   color: #fff;
@@ -119,19 +115,19 @@ html body {
 .site-layout .navbar.navbar-locked-in .account-flip-back .navbar-profile-icon { color: #fff; }
 @media (max-width: 1199.98px) {
   .site-layout .navbar.navbar-locked-in .navbar-collapse {
-    background: rgba(4, 24, 56, 0.96);
+    background: rgba(14, 16, 19, 0.96);
     border-color: var(--color-border-strong);
     border-radius: var(--radius-lg);
   }
   .site-layout .navbar.navbar-locked-in .nav-link.active::after { left: 0; right: auto; top: 8px; bottom: 8px; width: 2px; height: auto; }
 }
 
-/* ── Surfaces: deep blue cards with a hairline border ── */
+/* ── Surfaces: graphite cards with a hairline border ── */
 .site-layout .site-content :is(.pro-card, .post-card, .stat-card, .filter-bar, .fitness-panel, .fitness-stat, .plan-card, .wk-panel, .wk-routine-card,
   .coach-card, .nutri-card, .card-li, .card-li-flat, .spec-header-card, .spec-panel, .spec-stat-card, .pro-form-card, .pro-benefit-card,
   .plan-management-card, .spec-modal-box, .sidebar-widget, .community-sidebar-card, .admin-hero-banner, .validity-hero-card,
   .admin-table-card, .chart-card, .chart-placeholder) {
-  background: linear-gradient(180deg, rgba(14, 44, 96, 0.72), rgba(8, 30, 70, 0.72));
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
 }
@@ -142,14 +138,14 @@ html body {
 
 /* Badges on photo cards read as small glass tags. */
 .site-layout .site-content :is(.nutri-card, .coach-card, .pro-card) :is(.nutri-specialty-badge, .coach-specialty-badge, .pro-card-specialty, .verified-badge) {
-  background: rgba(2, 14, 36, 0.72) !important;
+  background: rgba(10, 11, 13, 0.72) !important;
   color: #fff !important;
   border-color: rgba(255, 255, 255, 0.18) !important;
   backdrop-filter: blur(8px);
   border-radius: 999px;
 }
 .site-layout .site-content :is(.pro-card-rating, .coach-rating-badge, .nutri-rating-badge) {
-  background: rgba(2, 14, 36, 0.72);
+  background: rgba(10, 11, 13, 0.72);
   color: #fff;
   border-color: rgba(255, 255, 255, 0.18);
   backdrop-filter: blur(8px);
@@ -160,7 +156,7 @@ html body {
 .site-layout .site-content :is(.coach-specialty-badge, .nutri-specialty-badge, .post-category-badge, .pro-tag) {
   background: var(--color-primary-soft);
   border-color: transparent;
-  color: #CFE4FA;
+  color: #E4E7EB;
   border-radius: 999px;
 }
 
@@ -170,7 +166,7 @@ html body {
   font-weight: 600;
 }
 .site-layout .site-content .btn.rounded-pill { border-radius: 999px !important; }
-/* Blue actions use navy labels (5.3:1); white on True Blue would fail contrast. */
+/* Volt actions use graphite labels; white on volt would fail contrast. */
 .site-layout :is(.btn-primary, .btn-success, .btn-li-primary, .btn-li-accent, .btn-pro-submit, .btn-show-info) {
   background: var(--color-primary);
   border-color: var(--color-primary);
@@ -187,7 +183,7 @@ html body {
   border: 1px solid var(--color-border-strong);
 }
 .site-layout .btn-show-info:hover { background: var(--color-primary); border-color: var(--color-primary); }
-/* Magenta is reserved for the main call to action on a screen. */
+/* The volt fill is reserved for the main call to action on a screen. */
 .site-layout :is(.btn-pink, .btn-cta-pink) {
   display: inline-flex;
   align-items: center;
@@ -196,17 +192,17 @@ html body {
   border: 1px solid var(--color-pink-strong);
   border-radius: 999px;
   background: var(--color-pink-strong);
-  color: #fff;
+  color: var(--color-on-primary);
   font-weight: 600;
   text-decoration: none;
-  box-shadow: 0 10px 30px rgba(237, 31, 142, 0.28);
+  box-shadow: none;
   transition: background-color var(--dur-short) var(--ease), box-shadow var(--dur-short) var(--ease), transform var(--dur-short) var(--ease);
 }
 .site-layout :is(.btn-pink, .btn-cta-pink):hover {
   background: var(--color-pink-hover);
   border-color: var(--color-pink-hover);
   color: #fff;
-  box-shadow: 0 12px 34px rgba(237, 31, 142, 0.38);
+  box-shadow: none;
 }
 .site-layout :is(.btn-ghost) {
   display: inline-flex;
@@ -226,22 +222,22 @@ html body {
 .site-layout .site-content :is(.btn-hero-pro, .show-more-btn, .btn-cta-dark) { border-color: var(--color-border-strong); color: #fff; }
 .site-layout .site-content :is(.btn-hero-pro, .show-more-btn, .btn-cta-dark):hover { background: var(--color-primary-soft); border-color: var(--color-primary); color: #fff; }
 .site-layout .assistant-launch {
-  background: linear-gradient(135deg, var(--color-primary), var(--color-pink-strong));
+  background: var(--color-surface);
   border: 0;
   color: #fff;
-  box-shadow: 0 10px 30px rgba(44, 146, 229, 0.35);
+  box-shadow: none;
 }
 .site-layout .assistant-launch:hover { color: #fff; filter: brightness(1.1); }
 
 /* ── Forms ── */
 .site-layout :is(.form-control, .form-select, .form-control-li, .form-select-li) {
-  background-color: rgba(2, 14, 36, 0.55);
+  background-color: rgba(10, 11, 13, 0.55);
   border-color: var(--color-border-strong);
   border-radius: 10px;
 }
 .site-layout :is(.form-control, .form-select, .form-control-li, .form-select-li):focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(44, 146, 229, 0.25);
+  box-shadow: none;
 }
 
 /* ── Filter chips ── */
@@ -273,7 +269,7 @@ html body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(0deg, rgba(4, 24, 56, 0.55), rgba(4, 24, 56, 0) 45%), rgba(28, 92, 200, 0.16);
+  background: linear-gradient(0deg, rgba(14, 16, 19, 0.55), rgba(14, 16, 19, 0) 45%), rgba(53, 59, 69, 0.16);
   mix-blend-mode: normal;
 }
 .site-layout .site-content :is(.pro-card-img-wrap, .coach-card-img, .nutri-card-img) > :not(img) { position: relative; z-index: 1; }

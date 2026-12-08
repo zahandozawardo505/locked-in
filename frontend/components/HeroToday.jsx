@@ -38,8 +38,8 @@ export default function HeroToday() {
           <svg viewBox="0 0 120 120" aria-hidden="true">
             <defs>
               <linearGradient id="lh-ring-gradient" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#57AAF0" />
-                <stop offset="1" stopColor="#ED1F8E" />
+                <stop offset="0" stopColor="#D6F57A" />
+                <stop offset="1" stopColor="#C8F04A" />
               </linearGradient>
             </defs>
             <circle cx="60" cy="60" r="50" className="lh-ring-track" />

@@ -18,7 +18,7 @@
   transform: translateX(-50%);
   width: 900px;
   height: 450px;
-  background: radial-gradient(ellipse at center, rgba(0, 230, 118, 0.09) 0%, rgba(255, 145, 0, 0.04) 40%, transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(200, 240, 74, 0.09) 0%, rgba(255, 145, 0, 0.04) 40%, transparent 70%);
   pointer-events: none;
   z-index: 0;
 }
@@ -50,7 +50,7 @@
   border: 3px solid var(--color-primary);
   overflow: hidden;
   flex-shrink: 0;
-  box-shadow: 0 0 20px rgba(0, 230, 118, 0.25);
+  box-shadow: none;
 }
 
 .spec-avatar-wrap img {
@@ -67,7 +67,7 @@
   padding: 3px 10px;
   border-radius: var(--radius-pill);
   background: var(--color-primary-soft);
-  border: 1px solid rgba(0, 230, 118, 0.3);
+  border: 1px solid rgba(200, 240, 74, 0.3);
   color: var(--color-primary);
   font-size: 11px;
   font-weight: var(--fw-bold);
@@ -161,7 +161,7 @@
 
 .spec-stat-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(0, 230, 118, 0.35);
+  border-color: rgba(200, 240, 74, 0.35);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
@@ -179,7 +179,7 @@
 .spec-stat-icon.green {
   background: var(--color-primary-soft);
   color: var(--color-primary);
-  border: 1px solid rgba(0, 230, 118, 0.25);
+  border: 1px solid rgba(200, 240, 74, 0.25);
 }
 
 .spec-stat-icon.orange {
@@ -273,14 +273,14 @@
 }
 
 .plan-management-card:hover {
-  border-color: rgba(0, 230, 118, 0.4);
+  border-color: rgba(200, 240, 74, 0.4);
   transform: translateY(-3px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
 .plan-management-card.featured {
   border-color: var(--color-primary);
-  background: linear-gradient(180deg, rgba(0, 230, 118, 0.05) 0%, var(--color-surface-alt) 100%);
+  background: linear-gradient(180deg, rgba(200, 240, 74, 0.05) 0%, var(--color-surface-alt) 100%);
 }
 
 .plan-featured-tag {
@@ -450,7 +450,7 @@
 .spec-badge.accepted, .spec-badge.active {
   background: var(--color-primary-soft);
   color: var(--color-primary);
-  border: 1px solid rgba(0, 230, 118, 0.25);
+  border: 1px solid rgba(200, 240, 74, 0.25);
 }
 
 .spec-badge.declined {
@@ -484,13 +484,13 @@
   width: 100%;
   max-width: 36px;
   border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-  background: linear-gradient(180deg, var(--color-primary) 0%, rgba(0, 230, 118, 0.3) 100%);
+  background: linear-gradient(180deg, var(--color-primary) 0%, rgba(200, 240, 74, 0.3) 100%);
   transition: height var(--dur-long) var(--ease);
   position: relative;
 }
 
 .revenue-bar-fill:hover {
-  background: linear-gradient(180deg, var(--color-primary-hover) 0%, rgba(0, 230, 118, 0.5) 100%);
+  background: linear-gradient(180deg, var(--color-primary-hover) 0%, rgba(200, 240, 74, 0.5) 100%);
 }
 
 .revenue-bar-label {

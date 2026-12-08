@@ -45,7 +45,7 @@
       top: 0; left: 50%;
       transform: translateX(-50%);
       width: 700px; height: 500px;
-      background: radial-gradient(ellipse at center, rgba(0,230,118,0.13) 0%, transparent 65%);
+      background: radial-gradient(ellipse at center, rgba(200, 240, 74,0.13) 0%, transparent 65%);
       pointer-events: none;
     }
 .page-home .hero-tag{
@@ -55,7 +55,7 @@
       padding: 5px 16px;
       border-radius: var(--radius-pill);
       background: var(--color-primary-soft);
-      border: 1px solid rgba(0,230,118,0.25);
+      border: 1px solid rgba(200, 240, 74,0.25);
       color: var(--color-primary);
       font-size: var(--fs-xs);
       font-weight: var(--fw-semi);
@@ -123,7 +123,7 @@
   align-items: center;
   gap: 5px;
   background: var(--color-primary-soft);
-  border: 1px solid rgba(0, 230, 118, 0.25);
+  border: 1px solid rgba(200, 240, 74, 0.25);
   color: var(--color-primary);
   font-size: 11px;
   font-weight: var(--fw-bold);
@@ -199,7 +199,7 @@
       color: var(--color-primary);
       text-decoration: none;
       transition: gap var(--transition-fast);
-      border: 1px solid rgba(0,230,118,0.25);
+      border: 1px solid rgba(200, 240, 74,0.25);
       padding: 7px 18px;
       border-radius: var(--radius-pill);
       background: var(--color-primary-soft);
@@ -207,7 +207,7 @@
 .page-home .show-more-btn:hover{
       color: var(--color-primary);
       gap: 10px;
-      background: rgba(0,230,118,0.18);
+      background: rgba(200, 240, 74,0.18);
     }
 .page-home .pro-card{
       background: var(--color-surface);
@@ -241,9 +241,9 @@
 .page-home .pro-card-specialty{
       position: absolute;
       top: 12px; left: 12px;
-      background: rgba(0,230,118,0.15);
+      background: rgba(200, 240, 74,0.15);
       
-      border: 1px solid rgba(0,230,118,0.3);
+      border: 1px solid rgba(200, 240, 74,0.3);
       color: var(--color-primary);
       font-size: var(--fs-xs);
       font-weight: var(--fw-semi);
@@ -380,7 +380,7 @@
       width: 58px;
       height: 58px;
       border-radius: var(--radius-circle);
-      background: linear-gradient(135deg, #00e676, #00b0ff);
+      background: linear-gradient(135deg, #C8F04A, #00b0ff);
       border: none;
       cursor: pointer;
       display: flex;
@@ -400,7 +400,7 @@
       position: absolute;
       inset: -4px;
       border-radius: var(--radius-circle);
-      border: 2px solid rgba(0,230,118,0.4);
+      border: 2px solid rgba(200, 240, 74,0.4);
       animation: fabPulse 2s var(--ease) 3;
     }
 @keyframes fabPulse{
@@ -434,12 +434,12 @@
       gap: var(--space-sm);
       padding: var(--space-md) var(--space-lg);
       border-bottom: 1px solid var(--color-border);
-      background: linear-gradient(135deg, rgba(0,230,118,0.08), rgba(0,176,255,0.08));
+      background: linear-gradient(135deg, rgba(200, 240, 74,0.08), rgba(0,176,255,0.08));
     }
 .page-home .ai-chat-header .ai-avatar{
       width: 36px; height: 36px;
       border-radius: var(--radius-circle);
-      background: linear-gradient(135deg, #00e676, #00b0ff);
+      background: linear-gradient(135deg, #C8F04A, #00b0ff);
       display: flex;
       align-items: center;
       justify-content: center;

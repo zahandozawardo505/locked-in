@@ -10,7 +10,7 @@
 }
 html body { font-family: var(--font-family); background: var(--color-bg); color: var(--color-text); padding-top: calc(76px + var(--announcement-height, 0px)); }
 .site-layout .navbar-locked-in { top: var(--announcement-height, 0px); max-height: calc(100vh - var(--announcement-height, 0px)); }
-.site-announcement { position: fixed; inset: 0 0 auto; z-index: 1040; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; background: var(--color-pink-strong); color: #fff; border-bottom: 1px solid var(--color-border); font-size: 0.8rem; }
+.site-announcement { position: fixed; inset: 0 0 auto; z-index: 1040; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; background: var(--color-pink-strong); color: var(--color-on-primary); border-bottom: 1px solid var(--color-border); font-size: 0.8rem; }
 .site-layout { min-height: calc(100vh - 76px); display: flex; flex-direction: column; }
 .site-content { flex: 1; }
 .site-footer { border-top: 1px solid var(--color-border); color: var(--color-text-secondary); padding: 24px 0; font-size: 0.8rem; margin-top: 32px; }
@@ -187,14 +187,14 @@ html body { line-height: 1.6; -webkit-font-smoothing: antialiased; }
 .site-layout .site-content .macro-bar-fill.protein { background: var(--color-success) !important; }
 .site-layout .site-content .macro-bar-fill.carbs { background: var(--color-primary) !important; }
 .site-layout .site-content .macro-bar-fill.fat { background: var(--color-info) !important; }
-.site-layout .site-content .macro-dot:is([style*="0, 230, 118"], [style*="#00e676"]) { background: var(--color-success) !important; }
+.site-layout .site-content .macro-dot:is([style*="0, 230, 118"], [style*="#C8F04A"]) { background: var(--color-success) !important; }
 .site-layout .site-content .macro-dot:is([style*="255, 145, 0"], [style*="#ff9100"]) { background: var(--color-primary) !important; }
 .site-layout .site-content .macro-dot:is([style*="64, 196, 255"], [style*="#40c4ff"]) { background: var(--color-info) !important; }
 .site-layout .site-content :is(h1, h2, h3, h4, h5, h6).fw-bold { font-weight: 600 !important; }
 .site-layout .site-content .btn.rounded-pill { border-radius: 6px !important; }
 .site-layout .page-home #community :is(.text-success, .text-warning, .text-primary, .text-info) { color: var(--color-text) !important; }
-.site-layout .page-home #community [style*="rgba(0, 230, 118"],
-.site-layout .page-home #community [style*="rgba(0,230,118"] { background: transparent !important; border-color: var(--color-border-strong) !important; color: var(--color-text-secondary) !important; border-radius: 4px !important; }
+.site-layout .page-home #community [style*="rgba(200, 240, 74"],
+.site-layout .page-home #community [style*="rgba(200, 240, 74"] { background: transparent !important; border-color: var(--color-border-strong) !important; color: var(--color-text-secondary) !important; border-radius: 4px !important; }
 .site-layout .pro-card-img-wrap [style*="border-radius: 50%"] { background: var(--color-surface) !important; border: 1px solid var(--color-border-strong) !important; color: var(--color-text-secondary) !important; }
 
 /* Champagne specialty and verification labels on professional cards. */

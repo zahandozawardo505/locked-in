@@ -19,14 +19,14 @@ export default function initialize() {
 
   /* ── Avatar palettes ─────────────────────────────────────────── */
   const PAL = [
-    { bg: 'rgba(0,230,118,.15)',  fg: '#00e676' },  // green
+    { bg: 'rgba(200, 240, 74,.15)',  fg: '#C8F04A' },  // green
     { bg: 'rgba(255,145,0,.15)',  fg: '#ff9100' },  // orange
     { bg: 'rgba(64,196,255,.15)', fg: '#40c4ff' },  // blue
     { bg: 'rgba(255,82,82,.15)',  fg: '#ff5252' },  // red
-    { bg: 'rgba(105,240,174,.15)',fg: '#69f0ae' },  // mint
+    { bg: 'rgba(214, 245, 122,.15)',fg: '#D6F57A' },  // mint
     { bg: 'rgba(192,132,252,.15)',fg: '#c084fc' },  // purple
     { bg: 'rgba(251,191,36,.15)', fg: '#fbbf24' },  // gold
-    { bg: 'rgba(236,72,153,.15)', fg: '#ec4899' },  // pink
+    { bg: 'rgba(200, 240, 74,.15)', fg: '#C8F04A' },  // pink
   ];
 
   const avatarHTML = (user, size = '') => {
@@ -86,7 +86,7 @@ export default function initialize() {
         <div class="macro-label-row"><span>Fat</span><span>${fat}g</span></div>
         <div class="macro-bar"><div class="macro-bar-fill fat" style="width:${(fat/total*100).toFixed(0)}%"></div></div>
         <div class="macro-totals">
-          <span><span class="macro-dot" style="background:#00e676"></span>${protein}g protein</span>
+          <span><span class="macro-dot" style="background:#C8F04A"></span>${protein}g protein</span>
           <span><span class="macro-dot" style="background:#ff9100"></span>${carbs}g carbs</span>
           <span><span class="macro-dot" style="background:#40c4ff"></span>${fat}g fat</span>
           <span style="margin-left:auto;font-weight:600;color:var(--color-heading);">${cal} kcal</span>

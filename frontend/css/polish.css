@@ -70,7 +70,7 @@
   }
   /* The ribbons sit lower, behind the card, not behind the headline. */
   .site-layout .page-home .lh-hero-shade {
-    background: linear-gradient(180deg, rgba(2, 14, 36, 0.94) 0%, rgba(2, 14, 36, 0.82) 48%, rgba(2, 14, 36, 0.45) 70%, rgba(2, 14, 36, 0.9) 100%);
+    background: linear-gradient(180deg, rgba(10, 11, 13, 0.94) 0%, rgba(10, 11, 13, 0.82) 48%, rgba(10, 11, 13, 0.45) 70%, rgba(10, 11, 13, 0.9) 100%);
   }
 }
 
@@ -98,7 +98,7 @@ html body { padding-top: calc(var(--navbar-height) + var(--announcement-height, 
 
 /* ── Icons ────────────────────────────────────────────────── */
 
-/* Logo: the bolt on a flat True Blue tile (approved, replaces the gradient). */
+/* Logo: the bolt on a flat volt tile. */
 .site-layout .navbar.navbar-locked-in .navbar-brand-icon[class] {
   background: var(--color-primary);
   color: var(--color-bg-deep);
@@ -276,7 +276,7 @@ html body { padding-top: calc(var(--navbar-height) + var(--announcement-height, 
   background: var(--color-pink-strong);
   color: #fff;
   border: 0;
-  box-shadow: 0 8px 24px rgba(1, 8, 22, 0.45);
+  box-shadow: 0 8px 24px rgba(8, 9, 11, 0.45);
   filter: none;
 }
 .site-layout .assistant-launch[class]:hover { background: var(--color-pink-hover); color: #fff; }

@@ -8,14 +8,10 @@
 import { prefersReducedMotion } from './motion.js';
 
 const TAU = Math.PI * 2;
-const COLORS = ['44, 146, 229', '87, 170, 240', '140, 203, 255', '237, 31, 142', '235, 245, 255'];
+// Chalk-grey strands with a few volt ones: fine lines, no glow, no sparks.
+const COLORS = ['163, 169, 179', '120, 127, 137', '200, 206, 214', '200, 240, 74', '236, 238, 241'];
 const CORE = { offset: 0, speed: 0.25, phase: 1.3, wave: 0.6 };
-const GLOW = [
-  [90, 'rgba(44, 146, 229, 0.05)'],
-  [44, 'rgba(87, 170, 240, 0.07)'],
-  [18, 'rgba(237, 31, 142, 0.07)'],
-  [6, 'rgba(200, 228, 255, 0.16)'],
-];
+const GLOW = [];
 
 // Each shape is a quadratic curve in canvas fractions (it starts and ends off
 // screen so strands never show cut ends) plus how wide the bundle fans out.
@@ -38,14 +34,14 @@ function makeScene(shape) {
     const offset = (index / (shape.strands - 1)) * 2 - 1;
     const centre = 1 - Math.abs(offset);
     const pick = random();
-    const color = pick < 0.08 ? COLORS[4] : pick < 0.3 ? COLORS[3] : COLORS[Math.floor(random() * 3)];
+    const color = pick < 0.06 ? COLORS[4] : pick < 0.16 ? COLORS[3] : COLORS[Math.floor(random() * 3)];
     return {
       offset,
       color,
       phase: random() * TAU,
       speed: 0.18 + random() * 0.3,
       wave: 0.5 + random() * 0.9,
-      alpha: 0.1 + centre * 0.34 + random() * 0.14,
+      alpha: 0.06 + centre * 0.22 + random() * 0.08,
       width: random() < 0.12 ? 1.8 : 0.9,
     };
   });
@@ -72,7 +68,7 @@ export function startRibbons(canvas, { variant = 'hero' } = {}) {
   const context = canvas?.getContext?.('2d');
   if (!context) return () => {};
   const shape = SHAPES[variant] || SHAPES.hero;
-  const { strands, sparks } = makeScene(shape);
+  const { strands } = makeScene(shape);
   const still = prefersReducedMotion();
   const steps = 72;
   let width = 0;
@@ -91,18 +87,9 @@ export function startRibbons(canvas, { variant = 'hero' } = {}) {
 
   function draw(t) {
     context.clearRect(0, 0, width, height);
-    context.globalCompositeOperation = 'lighter';
     const unit = Math.min(width, height * 1.6);
 
-    // Soft glow where the bundle pinches together.
-    const pinch = point(shape, 0.5);
-    const glow = context.createRadialGradient(pinch.x * width, pinch.y * height, 0, pinch.x * width, pinch.y * height, unit * 0.42);
-    glow.addColorStop(0, 'rgba(87, 170, 240, 0.22)');
-    glow.addColorStop(0.45, 'rgba(237, 31, 142, 0.07)');
-    glow.addColorStop(1, 'rgba(4, 24, 56, 0)');
     context.globalAlpha = reveal;
-    context.fillStyle = glow;
-    context.fillRect(0, 0, width, height);
     const shown = Math.max(1, Math.round(steps * reveal));
 
     const trace = (strand) => {
@@ -138,14 +125,6 @@ export function startRibbons(canvas, { variant = 'hero' } = {}) {
       context.stroke();
     }
 
-    for (const spark of sparks) {
-      const twinkle = 0.35 + 0.65 * Math.abs(Math.sin(t * 0.8 + spark.phase));
-      const x = ((spark.x + spark.drift * t) % 1 + 1) % 1;
-      context.fillStyle = `rgba(200, 228, 255, ${0.5 * twinkle})`;
-      context.beginPath();
-      context.arc(x * width, spark.y * height, spark.r, 0, TAU);
-      context.fill();
-    }
     context.globalAlpha = 1;
     context.globalCompositeOperation = 'source-over';
   }

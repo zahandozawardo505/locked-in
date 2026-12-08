@@ -380,7 +380,7 @@
 .alert-li-success {
   background: var(--color-success-soft);
   color: var(--color-success);
-  border-color: rgba(105,240,174,0.2);
+  border-color: rgba(214, 245, 122,0.2);
 }
 .alert-li-danger {
   background: var(--color-danger-soft);

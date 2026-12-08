@@ -1,0 +1,67 @@
+/* ============================================================
+   LOCKED-IN — Graphite + volt palette (loaded last).
+   Neutral graphite surfaces, one volt accent, no hue gradients,
+   no colored glows. Anything filled with volt carries dark text.
+   ============================================================ */
+
+/* Page: flat graphite, no colored light */
+html body { background: var(--color-bg); background-attachment: scroll; }
+.ambient-light { display: none !important; }
+:root { --glass-bg: var(--color-surface); }
+
+/* Surfaces: one solid step above the page, hairline border */
+.site-layout .site-content :is(.pro-card, .post-card, .stat-card, .filter-bar, .fitness-panel, .fitness-stat, .plan-card, .wk-panel, .wk-routine-card,
+  .coach-card, .nutri-card, .card-li, .card-li-flat, .spec-header-card, .spec-panel, .spec-stat-card, .pro-form-card, .pro-benefit-card,
+  .plan-management-card, .spec-modal-box, .sidebar-widget, .community-sidebar-card, .admin-hero-banner, .validity-hero-card,
+  .admin-table-card, .chart-card, .chart-placeholder) {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+/* Navbar: graphite glass, solid volt underline, flat logo tile */
+.site-layout .navbar.navbar-locked-in { background: rgba(14, 16, 19, 0.86); border-bottom-color: var(--color-border); }
+.site-layout .navbar.navbar-locked-in .navbar-brand-icon[class] { background: var(--color-primary); color: var(--color-on-primary); }
+.site-layout .navbar.navbar-locked-in .nav-link.active::after { background: var(--color-primary); }
+.site-layout .navbar.navbar-locked-in .account-flip:is(:hover, :focus-visible) { color: var(--color-on-primary); }
+.site-layout .navbar.navbar-locked-in .account-flip:is(:hover, :focus-visible) .navbar-profile-icon { color: var(--color-on-primary); }
+
+/* Main call to action: volt fill, dark label, no glow */
+.site-layout :is(.btn-pink, .btn-cta-pink),
+.site-layout :is(.btn-pink, .btn-cta-pink):hover,
+.site-layout :is(.btn-pink, .btn-cta-pink):focus-visible {
+  color: var(--color-on-primary);
+  box-shadow: none;
+}
+.site-layout :is(.btn-pink, .btn-cta-pink) i { color: inherit; }
+.site-layout :is(.btn-primary, .btn-success, .btn-li-primary, .btn-li-accent, .btn-pro-submit),
+.site-layout :is(.btn-primary, .btn-success, .btn-li-primary, .btn-li-accent, .btn-pro-submit):hover { color: var(--color-on-primary); }
+.site-layout .btn-show-info:hover { color: var(--color-on-primary); }
+
+/* Assistant button: graphite chip with a volt icon, not a second loud fill */
+.site-layout .assistant-launch,
+.site-layout .assistant-launch[class] {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  filter: none;
+}
+.site-layout .assistant-launch[class]:hover { background: var(--color-surface-alt); color: var(--color-primary-hover); border-color: var(--color-primary); }
+
+/* Announcement bar on volt */
+.site-announcement, .site-announcement :is(a, button, i) { color: var(--color-on-primary); }
+
+/* Photos: neutral grade instead of a blue cast */
+.site-layout .site-content :is(.pro-card-img-wrap, .coach-card-img, .nutri-card-img)::after {
+  background: linear-gradient(0deg, rgba(14, 16, 19, 0.55), rgba(14, 16, 19, 0) 45%);
+}
+
+/* Badges and chips filled with the accent need dark text */
+.site-layout .site-content :is(.badge.bg-primary, .badge.text-bg-primary) { color: var(--color-on-primary) !important; }
+.site-layout .site-content :is(.filter-chip.active, .filter-chip[aria-pressed="true"]),
+.site-layout .site-content :is(.filter-chip.active, .filter-chip[aria-pressed="true"]):hover {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.site-layout .site-content :is(.filter-chip.active, .filter-chip[aria-pressed="true"]) i { color: inherit; }

@@ -21,11 +21,11 @@
   --dur-hero: 700ms;    /* hero lines, count-ups, draw-ins */
   --stagger: 60ms;
 
-  --glass-bg: linear-gradient(180deg, rgba(18, 52, 110, 0.55), rgba(8, 30, 70, 0.5));
+  --glass-bg: var(--color-surface);
   --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
-/* ── Ambient light: soft blue and pink glows behind the page.
+/* ── Ambient light: disabled by css/palette.css (flat graphite page).
       They no longer drift on a loop; on desktop they move with the
       scroll instead (see "Depth" below). ── */
 .ambient-light {
@@ -42,9 +42,9 @@
   border-radius: 50%;
   opacity: 0.55;
 }
-.ambient-light span:nth-child(1) { top: -30vmax; right: -18vmax; background: radial-gradient(closest-side, rgba(44, 146, 229, 0.32), transparent); }
-.ambient-light span:nth-child(2) { bottom: -34vmax; left: -22vmax; background: radial-gradient(closest-side, rgba(237, 31, 142, 0.16), transparent); }
-.ambient-light span:nth-child(3) { top: 30%; left: 35%; width: 40vmax; height: 40vmax; background: radial-gradient(closest-side, rgba(87, 170, 240, 0.12), transparent); }
+.ambient-light span:nth-child(1) { top: -30vmax; right: -18vmax; background: radial-gradient(closest-side, rgba(200, 240, 74, 0.32), transparent); }
+.ambient-light span:nth-child(2) { bottom: -34vmax; left: -22vmax; background: radial-gradient(closest-side, rgba(200, 240, 74, 0.16), transparent); }
+.ambient-light span:nth-child(3) { top: 30%; left: 35%; width: 40vmax; height: 40vmax; background: radial-gradient(closest-side, rgba(200, 240, 74, 0.12), transparent); }
 
 /* ── Scroll reveal ──
    Transitions, not keyframes, so a reveal can be interrupted and
@@ -86,7 +86,7 @@ html.motion-ready [data-reveal=""] .motion-wipe > * { transform: translate3d(100
 .site-layout .site-content :is(.fitness-stat, .fitness-panel, .stat-card, .chart-card, .spec-stat-card, .spec-panel, .lh-community) {
   background: var(--glass-bg);
   border-color: rgba(120, 170, 240, 0.2);
-  box-shadow: var(--glass-edge), 0 18px 50px rgba(1, 8, 22, 0.28);
+  box-shadow: var(--glass-edge), 0 18px 50px rgba(8, 9, 11, 0.28);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
 }
@@ -95,7 +95,7 @@ html.motion-ready [data-reveal=""] .motion-wipe > * { transform: translate3d(100
 }
 .site-layout .site-content :is(.pro-card, .coach-card, .nutri-card, .fitness-stat, .stat-card, .spec-stat-card, .plan-card, .wk-routine-card, .fitness-goal-card, .pro-benefit-card):hover {
   transform: translate3d(0, -4px, 0);
-  border-color: rgba(87, 170, 240, 0.65);
+  border-color: rgba(200, 240, 74, 0.65);
 }
 .site-layout .site-content .post-card:hover { transform: translate3d(0, -2px, 0); }
 /* The photo inside a coach or nutritionist card leans in a little. */
@@ -165,16 +165,16 @@ html.motion-ready [data-reveal=""] .motion-wipe > * { transform: translate3d(100
   align-items: center;
   gap: 9px;
   padding: 7px 14px 7px 12px;
-  border: 1px solid rgba(157, 196, 255, 0.24);
+  border: 1px solid rgba(163, 169, 179, 0.24);
   border-radius: 999px;
-  background: rgba(2, 14, 36, 0.55);
+  background: rgba(10, 11, 13, 0.55);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 500;
   letter-spacing: 0.01em;
-  color: #CFE4FA;
+  color: #E4E7EB;
   white-space: nowrap;
 }
 .live-dot {

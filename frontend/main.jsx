@@ -16,6 +16,7 @@ import './css/brand.css';
 import './css/motion.css';
 import './css/polish.css';
 import './css/app-polish.css';
+import './css/palette.css';
 import App from './App.jsx';
 import { bootSession } from './js/api/sync.js';
 import { initMotion } from './js/motion/motion.js';

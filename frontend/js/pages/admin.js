@@ -270,7 +270,7 @@ export default function initialize() {
         <tr data-user-id="${u.id}">
           <td>
             <div class="user-cell">
-              <div class="avatar-placeholder sm" style="background:${u.avatarColor || 'rgba(0,230,118,0.2)'};color:${u.textColor || '#00e676'};font-weight:700;">
+              <div class="avatar-placeholder sm" style="background:${u.avatarColor || 'rgba(200, 240, 74,0.2)'};color:${u.textColor || '#C8F04A'};font-weight:700;">
                 ${u.initials || u.name.substring(0, 2).toUpperCase()}
               </div>
               <div>
@@ -366,8 +366,8 @@ export default function initialize() {
 
     // Header info
     document.getElementById('dossierUserAvatar').textContent = user.initials;
-    document.getElementById('dossierUserAvatar').style.background = user.avatarColor || 'rgba(0,230,118,0.2)';
-    document.getElementById('dossierUserAvatar').style.color = user.textColor || '#00e676';
+    document.getElementById('dossierUserAvatar').style.background = user.avatarColor || 'rgba(200, 240, 74,0.2)';
+    document.getElementById('dossierUserAvatar').style.color = user.textColor || '#C8F04A';
     document.getElementById('dossierUserName').textContent = user.name;
     document.getElementById('dossierUserEmail').textContent = user.email;
     document.getElementById('dossierUserRoleBadge').textContent = user.role;
@@ -1212,7 +1212,7 @@ export default function initialize() {
     container.innerHTML = filtered.map(app => `
       <div class="application-card fade-in-up" data-app-id="${app.id}">
         <div class="application-header">
-          <div class="avatar-placeholder lg" style="background:rgba(0,230,118,0.2);color:#00e676;font-weight:700;">${app.initials}</div>
+          <div class="avatar-placeholder lg" style="background:rgba(200, 240, 74,0.2);color:#C8F04A;font-weight:700;">${app.initials}</div>
           <div class="applicant-info">
             <div class="applicant-name">${app.name}</div>
             <div class="applicant-email">${app.email}</div>

@@ -84,10 +84,7 @@ export default function Community() {
 
 <div className="col-lg-4 community-sidebar">
 
-<div className="widget fade-in-up fade-in-up-delay-1" style={{
-              "border": "1px solid rgba(255,145,0,0.3)",
-              "background": "linear-gradient(135deg, rgba(255,145,0,0.08), rgba(0,230,118,0.05))"
-            }}>
+<div className="widget fade-in-up fade-in-up-delay-1">
 <div className="widget-title" style={{
                 "color": "var(--color-heading)"
               }}><i className="bi bi-collection" aria-hidden="true"></i>{" Demo posts page"}</div>
@@ -184,8 +181,8 @@ export default function Community() {
 </div>
 <div className="suggested-user">
 <div className="avatar-placeholder sm" style={{
-                  "background": "rgba(105,240,174,0.15)",
-                  "color": "#69f0ae"
+                  "background": "rgba(214, 245, 122,0.15)",
+                  "color": "#D6F57A"
                 }}>{"OB"}</div>
 <div className="suggested-user-info">
 <div className="suggested-user-name">{"Olivia Brooks"}</div>

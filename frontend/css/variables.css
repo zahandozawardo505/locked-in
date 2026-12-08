@@ -8,45 +8,46 @@
 
 :root {
   /* ── Core palette ─────────────────────────────────────────── */
-  /* Galactic Blue base, True Blue primary, Magenta Pink highlight. */
-  --color-bg:            #041838;
-  --color-bg-deep:       #020e24;
-  --color-surface:       #0a2350;
-  --color-surface-alt:   #071d44;
-  --color-surface-glass: rgba(10, 35, 80, 0.55);
-  --color-primary:       #2C92E5;
-  --color-primary-hover: #57AAF0;
-  --color-primary-soft:  rgba(44, 146, 229, 0.14);
+  /* Graphite base, one volt accent. Fills in the accent carry dark text
+     (--color-on-primary); surfaces stay neutral so the content leads. */
+  --color-bg:            #0E1013;
+  --color-bg-deep:       #0A0B0D;
+  --color-surface:       #16191E;
+  --color-surface-alt:   #121418;
+  --color-surface-glass: rgba(22, 25, 30, 0.86);
+  --color-primary:       #C8F04A;
+  --color-primary-hover: #D6F57A;
+  --color-primary-soft:  rgba(200, 240, 74, 0.12);
+  --color-on-primary:    #0E1013;
   --color-accent:        var(--color-primary);
   --color-accent-hover:  var(--color-primary-hover);
   --color-accent-soft:   var(--color-primary-soft);
-  /* Magenta is a highlight: hero/CTA buttons and small accents only.
-     --color-pink-strong keeps white button labels above 4.5:1 contrast. */
-  --color-pink:          #ED1F8E;
-  --color-pink-strong:   #D4157D;
-  --color-pink-hover:    #BC0F6D;
-  --color-pink-soft:     rgba(237, 31, 142, 0.14);
-  /* Semantic colors stay distinct from the brand palette. */
-  --color-danger:        #FF7A85;
-  --color-danger-hover:  #FF9AA3;
-  --color-danger-soft:   rgba(255, 122, 133, 0.12);
-  --color-warning:       #FFC861;
-  --color-warning-soft:  rgba(255, 200, 97, 0.12);
-  --color-info:          #8CCBFF;
-  --color-info-soft:     rgba(140, 203, 255, 0.12);
+  /* The old magenta highlight now resolves to the single accent. */
+  --color-pink:          var(--color-primary);
+  --color-pink-strong:   var(--color-primary);
+  --color-pink-hover:    var(--color-primary-hover);
+  --color-pink-soft:     var(--color-primary-soft);
+  /* Semantic colors carry meaning only, toned to sit beside the accent. */
+  --color-danger:        #FF7A7A;
+  --color-danger-hover:  #FF9A9A;
+  --color-danger-soft:   rgba(255, 122, 122, 0.12);
+  --color-warning:       #FFAE57;
+  --color-warning-soft:  rgba(255, 174, 87, 0.12);
+  --color-info:          #A9B4C2;
+  --color-info-soft:     rgba(169, 180, 194, 0.12);
   --color-success:       #4FD8A0;
   --color-success-soft:  rgba(79, 216, 160, 0.12);
 
   /* ── Text ─────────────────────────────────────────────────── */
-  --color-text:          #EAF1FF;
-  --color-text-secondary:#9DB0CF;
-  --color-muted:         #9DB0CF;
+  --color-text:          #ECEEF1;
+  --color-text-secondary:#A3A9B3;
+  --color-muted:         #8E959F;
   --color-heading:       #FFFFFF;
 
   /* ── Borders & dividers ───────────────────────────────────── */
-  --color-border:        #17386A;
-  --color-border-strong: #265290;
-  --color-gridline:      rgba(157, 176, 207, 0.22);
+  --color-border:        #262A31;
+  --color-border-strong: #353B45;
+  --color-gridline:      rgba(163, 169, 179, 0.16);
 
   /* ── Typography ───────────────────────────────────────────── */
   --font-family:         'Inter Variable', 'Inter', system-ui, -apple-system,
@@ -92,7 +93,7 @@
   /* ── Shadows ──────────────────────────────────────────────── */
   --shadow-sm:  none;
   --shadow-md:  none;
-  --shadow-lg:  0 18px 48px rgba(1, 8, 22, 0.55);
+  --shadow-lg:  0 18px 48px rgba(8, 9, 11, 0.55);
   --shadow-glow-primary: none;
   --shadow-glow-accent:  none;
 
