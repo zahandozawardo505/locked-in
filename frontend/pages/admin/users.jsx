@@ -33,8 +33,8 @@ export default function AdminUsers() {
 
 <div className="page-header d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4 fade-in-up">
 <div>
-<h1 className="h3 fw-bold mb-1">{"User management & validity review"}</h1>
-<p className="text-body-secondary mb-0">{"Search, filter, review credentials, grant/revoke validity badges, and manage account statuses."}</p>
+<h1 className="h3 fw-bold mb-1">{"Users"}</h1>
+<p className="text-body-secondary mb-0">{"Review accounts, verification and trust scores."}</p>
 </div>
 <button className="btn-li-primary" data-bs-toggle="modal" data-bs-target="#addUserModal">
 <i className="bi bi-person-plus-fill me-1" aria-hidden="true"></i>{" Add new user\n      "}</button>

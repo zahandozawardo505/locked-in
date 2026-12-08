@@ -30,16 +30,16 @@ const ROLE_OPTIONS = [
 ];
 
 const SPECIALTY_OPTIONS = [
-  'Strength & Hypertrophy',
-  'HIIT & Conditioning',
+  'Strength & hypertrophy',
+  'HIIT & conditioning',
   'Powerlifting',
-  'Weight Loss & Recomp',
-  'Sports Nutrition',
-  'Plant-Based & Vegan',
-  'Mobility & Injury Rehab',
-  'Boxing & Combat Fitness',
-  'Endurance & Running',
-  'Postpartum / Women’s Fitness',
+  'Weight loss & recomp',
+  'Sports nutrition',
+  'Plant-based & vegan',
+  'Mobility & injury rehab',
+  'Boxing & combat fitness',
+  'Endurance & running',
+  'Postpartum & women’s fitness',
 ];
 
 const EXPERIENCE_OPTIONS = ['1-2 years', '3-5 years', '6-10 years', '10+ years'];
@@ -53,7 +53,7 @@ export default function ProfessionalApply() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [experience, setExperience] = useState('3-5 years');
-  const [selectedSpecialties, setSelectedSpecialties] = useState(['Strength & Hypertrophy']);
+  const [selectedSpecialties, setSelectedSpecialties] = useState(['Strength & hypertrophy']);
   const [certifications, setCertifications] = useState('');
   const [certId, setCertId] = useState('');
   const [monthlyRate, setMonthlyRate] = useState('65');
@@ -160,19 +160,15 @@ export default function ProfessionalApply() {
           <a href="/" className="pro-back-btn">
             <i className="bi bi-arrow-left" aria-hidden="true"></i> Back to home
           </a>
-          <span className="badge bg-surface border text-muted">Verified Pro roster</span>
         </div>
 
         {/* Header */}
         <header className="pro-apply-header fade-in-up">
-          <div className="pro-badge-header">
-            <i className="bi bi-patch-check-fill" aria-hidden="true"></i> Locked-In professional network
-          </div>
           <h1 className="pro-apply-title">
             Sign up as a coach or nutritionist
           </h1>
           <p className="pro-apply-subtitle">
-            Monetize your fitness expertise, publish workout programs, track real client progress, and get discovered by thousands of active trainees.
+            Publish workout programs, follow your clients’ progress and get listed in the coach and nutritionist directory.
           </p>
         </header>
 
@@ -185,9 +181,9 @@ export default function ProfessionalApply() {
                   <i className="bi bi-people-fill" aria-hidden="true"></i>
                 </div>
                 <div>
-                  <div className="pro-benefit-title">Active trainee client flow</div>
+                  <div className="pro-benefit-title">Get found by members</div>
                   <p className="pro-benefit-desc">
-                    Get discovered in our certified directory and receive direct client inquiries without expensive ads.
+                    Your profile appears in the directory and members contact you directly.
                   </p>
                 </div>
               </div>
@@ -198,9 +194,9 @@ export default function ProfessionalApply() {
                   <i className="bi bi-sliders" aria-hidden="true"></i>
                 </div>
                 <div>
-                  <div className="pro-benefit-title">Full workout & macro tools</div>
+                  <div className="pro-benefit-title">Workout and macro tools</div>
                   <p className="pro-benefit-desc">
-                    Assign custom set-and-rep routines, log meal guidelines, and monitor client adherence in real-time.
+                    Assign set-and-rep routines, share meal guidelines and follow client adherence.
                   </p>
                 </div>
               </div>
@@ -211,9 +207,9 @@ export default function ProfessionalApply() {
                   <i className="bi bi-shield-check" aria-hidden="true"></i>
                 </div>
                 <div>
-                  <div className="pro-benefit-title">Verified credential badge</div>
+                  <div className="pro-benefit-title">Verified badge</div>
                   <p className="pro-benefit-desc">
-                    Stand out with official credential verification (NASM, ACE, CSCS, RD) to build immediate client trust.
+                    An admin checks credentials like NASM, ACE, CSCS or RD before your profile shows the badge.
                   </p>
                 </div>
               </div>
@@ -574,12 +570,12 @@ export default function ProfessionalApply() {
                         </>
                       ) : (
                         <>
-                          <i className="bi bi-lightning-charge-fill" aria-hidden="true"></i> Submit Pro application &amp; join roster
+                          <i className="bi bi-lightning-charge-fill" aria-hidden="true"></i> Submit application
                         </>
                       )}
                     </button>
                     <p className="text-center text-muted small mt-3 mb-0">
-                      Applications are processed by our verification team within 24-48 business hours.
+                      You can use your account right away while an admin reviews your credentials.
                     </p>
                   </div>
                 </form>

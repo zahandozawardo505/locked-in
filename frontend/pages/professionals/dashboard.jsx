@@ -176,12 +176,12 @@ export default function SpecialistDashboard() {
               </div>
               <div>
                 <div className="d-flex align-items-center gap-2 flex-wrap">
-                  <h1 className="spec-name">{profile.name}</h1>
+                  <h1 className="spec-name">{profile.name.replace(/\s*\(Professional\)$/, '')}</h1>
                   <span className="spec-verified-badge">
                     <i className="bi bi-patch-check-fill" aria-hidden="true"></i> {profile.validity}
                   </span>
                   <span className="badge bg-surface-alt border text-primary">
-                    <i className="bi bi-star-fill text-warning me-1" aria-hidden="true"></i> {profile.rating} ({profile.reviewsCount} reviews)
+                    <i className="bi bi-star-fill me-1" aria-hidden="true"></i> {profile.reviewsCount ? `${profile.rating} · ${profile.reviewsCount} reviews` : 'No reviews yet'}
                   </span>
                 </div>
                 <p className="spec-title">
@@ -245,7 +245,7 @@ export default function SpecialistDashboard() {
             className={`spec-nav-tab ${activeTab === 'applications' ? 'active' : ''}`}
             onClick={() => setActiveTab('applications')}
           >
-            <i className="bi bi-inbox-fill" aria-hidden="true"></i> Course Applications
+            <i className="bi bi-inbox-fill" aria-hidden="true"></i> Course applications
             {pendingAppsCount > 0 && (
               <span className="badge bg-danger rounded-pill ms-1">{pendingAppsCount}</span>
             )}
@@ -284,9 +284,6 @@ export default function SpecialistDashboard() {
                   <div>
                     <div className="spec-stat-value">${financials.mrr.toLocaleString()}</div>
                     <div className="spec-stat-label">Monthly revenue (MRR)</div>
-                    <div className="spec-stat-trend up">
-                      <i className="bi bi-arrow-up-short" aria-hidden="true"></i> +14.2% this month
-                    </div>
                   </div>
                 </div>
               </div>
@@ -296,9 +293,6 @@ export default function SpecialistDashboard() {
                   <div>
                     <div className="spec-stat-value">{clients.length}</div>
                     <div className="spec-stat-label">Active trainees</div>
-                    <div className="spec-stat-trend up">
-                      <i className="bi bi-plus" aria-hidden="true"></i> 3 new this week
-                    </div>
                   </div>
                 </div>
               </div>
@@ -357,10 +351,9 @@ export default function SpecialistDashboard() {
                 <div className="spec-panel">
                   <div className="spec-panel-header">
                     <h3 className="spec-panel-title">
-                      Monthly revenue growth (last 6 months)
+                      Revenue, last 6 months
                     </h3>
-                    <span className="text-muted small">Updated in real-time</span>
-                  </div>
+                                      </div>
 
                   <div className="revenue-bars-grid">
                     {financials.monthlyRevenue.map((item) => {
@@ -446,7 +439,7 @@ export default function SpecialistDashboard() {
                 <div className="spec-panel">
                   <div className="spec-panel-header">
                     <h3 className="spec-panel-title">
-                      Upcoming Check-Ins
+                      Upcoming check-ins
                     </h3>
                     <span className="badge bg-surface-alt text-muted">{clients.length}</span>
                   </div>
@@ -456,7 +449,7 @@ export default function SpecialistDashboard() {
                       <div key={c.id} className="p-2 rounded bg-surface-alt border d-flex justify-content-between align-items-center">
                         <div>
                           <div className="fw-bold text-heading small">{c.name}</div>
-                          <div className="text-muted small">{c.planName} · <span className="text-primary">{c.adherence}% Adherence</span></div>
+                          <div className="text-muted small">{c.planName} · <span className="text-primary">{c.adherence}% adherence</span></div>
                         </div>
                         <div className="text-end">
                           <span className="badge bg-surface text-warning border" style={{ fontSize: '10px' }}>

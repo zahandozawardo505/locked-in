@@ -131,3 +131,18 @@
 /* Community sidebar: figures in the text color, ranks muted */
 .site-layout .site-content .community-stat-value { color: var(--color-heading); }
 .site-layout .site-content .trending-rank { color: var(--color-muted); background: transparent; }
+
+/* ── 3. Copy support ─────────────────────────────────────── */
+.site-layout .site-content .post-input-hint { font-size: var(--fs-xs); color: var(--color-muted); white-space: nowrap; }
+.site-layout .site-content .post-input-hint kbd {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  box-shadow: none;
+}
+@media (max-width: 575.98px) { .site-layout .site-content .post-input-hint { display: none; } }
+.site-layout .site-content .app-empty-page p { max-width: 36rem; }

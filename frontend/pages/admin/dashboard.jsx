@@ -17,20 +17,20 @@ export default function AdminDashboard() {
 <a href="#overview" data-tab="overview" className="subnav-link active">
 <i className="bi bi-speedometer2" aria-hidden="true"></i>{" Overview\n        "}</a>
 <a href="#users" data-tab="users" className="subnav-link">
-<i className="bi bi-people" aria-hidden="true"></i>{" Users & validity review\n          "}<span className="subnav-badge" id="badge-nav-users">{"10"}</span>
+<i className="bi bi-people" aria-hidden="true"></i>{" Users\n          "}<span className="subnav-badge" id="badge-nav-users">{"10"}</span>
 </a>
 <a href="#content" data-tab="content" className="subnav-link">
-<i className="bi bi-chat-square-text" aria-hidden="true"></i>{" Community content\n        "}</a>
+<i className="bi bi-chat-square-text" aria-hidden="true"></i>{" Content\n        "}</a>
 <a href="#applications" data-tab="applications" className="subnav-link">
 <i className="bi bi-person-badge" aria-hidden="true"></i>{" Applications\n          "}<span className="subnav-badge" id="badge-nav-apps">{"4"}</span>
 </a>
 <a href="#workouts" data-tab="workouts" className="subnav-link">
-<i className="bi bi-activity" aria-hidden="true"></i>{" Workouts & exercises\n        "}</a>
+<i className="bi bi-activity" aria-hidden="true"></i>{" Workouts\n        "}</a>
 <a href="#reports" data-tab="reports" className="subnav-link">
-<i className="bi bi-flag" aria-hidden="true"></i>{" Moderation & reports\n          "}<span className="subnav-badge" id="badge-nav-reports">{"3"}</span>
+<i className="bi bi-flag" aria-hidden="true"></i>{" Reports\n          "}<span className="subnav-badge" id="badge-nav-reports">{"3"}</span>
 </a>
 <a href="#settings" data-tab="settings" className="subnav-link">
-<i className="bi bi-sliders" aria-hidden="true"></i>{" Global settings\n        "}</a>
+<i className="bi bi-sliders" aria-hidden="true"></i>{" Settings\n        "}</a>
 <a href="#audit" data-tab="audit" className="subnav-link">
 <i className="bi bi-journal-text" aria-hidden="true"></i>{" Audit trail\n        "}</a>
 </div>
@@ -42,16 +42,16 @@ export default function AdminDashboard() {
 <div className="admin-tab-section" id="tab-overview">
 <div className="admin-hero-banner fade-in-up">
 <div>
-<h1 className="h3 fw-bold mb-1">{"Administrative command center"}</h1>
-<p className="text-body-secondary mb-0">{"Full control over platform users, validity verification, community moderation, and platform settings."}</p>
+<h1 className="h3 fw-bold mb-1">{"Overview"}</h1>
+<p className="text-body-secondary mb-0">{"Users, verification, community and settings in one place."}</p>
 </div>
 <div className="d-flex gap-2">
 <a href="#users" className="btn-li-primary btn-sm" onClick={event => {
               document.querySelector('[data-tab=\'users\']').click();
             }}>
-<i className="bi bi-shield-check me-1" aria-hidden="true"></i>{" Review users & validity\n          "}</a>
+<i className="bi bi-shield-check me-1" aria-hidden="true"></i>{" Review users\n          "}</a>
 <button className="btn-li-outline btn-sm" data-bs-toggle="modal" data-bs-target="#createBroadcastModal">
-<i className="bi bi-megaphone me-1" aria-hidden="true"></i>{" Broadcast announcement\n          "}</button>
+<i className="bi bi-megaphone me-1" aria-hidden="true"></i>{" New announcement\n          "}</button>
 </div>
 </div>
 
@@ -59,22 +59,22 @@ export default function AdminDashboard() {
 <div className="stat-card">
 <div>
 <div className="stat-value" id="stat-total-users">{"10"}</div>
-<div className="stat-label">{"Total users"}</div>
-<div className="stat-change up">{"100% active database"}</div>
+<div className="stat-label">{"Users"}</div>
+<div className="stat-change up">{"All roles"}</div>
 </div>
 </div>
 <div className="stat-card">
 <div>
 <div className="stat-value" id="stat-validity-rate">{"80%"}</div>
-<div className="stat-label">{"Validity verification rate"}</div>
-<div className="stat-change up">{"Audited by admin"}</div>
+<div className="stat-label">{"Verified accounts"}</div>
+<div className="stat-change up">{"Share of all users"}</div>
 </div>
 </div>
 <div className="stat-card">
 <div>
 <div className="stat-value" id="stat-verified-pros">{"3"}</div>
-<div className="stat-label">{"Verified coaches & pros"}</div>
-<div className="stat-change up">{"Active coaches"}</div>
+<div className="stat-label">{"Verified pros"}</div>
+<div className="stat-change up">{"Coaches and nutritionists"}</div>
 </div>
 </div>
 <div className="stat-card">
@@ -88,14 +88,14 @@ export default function AdminDashboard() {
 <div>
 <div className="stat-value" id="stat-total-posts">{"5"}</div>
 <div className="stat-label">{"Community posts"}</div>
-<div className="stat-change up">{"Live discussions"}</div>
+<div className="stat-change up">{"In the feed"}</div>
 </div>
 </div>
 <div className="stat-card">
 <div>
 <div className="stat-value" id="stat-open-reports">{"3"}</div>
 <div className="stat-label">{"Open reports"}</div>
-<div className="stat-change attention-danger">{"Pending action"}</div>
+<div className="stat-change attention-danger">{"Needs action"}</div>
 </div>
 </div>
 </div>
@@ -105,13 +105,8 @@ export default function AdminDashboard() {
 <div className="chart-card fade-in-up">
 <div className="chart-header">
 <div>
-<div className="chart-title">{"Platform engagement & user activity"}</div>
-<small className="text-muted">{"Daily workouts logged, comments, and community interactions"}</small>
-</div>
-<div className="d-flex gap-1">
-<button className="btn btn-sm btn-outline-secondary active">{"7D"}</button>
-<button className="btn btn-sm btn-outline-secondary">{"30D"}</button>
-<button className="btn btn-sm btn-outline-secondary">{"90D"}</button>
+<div className="chart-title">{"Activity"}</div>
+<small className="text-muted">{"Sample data · activity tracking is not connected yet"}</small>
 </div>
 </div>
 <div className="spark-bars" style={{
@@ -143,10 +138,9 @@ export default function AdminDashboard() {
             }}>
 <h5 className="fw-bold mb-3 d-flex align-items-center justify-content-between">
 <span>{"Platform health"}</span>
-<span className="badge-validity valid"><i className="bi bi-check-circle-fill" aria-hidden="true"></i>{" 100% Operational"}</span>
 </h5>
 <div className="d-flex justify-content-between py-2 border-bottom">
-<span className="text-muted small">{"Auto-Moderation filter"}</span>
+<span className="text-muted small">{"Auto-moderation"}</span>
 <span className="fw-semibold small text-success"><i className="bi bi-shield-check me-1" aria-hidden="true"></i>{"Active (moderate)"}</span>
 </div>
 <div className="d-flex justify-content-between py-2 border-bottom">
@@ -155,7 +149,7 @@ export default function AdminDashboard() {
 </div>
 <div className="d-flex justify-content-between py-2 border-bottom">
 <span className="text-muted small">{"Community posting"}</span>
-<span className="fw-semibold small text-success">{"Active & open"}</span>
+<span className="fw-semibold small text-success">{"Open"}</span>
 </div>
 <div className="d-flex justify-content-between py-2 border-bottom">
 <span className="text-muted small">{"AI fitness assistant"}</span>
@@ -175,10 +169,10 @@ export default function AdminDashboard() {
 
 <div className="admin-table-card fade-in-up">
 <div className="admin-table-header">
-<h5><i className="bi bi-journal-check text-primary me-2" aria-hidden="true"></i>{"Recent administrative activity"}</h5>
+<h5><i className="bi bi-journal-check text-primary me-2" aria-hidden="true"></i>{"Recent activity"}</h5>
 <a href="#audit" className="btn btn-link btn-sm text-decoration-none text-primary" onClick={event => {
               document.querySelector('[data-tab=\'audit\']').click();
-            }}>{"\n            View full audit trail "}<i className="bi bi-arrow-right" aria-hidden="true"></i>
+            }}>{"\n            Audit trail "}<i className="bi bi-arrow-right" aria-hidden="true"></i>
 </a>
 </div>
 <div className="p-3">
@@ -194,8 +188,8 @@ export default function AdminDashboard() {
       }}>
 <div className="page-header d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
 <div>
-<h1 className="h3 fw-bold mb-1">{"Users & validity review center"}</h1>
-<p className="text-body-secondary mb-0">{"Inspect user accounts, grant or revoke validity, audit trust scores, and edit user privileges."}</p>
+<h1 className="h3 fw-bold mb-1">{"Users"}</h1>
+<p className="text-body-secondary mb-0">{"Review accounts, verification and trust scores."}</p>
 </div>
 <button className="btn-li-primary" data-bs-toggle="modal" data-bs-target="#addUserModal">
 <i className="bi bi-person-plus-fill me-1" aria-hidden="true"></i>{" Add new user\n        "}</button>
@@ -272,8 +266,8 @@ export default function AdminDashboard() {
       }}>
 <div className="page-header d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
 <div>
-<h1 className="h3 fw-bold mb-1">{"Community content management"}</h1>
-<p className="text-body-secondary mb-0">{"Curate user posts, moderate comments, pin platform announcements, and remove policy-violating discussions."}</p>
+<h1 className="h3 fw-bold mb-1">{"Community content"}</h1>
+<p className="text-body-secondary mb-0">{"Pin announcements, moderate comments and remove posts that break the rules."}</p>
 </div>
 <button className="btn-li-primary" data-bs-toggle="modal" data-bs-target="#createBroadcastModal">
 <i className="bi bi-pin-angle me-1" aria-hidden="true"></i>{" Post pinned announcement\n        "}</button>
@@ -319,8 +313,8 @@ export default function AdminDashboard() {
       }}>
 <div className="page-header d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
 <div>
-<h1 className="h3 fw-bold mb-1">{"Professional applications & credentials"}</h1>
-<p className="text-body-secondary mb-0">{"Evaluate personal trainer and nutritionist credentials. Approving grants verified coach/nutritionist validity."}</p>
+<h1 className="h3 fw-bold mb-1">{"Applications"}</h1>
+<p className="text-body-secondary mb-0">{"Approving an application gives the coach or nutritionist a verified badge."}</p>
 </div>
 <div className="d-flex gap-2">
 <select id="app-status-filter" defaultValue="pending" className="form-select form-select-sm" style={{
@@ -343,8 +337,8 @@ export default function AdminDashboard() {
       }}>
 <div className="page-header d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
 <div>
-<h1 className="h3 fw-bold mb-1">{"Workouts & exercise library"}</h1>
-<p className="text-body-secondary mb-0">{"Manage platform-wide exercises, muscle groupings, equipment specifications, and featured workouts."}</p>
+<h1 className="h3 fw-bold mb-1">{"Workouts"}</h1>
+<p className="text-body-secondary mb-0">{"Exercises, muscle groups, equipment and featured workouts."}</p>
 </div>
 <button className="btn-li-primary" data-bs-toggle="modal" data-bs-target="#exerciseModal" onClick={event => {
             document.getElementById('formExercise').reset();
@@ -393,8 +387,8 @@ export default function AdminDashboard() {
       }}>
 <div className="page-header d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
 <div>
-<h1 className="h3 fw-bold mb-1">{"Moderation & safety reports"}</h1>
-<p className="text-body-secondary mb-0">{"Review user-submitted flags regarding spam, dangerous advice, harassment, or bot activity."}</p>
+<h1 className="h3 fw-bold mb-1">{"Reports"}</h1>
+<p className="text-body-secondary mb-0">{"Flags from members about spam, unsafe advice, harassment or bots."}</p>
 </div>
 <select id="report-status-filter" defaultValue="open" className="form-select form-select-sm" style={{
             "width": "160px"
@@ -414,8 +408,8 @@ export default function AdminDashboard() {
         "display": "none"
       }}>
 <div className="page-header mb-4">
-<h1 className="h3 fw-bold mb-1">{"Global website configuration"}</h1>
-<p className="text-body-secondary mb-0">{"Set platform-wide announcements, toggle feature accessibility, and enforce safety policies."}</p>
+<h1 className="h3 fw-bold mb-1">{"Settings"}</h1>
+<p className="text-body-secondary mb-0">{"Announcements, feature switches and safety policies."}</p>
 </div>
 <form id="formSiteSettings">
 
@@ -539,8 +533,8 @@ export default function AdminDashboard() {
       }}>
 <div className="page-header d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
 <div>
-<h1 className="h3 fw-bold mb-1">{"Administrative audit trail"}</h1>
-<p className="text-body-secondary mb-0">{"Tamper-evident record of all administrative actions, validity decisions, disciplinary sanctions, and content edits."}</p>
+<h1 className="h3 fw-bold mb-1">{"Audit trail"}</h1>
+<p className="text-body-secondary mb-0">{"Every admin action, verification decision, sanction and content edit."}</p>
 </div>
 <button className="btn-li-outline" id="btnExportAudit">
 <i className="bi bi-download me-1" aria-hidden="true"></i>{" Export audit log (JSON)\n        "}</button>

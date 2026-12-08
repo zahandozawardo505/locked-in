@@ -176,6 +176,11 @@ export default function initialize() {
     });
   }
 
+  function sentenceCase(text = '') {
+    const value = String(text);
+    return value.charAt(0).toUpperCase() + value.slice(1).toLowerCase();
+  }
+
   function renderRecentAuditLogs() {
     const list = AdminStore.getAuditLogs().slice(0, 5);
     const container = document.getElementById('recent-activity-list');
@@ -192,7 +197,7 @@ export default function initialize() {
           <i class="bi ${item.severity === 'success' ? 'bi-shield-check' : item.severity === 'danger' ? 'bi-shield-x' : 'bi-gear'}" aria-hidden="true"></i>
         </div>
         <div class="activity-text">
-          <strong>${item.action}</strong>: ${item.target}
+          <strong>${sentenceCase(item.action)}</strong>: ${item.target}
           <div style="font-size:var(--fs-xs);color:var(--color-muted);">${item.details}</div>
         </div>
         <div class="activity-time">${formatDateRelative(item.timestamp)}</div>
@@ -1242,7 +1247,7 @@ export default function initialize() {
         ${app.status === 'pending' ? `
         <div class="application-actions">
           <button class="btn-li-primary approve-app-btn" data-app-id="${app.id}">
-            <i class="bi bi-award me-1"></i> Approve & grant validity
+            <i class="bi bi-award me-1"></i> Approve
           </button>
           <button class="btn-li-danger reject-app-btn" data-app-id="${app.id}">
             <i class="bi bi-x-lg me-1"></i> Reject
@@ -1252,7 +1257,7 @@ export default function initialize() {
         <div class="d-flex align-items-center justify-content-between">
           <div class="d-flex align-items-center gap-2">
             <i class="bi ${app.status === 'approved' ? 'bi-patch-check-fill text-success' : 'bi-x-circle text-danger'}"></i>
-            <span class="text-muted" style="font-size:var(--fs-sm);">${app.status === 'approved' ? 'Approved & Coach Validity Granted' : 'Application Rejected'}</span>
+            <span class="text-muted" style="font-size:var(--fs-sm);">${app.status === 'approved' ? 'Approved · verified badge granted' : 'Rejected'}</span>
           </div>
           <button class="btn-li-outline btn-sm reevaluate-app-btn" data-app-id="${app.id}">Re-evaluate</button>
         </div>
@@ -1334,8 +1339,8 @@ export default function initialize() {
     if (!filtered.length) {
       container.innerHTML = `
         <div class="p-5 text-center text-muted" style="background:var(--color-surface);border-radius:var(--radius-lg);border:1px solid var(--color-border);">
-          <i class="bi bi-shield-check fs-2 text-success d-block mb-2"></i>
-          All caught up! No reports pending action.
+          <i class="bi bi-shield-check fs-2 d-block mb-2"></i>
+          No reports in this view.
         </div>
       `;
       return;
@@ -1352,8 +1357,8 @@ export default function initialize() {
             </div>
           </div>
           <div class="d-flex gap-2 align-items-center">
-            <span class="badge-li ${r.priority === 'high' ? 'badge-danger' : r.priority === 'medium' ? 'badge-warning' : 'badge-muted'}">${r.priority} Priority</span>
-            <span class="badge-li badge-dot ${r.status === 'open' ? 'badge-danger' : r.status === 'under-review' ? 'badge-warning' : 'badge-success'}">${r.status}</span>
+            <span class="badge-li ${r.priority === 'high' ? 'badge-danger' : r.priority === 'medium' ? 'badge-warning' : 'badge-muted'}">${sentenceCase(r.priority)} priority</span>
+            <span class="badge-li badge-dot ${r.status === 'open' ? 'badge-danger' : r.status === 'under-review' ? 'badge-warning' : 'badge-success'}">${sentenceCase(r.status.replace('-', ' '))}</span>
           </div>
         </div>
 
@@ -1377,13 +1382,13 @@ export default function initialize() {
         ${r.status !== 'resolved' ? `
         <div class="report-actions flex-wrap">
           <button class="btn-li-outline mark-review-btn" data-report-id="${r.id}">
-            <i class="bi bi-eye me-1"></i> ${r.status === 'open' ? 'Mark Under Review' : 'In Review'}
+            <i class="bi bi-eye me-1"></i> ${r.status === 'open' ? 'Mark under review' : 'In review'}
           </button>
           <button class="btn-li-primary resolve-report-btn" data-report-id="${r.id}">
             <i class="bi bi-check-lg me-1"></i> Resolve
           </button>
           <button class="btn-li-danger action-ban-from-report-btn" data-report-id="${r.id}" data-target-name="${r.targetName}">
-            <i class="bi bi-slash-circle me-1"></i> Suspend / ban user
+            <i class="bi bi-slash-circle me-1"></i> Suspend or ban
           </button>
           <button class="btn-li-outline action-delete-content-btn" data-report-id="${r.id}">
             <i class="bi bi-trash me-1"></i> Remove content

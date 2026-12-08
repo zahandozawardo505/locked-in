@@ -20,7 +20,7 @@ export default function Community() {
 <div className="page-header fade-in-up d-flex align-items-center justify-content-between flex-wrap gap-3">
 <div>
 <h1>{"Community"}</h1>
-<p className="page-subtitle">{"Connect, share, and grow with fellow fitness enthusiasts"}</p>
+<p className="page-subtitle">{"Workouts, meals and progress from members and coaches"}</p>
 </div>
 <a href="/community/posts" className="btn-li-outline">
 <i className="bi bi-collection-play me-2" aria-hidden="true"></i>{"Browse demo posts\n            "}</a>
@@ -33,9 +33,9 @@ export default function Community() {
                   "color": "#ff9100"
                 }}>{"JL"}</div>
 <div className="flex-grow-1">
-<textarea className="post-input" id="post-input" placeholder="What's on your mind, Jordan? Share a workout, tip, or progress update… (Ctrl+Enter to post)"></textarea>
+<textarea className="post-input" id="post-input" placeholder="Share a workout, tip or progress update" aria-describedby="post-input-hint"></textarea>
 <div className="post-category-row">
-<label htmlFor="post-category-select"><i className="bi bi-tag me-1" aria-hidden="true"></i>{"Category:"}</label>
+<label htmlFor="post-category-select"><i className="bi bi-tag me-1" aria-hidden="true"></i>{"Category"}</label>
 <select className="post-category-select" id="post-category-select">
 <option value="all">{"General"}</option>
 <option value="tips">{"Tip"}</option>
@@ -51,8 +51,11 @@ export default function Community() {
 <button className="toolbar-btn" title="Add workout"><i className="bi bi-stopwatch" aria-hidden="true"></i><span className="btn-label">{"Workout"}</span></button>
 <button className="toolbar-btn" title="Tag someone"><i className="bi bi-at" aria-hidden="true"></i><span className="btn-label">{"Tag"}</span></button>
 </div>
+<div className="d-flex align-items-center gap-3">
+<span className="post-input-hint" id="post-input-hint"><kbd>Ctrl</kbd> <kbd>Enter</kbd> to post</span>
 <button className="btn-li-primary" id="create-post-btn">
 <i className="bi bi-send-fill" aria-hidden="true"></i>{" Post\n                  "}</button>
+</div>
 </div>
 </div>
 </div>
@@ -108,14 +111,6 @@ export default function Community() {
 <div className="community-stat-item">
 <span className="community-stat-value">{"173"}</span>
 <span className="community-stat-label">{"Posts today"}</span>
-</div>
-<div className="community-stat-item">
-<span className="community-stat-value">{"98%"}</span>
-<span className="community-stat-label">{"Positive"}</span>
-</div>
-<div className="community-stat-item">
-<span className="community-stat-value">{"247"}</span>
-<span className="community-stat-label">{"Online now"}</span>
 </div>
 </div>
 </div>

@@ -33,8 +33,8 @@ export default function AdminReports() {
 
 <div className="page-header d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4 fade-in-up">
 <div>
-<h1 className="h3 fw-bold mb-1">{"Moderation & safety reports"}</h1>
-<p className="text-body-secondary mb-0">{"Review user-submitted flags regarding spam, dangerous advice, harassment, or bot activity."}</p>
+<h1 className="h3 fw-bold mb-1">{"Reports"}</h1>
+<p className="text-body-secondary mb-0">{"Flags from members about spam, unsafe advice, harassment or bots."}</p>
 </div>
 <div className="d-flex gap-2">
 <select id="report-status-filter" defaultValue="open" className="form-select form-select-sm" style={{
