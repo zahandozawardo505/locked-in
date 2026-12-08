@@ -11,9 +11,7 @@ export default function AdminUsers() {
 
 
 
-<div style={{
-      "paddingTop": "var(--navbar-height)"
-    }}>
+<div>
 <div className="admin-subnav">
 <div className="container-fluid px-3 px-lg-4 d-flex gap-1">
 <a href="/admin" className="subnav-link">
