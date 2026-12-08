@@ -30,6 +30,18 @@ export default function SpecialistDashboard() {
 
   // Withdraw modal
   const [showWithdrawModal, setShowWithdrawModal] = useState(false);
+  // Escape closes whichever dialog is open, like the Bootstrap modals elsewhere.
+  useEffect(() => {
+    if (editingPlan === null && !selectedApp && !showWithdrawModal) return undefined;
+    const onKey = (event) => {
+      if (event.key !== 'Escape') return;
+      setEditingPlan(null);
+      setSelectedApp(null);
+      setShowWithdrawModal(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [editingPlan, selectedApp, showWithdrawModal]);
   const [withdrawSuccess, setWithdrawSuccess] = useState(false);
 
   // Profile Edit state
@@ -1050,7 +1062,7 @@ export default function SpecialistDashboard() {
       {/* ═══════════ MODAL: EDIT / CREATE COURSE PLAN ═══════════ */}
       {editingPlan !== null && (
         <div className="spec-modal-overlay" onClick={() => setEditingPlan(null)}>
-          <div className="spec-modal-box" onClick={(e) => e.stopPropagation()}>
+          <div className="spec-modal-box" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
             <div className="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
               <h3 className="h5 fw-bold text-heading m-0">
                 <i className="bi bi-pencil-square text-primary me-2"></i>
@@ -1206,7 +1218,7 @@ export default function SpecialistDashboard() {
       {/* ═══════════ MODAL: APPLICATION DETAIL NOTE ═══════════ */}
       {selectedApp && (
         <div className="spec-modal-overlay" onClick={() => setSelectedApp(null)}>
-          <div className="spec-modal-box" onClick={(e) => e.stopPropagation()}>
+          <div className="spec-modal-box" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
             <div className="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
               <h3 className="h5 fw-bold text-heading m-0">Trainee Application: {selectedApp.name}</h3>
               <button
@@ -1267,7 +1279,7 @@ export default function SpecialistDashboard() {
       {/* ═══════════ MODAL: WITHDRAW FUNDS ═══════════ */}
       {showWithdrawModal && (
         <div className="spec-modal-overlay" onClick={() => setShowWithdrawModal(false)}>
-          <div className="spec-modal-box text-center" onClick={(e) => e.stopPropagation()}>
+          <div className="spec-modal-box text-center" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
             <div className="pro-benefit-icon green mx-auto mb-3" style={{ width: '60px', height: '60px', fontSize: '1.8rem' }}>
               <i className="bi bi-bank"></i>
             </div>

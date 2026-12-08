@@ -95,7 +95,7 @@
   font-size: var(--fs-sm);
   padding: var(--space-sm) var(--space-lg);
   border-radius: var(--radius-md);
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -119,7 +119,7 @@
   font-size: var(--fs-sm);
   padding: var(--space-sm) var(--space-lg);
   border-radius: var(--radius-md);
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -139,7 +139,7 @@
   font-size: var(--fs-sm);
   padding: var(--space-sm) var(--space-lg);
   border-radius: var(--radius-md);
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -159,7 +159,7 @@
   font-size: var(--fs-sm);
   padding: var(--space-sm) var(--space-lg);
   border-radius: var(--radius-md);
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -178,7 +178,7 @@
   font-size: var(--fs-sm);
   padding: var(--space-xs) var(--space-sm);
   border-radius: var(--radius-sm);
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
   cursor: pointer;
 }
 .btn-li-ghost:hover {
@@ -429,7 +429,7 @@
   border: none;
   border-bottom: 2px solid transparent;
   border-radius: 0;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
 }
 .nav-tabs-li .nav-link:hover {
   color: var(--color-text);
@@ -458,7 +458,7 @@
   color: var(--color-text-secondary);
   font-size: var(--fs-sm);
   padding: 6px 12px;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
 }
 .pagination-li .page-link:hover {
   background: var(--color-primary-soft);

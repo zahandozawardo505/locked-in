@@ -49,8 +49,9 @@ export default function App({ connection = 'signed-out' }) {
   return (
     <div className="site-layout">
       <div className="ambient-light" aria-hidden="true"><span /><span /><span /></div>
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar />
-      <div className="site-content">
+      <div className="site-content" id="main-content" tabIndex={-1}>
         <Suspense fallback={<main className="container py-5" role="status">Loading page…</main>}>
           {Page ? (isAdminRoute(pathname) ? <AdminGate><Page /></AdminGate> : isProfessionalRoute(pathname) ? <ProfessionalGate><Page /></ProfessionalGate> : <Page />) : <main className="container py-5"><h1>Page not found</h1><a href="/">Return home</a></main>}
         </Suspense>

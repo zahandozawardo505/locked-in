@@ -204,3 +204,82 @@ html body { padding-top: calc(var(--navbar-height) + var(--announcement-height, 
   .pro-card-price, .coach-price, .nutri-price, .coach-stat-value, .nutri-stat-value, .wk-number, td) {
   font-variant-numeric: tabular-nums;
 }
+
+/* ── Details ──────────────────────────────────────────────── */
+
+/* Keyboard focus is always visible: a 2px True Blue ring, never animated.
+   Inputs draw it inside their border. Mouse clicks do not show it. */
+.site-layout :is(a, button, summary, [role="button"], [tabindex]:not([tabindex="-1"]), .btn, .nav-link):focus-visible {
+  outline: 2px solid var(--color-primary-hover) !important;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+.site-layout :is(input, select, textarea, .form-control, .form-select):focus-visible {
+  outline: 2px solid var(--color-primary-hover) !important;
+  outline-offset: -2px;
+}
+.site-layout .site-content:focus { outline: none; }
+
+/* Skip link: hidden until a keyboard user tabs to it. */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 2000;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: var(--color-bg-deep);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-160%);
+}
+.skip-link:focus-visible { transform: none; outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Anchors land below the fixed navbar. */
+.site-layout [id] { scroll-margin-top: calc(var(--navbar-height) + 24px); }
+
+/* Taps respond at once and do not flash a grey box. */
+.site-layout :is(a, button, .btn, .filter-chip, label, summary, select) {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Every button shares the brand's pill shape (some were 4-6px corners). */
+.site-layout :is(.btn, .btn-li-primary, .btn-li-accent, .btn-li-outline, .btn-li-danger, .btn-li-secondary,
+  .btn-hero-pro, .btn-pro-submit, .btn-show-info, .show-more-btn, .wk-btn, .btn-cta-dark, .btn-pink, .btn-ghost)[class]:not(.btn-link):not(.btn-close) {
+  border-radius: 999px !important;
+}
+
+/* "Show more" on long posts reads as a quiet text button. */
+.site-layout .site-content .post-read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.site-layout .site-content .post-read-more:hover { color: var(--color-primary-hover); }
+
+/* Magenta actions are flat: no colored glow (approved). */
+.site-layout :is(.btn-pink, .btn-cta-pink),
+.site-layout :is(.btn-pink, .btn-cta-pink):hover { box-shadow: none; }
+
+/* The assistant button: flat magenta instead of the blue-to-pink gradient
+   (approved). The darker magenta keeps the white icon above 4.5:1. */
+.site-layout .assistant-launch[class] {
+  background: var(--color-pink-strong);
+  color: #fff;
+  border: 0;
+  box-shadow: 0 8px 24px rgba(1, 8, 22, 0.45);
+  filter: none;
+}
+.site-layout .assistant-launch[class]:hover { background: var(--color-pink-hover); color: #fff; }
+
+/* Community filter bar: the chips sit centered in their bar. */
+.site-layout .site-content .posts-filters-inner .feed-filters { margin-bottom: 0; }

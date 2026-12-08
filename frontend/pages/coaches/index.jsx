@@ -69,7 +69,7 @@ export default function Coaches() {
 <div className="col-md-6 col-lg-4 fade-in-up fade-in-up-delay-1" data-specialty="strength" data-price="60" data-rating="4.9">
 <div className="coach-card">
 <div className="coach-card-img">
-<img src="/assets/coaches/coach1.jpg" alt="Coach Marcus Reid" />
+<img width="1024" height="1024" loading="lazy" decoding="async" src="/assets/coaches/coach1.jpg" alt="Coach Marcus Reid" />
 <span className="coach-specialty-badge">{"Strength & hypertrophy"}</span>
 <span className="coach-rating-badge"><i className="bi bi-star-fill"></i>{" 4.9"}</span>
 <span className="verified-badge"><i className="bi bi-patch-check-fill"></i>{" Verified"}</span>
@@ -114,7 +114,7 @@ export default function Coaches() {
 <div className="col-md-6 col-lg-4 fade-in-up fade-in-up-delay-2" data-specialty="conditioning" data-price="50" data-rating="4.8">
 <div className="coach-card">
 <div className="coach-card-img">
-<img src="/assets/coaches/coach2.jpg" alt="Coach Sarah Lin" />
+<img width="1024" height="1024" loading="lazy" decoding="async" src="/assets/coaches/coach2.jpg" alt="Coach Sarah Lin" />
 <span className="coach-specialty-badge">{"Conditioning"}</span>
 <span className="coach-rating-badge"><i className="bi bi-star-fill"></i>{" 4.8"}</span>
 <span className="verified-badge"><i className="bi bi-patch-check-fill"></i>{" Verified"}</span>
@@ -159,7 +159,7 @@ export default function Coaches() {
 <div className="col-md-6 col-lg-4 fade-in-up fade-in-up-delay-3" data-specialty="powerlifting" data-price="75" data-rating="4.7">
 <div className="coach-card">
 <div className="coach-card-img">
-<img src="/assets/coaches/coach3.jpg" alt="Coach Jake Torres" />
+<img width="1024" height="1024" loading="lazy" decoding="async" src="/assets/coaches/coach3.jpg" alt="Coach Jake Torres" />
 <span className="coach-specialty-badge">{"Powerlifting elite"}</span>
 <span className="coach-rating-badge"><i className="bi bi-star-fill"></i>{" 4.7"}</span>
 <span className="verified-badge"><i className="bi bi-patch-check-fill"></i>{" Verified"}</span>
@@ -204,7 +204,7 @@ export default function Coaches() {
 <div className="col-md-6 col-lg-4 fade-in-up fade-in-up-delay-1" data-specialty="combat" data-price="55" data-rating="4.9">
 <div className="coach-card">
 <div className="coach-card-img">
-<img src="/assets/coaches/coach4.jpg" alt="Coach Dre Williams" />
+<img width="1024" height="1024" loading="lazy" decoding="async" src="/assets/coaches/coach4.jpg" alt="Coach Dre Williams" />
 <span className="coach-specialty-badge">{"Combat & cardio"}</span>
 <span className="coach-rating-badge"><i className="bi bi-star-fill"></i>{" 4.9"}</span>
 <span className="verified-badge"><i className="bi bi-patch-check-fill"></i>{" Verified"}</span>

@@ -295,12 +295,12 @@ export default function initialize() {
   ];
 
   const ACTIVITY_STATS = [
-    { label: 'Workouts',  count: 384, pct: 90, color: '#ff9100' },
-    { label: 'Nutrition', count: 271, pct: 64, color: '#00e676' },
-    { label: 'Progress',  count: 198, pct: 47, color: '#fbbf24' },
-    { label: 'Tips',      count: 156, pct: 37, color: '#40c4ff' },
-    { label: 'Questions', count: 112, pct: 27, color: '#c084fc' },
-    { label: 'Motivate',  count: 89,  pct: 21, color: '#ff5252' },
+    { label: 'Workouts',  count: 384, pct: 90, color: 'var(--color-pink)' },
+    { label: 'Nutrition', count: 271, pct: 64, color: 'var(--color-primary)' },
+    { label: 'Progress',  count: 198, pct: 47, color: 'var(--color-primary)' },
+    { label: 'Tips',      count: 156, pct: 37, color: 'var(--color-primary)' },
+    { label: 'Questions', count: 112, pct: 27, color: 'var(--color-primary)' },
+    { label: 'Motivation', count: 89, pct: 21, color: 'var(--color-primary)' },
   ];
 
   const TAGS = [

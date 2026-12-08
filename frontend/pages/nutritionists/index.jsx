@@ -95,7 +95,7 @@ export default function Nutritionists() {
 <div className="col-md-6 col-lg-4 fade-in-up fade-in-up-delay-1" data-specialty="sports" data-price="45" data-rating="4.9">
 <div className="nutri-card">
 <div className="nutri-card-img">
-<img src="/assets/nutritionists/nutri1.jpg" alt="Dr. James Chen" />
+<img width="1024" height="1024" loading="lazy" decoding="async" src="/assets/nutritionists/nutri1.jpg" alt="Dr. James Chen" />
 <span className="nutri-specialty-badge">{"Sports nutrition"}</span>
 <span className="nutri-rating-badge"><i className="bi bi-star-fill"></i>{" 4.9"}</span>
 <span className="verified-badge"><i className="bi bi-patch-check-fill"></i>{" Verified"}</span>
@@ -139,7 +139,7 @@ export default function Nutritionists() {
 <div className="col-md-6 col-lg-4 fade-in-up fade-in-up-delay-2" data-specialty="weight" data-price="40" data-rating="4.8">
 <div className="nutri-card">
 <div className="nutri-card-img">
-<img src="/assets/nutritionists/nutri2.jpg" alt="Emma Clarke" />
+<img width="1024" height="1024" loading="lazy" decoding="async" src="/assets/nutritionists/nutri2.jpg" alt="Emma Clarke" />
 <span className="nutri-specialty-badge">{"Weight management"}</span>
 <span className="nutri-rating-badge"><i className="bi bi-star-fill"></i>{" 4.8"}</span>
 <span className="verified-badge"><i className="bi bi-patch-check-fill"></i>{" Verified"}</span>

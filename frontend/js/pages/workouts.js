@@ -463,7 +463,7 @@ export default function initialize() {
       const totalSets = r.exercises.reduce((n, item) => n + item.sets, 0);
       return `
         <article class="wk-tile">
-          <div class="wk-photo"><img src="${photoUrl(r.photo, 900, 560)}" alt="" loading="lazy"></div>
+          <div class="wk-photo"><img src="${photoUrl(r.photo, 900, 560)}" alt="" width="900" height="560" loading="lazy" decoding="async"></div>
           <div class="wk-tile-body">
             <div class="wk-tile-tags"><span>${r.goal}</span><span>${levelBars(r.level)}${r.level}</span></div>
             <h3 class="wk-tile-title"><a href="/exercises/details?id=${r.id}">${r.name}</a></h3>
@@ -756,7 +756,7 @@ export default function initialize() {
     const activeRoutine = active && Array.isArray(active.exercises) && routineById(active.routineId);
 
     const banner = (routine, label, meta, actions) => `
-      <div class="wk-photo"><img src="${photoUrl(routine.photo, 1600, 760)}" alt=""></div>
+      <div class="wk-photo"><img src="${photoUrl(routine.photo, 1600, 760)}" alt="" width="1600" height="760" fetchpriority="high"></div>
       <div class="wk-feature-body">
         <div class="wk-feature-label">${label}</div>
         <h2 class="wk-feature-title">${routine.name}</h2>
@@ -869,7 +869,7 @@ export default function initialize() {
 
     root.innerHTML = `
       <section class="wk-banner">
-        <div class="wk-photo"><img src="${photoUrl(routine.photo, 1600, 800)}" alt=""></div>
+        <div class="wk-photo"><img src="${photoUrl(routine.photo, 1600, 800)}" alt="" width="1600" height="800"></div>
         <div class="wk-banner-body">
           <div class="wk-tile-tags"><span>${routine.goal}</span><span>${levelBars(routine.level)}${routine.level}</span></div>
           <h1 class="wk-banner-title">${routine.name}</h1>

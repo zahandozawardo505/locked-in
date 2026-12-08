@@ -462,7 +462,7 @@
   color: var(--color-text);
   font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
-  transition: all 150ms ease;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, opacity 150ms ease, transform 150ms ease;
 }
 .page-workouts .wk-chip span{
   font-size: 11px;
@@ -637,7 +637,7 @@
   color: var(--color-text);
   text-align: left;
   scroll-snap-align: start;
-  transition: all 150ms ease;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, opacity 150ms ease, transform 150ms ease;
 }
 .page-workouts .wk-muscle:hover{
   border-color: rgba(255, 255, 255, 0.25);
@@ -1339,7 +1339,7 @@
   background: transparent;
   color: var(--color-text-secondary);
   font-size: 1.1rem;
-  transition: all 150ms ease;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, opacity 150ms ease, transform 150ms ease;
 }
 .page-workouts .wk-icon-btn:hover{
   border-color: rgba(255, 255, 255, 0.25);
@@ -1584,7 +1584,7 @@
   color: var(--color-text-secondary);
   font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
-  transition: all 150ms ease;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, opacity 150ms ease, transform 150ms ease;
 }
 .page-workouts .wk-add-set:hover{
   border-color: var(--color-primary);
@@ -1665,7 +1665,7 @@
   font-size: 1.15rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  transition: all 150ms ease;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, opacity 150ms ease, transform 150ms ease;
 }
 .page-workouts .wk-rest-btn:hover{
   border-color: var(--color-primary);

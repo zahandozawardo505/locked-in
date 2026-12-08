@@ -65,7 +65,7 @@ export default function Home() {
 <div className="col-md-6 col-lg-3 fade-in-up fade-in-up-delay-1">
 <div className="pro-card">
 <div className="pro-card-img-wrap">
-<img src="/assets/coaches/coach1.jpg" alt="Coach Marcus Reid" />
+<img width="1024" height="1024" loading="lazy" decoding="async" src="/assets/coaches/coach1.jpg" alt="Coach Marcus Reid" />
 <span className="pro-card-specialty">{"Strength & hypertrophy"}</span>
 <span className="pro-card-rating"><i className="bi bi-star-fill"></i>{" 4.9"}</span>
 </div>
@@ -91,7 +91,7 @@ export default function Home() {
 <div className="col-md-6 col-lg-3 fade-in-up fade-in-up-delay-2">
 <div className="pro-card">
 <div className="pro-card-img-wrap">
-<img src="/assets/coaches/coach2.jpg" alt="Coach Sarah Lin" />
+<img width="1024" height="1024" loading="lazy" decoding="async" src="/assets/coaches/coach2.jpg" alt="Coach Sarah Lin" />
 <span className="pro-card-specialty">{"Conditioning"}</span>
 <span className="pro-card-rating"><i className="bi bi-star-fill"></i>{" 4.8"}</span>
 </div>
@@ -117,7 +117,7 @@ export default function Home() {
 <div className="col-md-6 col-lg-3 fade-in-up fade-in-up-delay-3">
 <div className="pro-card">
 <div className="pro-card-img-wrap">
-<img src="/assets/coaches/coach3.jpg" alt="Coach Jake Torres" />
+<img width="1024" height="1024" loading="lazy" decoding="async" src="/assets/coaches/coach3.jpg" alt="Coach Jake Torres" />
 <span className="pro-card-specialty">{"Powerlifting"}</span>
 <span className="pro-card-rating"><i className="bi bi-star-fill"></i>{" 4.7"}</span>
 </div>
@@ -143,7 +143,7 @@ export default function Home() {
 <div className="col-md-6 col-lg-3 fade-in-up fade-in-up-delay-4">
 <div className="pro-card">
 <div className="pro-card-img-wrap">
-<img src="/assets/coaches/coach4.jpg" alt="Coach Dre Williams" />
+<img width="1024" height="1024" loading="lazy" decoding="async" src="/assets/coaches/coach4.jpg" alt="Coach Dre Williams" />
 <span className="pro-card-specialty">{"Combat & cardio"}</span>
 <span className="pro-card-rating"><i className="bi bi-star-fill"></i>{" 4.9"}</span>
 </div>
@@ -179,7 +179,7 @@ export default function Home() {
 <div className="col-md-6 col-lg-3 fade-in-up fade-in-up-delay-1">
 <div className="pro-card">
 <div className="pro-card-img-wrap">
-<img src="/assets/nutritionists/nutri1.jpg" alt="Dr. James Chen" style={{
+<img width="1024" height="1024" loading="lazy" decoding="async" src="/assets/nutritionists/nutri1.jpg" alt="Dr. James Chen" style={{
                   "objectPosition": "center top"
                 }} />
 <span className="pro-card-specialty">{"Sports nutrition"}</span>
@@ -206,7 +206,7 @@ export default function Home() {
 <div className="col-md-6 col-lg-3 fade-in-up fade-in-up-delay-2">
 <div className="pro-card">
 <div className="pro-card-img-wrap">
-<img src="/assets/nutritionists/nutri2.jpg" alt="Emma Clarke" style={{
+<img width="1024" height="1024" loading="lazy" decoding="async" src="/assets/nutritionists/nutri2.jpg" alt="Emma Clarke" style={{
                   "objectPosition": "center top"
                 }} />
 <span className="pro-card-specialty">{"Weight management"}</span>
@@ -304,7 +304,7 @@ export default function Home() {
 
 <section className="mb-5" id="cta-section">
 <div className="lh-cta">
-<div className="lh-cta-media" aria-hidden="true"><img src="/assets/workouts/1605296867304-46d5465a13f1.jpg" alt="" /><LightRibbons variant="band" /></div>
+<div className="lh-cta-media" aria-hidden="true"><img width="1600" height="1067" loading="lazy" decoding="async" src="/assets/workouts/1605296867304-46d5465a13f1.jpg" alt="" /><LightRibbons variant="band" /></div>
 <div className="lh-cta-copy">
 <span className="eyebrow">Start today</span>
 <h2>Ready to <em className="serif-accent">lock in?</em></h2>
