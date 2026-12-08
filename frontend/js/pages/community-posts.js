@@ -287,9 +287,9 @@ export default function initialize() {
 
   /* ── Sidebar data ────────────────────────────────────────────── */
   const CONTRIBUTORS = [
-    { user: USERS[0], posts: 48, rank: '🥇', cls: 'gold' },
-    { user: USERS[1], posts: 37, rank: '🥈', cls: 'silver' },
-    { user: USERS[2], posts: 31, rank: '🥉', cls: 'bronze' },
+    { user: USERS[0], posts: 48, rank: '1', cls: 'gold' },
+    { user: USERS[1], posts: 37, rank: '2', cls: 'silver' },
+    { user: USERS[2], posts: 31, rank: '3', cls: 'bronze' },
     { user: USERS[8], posts: 24, rank: '4',  cls: 'rest' },
     { user: USERS[6], posts: 19, rank: '5',  cls: 'rest' },
   ];

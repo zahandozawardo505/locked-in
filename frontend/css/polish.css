@@ -95,3 +95,34 @@ html body { padding-top: calc(var(--navbar-height) + var(--announcement-height, 
 .site-layout { min-height: calc(100vh - var(--navbar-height)); }
 .site-layout .wk-session-bar { top: calc(var(--navbar-height) + var(--announcement-height, 0px)); }
 .site-layout .page-home .lh-hero { min-height: min(900px, calc(100svh - var(--navbar-height))); }
+
+/* ── Icons ────────────────────────────────────────────────── */
+
+/* Logo: the bolt on a flat True Blue tile (approved, replaces the gradient). */
+.site-layout .navbar.navbar-locked-in .navbar-brand-icon[class] {
+  background: var(--color-primary);
+  color: var(--color-bg-deep);
+}
+
+/* One icon size and spacing inside chips and pill buttons. */
+.site-layout .site-content .filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.site-layout .site-content .filter-chip > .bi { font-size: 0.875rem; line-height: 1; }
+.site-layout .site-content .filter-chip:not(.active) > .bi { color: var(--color-text-secondary); }
+
+/* Top contributors are ranked by number, not medal emoji. */
+.site-layout .site-content .contributor-rank[class] {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  min-width: 20px;
+  text-align: center;
+}
+.site-layout .site-content .contributor-rank.gold[class] { color: var(--color-primary); }
+
+/* Sidebar widget icons take the secondary text color, not their own. */
+.site-layout .site-content .widget-title > .bi[class] { color: var(--color-text-secondary) !important; font-size: 1rem; }

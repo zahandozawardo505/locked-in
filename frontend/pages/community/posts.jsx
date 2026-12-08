@@ -19,7 +19,7 @@ export default function CommunityPosts() {
 <a href="/community" className="posts-back-link">
 <i className="bi bi-arrow-left"></i>{" Back to Community\n          "}</a>
 <h1 className="posts-page-title">
-<i className="bi bi-chat-square-dots-fill text-primary me-2"></i>{"Community Posts\n          "}</h1>
+{"Community Posts\n          "}</h1>
 <p className="posts-header-sub">{"Real stories, real results. Browse the latest from our fitness family."}</p>
 </div>
 <a href="/community" className="btn-li-primary">
@@ -29,20 +29,20 @@ export default function CommunityPosts() {
 <div className="posts-filters-bar fade-in-up fade-in-up-delay-1" id="posts-filters-bar">
 <div className="posts-filters-inner">
 <div className="feed-filters" id="filter-chips">
-<button className="filter-chip active" data-filter="all">{"🔥 All"}</button>
-<button className="filter-chip" data-filter="tips">{"💡 Tips"}</button>
-<button className="filter-chip" data-filter="workout">{"🏋️ Workouts"}</button>
-<button className="filter-chip" data-filter="nutrition">{"🥗 Nutrition"}</button>
-<button className="filter-chip" data-filter="progress">{"📊 Progress"}</button>
-<button className="filter-chip" data-filter="question">{"❓ Questions"}</button>
-<button className="filter-chip" data-filter="motivation">{"💪 Motivation"}</button>
+<button className="filter-chip active" data-filter="all"><i className="bi bi-grid" aria-hidden="true"></i>{"All"}</button>
+<button className="filter-chip" data-filter="tips"><i className="bi bi-lightbulb" aria-hidden="true"></i>{"Tips"}</button>
+<button className="filter-chip" data-filter="workout"><i className="bi bi-stopwatch" aria-hidden="true"></i>{"Workouts"}</button>
+<button className="filter-chip" data-filter="nutrition"><i className="bi bi-egg-fried" aria-hidden="true"></i>{"Nutrition"}</button>
+<button className="filter-chip" data-filter="progress"><i className="bi bi-graph-up" aria-hidden="true"></i>{"Progress"}</button>
+<button className="filter-chip" data-filter="question"><i className="bi bi-question-circle" aria-hidden="true"></i>{"Questions"}</button>
+<button className="filter-chip" data-filter="motivation"><i className="bi bi-fire" aria-hidden="true"></i>{"Motivation"}</button>
 </div>
 <div className="posts-filter-right">
 <span className="feed-count" id="feed-count"></span>
 <select className="feed-sort-select" id="feed-sort" aria-label="Sort posts">
-<option value="newest">{"🕐 Newest"}</option>
-<option value="popular">{"❤️ Most Liked"}</option>
-<option value="comments">{"💬 Most Comments"}</option>
+<option value="newest">{"Newest"}</option>
+<option value="popular">{"Most Liked"}</option>
+<option value="comments">{"Most Comments"}</option>
 </select>
 </div>
 </div>

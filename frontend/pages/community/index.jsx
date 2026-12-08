@@ -19,7 +19,7 @@ export default function Community() {
 
 <div className="page-header fade-in-up d-flex align-items-center justify-content-between flex-wrap gap-3">
 <div>
-<h1><i className="bi bi-people-fill text-primary me-2"></i>{"Community"}</h1>
+<h1>{"Community"}</h1>
 <p className="page-subtitle">{"Connect, share, and grow with fellow fitness enthusiasts"}</p>
 </div>
 <a href="/community/posts" className="btn-li-outline">
@@ -37,12 +37,12 @@ export default function Community() {
 <div className="post-category-row">
 <label htmlFor="post-category-select"><i className="bi bi-tag me-1"></i>{"Category:"}</label>
 <select className="post-category-select" id="post-category-select">
-<option value="all">{"💬 General"}</option>
-<option value="tips">{"💡 Tip"}</option>
-<option value="workout">{"🏋️ Workout"}</option>
-<option value="nutrition">{"🥗 Nutrition"}</option>
-<option value="progress">{"📊 Progress"}</option>
-<option value="question">{"❓ Question"}</option>
+<option value="all">{"General"}</option>
+<option value="tips">{"Tip"}</option>
+<option value="workout">{"Workout"}</option>
+<option value="nutrition">{"Nutrition"}</option>
+<option value="progress">{"Progress"}</option>
+<option value="question">{"Question"}</option>
 </select>
 </div>
 <div className="create-post-toolbar">
@@ -59,20 +59,20 @@ export default function Community() {
 </div>
 
 <div className="feed-filters fade-in-up fade-in-up-delay-2">
-<button className="filter-chip active" data-filter="all">{"🔥 All Posts"}</button>
-<button className="filter-chip" data-filter="tips">{"💡 Tips"}</button>
-<button className="filter-chip" data-filter="workout">{"🏋️ Workouts"}</button>
-<button className="filter-chip" data-filter="nutrition">{"🥗 Nutrition"}</button>
-<button className="filter-chip" data-filter="progress">{"📊 Progress"}</button>
-<button className="filter-chip" data-filter="question">{"❓ Questions"}</button>
+<button className="filter-chip active" data-filter="all"><i className="bi bi-grid" aria-hidden="true"></i>{"All Posts"}</button>
+<button className="filter-chip" data-filter="tips"><i className="bi bi-lightbulb" aria-hidden="true"></i>{"Tips"}</button>
+<button className="filter-chip" data-filter="workout"><i className="bi bi-stopwatch" aria-hidden="true"></i>{"Workouts"}</button>
+<button className="filter-chip" data-filter="nutrition"><i className="bi bi-egg-fried" aria-hidden="true"></i>{"Nutrition"}</button>
+<button className="filter-chip" data-filter="progress"><i className="bi bi-graph-up" aria-hidden="true"></i>{"Progress"}</button>
+<button className="filter-chip" data-filter="question"><i className="bi bi-question-circle" aria-hidden="true"></i>{"Questions"}</button>
 </div>
 
 <div className="feed-meta-row fade-in-up fade-in-up-delay-2">
 <span className="feed-count" id="feed-count">{"5 posts"}</span>
 <select className="feed-sort-select" id="feed-sort" aria-label="Sort posts">
-<option value="newest">{"🕐 Newest first"}</option>
-<option value="popular">{"🔥 Most liked"}</option>
-<option value="comments">{"💬 Most discussed"}</option>
+<option value="newest">{"Newest first"}</option>
+<option value="popular">{"Most liked"}</option>
+<option value="comments">{"Most discussed"}</option>
 </select>
 </div>
 
@@ -87,7 +87,7 @@ export default function Community() {
             }}>
 <div className="widget-title" style={{
                 "color": "var(--color-heading)"
-              }}><i className="bi bi-stars text-warning"></i>{" Demo Posts Page"}</div>
+              }}><i className="bi bi-collection"></i>{" Demo Posts Page"}</div>
 <p style={{
                 "fontSize": "var(--fs-sm)",
                 "color": "var(--color-text-secondary)",

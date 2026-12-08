@@ -15,7 +15,7 @@ const DEFAULT_SEED_DATA = {
   settings: {
     announcement: {
       enabled: true,
-      text: '⚡ Spring Fitness Challenge is Live! Join workouts & win pro coaching sessions.',
+      text: 'Spring Fitness Challenge is Live! Join workouts & win pro coaching sessions.',
       type: 'primary', // 'primary', 'warning', 'danger', 'info'
     },
     maintenanceMode: false,
