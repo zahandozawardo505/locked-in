@@ -120,7 +120,7 @@
 .page-nutritionists .plan-feature i{ color:var(--color-primary); flex-shrink:0; margin-top:2px; }
 .page-nutritionists .ai-fab{ position:fixed; bottom:28px; right:28px; width:58px; height:58px; border-radius:50%; background:linear-gradient(135deg,#00e676,#00b0ff); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:1.4rem; color:#fff;  z-index:9999; transition:transform var(--transition-spring),box-shadow var(--transition-base); }
 .page-nutritionists .ai-fab:hover{ transform:scale(1.12);  }
-.page-nutritionists .ai-fab .fab-pulse{ position:absolute; inset:-4px; border-radius:50%; border:2px solid rgba(0,230,118,0.4); animation:fabPulse 2s ease-in-out infinite; }
+.page-nutritionists .ai-fab .fab-pulse{ position:absolute; inset:-4px; border-radius:50%; border:2px solid rgba(0,230,118,0.4); animation: fabPulse 2s var(--ease) 3; }
 @keyframes fabPulse{ 0%,100%{opacity:1;transform:scale(1);}50%{opacity:0;transform:scale(1.35);} }
 .page-nutritionists .ai-chat-window{ position:fixed; bottom:100px; right:28px; width:360px; height:480px; background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-xl);  display:none; flex-direction:column; z-index:9998; overflow:hidden; }
 .page-nutritionists .ai-chat-window.open{ display:flex; }

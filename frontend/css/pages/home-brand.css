@@ -64,12 +64,22 @@
 .lh-hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 .lh-hero-note { margin: 18px 0 0; font-size: 0.74rem; color: rgba(157, 176, 207, 0.85); }
 
-/* Headline lines rise in one after another on load. */
-.motion-ready .lh-hero-copy > * { animation: li-reveal 900ms var(--ease-out) backwards; }
-.motion-ready .lh-hero-copy > :nth-child(2) { animation-delay: 120ms; }
-.motion-ready .lh-hero-copy > :nth-child(3) { animation-delay: 240ms; }
-.motion-ready .lh-hero-copy > :nth-child(4) { animation-delay: 340ms; }
-.motion-ready .lh-hero-copy > :nth-child(5) { animation-delay: 440ms; }
+/* The headline: each line rises out of its own mask, one after another,
+   then the rest of the hero copy settles in under it. The h1 is real text
+   throughout, so screen readers read it whole. */
+.lh-line { display: block; overflow: clip; padding: 0 0.14em 0.1em 0; margin-bottom: -0.1em; }
+.lh-line > span { display: inline-block; }
+@keyframes li-line-up { from { transform: translate3d(0, 108%, 0); } }
+@keyframes li-rise { from { opacity: 0; transform: translate3d(0, 12px, 0); } }
+.motion-ready .lh-line > span { animation: li-line-up var(--dur-hero) var(--ease) backwards; }
+.motion-ready .lh-line:nth-child(1) > span { animation-delay: 80ms; }
+.motion-ready .lh-line:nth-child(2) > span { animation-delay: 200ms; }
+.motion-ready .lh-line:nth-child(3) > span { animation-delay: 320ms; }
+.motion-ready .lh-hero-copy > :not(h1) { animation: li-rise var(--dur-hero) var(--ease) backwards; }
+.motion-ready .lh-hero-copy > .hero-subtitle { animation-delay: 380ms; }
+.motion-ready .lh-hero-copy > .lh-hero-actions { animation-delay: 440ms; }
+.motion-ready .lh-hero-copy > .lh-hero-note { animation-delay: 500ms; }
+.motion-ready .lh-hero-bottom { animation: li-rise var(--dur-hero) var(--ease) 560ms backwards; }
 
 /* ── Glass "Today" card ── */
 .lh-today {
@@ -96,8 +106,12 @@
 .lh-ring circle { fill: none; stroke-width: 9; }
 .lh-ring-track { stroke: rgba(157, 196, 255, 0.12); }
 .lh-ring-value { stroke: url(#lh-ring-gradient); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: var(--ring); filter: drop-shadow(0 0 6px rgba(87, 170, 240, 0.45)); }
-.motion-ready [data-reveal="in"] .lh-ring-value { animation: li-ring 1500ms var(--ease-out) calc(var(--reveal-delay, 0ms) + 200ms) backwards; }
-@keyframes li-ring { from { stroke-dashoffset: 100; } }
+/* The calorie arc swings round into place as the card arrives. */
+.lh-ring-value { transform-box: fill-box; transform-origin: center; }
+html.motion-ready [data-reveal] .lh-ring-value {
+  transition: transform var(--dur-hero) var(--ease) calc(var(--reveal-delay, 0ms) + 200ms), opacity var(--dur-long) var(--ease) calc(var(--reveal-delay, 0ms) + 200ms);
+}
+html.motion-ready [data-reveal=""] .lh-ring-value { opacity: 0; transform: rotate(-150deg); }
 .lh-ring-label { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; line-height: 1.1; }
 .lh-ring-label strong { font-family: var(--font-display); font-stretch: 115%; font-size: 1.45rem; color: #fff; font-variant-numeric: tabular-nums; }
 .lh-ring-label span { font-size: 0.68rem; color: var(--color-text-secondary); }
@@ -109,12 +123,12 @@
 .lh-bar > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #2C92E5, #8CCBFF); }
 .lh-macros li:nth-child(2) .lh-bar > span { background: linear-gradient(90deg, #2C92E5, #ED1F8E); }
 .lh-macros li:nth-child(3) .lh-bar > span { background: linear-gradient(90deg, #ED1F8E, #FF8CC6); }
-.motion-ready [data-reveal="in"] .lh-bar > span { animation-delay: calc(var(--reveal-delay, 0ms) + 350ms + var(--bar-delay, 0ms)); }
 
 .lh-spark { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; padding: 14px 16px; border-radius: 14px; background: rgba(2, 14, 36, 0.4); border: 1px solid rgba(140, 190, 255, 0.12); }
 .lh-spark small { display: block; font-size: 0.7rem; color: var(--color-text-secondary); }
 .lh-spark strong { font-family: var(--font-display); font-stretch: 112%; font-size: 1.1rem; color: #fff; }
-.lh-spark svg { width: 100%; height: 44px; overflow: visible; }
+.lh-spark svg { display: block; width: 100%; height: 44px; overflow: visible; }
+.lh-spark .motion-wipe { padding: 4px 0; margin: -4px 0; }
 .lh-spark polyline { stroke: #57AAF0; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 5px rgba(87, 170, 240, 0.7)); }
 
 .lh-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: 0.72rem; }
@@ -135,12 +149,9 @@
   font-weight: 600;
   font-size: 0.9rem;
   text-decoration: none;
-  transition: background-color 200ms ease, border-color 200ms ease;
 }
 .lh-today-link small { display: block; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #A9D3FF; }
-.lh-today-link i { transition: transform 200ms ease; }
 .site-layout .page-home .lh-today-link:hover { background: rgba(44, 146, 229, 0.26); border-color: var(--color-primary-hover); }
-.lh-today-link:hover i { transform: translateX(4px); }
 
 .lh-hero-bottom {
   display: flex;
@@ -224,11 +235,10 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 440px);
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
+  gap: clamp(24px, 4vw, 56px);
   padding: clamp(32px, 5vw, 56px);
   border-radius: var(--radius-xl);
   border: 1px solid rgba(157, 196, 255, 0.25);
@@ -238,12 +248,38 @@
 .lh-cta-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; filter: grayscale(1) contrast(1.2); mix-blend-mode: luminosity; opacity: 0.3; }
 .lh-cta-media .light-ribbons { position: absolute; inset: 0; }
 .lh-cta-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(4, 24, 56, 0.85), rgba(4, 24, 56, 0.1)); }
-@supports (animation-timeline: view()) {
-  .motion-ready .lh-cta { animation: li-cta-grow linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
-}
-@keyframes li-cta-grow { from { transform: scale(0.86); opacity: 0.3; border-radius: 56px; } to { transform: none; opacity: 1; } }
 .site-layout .page-home .lh-cta h2 { margin: 8px 0 6px; font-size: clamp(1.8rem, 4vw, 2.8rem); }
 .lh-cta p { margin: 0; color: rgba(234, 241, 255, 0.85); }
+.lh-cta-copy .btn-pink { margin-top: 28px; }
+
+/* The signature: a Hairline barbell (components/BarbellFigure.jsx). Its
+   plates are filled with the panel colour, so the panel is solid. */
+.lh-cta-figure {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 20px;
+  border: 1px solid rgba(157, 196, 255, 0.18);
+  background: var(--color-bg-deep);
+  --hairline-plate: #020E24;
+  --hairline-edge: #2C92E5;
+  --hairline-mid: #265290;
+  --hairline-lo: #17386A;
+  --hairline-hi: #ED1F8E;
+  --hairline-stroke: 1.15;
+}
+.lh-cta-figure .lh-cta-stage { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); }
+
+/* Depth: on desktop the hero's card rises a little faster than the page
+   and the ribbons sink a little slower, so the hero reads in layers. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+    .lh-hero-visual, .lh-hero-ribbons { animation: li-depth-near linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    .lh-hero-ribbons { animation-name: li-depth-far; }
+  }
+}
+@keyframes li-depth-near { to { transform: translate3d(0, -72px, 0); } }
+@keyframes li-depth-far { to { transform: translate3d(0, 96px, 0); } }
 .lh-cta .eyebrow { color: #A9D3FF; }
 .site-layout .page-home :is(.lh-cta h2, .lh-community-title) .serif-accent { color: #8CCBFF; }
 
@@ -252,6 +288,8 @@
   .lh-today { max-width: 460px; }
   .lh-hero-shade { background: linear-gradient(180deg, rgba(2, 14, 36, 0.85) 0%, rgba(2, 14, 36, 0.4) 45%, rgba(2, 14, 36, 0.85) 100%); }
   .lh-community { grid-template-columns: 1fr; }
+  .lh-cta { grid-template-columns: 1fr; }
+  .lh-cta-figure { width: 100%; max-width: 440px; }
 }
 @media (max-width: 575.98px) {
   .lh-today { padding: 18px; }
@@ -264,5 +302,5 @@
   .lh-pro-cta { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lh-today-link, .lh-today-link i { transition: none; }
+  .motion-ready .lh-line > span, .motion-ready .lh-hero-copy > *, .motion-ready .lh-hero-bottom { animation: none; }
 }

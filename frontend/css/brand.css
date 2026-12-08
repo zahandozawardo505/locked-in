@@ -200,7 +200,7 @@ html body {
   font-weight: 600;
   text-decoration: none;
   box-shadow: 0 10px 30px rgba(237, 31, 142, 0.28);
-  transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+  transition: background-color var(--dur-short) var(--ease), box-shadow var(--dur-short) var(--ease), transform var(--dur-short) var(--ease);
 }
 .site-layout :is(.btn-pink, .btn-cta-pink):hover {
   background: var(--color-pink-hover);
@@ -220,7 +220,7 @@ html body {
   backdrop-filter: blur(8px);
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 160ms ease, border-color 160ms ease;
+  transition: background-color var(--dur-short) var(--ease), border-color var(--dur-short) var(--ease);
 }
 .site-layout .btn-ghost:hover { background: rgba(255, 255, 255, 0.1); border-color: #fff; color: #fff; }
 .site-layout .site-content :is(.btn-hero-pro, .show-more-btn, .btn-cta-dark) { border-color: var(--color-border-strong); color: #fff; }

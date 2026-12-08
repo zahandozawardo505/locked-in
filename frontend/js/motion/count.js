@@ -26,25 +26,33 @@ export function formatCount(parsed, value) {
   return `${parsed.prefix}${negative ? '-' : ''}${whole}${fraction ? `.${fraction}` : ''}${parsed.suffix}`;
 }
 
-const easeOut = (t) => 1 - (1 - t) ** 3;
+// The site's one easing, cubic-bezier(0.22, 1, 0.36, 1), is the quintic ease-out.
+const easeOut = (t) => 1 - (1 - t) ** 5;
 
 // Animates the element's single text node in place, so React keeps owning it.
 // If React or a page controller changes the text mid-animation, we stop.
-export function countUp(element, duration = 1200) {
+// Screen readers skip the ticking digits and read the final value once it lands.
+export function countUp(element, duration = 700) {
   const node = element.firstChild;
   if (element.childNodes.length !== 1 || node.nodeType !== Node.TEXT_NODE) return;
   const original = node.nodeValue;
   const parsed = parseCount(original);
   if (!parsed) return;
+  const hidden = element.getAttribute('aria-hidden');
+  const release = () => {
+    if (hidden === null) element.removeAttribute('aria-hidden');
+  };
+  element.setAttribute('aria-hidden', 'true');
   let written = formatCount(parsed, 0);
   node.nodeValue = written;
   const start = performance.now();
   const step = (now) => {
-    if (node.nodeValue !== written) return;
+    if (node.nodeValue !== written) { release(); return; }
     const progress = Math.min(1, (now - start) / duration);
     written = progress === 1 ? original : formatCount(parsed, parsed.value * easeOut(progress));
     node.nodeValue = written;
     if (progress < 1) requestAnimationFrame(step);
+    else release();
   };
   requestAnimationFrame(step);
 }

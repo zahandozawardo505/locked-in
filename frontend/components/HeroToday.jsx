@@ -65,9 +65,13 @@ export default function HeroToday() {
           <small>Weight · 7 days</small>
           <strong>{change} kg</strong>
         </div>
-        <svg viewBox="0 0 200 48" preserveAspectRatio="none" aria-hidden="true">
-          <polyline points={sparkline(weights)} pathLength="1" fill="none" />
-        </svg>
+        <span className="motion-wipe">
+          <span>
+            <svg viewBox="0 0 200 48" preserveAspectRatio="none" aria-hidden="true">
+              <polyline points={sparkline(weights)} fill="none" />
+            </svg>
+          </span>
+        </span>
       </div>
 
       <ol className="lh-log mono">

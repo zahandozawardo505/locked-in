@@ -1,21 +1,33 @@
 /* ============================================================
    LOCKED-IN — Motion & glass layer (motion.css)
    ============================================================
-   Scroll reveals, count-up numbers (js/motion), drifting ambient
-   light, frosted-glass cards that lift on hover, growing bars,
-   self-drawing chart lines, live status pills, and an italic
-   serif accent for headings. Loaded after brand.css.
+   One easing, four durations, transform and opacity only.
+   Scroll reveals and count-ups are tagged by js/motion/motion.js;
+   page changes cross-fade with the View Transitions API; the hero
+   and the closing call to action get scroll-linked depth on
+   desktop. Everything has a reduced-motion version at the end.
    ============================================================ */
 
 :root {
   --font-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace;
-  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Motion tokens: every transition and animation on the site uses these. */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: var(--ease);
+  --dur-micro: 120ms;   /* presses, small state flips */
+  --dur-short: 220ms;   /* hovers, exits */
+  --dur-long: 420ms;    /* reveals, page changes */
+  --dur-hero: 700ms;    /* hero lines, count-ups, draw-ins */
+  --stagger: 60ms;
+
   --glass-bg: linear-gradient(180deg, rgba(18, 52, 110, 0.55), rgba(8, 30, 70, 0.5));
   --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
-/* ── Ambient light: soft blue and pink glows drifting behind the page ── */
+/* ── Ambient light: soft blue and pink glows behind the page.
+      They no longer drift on a loop; on desktop they move with the
+      scroll instead (see "Depth" below). ── */
 .ambient-light {
   position: fixed;
   inset: 0;
@@ -29,38 +41,46 @@
   height: 60vmax;
   border-radius: 50%;
   opacity: 0.55;
-  animation: li-drift 38s ease-in-out infinite alternate;
 }
 .ambient-light span:nth-child(1) { top: -30vmax; right: -18vmax; background: radial-gradient(closest-side, rgba(44, 146, 229, 0.32), transparent); }
-.ambient-light span:nth-child(2) { bottom: -34vmax; left: -22vmax; background: radial-gradient(closest-side, rgba(237, 31, 142, 0.16), transparent); animation-duration: 46s; animation-delay: -12s; }
-.ambient-light span:nth-child(3) { top: 30%; left: 35%; width: 40vmax; height: 40vmax; background: radial-gradient(closest-side, rgba(87, 170, 240, 0.12), transparent); animation-duration: 52s; animation-delay: -24s; }
-@keyframes li-drift {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(-8vmax, 6vmax, 0) scale(1.12); }
+.ambient-light span:nth-child(2) { bottom: -34vmax; left: -22vmax; background: radial-gradient(closest-side, rgba(237, 31, 142, 0.16), transparent); }
+.ambient-light span:nth-child(3) { top: 30%; left: 35%; width: 40vmax; height: 40vmax; background: radial-gradient(closest-side, rgba(87, 170, 240, 0.12), transparent); }
+
+/* ── Scroll reveal ──
+   Transitions, not keyframes, so a reveal can be interrupted and
+   reversed mid-way. js/motion/motion.js sets data-reveal="" (waiting),
+   "in" (entering, with --reveal-delay) and "done" (settled, so hover
+   transitions on the same element run without the reveal's delay). */
+html.motion-ready .site-content [data-reveal=""] {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+html.motion-ready .site-content [data-reveal="in"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-long) var(--ease) var(--reveal-delay, 0ms),
+    transform var(--dur-hero) var(--ease) var(--reveal-delay, 0ms);
 }
 
-/* ── Scroll reveal (js/motion/motion.js tags the elements) ── */
-.motion-ready [data-reveal]:not([data-reveal="in"]) { opacity: 0; }
-.motion-ready [data-reveal="in"] { animation: li-reveal 760ms var(--ease-out) var(--reveal-delay, 0ms) backwards; }
-@keyframes li-reveal {
-  from { opacity: 0; transform: translateY(22px) scale(0.985); filter: blur(8px); }
-  to { opacity: 1; transform: none; filter: none; }
-}
-/* Pages arrive with a short fade, like a panel settling into place. */
-.motion-ready .site-content > * { animation: li-page-in 520ms ease-out backwards; }
-@keyframes li-page-in { from { opacity: 0; } }
-
-/* Bars and chart lines grow once their card has been revealed. */
-.motion-ready [data-reveal="in"] :is(.progress-bar, .lh-bar > span) {
+/* Bars grow and chart lines wipe in once their card has been revealed. */
+html.motion-ready [data-reveal] :is(.progress-bar, .lh-bar > span) {
   transform-origin: left center;
-  animation: li-grow-x 1100ms var(--ease-out) calc(var(--reveal-delay, 0ms) + 250ms) backwards;
+  transition: transform var(--dur-hero) var(--ease) calc(var(--reveal-delay, 0ms) + 200ms + var(--bar-delay, 0ms));
 }
-@keyframes li-grow-x { from { transform: scaleX(0); } }
-.fitness-trend-chart polyline, .lh-spark polyline { stroke-dasharray: 1; }
-.motion-ready [data-reveal="in"] :is(.fitness-trend-chart, .lh-spark) polyline { animation: li-draw 1500ms var(--ease-out) calc(var(--reveal-delay, 0ms) + 200ms) backwards; }
-.motion-ready [data-reveal="in"] .fitness-trend-chart :is(circle, polygon) { animation: li-fade 600ms ease calc(var(--reveal-delay, 0ms) + 1100ms) backwards; }
-@keyframes li-draw { from { stroke-dashoffset: 1; } }
-@keyframes li-fade { from { opacity: 0; } }
+html.motion-ready [data-reveal=""] :is(.progress-bar, .lh-bar > span) { transform: scaleX(0); }
+
+/* A wipe made of two opposite slides: the window moves in from the left
+   while its content moves the other way, so the line appears to draw
+   itself without animating anything but transform. */
+.motion-wipe { display: block; overflow: hidden; }
+.motion-wipe > * { display: block; }
+html.motion-ready [data-reveal] .motion-wipe,
+html.motion-ready [data-reveal] .motion-wipe > * {
+  transition: transform var(--dur-hero) var(--ease) calc(var(--reveal-delay, 0ms) + 250ms);
+}
+html.motion-ready [data-reveal=""] .motion-wipe { transform: translate3d(-100%, 0, 0); }
+html.motion-ready [data-reveal=""] .motion-wipe > * { transform: translate3d(100%, 0, 0); }
 
 /* ── Frosted glass cards that lift on hover ── */
 .site-layout .site-content :is(.fitness-stat, .fitness-panel, .stat-card, .chart-card, .spec-stat-card, .spec-panel, .lh-community) {
@@ -70,16 +90,76 @@
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
 }
-.site-layout .site-content :is(.pro-card, .coach-card, .nutri-card, .fitness-stat, .stat-card, .spec-stat-card, .plan-card, .wk-routine-card, .fitness-goal-card) {
-  transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out), border-color 260ms ease;
+.site-layout .site-content :is(.pro-card, .coach-card, .nutri-card, .fitness-stat, .stat-card, .spec-stat-card, .plan-card, .wk-routine-card, .fitness-goal-card, .post-card, .pro-benefit-card) {
+  transition: transform var(--dur-short) var(--ease), border-color var(--dur-short) var(--ease);
 }
-.site-layout .site-content :is(.pro-card, .coach-card, .nutri-card, .fitness-stat, .stat-card, .spec-stat-card, .plan-card, .wk-routine-card, .fitness-goal-card):hover {
-  transform: translateY(-5px);
+.site-layout .site-content :is(.pro-card, .coach-card, .nutri-card, .fitness-stat, .stat-card, .spec-stat-card, .plan-card, .wk-routine-card, .fitness-goal-card, .pro-benefit-card):hover {
+  transform: translate3d(0, -4px, 0);
   border-color: rgba(87, 170, 240, 0.65);
-  box-shadow: var(--glass-edge), 0 22px 48px rgba(1, 8, 22, 0.45), 0 0 0 1px rgba(44, 146, 229, 0.25), 0 10px 40px rgba(44, 146, 229, 0.18);
+}
+.site-layout .site-content .post-card:hover { transform: translate3d(0, -2px, 0); }
+/* The photo inside a coach or nutritionist card leans in a little. */
+.site-layout .site-content :is(.pro-card-img-wrap, .coach-card-img, .nutri-card-img) { overflow: hidden; }
+.site-layout .site-content :is(.pro-card-img-wrap, .coach-card-img, .nutri-card-img) img {
+  transition: transform var(--dur-hero) var(--ease);
+}
+.site-layout .site-content :is(.pro-card, .coach-card, .nutri-card):hover :is(.pro-card-img-wrap, .coach-card-img, .nutri-card-img) img {
+  transform: scale(1.04);
 }
 
-/* ── Live status pill: mono text with a pulsing dot ── */
+/* ── Buttons, links and chips: hover and press ── */
+.site-layout :is(.btn, .btn-pink, .btn-ghost, .btn-cta-pink, .show-more-btn, .filter-chip, .assistant-launch, .lh-today-link, .profile-btn) {
+  transition:
+    color var(--dur-short) var(--ease),
+    background-color var(--dur-short) var(--ease),
+    border-color var(--dur-short) var(--ease),
+    transform var(--dur-micro) var(--ease);
+}
+.site-layout :is(.btn, .btn-pink, .btn-ghost, .btn-cta-pink, .show-more-btn, .lh-today-link, .profile-btn):not(:disabled):active {
+  transform: translate3d(0, 1px, 0);
+}
+.site-layout :is(.filter-chip, .post-action-btn):not(:disabled):active { transform: scale(0.97); }
+.site-layout .assistant-launch:active { transform: scale(0.96); }
+
+/* Arrows nudge the way they point. */
+.site-layout :is(a, button) > :is(.bi-arrow-right, .bi-arrow-up-right, .bi-chevron-right) {
+  display: inline-block;
+  transition: transform var(--dur-short) var(--ease);
+}
+.site-layout :is(a, button):hover > :is(.bi-arrow-right, .bi-chevron-right) { transform: translate3d(3px, 0, 0); }
+.site-layout :is(a, button):hover > .bi-arrow-up-right { transform: translate3d(2px, -2px, 0); }
+.site-layout :is(a, button):hover > .bi-arrow-left { transform: translate3d(-3px, 0, 0); }
+
+/* Navigation and footer links: an underline grows from the left. */
+.site-layout .navbar.navbar-locked-in .nav-link:not(.active)::after,
+.site-layout .footer-locked-in a:not(.btn)::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-short) var(--ease);
+  pointer-events: none;
+}
+.site-layout .footer-locked-in a:not(.btn) { position: relative; }
+.site-layout .footer-locked-in a:not(.btn)::after { left: 0; right: 0; bottom: -1px; }
+.site-layout .navbar.navbar-locked-in .nav-link:not(.active):hover::after,
+.site-layout .footer-locked-in a:not(.btn):hover::after { transform: scaleX(1); }
+
+/* The like heart pops once. */
+@keyframes li-heart-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.28); }
+  100% { transform: scale(1); }
+}
+.site-layout .post-action-btn.liked i { display: inline-block; animation: li-heart-pop var(--dur-long) var(--ease) both !important; }
+
+/* ── Live status pill: mono text with a dot that pings three times ── */
 .live-pill {
   display: inline-flex;
   align-items: center;
@@ -98,21 +178,27 @@
   white-space: nowrap;
 }
 .live-dot {
+  position: relative;
   flex: none;
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: var(--color-pink);
-  animation: li-ping 2.2s ease-out infinite;
+  color: var(--color-pink);
 }
-.live-dot.is-blue { background: var(--color-primary); animation-name: li-ping-blue; }
+.live-dot.is-blue { background: var(--color-primary); color: var(--color-primary); }
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  opacity: 0;
+  animation: li-ping 1400ms var(--ease) 600ms 3;
+}
 @keyframes li-ping {
-  0% { box-shadow: 0 0 0 0 rgba(237, 31, 142, 0.6); }
-  70%, 100% { box-shadow: 0 0 0 8px rgba(237, 31, 142, 0); }
-}
-@keyframes li-ping-blue {
-  0% { box-shadow: 0 0 0 0 rgba(44, 146, 229, 0.65); }
-  70%, 100% { box-shadow: 0 0 0 8px rgba(44, 146, 229, 0); }
+  from { opacity: 0.7; transform: scale(1); }
+  to { opacity: 0; transform: scale(3); }
 }
 .mono { font-family: var(--font-mono); }
 
@@ -130,8 +216,48 @@
 
 .light-ribbons { display: block; width: 100%; height: 100%; }
 
+/* ── Page changes: a cross-document view transition ──
+   The navbar holds still while the page under it cross-fades and
+   settles up by a few pixels; the active-link underline glides to its
+   new place. Browsers without the API just load the page. */
+@view-transition { navigation: auto; }
+.site-layout .navbar.navbar-locked-in { view-transition-name: site-nav; }
+.site-layout .navbar.navbar-locked-in .nav-link.active::after { view-transition-name: nav-active; }
+.site-layout .footer-locked-in { view-transition-name: site-footer; }
+::view-transition-group(nav-active) { animation-duration: var(--dur-long); animation-timing-function: var(--ease); }
+::view-transition-old(root) { animation: li-page-out var(--dur-short) var(--ease) both; }
+::view-transition-new(root) { animation: li-page-in var(--dur-long) var(--ease) both; }
+@keyframes li-page-out { to { opacity: 0; transform: translate3d(0, -8px, 0); } }
+@keyframes li-page-in { from { opacity: 0; transform: translate3d(0, 12px, 0); } }
+
+/* ── Depth: scroll-linked parallax, desktop only ──
+   Static by default; only browsers with scroll-driven animations, on a
+   wide screen, with motion allowed, get the drift. Linear, because the
+   scroll position is the easing. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+    .ambient-light span {
+      animation: li-ambient linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 2400px;
+      will-change: transform;
+    }
+    .ambient-light span:nth-child(2) { animation-name: li-ambient-b; }
+    .ambient-light span:nth-child(3) { animation-name: li-ambient-c; }
+  }
+}
+@keyframes li-ambient { to { transform: translate3d(-8vmax, 14vmax, 0); } }
+@keyframes li-ambient-b { to { transform: translate3d(6vmax, -16vmax, 0); } }
+@keyframes li-ambient-c { to { transform: translate3d(-10vmax, -8vmax, 0); } }
+
+/* ── Reduced motion: everything lands in its end state ── */
 @media (prefers-reduced-motion: reduce) {
-  .ambient-light span, .live-dot { animation: none; }
-  .site-layout .site-content :is(.pro-card, .coach-card, .nutri-card, .fitness-stat, .stat-card, .spec-stat-card, .plan-card, .wk-routine-card, .fitness-goal-card) { transition: none; }
-  .site-layout .site-content :is(.pro-card, .coach-card, .nutri-card, .fitness-stat, .stat-card, .spec-stat-card, .plan-card, .wk-routine-card, .fitness-goal-card):hover { transform: none; }
+  @view-transition { navigation: none; }
+  .live-dot::after { animation: none; }
+  .site-layout .site-content :is(.pro-card, .coach-card, .nutri-card, .fitness-stat, .stat-card, .spec-stat-card, .plan-card, .wk-routine-card, .fitness-goal-card, .post-card, .pro-benefit-card):hover,
+  .site-layout .site-content :is(.pro-card, .coach-card, .nutri-card):hover img,
+  .site-layout :is(a, button):hover > [class*="bi-arrow"],
+  .site-layout :is(a, button):hover > .bi-chevron-right,
+  .site-layout :is(.btn, .btn-pink, .btn-ghost, .btn-cta-pink, .show-more-btn, .filter-chip, .post-action-btn, .assistant-launch, .lh-today-link, .profile-btn):active { transform: none; }
+  .site-layout .post-action-btn.liked i { animation: none !important; }
 }

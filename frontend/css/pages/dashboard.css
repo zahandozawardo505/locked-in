@@ -485,7 +485,7 @@
   max-width: 36px;
   border-radius: var(--radius-sm) var(--radius-sm) 0 0;
   background: linear-gradient(180deg, var(--color-primary) 0%, rgba(0, 230, 118, 0.3) 100%);
-  transition: height 0.5s ease;
+  transition: height var(--dur-long) var(--ease);
   position: relative;
 }
 
@@ -518,7 +518,7 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-md);
-  animation: fadeIn 0.2s ease;
+  animation: fadeIn var(--dur-short) var(--ease);
 }
 
 .spec-modal-box {

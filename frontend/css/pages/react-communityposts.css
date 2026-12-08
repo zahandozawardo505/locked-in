@@ -146,7 +146,7 @@
 .page-community-posts .post-card[data-category="progress"]:hover::before{ background: var(--color-warning); }
 .page-community-posts .post-card[data-category="question"]:hover::before{ background: #c084fc; }
 .page-community-posts .post-card.new-post{
-  animation: postSlideIn 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  animation: postSlideIn var(--dur-long) var(--ease) forwards;
   border-color: var(--color-primary);
   
 }
@@ -258,7 +258,7 @@
 }
 .page-community-posts .post-action-btn:hover{ background: rgba(255,255,255,0.05); color: var(--color-text); }
 .page-community-posts .post-action-btn.liked{ color: var(--color-danger); }
-.page-community-posts .post-action-btn.liked i{ animation: heartPop 0.35s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+.page-community-posts .post-action-btn.liked i{ animation: heartPop var(--dur-long) var(--ease) forwards; }
 @keyframes heartPop{
   0%   { transform: scale(1); }
   50%  { transform: scale(1.45); }
@@ -268,7 +268,7 @@
   padding-top: var(--space-md);
   border-top: 1px solid var(--color-border);
   margin-top: var(--space-xs);
-  animation: fadeInUp 0.25s ease forwards;
+  animation: fadeInUp var(--dur-short) var(--ease) forwards;
 }
 .page-community-posts .comments-list{ display: flex; flex-direction: column; gap: var(--space-sm); margin-bottom: var(--space-md); }
 .page-community-posts .comment-item{ display: flex; gap: var(--space-sm); align-items: flex-start; }
@@ -516,7 +516,7 @@
 .page-community-posts .macro-bar-fill{
   height: 100%;
   border-radius: var(--radius-pill);
-  transition: width 1s ease;
+  transition: width var(--dur-hero) var(--ease);
 }
 .page-community-posts .macro-bar-fill.protein{ background: var(--color-primary); }
 .page-community-posts .macro-bar-fill.carbs{ background: var(--color-accent); }
@@ -589,7 +589,7 @@
 .page-community-posts .activity-stat-fill{
   height: 100%;
   border-radius: var(--radius-pill);
-  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: width var(--dur-hero) var(--ease);
 }
 .page-community-posts .activity-stat-num{
   font-size: var(--fs-xs);
@@ -674,7 +674,7 @@
   position: absolute;
   left: 0; top: 0; bottom: 0;
   border-radius: var(--radius-md);
-  transition: width 1s ease;
+  transition: width var(--dur-hero) var(--ease);
 }
 .page-community-posts .poll-bar-text{
   position: absolute;

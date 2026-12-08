@@ -41,7 +41,7 @@ body[data-page^="workout"] {
   --wk-radius-sm: 2px;
   --wk-line: var(--color-border);
   --wk-ink: var(--color-bg);                /* photo shadows / overlays */
-  --wk-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --wk-ease: var(--ease);
   font-synthesis: none;                    /* Anton has one weight: never fake-bold it */
 }
 body[data-page^="workout"] select {
@@ -133,8 +133,8 @@ body[data-page^="workout"] select {
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
-  transition: transform 150ms var(--wk-ease), background-color 150ms ease,
-              border-color 150ms ease, color 150ms ease;
+  transition: transform var(--dur-micro) var(--ease), background-color var(--dur-micro) var(--ease),
+              border-color var(--dur-micro) var(--ease), color var(--dur-micro) var(--ease);
 }
 .wk-btn i {
   font-size: 1.2em;
@@ -202,7 +202,7 @@ body[data-page^="workout"] select {
   height: 100%;
   object-fit: cover;
   filter: contrast(1.1) saturate(1.05) brightness(0.85);
-  transition: transform 700ms var(--wk-ease), filter 400ms ease;
+  transition: transform var(--dur-hero) var(--ease), filter var(--dur-long) var(--ease);
 }
 .wk-photo::after {                        /* dark fade so text stays readable */
   content: '';
@@ -379,7 +379,7 @@ body[data-page^="workout"] select {
   background: var(--color-primary);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 300ms var(--wk-ease);
+  transition: transform var(--dur-short) var(--ease);
 }
 .wk-tabs .nav-link.active::after {
   transform: scaleX(1);
@@ -418,7 +418,7 @@ body[data-page^="workout"] select {
   border-radius: var(--wk-radius);
   color: var(--color-text);
   font-size: 16px;                         /* no iOS zoom on focus */
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  transition: border-color var(--dur-micro) var(--ease), box-shadow var(--dur-micro) var(--ease);
 }
 .wk-search input::placeholder {
   color: #9494b8;
@@ -440,7 +440,7 @@ body[data-page^="workout"] select {
   color: var(--color-text);
   font-size: var(--fs-sm);
   font-weight: var(--fw-semi);
-  transition: border-color 150ms ease, color 150ms ease;
+  transition: border-color var(--dur-micro) var(--ease), color var(--dur-micro) var(--ease);
 }
 .wk-filter-toggle:hover,
 .wk-filter-toggle[aria-expanded="true"] {
@@ -495,7 +495,7 @@ body[data-page^="workout"] select {
   color: var(--color-text);
   font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
-  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, opacity 150ms ease, transform 150ms ease;
+  transition: color var(--dur-micro) var(--ease), background-color var(--dur-micro) var(--ease), border-color var(--dur-micro) var(--ease), opacity var(--dur-micro) var(--ease), transform var(--dur-micro) var(--ease);
 }
 .wk-chip span {
   font-size: 11px;
@@ -618,7 +618,7 @@ body[data-page^="workout"] select {
   background: var(--color-primary);
   color: var(--color-bg);
   font-size: 1.75rem;
-  transition: transform 200ms var(--wk-ease), background-color 150ms ease;
+  transition: transform var(--dur-short) var(--ease), background-color var(--dur-micro) var(--ease);
 }
 .wk-tile-start:hover {
   background: var(--color-primary-hover);
@@ -684,7 +684,7 @@ body[data-page^="workout"] select {
   color: var(--color-text);
   text-align: left;
   scroll-snap-align: start;
-  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, opacity 150ms ease, transform 150ms ease;
+  transition: color var(--dur-micro) var(--ease), background-color var(--dur-micro) var(--ease), border-color var(--dur-micro) var(--ease), opacity var(--dur-micro) var(--ease), transform var(--dur-micro) var(--ease);
 }
 .wk-muscle:hover {
   border-color: rgba(255, 255, 255, 0.25);
@@ -770,7 +770,7 @@ body[data-page^="workout"] select {
 }
 .wk-ex-toggle {
   color: var(--color-muted);
-  transition: transform 250ms var(--wk-ease), color 150ms ease;
+  transition: transform var(--dur-short) var(--ease), color var(--dur-micro) var(--ease);
 }
 .wk-ex[open] .wk-ex-toggle {
   transform: rotate(45deg);
@@ -929,7 +929,7 @@ body[data-page^="workout"] select {
   line-height: 1.1;
   text-transform: uppercase;
   color: var(--color-heading);
-  transition: color 150ms ease;
+  transition: color var(--dur-micro) var(--ease);
 }
 .wk-log-meta {
   font-size: var(--fs-sm);
@@ -967,7 +967,7 @@ body[data-page^="workout"] select {
 }
 .wk-chevron {
   color: var(--color-muted);
-  transition: transform 300ms var(--wk-ease);
+  transition: transform var(--dur-short) var(--ease);
 }
 .wk-log-head[aria-expanded="true"] .wk-chevron {
   transform: rotate(180deg);
@@ -1439,7 +1439,7 @@ body[data-page^="workout"] select {
   background: transparent;
   color: var(--color-text-secondary);
   font-size: 1.1rem;
-  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, opacity 150ms ease, transform 150ms ease;
+  transition: color var(--dur-micro) var(--ease), background-color var(--dur-micro) var(--ease), border-color var(--dur-micro) var(--ease), opacity var(--dur-micro) var(--ease), transform var(--dur-micro) var(--ease);
 }
 .wk-icon-btn:hover {
   border-color: rgba(255, 255, 255, 0.25);
@@ -1476,7 +1476,7 @@ body[data-page^="workout"] select {
   width: 0;
   height: 100%;
   background: var(--color-primary);
-  transition: width 400ms var(--wk-ease);
+  transition: width var(--dur-long) var(--ease);
 }
 
 .wk-session-container {
@@ -1509,7 +1509,7 @@ body[data-page^="workout"] select {
   background: var(--color-surface);
   border: 1px solid var(--wk-line);
   border-radius: var(--wk-radius);
-  transition: border-color 250ms ease;
+  transition: border-color var(--dur-short) var(--ease);
 }
 .wk-lift.is-complete {
   border-color: rgba(212, 255, 58, 0.35);
@@ -1556,7 +1556,7 @@ body[data-page^="workout"] select {
   gap: 8px;
   padding: 6px 4px;
   border-radius: var(--wk-radius);
-  transition: background-color 200ms ease, box-shadow 200ms ease;
+  transition: background-color var(--dur-short) var(--ease), box-shadow var(--dur-short) var(--ease);
 }
 .wk-set-header {
   padding-top: 0;
@@ -1612,7 +1612,7 @@ button.wk-set-prev:hover {
   font-weight: 700;
   text-align: center;
   font-variant-numeric: tabular-nums;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  transition: border-color var(--dur-micro) var(--ease), box-shadow var(--dur-micro) var(--ease);
 }
 .wk-set-input::placeholder {
   color: var(--color-muted);
@@ -1635,8 +1635,8 @@ button.wk-set-prev:hover {
   background: transparent;
   color: var(--color-muted);
   font-size: 1.6rem;
-  transition: transform 150ms var(--wk-ease), background-color 150ms ease,
-              border-color 150ms ease, color 150ms ease;
+  transition: transform var(--dur-micro) var(--ease), background-color var(--dur-micro) var(--ease),
+              border-color var(--dur-micro) var(--ease), color var(--dur-micro) var(--ease);
 }
 .wk-set-check:hover {
   border-color: var(--color-primary);
@@ -1671,7 +1671,7 @@ button.wk-set-prev:hover {
 
 /* Personal record set: a done set in gold */
 .wk-set-row.is-pr {
-  animation: wk-pr-pop 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: wk-pr-pop var(--dur-hero) var(--ease);
 }
 .wk-set-row.is-pr .wk-set-num,
 .wk-set-row.is-pr .wk-set-input {
@@ -1697,7 +1697,7 @@ button.wk-set-prev:hover {
   color: var(--color-text-secondary);
   font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
-  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, opacity 150ms ease, transform 150ms ease;
+  transition: color var(--dur-micro) var(--ease), background-color var(--dur-micro) var(--ease), border-color var(--dur-micro) var(--ease), opacity var(--dur-micro) var(--ease), transform var(--dur-micro) var(--ease);
 }
 .wk-add-set:hover {
   border-color: var(--color-primary);
@@ -1715,7 +1715,7 @@ button.wk-set-prev:hover {
   background: var(--color-surface);
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 -10px 30px rgba(10, 10, 24, 0.5);
-  animation: wk-slide-up 300ms var(--wk-ease);
+  animation: wk-slide-up var(--dur-short) var(--ease);
 }
 .wk-rest-track {
   height: 4px;
@@ -1780,7 +1780,7 @@ button.wk-set-prev:hover {
   font-size: 1.15rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, opacity 150ms ease, transform 150ms ease;
+  transition: color var(--dur-micro) var(--ease), background-color var(--dur-micro) var(--ease), border-color var(--dur-micro) var(--ease), opacity var(--dur-micro) var(--ease), transform var(--dur-micro) var(--ease);
 }
 .wk-rest-btn:hover {
   border-color: var(--color-primary);

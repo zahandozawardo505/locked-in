@@ -1,7 +1,10 @@
 // Flowing light ribbons on a <canvas>: a bundle of thin glowing strands that
-// pinch together and fan out, drifting slowly and shifting as the page scrolls.
-// Drawing pauses while the canvas is off screen or the tab is hidden, and is a
-// single still frame when the visitor prefers reduced motion.
+// pinch together and fan out. They draw themselves in once (700ms), then hold
+// still and only move in answer to a mouse: the pointer nudges them, easing
+// toward the new shape and stopping when it lands. Scroll depth is a CSS
+// transform on the canvas (css/pages/home-brand.css), so scrolling never redraws.
+// Nothing runs while the canvas is off screen or the tab is hidden, and it is
+// a single still frame when the visitor prefers reduced motion.
 import { prefersReducedMotion } from './motion.js';
 
 const TAU = Math.PI * 2;
@@ -77,8 +80,16 @@ export function startRibbons(canvas, { variant = 'hero' } = {}) {
   let onScreen = true;
   let frame = 0;
 
-  function draw(time) {
-    const t = time / 1000 + window.scrollY * 0.0035;
+  const INTRO_MS = 700;
+  const REST = 4;
+  const ease = (x) => 1 - (1 - x) ** 5; // the site's cubic-bezier(0.22, 1, 0.36, 1)
+  let introStart = -1;
+  let reveal = still ? 1 : 0;
+  const phase = REST;
+  let pointerShift = 0;
+  let targetShift = 0;
+
+  function draw(t) {
     context.clearRect(0, 0, width, height);
     context.globalCompositeOperation = 'lighter';
     const unit = Math.min(width, height * 1.6);
@@ -89,12 +100,14 @@ export function startRibbons(canvas, { variant = 'hero' } = {}) {
     glow.addColorStop(0, 'rgba(87, 170, 240, 0.22)');
     glow.addColorStop(0.45, 'rgba(237, 31, 142, 0.07)');
     glow.addColorStop(1, 'rgba(4, 24, 56, 0)');
+    context.globalAlpha = reveal;
     context.fillStyle = glow;
     context.fillRect(0, 0, width, height);
+    const shown = Math.max(1, Math.round(steps * reveal));
 
     const trace = (strand) => {
       context.beginPath();
-      for (let step = 0; step <= steps; step += 1) {
+      for (let step = 0; step <= shown; step += 1) {
         const s = step / steps;
         const base = point(shape, s);
         const length = Math.hypot(base.dx * width, base.dy * height) || 1;
@@ -133,29 +146,45 @@ export function startRibbons(canvas, { variant = 'hero' } = {}) {
       context.arc(x * width, spark.y * height, spark.r, 0, TAU);
       context.fill();
     }
+    context.globalAlpha = 1;
     context.globalCompositeOperation = 'source-over';
   }
 
-  function loop(time) {
-    draw(time);
-    frame = requestAnimationFrame(loop);
+  // Runs only while something is still moving: the intro, or the strands
+  // catching up with a pointer move. Then it stops.
+  function tick(now) {
+    frame = 0;
+    if (introStart < 0) introStart = now;
+    reveal = ease(Math.min(1, (now - introStart) / INTRO_MS));
+    pointerShift += (targetShift - pointerShift) * 0.08;
+    draw(phase + pointerShift);
+    const moving = reveal < 1 || Math.abs(targetShift - pointerShift) > 0.0005;
+    if (moving) frame = requestAnimationFrame(tick);
   }
 
   function play() {
-    cancelAnimationFrame(frame);
-    frame = 0;
     if (!width || !height) return;
-    if (still) draw(4000);
-    else if (onScreen && !document.hidden) frame = requestAnimationFrame(loop);
+    if (still) { draw(REST); return; }
+    if (!onScreen || document.hidden || frame) return;
+    frame = requestAnimationFrame(tick);
+  }
+
+  function onPointer(event) {
+    if (event.pointerType !== 'mouse') return;
+    targetShift = (event.clientX / window.innerWidth - 0.5) * 0.9 + (event.clientY / window.innerHeight - 0.5) * 0.4;
+    play();
   }
 
   function resize() {
+    cancelAnimationFrame(frame);
+    frame = 0;
     const ratio = Math.min(window.devicePixelRatio || 1, 1.75);
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    if (still || reveal === 1) draw(still ? REST : phase + pointerShift);
     play();
   }
 
@@ -164,11 +193,15 @@ export function startRibbons(canvas, { variant = 'hero' } = {}) {
   const screenWatcher = new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; play(); });
   screenWatcher.observe(canvas);
   document.addEventListener('visibilitychange', play);
+  if (!still) {
+    window.addEventListener('pointermove', onPointer, { passive: true });
+  }
 
   return () => {
     cancelAnimationFrame(frame);
     sizeWatcher.disconnect();
     screenWatcher.disconnect();
     document.removeEventListener('visibilitychange', play);
+    window.removeEventListener('pointermove', onPointer);
   };
 }

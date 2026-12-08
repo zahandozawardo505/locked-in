@@ -389,7 +389,7 @@
 .page-admin-users .trust-fill{
   height: 100%;
   border-radius: 3px;
-  transition: width 0.3s ease;
+  transition: width var(--dur-short) var(--ease);
 }
 .page-admin-users .trust-high{ background: linear-gradient(90deg, #00e676, #69f0ae); }
 .page-admin-users .trust-med{ background: linear-gradient(90deg, #ffab00, #ffd740); }

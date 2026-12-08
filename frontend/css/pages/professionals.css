@@ -448,7 +448,7 @@
   font-size: 2.5rem;
   margin: 0 auto var(--space-lg);
   box-shadow: 0 0 35px rgba(0, 230, 118, 0.3);
-  animation: pulse 2s infinite ease-in-out;
+  animation: pulse var(--dur-hero) var(--ease) 1;
 }
 
 .pro-success-title {

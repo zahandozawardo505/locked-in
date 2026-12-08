@@ -4,6 +4,7 @@ import '../../css/pages/home-brand.css';
 import initializeInline from '../../js/pages/home-page.js';
 import LightRibbons from '../../components/LightRibbons.jsx';
 import HeroToday from '../../components/HeroToday.jsx';
+import BarbellFigure from '../../components/BarbellFigure.jsx';
 export default function Home() {
   const actions = useRef({});
   useEffect(() => {
@@ -21,7 +22,7 @@ export default function Home() {
 <div className="container lh-hero-grid">
 <div className="lh-hero-copy">
 <span className="live-pill"><i className="live-dot" aria-hidden="true"></i>workouts / nutrition / coaching</span>
-<h1 className="hero-title" id="lh-hero-title">Every set logged.<br />Every meal tracked.<br />Train <em className="serif-accent">locked in.</em></h1>
+<h1 className="hero-title" id="lh-hero-title"><span className="lh-line"><span>Every set logged.</span></span> <span className="lh-line"><span>Every meal tracked.</span></span> <span className="lh-line"><span>Train <em className="serif-accent">locked in.</em></span></span></h1>
 <p className="hero-subtitle">Workout plans, nutrition tracking and real coaches in one app. Log every set and watch your records climb.</p>
 <div className="lh-hero-actions">
 <a href="/register" className="btn-pink" id="hero-start-btn"><i className="bi bi-lightning-charge-fill" aria-hidden="true"></i> Start training</a>
@@ -29,7 +30,7 @@ export default function Home() {
 </div>
 <p className="lh-hero-note mono">one account / every set, meal and goal</p>
 </div>
-<HeroToday />
+<div className="lh-hero-visual"><HeroToday /></div>
 </div>
 <div className="container">
 <div className="lh-hero-bottom">
@@ -309,8 +310,9 @@ export default function Home() {
 <span className="eyebrow">Start today</span>
 <h2>Ready to <em className="serif-accent">lock in?</em></h2>
 <p>Create an account and log your first workout today.</p>
-</div>
 <a href="/register" className="btn-pink" id="cta-start-btn">Start training <i className="bi bi-arrow-right" aria-hidden="true"></i></a>
+</div>
+<BarbellFigure />
 </div>
 </section>
 </main>

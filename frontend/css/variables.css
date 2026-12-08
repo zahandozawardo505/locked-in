@@ -97,10 +97,10 @@
   --shadow-glow-accent:  none;
 
   /* ── Transitions ──────────────────────────────────────────── */
-  --transition-fast:   150ms ease;
-  --transition-base:   180ms ease;
-  --transition-slow:   220ms ease;
-  --transition-spring: 180ms ease;
+  --transition-fast:   120ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base:   220ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-slow:   420ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-spring: 220ms cubic-bezier(0.22, 1, 0.36, 1);
 
   /* ── Z-index layers ───────────────────────────────────────── */
   --z-dropdown:  1000;

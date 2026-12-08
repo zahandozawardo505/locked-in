@@ -389,7 +389,7 @@
 .page-admin-dashboard .trust-fill{
   height: 100%;
   border-radius: 3px;
-  transition: width 0.3s ease;
+  transition: width var(--dur-short) var(--ease);
 }
 .page-admin-dashboard .trust-high{ background: linear-gradient(90deg, #00e676, #69f0ae); }
 .page-admin-dashboard .trust-med{ background: linear-gradient(90deg, #ffab00, #ffd740); }
@@ -617,7 +617,7 @@
       border-radius: 50%;
       background: #00e676;
       
-      animation: pulseAnim 1.8s infinite;
+      animation: pulseAnim 1.8s var(--ease) 3;
     }
 @keyframes pulseAnim{
       0% { transform: scale(0.9); opacity: 0.7; }

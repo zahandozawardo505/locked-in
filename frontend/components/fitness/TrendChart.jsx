@@ -39,6 +39,7 @@ export default function TrendChart({ title, records, valueKey, unit, color = '#9
 
   return (
     <figure className="mb-0" ref={frame}>
+      <span className="motion-wipe"><span>
       <svg viewBox={`0 0 ${width} 255`} className="fitness-trend-chart" role="img" aria-labelledby={`${id}-title ${id}-description`}>
         <title id={`${id}-title`}>{title}</title>
         <desc id={`${id}-description`}>{points.length} entries, from {points[0].date} to {points.at(-1).date}. Values range from {minimum.toFixed(1)} to {maximum.toFixed(1)} {unit}. The vertical axis is zoomed. Exact values are in the history table below.</desc>
@@ -46,12 +47,13 @@ export default function TrendChart({ title, records, valueKey, unit, color = '#9
           const value = low + (high - low) * index / 3;
           return <g key={index}><line x1="64" x2={right} y1={y(value)} y2={y(value)} className="fitness-chart-grid" strokeDasharray="4 4" /><text x="54" y={y(value) + 4} textAnchor="end" className="fitness-axis-label">{value.toFixed(1)}</text></g>;
         })}
-        {points.length > 1 && <><polygon points={`${x(0)},205 ${line} ${x(points.length - 1)},205`} fill={color} opacity="0.06" /><polyline points={line} pathLength="1" fill="none" stroke={color} strokeWidth="3" strokeLinejoin="round" /></>}
+        {points.length > 1 && <><polygon points={`${x(0)},205 ${line} ${x(points.length - 1)},205`} fill={color} opacity="0.06" /><polyline points={line} fill="none" stroke={color} strokeWidth="3" strokeLinejoin="round" /></>}
         {points.map((point, index) => <circle key={point.id} cx={x(index)} cy={y(point[valueKey])} r="4" fill={color}><title>{point.date}: {point[valueKey].toFixed(1)} {unit}</title></circle>)}
         <text x="64" y="235" className="fitness-axis-label">{bounds?.start || points[0].date}</text>
         <text x={right} y="235" textAnchor="end" className="fitness-axis-label">{bounds?.end || (points.length > 1 ? points.at(-1).date : '')}</text>
         <text x="64" y="20" className="fitness-axis-label">{unit}</text>
       </svg>
+      </span></span>
       <figcaption className="small text-body-secondary">Zoomed vertical scale · exact values in history below.{points.length === 1 ? ' Add another entry to see a trend.' : ''}</figcaption>
     </figure>
   );
