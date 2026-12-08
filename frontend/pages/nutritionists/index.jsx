@@ -184,7 +184,7 @@ export default function Nutritionists() {
 <div className="nutri-card">
 <div className="nutri-card-img">
 <div className="nutri-img-placeholder">
-<div className="placeholder-avatar"><i className="bi bi-person-fill"></i></div>
+<div className="placeholder-avatar" aria-hidden="true">PM</div>
 </div>
 <span className="nutri-specialty-badge">{"Plant-Based"}</span>
 <span className="nutri-rating-badge"><i className="bi bi-star-fill"></i>{" 4.7"}</span>
@@ -229,16 +229,8 @@ export default function Nutritionists() {
 <div className="col-md-6 col-lg-4 fade-in-up fade-in-up-delay-1" data-specialty="performance" data-price="55" data-rating="4.8">
 <div className="nutri-card">
 <div className="nutri-card-img">
-<div className="nutri-img-placeholder" style={{
-                "background": "linear-gradient(135deg,#1a1a2e,#1a2a1e)"
-              }}>
-<div className="placeholder-avatar" style={{
-                  "background": "rgba(255,145,0,0.1)",
-                  "borderColor": "var(--color-accent)",
-                  "color": "var(--color-accent)"
-                }}>
-<i className="bi bi-person-fill"></i>
-</div>
+<div className="nutri-img-placeholder">
+<div className="placeholder-avatar" aria-hidden="true">AN</div>
 </div>
 <span className="nutri-specialty-badge">{"Athletic Performance"}</span>
 <span className="nutri-rating-badge"><i className="bi bi-star-fill"></i>{" 4.8"}</span>
@@ -283,16 +275,8 @@ export default function Nutritionists() {
 <div className="col-md-6 col-lg-4 fade-in-up fade-in-up-delay-2" data-specialty="clinical" data-price="60" data-rating="4.9">
 <div className="nutri-card">
 <div className="nutri-card-img">
-<div className="nutri-img-placeholder" style={{
-                "background": "linear-gradient(135deg,#1a1a2e,#2a1a3e)"
-              }}>
-<div className="placeholder-avatar" style={{
-                  "background": "rgba(64,196,255,0.1)",
-                  "borderColor": "var(--color-info)",
-                  "color": "var(--color-info)"
-                }}>
-<i className="bi bi-person-fill"></i>
-</div>
+<div className="nutri-img-placeholder">
+<div className="placeholder-avatar" aria-hidden="true">SH</div>
 </div>
 <span className="nutri-specialty-badge">{"Clinical Nutrition"}</span>
 <span className="nutri-rating-badge"><i className="bi bi-star-fill"></i>{" 4.9"}</span>
@@ -337,16 +321,8 @@ export default function Nutritionists() {
 <div className="col-md-6 col-lg-4 fade-in-up fade-in-up-delay-3" data-specialty="weight" data-price="35" data-rating="4.6">
 <div className="nutri-card">
 <div className="nutri-card-img">
-<div className="nutri-img-placeholder" style={{
-                "background": "linear-gradient(135deg,#1e1a2e,#2e2a1e)"
-              }}>
-<div className="placeholder-avatar" style={{
-                  "background": "rgba(255,215,64,0.1)",
-                  "borderColor": "var(--color-warning)",
-                  "color": "var(--color-warning)"
-                }}>
-<i className="bi bi-person-fill"></i>
-</div>
+<div className="nutri-img-placeholder">
+<div className="placeholder-avatar" aria-hidden="true">NA</div>
 </div>
 <span className="nutri-specialty-badge">{"Lifestyle & Wellness"}</span>
 <span className="nutri-rating-badge"><i className="bi bi-star-fill"></i>{" 4.6"}</span>

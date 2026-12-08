@@ -43,7 +43,7 @@ export default function Navbar() {
   const isProfile = path.startsWith('/profile') || ['/profile', '/profile/edit'].includes(path);
 
   return (
-    <nav className="navbar navbar-expand-xxl navbar-dark fixed-top navbar-locked-in" aria-label="Main navigation">
+    <nav className="navbar navbar-expand-xl navbar-dark fixed-top navbar-locked-in" aria-label="Main navigation">
       <div className="container">
         <a className="navbar-brand d-flex align-items-center gap-2 fw-bold" href="/">
           <i className="bi bi-lightning-charge-fill navbar-brand-icon fs-4" aria-hidden="true" />
@@ -97,7 +97,7 @@ export default function Navbar() {
               );
             })}
           </ul>
-          <div className="d-flex align-items-center gap-2 mt-3 mt-xxl-0">
+          <div className="d-flex align-items-center gap-2 mt-3 mt-xl-0">
           
             {/* <button className="btn btn-outline-secondary btn-sm rounded-circle navbar-notifications" type="button" disabled aria-label="Notifications (coming soon)">
               <i className="bi bi-bell text-light" aria-hidden="true" />

@@ -68,7 +68,7 @@ body {
   filter: none;
 }
 
-@media (max-width: 1399.98px) {
+@media (max-width: 1199.98px) {
   .navbar.navbar-locked-in .navbar-collapse {
     background: var(--color-surface);
     border: 1px solid var(--color-border);

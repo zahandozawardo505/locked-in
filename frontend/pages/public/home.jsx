@@ -232,36 +232,8 @@ export default function Home() {
 
 <div className="col-md-6 col-lg-3 fade-in-up fade-in-up-delay-3">
 <div className="pro-card">
-<div className="pro-card-img-wrap" style={{
-                "background": "linear-gradient(135deg, #0b2a5e, #123a7a)",
-                "display": "flex",
-                "alignItems": "center",
-                "justifyContent": "center"
-              }}>
-<div style={{
-                  "textAlign": "center"
-                }}>
-<div style={{
-                    "width": "90px",
-                    "height": "90px",
-                    "borderRadius": "50%",
-                    "background": "var(--color-primary-soft)",
-                    "border": "3px solid var(--color-primary)",
-                    "display": "flex",
-                    "alignItems": "center",
-                    "justifyContent": "center",
-                    "margin": "0 auto",
-                    "fontSize": "2rem",
-                    "color": "var(--color-primary)"
-                  }}>
-<i className="bi bi-person-fill"></i>
-</div>
-<div style={{
-                    "color": "var(--color-muted)",
-                    "fontSize": "var(--fs-xs)",
-                    "marginTop": "8px"
-                  }}>{"Verified Pro"}</div>
-</div>
+<div className="pro-card-img-wrap is-placeholder">
+<div className="pro-card-monogram" aria-hidden="true">PM</div>
 <span className="pro-card-specialty">{"Plant-Based"}</span>
 <span className="pro-card-rating"><i className="bi bi-star-fill"></i>{" 4.7"}</span>
 </div>
@@ -285,36 +257,8 @@ export default function Home() {
 
 <div className="col-md-6 col-lg-3 fade-in-up fade-in-up-delay-4">
 <div className="pro-card">
-<div className="pro-card-img-wrap" style={{
-                "background": "linear-gradient(135deg, #0b2a5e, #123a7a)",
-                "display": "flex",
-                "alignItems": "center",
-                "justifyContent": "center"
-              }}>
-<div style={{
-                  "textAlign": "center"
-                }}>
-<div style={{
-                    "width": "90px",
-                    "height": "90px",
-                    "borderRadius": "50%",
-                    "background": "var(--color-pink-soft)",
-                    "border": "3px solid var(--color-pink)",
-                    "display": "flex",
-                    "alignItems": "center",
-                    "justifyContent": "center",
-                    "margin": "0 auto",
-                    "fontSize": "2rem",
-                    "color": "var(--color-pink)"
-                  }}>
-<i className="bi bi-person-fill"></i>
-</div>
-<div style={{
-                    "color": "var(--color-muted)",
-                    "fontSize": "var(--fs-xs)",
-                    "marginTop": "8px"
-                  }}>{"Verified Pro"}</div>
-</div>
+<div className="pro-card-img-wrap is-placeholder">
+<div className="pro-card-monogram" aria-hidden="true">AN</div>
 <span className="pro-card-specialty">{"Athletic Performance"}</span>
 <span className="pro-card-rating"><i className="bi bi-star-fill"></i>{" 4.8"}</span>
 </div>

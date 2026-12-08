@@ -250,7 +250,7 @@ export default function Coaches() {
 <div className="coach-card">
 <div className="coach-card-img">
 <div className="coach-img-placeholder">
-<div className="placeholder-avatar"><i className="bi bi-person-fill"></i></div>
+<div className="placeholder-avatar" aria-hidden="true">LO</div>
 </div>
 <span className="coach-specialty-badge">{"Mobility & Flexibility"}</span>
 <span className="coach-rating-badge"><i className="bi bi-star-fill"></i>{" 4.6"}</span>
@@ -295,16 +295,8 @@ export default function Coaches() {
 <div className="col-md-6 col-lg-4 fade-in-up fade-in-up-delay-3" data-specialty="strength" data-price="65" data-rating="4.8">
 <div className="coach-card">
 <div className="coach-card-img">
-<div className="coach-img-placeholder" style={{
-                "background": "linear-gradient(135deg, #1a1a2e, #2a1a2e)"
-              }}>
-<div className="placeholder-avatar" style={{
-                  "background": "rgba(255,145,0,0.1)",
-                  "borderColor": "var(--color-accent)",
-                  "color": "var(--color-accent)"
-                }}>
-<i className="bi bi-person-fill"></i>
-</div>
+<div className="coach-img-placeholder">
+<div className="placeholder-avatar" aria-hidden="true">OK</div>
 </div>
 <span className="coach-specialty-badge">{"Olympic Lifting"}</span>
 <span className="coach-rating-badge"><i className="bi bi-star-fill"></i>{" 4.8"}</span>

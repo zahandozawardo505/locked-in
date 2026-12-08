@@ -1,0 +1,97 @@
+/* ============================================================
+   LOCKED-IN — Polish layer (polish.css)
+   ============================================================
+   Loaded last. Fixes spacing, layout, type and details across
+   pages without changing the palette. Selectors are scoped to
+   .site-layout so lazily loaded page sheets cannot undo them.
+   ============================================================ */
+
+/* ── Layout and spacing ───────────────────────────────────── */
+
+/* One page width everywhere, lined up with the navbar. */
+.site-layout .profile-dashboard .container { max-width: var(--container-xxl); }
+
+/* Narrow screens: 20px page edges instead of 12px. */
+@media (max-width: 575.98px) {
+  .site-layout .container { --bs-gutter-x: 2.5rem; }
+  .site-layout .navbar.navbar-locked-in { padding-inline: 0; }
+}
+
+/* Between 1200 and 1400 the navbar is one row: links drop their icons. */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .site-layout .navbar.navbar-locked-in .nav-link > .bi { display: none; }
+  .site-layout .navbar.navbar-locked-in .nav-link { padding: 8px 8px !important; }
+}
+
+/* Photo-card badges stay pinned to the corners, including on cards
+   without a photo (brand.css lifts every child, which broke this). */
+.site-layout .site-content :is(.pro-card-img-wrap, .coach-card-img, .nutri-card-img) > :is(
+  .pro-card-specialty, .pro-card-rating, .coach-specialty-badge, .coach-rating-badge,
+  .nutri-specialty-badge, .nutri-rating-badge, .verified-badge) {
+  position: absolute;
+  z-index: 2;
+}
+.site-layout .site-content :is(.coach-card-img, .nutri-card-img) > :is(.coach-img-placeholder, .nutri-img-placeholder) {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* Cards without a photo show the person's initials. */
+.site-layout .site-content .pro-card-img-wrap.is-placeholder,
+.site-layout .site-content :is(.coach-img-placeholder, .nutri-img-placeholder) {
+  display: grid;
+  place-items: center;
+  background: var(--color-surface-alt) !important;
+}
+.site-layout .site-content :is(.pro-card-monogram, .placeholder-avatar)[class] {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-strong) !important;
+  background: var(--color-surface) !important;
+  color: var(--color-text-secondary) !important;
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-size: 1.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* Home hero */
+@media (max-width: 575.98px) {
+  .site-layout .page-home .lh-hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 24px;
+    width: 100%;
+  }
+  /* The ribbons sit lower, behind the card, not behind the headline. */
+  .site-layout .page-home .lh-hero-shade {
+    background: linear-gradient(180deg, rgba(2, 14, 36, 0.94) 0%, rgba(2, 14, 36, 0.82) 48%, rgba(2, 14, 36, 0.45) 70%, rgba(2, 14, 36, 0.9) 100%);
+  }
+}
+
+/* The AI assistant button: smaller on phones, and the footer leaves room
+   for it so the last line of a page can always scroll clear of it. */
+.site-layout .site-footer { padding-bottom: 88px; }
+@media (max-width: 575.98px) {
+  .site-layout .assistant-launch { width: 44px; height: 44px; right: 16px; bottom: 16px; }
+  .site-layout .assistant-panel { right: 16px; bottom: 72px; }
+}
+
+/* Profile dashboard: the page title and the primary action share a line. */
+.site-layout .profile-dashboard > .container > .d-flex:first-child { align-items: flex-end !important; margin-bottom: 24px !important; }
+.site-layout .site-content .fitness-axis-label { font-size: 11px; font-family: var(--font-mono); }
+
+/* Community posts: the create button lines up with the title. */
+.site-layout .site-content .posts-page-header { align-items: flex-end; }
+
+/* The page starts right under the 64px navbar (it reserved 76px, which
+   left a 12px band of a different background under the navbar). */
+html body { padding-top: calc(var(--navbar-height) + var(--announcement-height, 0px)); }
+.site-layout { min-height: calc(100vh - var(--navbar-height)); }
+.site-layout .wk-session-bar { top: calc(var(--navbar-height) + var(--announcement-height, 0px)); }
+.site-layout .page-home .lh-hero { min-height: min(900px, calc(100svh - var(--navbar-height))); }

@@ -117,7 +117,7 @@ html body {
 }
 .site-layout .navbar.navbar-locked-in .account-flip-back,
 .site-layout .navbar.navbar-locked-in .account-flip-back .navbar-profile-icon { color: #fff; }
-@media (max-width: 1399.98px) {
+@media (max-width: 1199.98px) {
   .site-layout .navbar.navbar-locked-in .navbar-collapse {
     background: rgba(4, 24, 56, 0.96);
     border-color: var(--color-border-strong);
