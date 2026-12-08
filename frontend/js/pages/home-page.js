@@ -51,7 +51,7 @@ export default function initializePage() {
           <div class="plan-price">${p.price}<span>${p.per}</span></div>
           <hr style="border-color:var(--color-border);margin:var(--space-sm) 0;">
           ${p.features.map(f => `<div class="plan-feature"><i class="bi bi-check-circle-fill"></i>${f}</div>`).join('')}
-          <button class="btn-li-primary w-100 mt-3" style="justify-content:center;" id="btn-plan-${p.name.toLowerCase()}">Choose Plan</button>
+          <button class="btn-li-primary w-100 mt-3" style="justify-content:center;" id="btn-plan-${p.name.toLowerCase()}">Choose plan</button>
         </div>
       `).join('');
     }
@@ -70,14 +70,14 @@ export default function initializePage() {
             </div>
           </div>
           <div class="col-md-8">
-            <div style="font-size:var(--fs-sm);font-weight:700;color:var(--color-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:var(--space-md);">Available Plans</div>
+            <div style="font-size:var(--fs-sm);font-weight:700;color:var(--color-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:var(--space-md);">Available plans</div>
             <div class="row g-3">${c.plans.map(p => `<div class="col-md-4">${`
               <div class="plan-card ${p.featured ? 'featured' : ''}">
                 <div class="plan-name">${p.name}</div>
                 <div class="plan-price">${p.price}<span>${p.per}</span></div>
                 <hr style="border-color:var(--color-border);margin:var(--space-sm) 0;">
                 ${p.features.map(f => `<div class="plan-feature"><i class="bi bi-check-circle-fill"></i>${f}</div>`).join('')}
-                <button class="btn-li-primary w-100 mt-3" style="justify-content:center;" id="btn-plan-${p.name.toLowerCase()}-${id}">Choose Plan</button>
+                <button class="btn-li-primary w-100 mt-3" style="justify-content:center;" id="btn-plan-${p.name.toLowerCase()}-${id}">Choose plan</button>
               </div>`}</div>`).join('')}</div>
           </div>
         </div>
@@ -146,14 +146,14 @@ export default function initializePage() {
             </div>
           </div>
           <div class="col-md-8">
-            <div style="font-size:var(--fs-sm);font-weight:700;color:var(--color-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:var(--space-md);">Available Plans</div>
+            <div style="font-size:var(--fs-sm);font-weight:700;color:var(--color-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:var(--space-md);">Available plans</div>
             <div class="row g-3">${n.plans.map(p => `<div class="col-md-4">${`
               <div class="plan-card ${p.featured ? 'featured' : ''}">
                 <div class="plan-name">${p.name}</div>
                 <div class="plan-price">${p.price}<span>${p.per}</span></div>
                 <hr style="border-color:var(--color-border);margin:var(--space-sm) 0;">
                 ${p.features.map(f => `<div class="plan-feature"><i class="bi bi-check-circle-fill"></i>${f}</div>`).join('')}
-                <button class="btn-li-primary w-100 mt-3" style="justify-content:center;" id="btn-nutri-plan-${p.name.toLowerCase()}-${id}">Choose Plan</button>
+                <button class="btn-li-primary w-100 mt-3" style="justify-content:center;" id="btn-nutri-plan-${p.name.toLowerCase()}-${id}">Choose plan</button>
               </div>`}</div>`).join('')}</div>
           </div>
         </div>

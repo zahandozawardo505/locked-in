@@ -28,9 +28,9 @@ export default function Coaches() {
             "fontSize": "var(--fs-sm)"
           }}>{"Coaches"}</span>
 </div>
-<h1 className="page-title">{"\n        Find Your "}<span>{"Coach"}</span>
+<h1 className="page-title">{"\n        Find your "}<span>{"coach"}</span>
 </h1>
-<p className="page-subtitle">{"180+ verified professionals ready to take your training to the next level."}</p>
+<p className="page-subtitle">{"Certified coaches for strength, powerlifting, combat and mobility. Compare credentials, results and prices."}</p>
 </div>
 </div>
 
@@ -39,7 +39,7 @@ export default function Coaches() {
 <div className="filter-bar fade-in-up">
 <div className="search-wrap">
 <i className="bi bi-search"></i>
-<input type="text" id="coach-search" placeholder="Search coaches by name or specialty..." aria-label="Search coaches" />
+<input type="text" id="coach-search" placeholder="Search coaches by name or specialty…" aria-label="Search coaches" />
 </div>
 <button className="filter-chip active" data-filter="all" id="filter-all">{"All"}</button>
 <button className="filter-chip" data-filter="strength" id="filter-strength">{"Strength"}</button>
@@ -57,10 +57,10 @@ export default function Coaches() {
 <select className="form-select-li" style={{
           "width": "auto"
         }} id="sort-coaches" aria-label="Sort coaches">
-<option value="rating">{"Sort: Top Rated"}</option>
-<option value="price-low">{"Price: Low to High"}</option>
-<option value="price-high">{"Price: High to Low"}</option>
-<option value="experience">{"Most Experienced"}</option>
+<option value="rating">{"Sort: Top rated"}</option>
+<option value="price-low">{"Price: Low to high"}</option>
+<option value="price-high">{"Price: High to low"}</option>
+<option value="experience">{"Most experienced"}</option>
 </select>
 </div>
 
@@ -70,7 +70,7 @@ export default function Coaches() {
 <div className="coach-card">
 <div className="coach-card-img">
 <img src="/assets/coaches/coach1.jpg" alt="Coach Marcus Reid" />
-<span className="coach-specialty-badge">{"Strength & Hypertrophy"}</span>
+<span className="coach-specialty-badge">{"Strength & hypertrophy"}</span>
 <span className="coach-rating-badge"><i className="bi bi-star-fill"></i>{" 4.9"}</span>
 <span className="verified-badge"><i className="bi bi-patch-check-fill"></i>{" Verified"}</span>
 </div>
@@ -93,9 +93,9 @@ export default function Coaches() {
 </div>
 <div className="coach-tags">
 <span className="coach-tag">{"Powerlifting"}</span>
-<span className="coach-tag">{"Muscle Gain"}</span>
-<span className="coach-tag">{"Fat Loss"}</span>
-<span className="coach-tag">{"Body Recomp"}</span>
+<span className="coach-tag">{"Muscle gain"}</span>
+<span className="coach-tag">{"Fat loss"}</span>
+<span className="coach-tag">{"Body recomp"}</span>
 </div>
 <div className="coach-card-footer">
 <div className="coach-price">{"From "}<strong>{"$60"}</strong><span style={{
@@ -105,7 +105,7 @@ export default function Coaches() {
 <button className="btn-show-info" onClick={event => {
                   actions.current.openModal('marcus');
                 }} id="btn-page-coach-marcus">
-<i className="bi bi-info-circle"></i>{" Show Info\n              "}</button>
+<i className="bi bi-info-circle"></i>{" Show info\n              "}</button>
 </div>
 </div>
 </div>
@@ -140,7 +140,7 @@ export default function Coaches() {
 <span className="coach-tag">{"Conditioning"}</span>
 <span className="coach-tag">{"Cardio"}</span>
 <span className="coach-tag">{"Mobility"}</span>
-<span className="coach-tag">{"Women's Fitness"}</span>
+<span className="coach-tag">{"Women's fitness"}</span>
 </div>
 <div className="coach-card-footer">
 <div className="coach-price">{"From "}<strong>{"$50"}</strong><span style={{
@@ -150,7 +150,7 @@ export default function Coaches() {
 <button className="btn-show-info" onClick={event => {
                   actions.current.openModal('sarah');
                 }} id="btn-page-coach-sarah">
-<i className="bi bi-info-circle"></i>{" Show Info\n              "}</button>
+<i className="bi bi-info-circle"></i>{" Show info\n              "}</button>
 </div>
 </div>
 </div>
@@ -160,7 +160,7 @@ export default function Coaches() {
 <div className="coach-card">
 <div className="coach-card-img">
 <img src="/assets/coaches/coach3.jpg" alt="Coach Jake Torres" />
-<span className="coach-specialty-badge">{"Powerlifting Elite"}</span>
+<span className="coach-specialty-badge">{"Powerlifting elite"}</span>
 <span className="coach-rating-badge"><i className="bi bi-star-fill"></i>{" 4.7"}</span>
 <span className="verified-badge"><i className="bi bi-patch-check-fill"></i>{" Verified"}</span>
 </div>
@@ -185,7 +185,7 @@ export default function Coaches() {
 <span className="coach-tag">{"Deadlift"}</span>
 <span className="coach-tag">{"Squat"}</span>
 <span className="coach-tag">{"Bench"}</span>
-<span className="coach-tag">{"Meet Prep"}</span>
+<span className="coach-tag">{"Meet prep"}</span>
 </div>
 <div className="coach-card-footer">
 <div className="coach-price">{"From "}<strong>{"$75"}</strong><span style={{
@@ -195,7 +195,7 @@ export default function Coaches() {
 <button className="btn-show-info" onClick={event => {
                   actions.current.openModal('jake');
                 }} id="btn-page-coach-jake">
-<i className="bi bi-info-circle"></i>{" Show Info\n              "}</button>
+<i className="bi bi-info-circle"></i>{" Show info\n              "}</button>
 </div>
 </div>
 </div>
@@ -205,7 +205,7 @@ export default function Coaches() {
 <div className="coach-card">
 <div className="coach-card-img">
 <img src="/assets/coaches/coach4.jpg" alt="Coach Dre Williams" />
-<span className="coach-specialty-badge">{"Combat & Cardio"}</span>
+<span className="coach-specialty-badge">{"Combat & cardio"}</span>
 <span className="coach-rating-badge"><i className="bi bi-star-fill"></i>{" 4.9"}</span>
 <span className="verified-badge"><i className="bi bi-patch-check-fill"></i>{" Verified"}</span>
 </div>
@@ -230,7 +230,7 @@ export default function Coaches() {
 <span className="coach-tag">{"Boxing"}</span>
 <span className="coach-tag">{"Endurance"}</span>
 <span className="coach-tag">{"Agility"}</span>
-<span className="coach-tag">{"Fat Loss"}</span>
+<span className="coach-tag">{"Fat loss"}</span>
 </div>
 <div className="coach-card-footer">
 <div className="coach-price">{"From "}<strong>{"$55"}</strong><span style={{
@@ -240,7 +240,7 @@ export default function Coaches() {
 <button className="btn-show-info" onClick={event => {
                   actions.current.openModal('dre');
                 }} id="btn-page-coach-dre">
-<i className="bi bi-info-circle"></i>{" Show Info\n              "}</button>
+<i className="bi bi-info-circle"></i>{" Show info\n              "}</button>
 </div>
 </div>
 </div>
@@ -252,7 +252,7 @@ export default function Coaches() {
 <div className="coach-img-placeholder">
 <div className="placeholder-avatar" aria-hidden="true">LO</div>
 </div>
-<span className="coach-specialty-badge">{"Mobility & Flexibility"}</span>
+<span className="coach-specialty-badge">{"Mobility & flexibility"}</span>
 <span className="coach-rating-badge"><i className="bi bi-star-fill"></i>{" 4.6"}</span>
 <span className="verified-badge"><i className="bi bi-patch-check-fill"></i>{" Verified"}</span>
 </div>
@@ -276,7 +276,7 @@ export default function Coaches() {
 <div className="coach-tags">
 <span className="coach-tag">{"Mobility"}</span>
 <span className="coach-tag">{"Yoga"}</span>
-<span className="coach-tag">{"Injury Recovery"}</span>
+<span className="coach-tag">{"Injury recovery"}</span>
 </div>
 <div className="coach-card-footer">
 <div className="coach-price">{"From "}<strong>{"$45"}</strong><span style={{
@@ -286,7 +286,7 @@ export default function Coaches() {
 <button className="btn-show-info" onClick={event => {
                   actions.current.openModal('leila');
                 }} id="btn-page-coach-leila">
-<i className="bi bi-info-circle"></i>{" Show Info\n              "}</button>
+<i className="bi bi-info-circle"></i>{" Show info\n              "}</button>
 </div>
 </div>
 </div>
@@ -298,7 +298,7 @@ export default function Coaches() {
 <div className="coach-img-placeholder">
 <div className="placeholder-avatar" aria-hidden="true">OK</div>
 </div>
-<span className="coach-specialty-badge">{"Olympic Lifting"}</span>
+<span className="coach-specialty-badge">{"Olympic lifting"}</span>
 <span className="coach-rating-badge"><i className="bi bi-star-fill"></i>{" 4.8"}</span>
 <span className="verified-badge"><i className="bi bi-patch-check-fill"></i>{" Verified"}</span>
 </div>
@@ -320,9 +320,9 @@ export default function Coaches() {
 </div>
 </div>
 <div className="coach-tags">
-<span className="coach-tag">{"Clean & Jerk"}</span>
+<span className="coach-tag">{"Clean & jerk"}</span>
 <span className="coach-tag">{"Snatch"}</span>
-<span className="coach-tag">{"Explosive Power"}</span>
+<span className="coach-tag">{"Explosive power"}</span>
 </div>
 <div className="coach-card-footer">
 <div className="coach-price">{"From "}<strong>{"$65"}</strong><span style={{
@@ -332,7 +332,7 @@ export default function Coaches() {
 <button className="btn-show-info" onClick={event => {
                   actions.current.openModal('omar');
                 }} id="btn-page-coach-omar">
-<i className="bi bi-info-circle"></i>{" Show Info\n              "}</button>
+<i className="bi bi-info-circle"></i>{" Show info\n              "}</button>
 </div>
 </div>
 </div>
@@ -349,7 +349,7 @@ export default function Coaches() {
 <div className="modal-dialog modal-dialog-centered modal-lg">
 <div className="modal-content">
 <div className="modal-header">
-<h5 className="modal-title" id="coachModalLabel">{"Coach Profile"}</h5>
+<h5 className="modal-title" id="coachModalLabel">{"Coach profile"}</h5>
 <button type="button" className="btn-close" data-bs-dismiss="modal"></button>
 </div>
 <div className="modal-body" id="coachModalBody"></div>

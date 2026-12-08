@@ -35,14 +35,14 @@ export default function AdminApplications() {
 
 <div className="page-header d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4 fade-in-up">
 <div>
-<h1 className="h3 fw-bold mb-1">{"Professional Applications & Credentials"}</h1>
-<p className="text-body-secondary mb-0">{"Evaluate personal trainer and nutritionist credentials. Approving grants verified Coach/Nutritionist validity."}</p>
+<h1 className="h3 fw-bold mb-1">{"Professional applications & credentials"}</h1>
+<p className="text-body-secondary mb-0">{"Evaluate personal trainer and nutritionist credentials. Approving grants verified coach/nutritionist validity."}</p>
 </div>
 <div className="d-flex gap-2">
 <select id="app-status-filter" defaultValue="pending" className="form-select form-select-sm" style={{
             "width": "160px"
           }}>
-<option value="">{"All Applications"}</option>
+<option value="">{"All applications"}</option>
 <option value="pending">{"Pending"}</option>
 <option value="approved">{"Approved"}</option>
 <option value="rejected">{"Rejected"}</option>

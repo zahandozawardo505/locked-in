@@ -198,14 +198,14 @@ export default function SpecialistDashboard() {
                 className="btn-li-outline btn-sm"
                 onClick={() => handleOpenEditPlan(null)}
               >
-                <i className="bi bi-plus-circle me-1"></i> Create Plan
+                <i className="bi bi-plus-circle me-1"></i> Create plan
               </button>
               <button
                 type="button"
                 className="btn-li-primary btn-sm"
                 onClick={() => setActiveTab('plans')}
               >
-                <i className="bi bi-gear-fill me-1"></i> Edit Courses &amp; Pricing
+                <i className="bi bi-gear-fill me-1"></i> Edit courses &amp; pricing
               </button>
             </div>
           </div>
@@ -225,7 +225,7 @@ export default function SpecialistDashboard() {
             className={`spec-nav-tab ${activeTab === 'plans' ? 'active' : ''}`}
             onClick={() => setActiveTab('plans')}
           >
-            <i className="bi bi-journal-bookmark"></i> Courses &amp; Pricing
+            <i className="bi bi-journal-bookmark"></i> Courses &amp; pricing
             <span className="spec-tab-badge">{plans.length}</span>
           </button>
           <button
@@ -243,7 +243,7 @@ export default function SpecialistDashboard() {
             className={`spec-nav-tab ${activeTab === 'clients' ? 'active' : ''}`}
             onClick={() => setActiveTab('clients')}
           >
-            <i className="bi bi-people"></i> Active Clients
+            <i className="bi bi-people"></i> Active clients
             <span className="spec-tab-badge">{clients.length}</span>
           </button>
           <button
@@ -251,14 +251,14 @@ export default function SpecialistDashboard() {
             className={`spec-nav-tab ${activeTab === 'revenue' ? 'active' : ''}`}
             onClick={() => setActiveTab('revenue')}
           >
-            <i className="bi bi-cash-stack"></i> Revenue &amp; Payouts
+            <i className="bi bi-cash-stack"></i> Revenue &amp; payouts
           </button>
           <button
             type="button"
             className={`spec-nav-tab ${activeTab === 'profile' ? 'active' : ''}`}
             onClick={() => setActiveTab('profile')}
           >
-            <i className="bi bi-person-circle"></i> Specialist Profile
+            <i className="bi bi-person-circle"></i> Specialist profile
           </button>
         </div>
 
@@ -274,7 +274,7 @@ export default function SpecialistDashboard() {
                   </div>
                   <div>
                     <div className="spec-stat-value">${financials.mrr.toLocaleString()}</div>
-                    <div className="spec-stat-label">Monthly Revenue (MRR)</div>
+                    <div className="spec-stat-label">Monthly revenue (MRR)</div>
                     <div className="spec-stat-trend up">
                       <i className="bi bi-arrow-up-short"></i> +14.2% this month
                     </div>
@@ -289,7 +289,7 @@ export default function SpecialistDashboard() {
                   </div>
                   <div>
                     <div className="spec-stat-value">{clients.length}</div>
-                    <div className="spec-stat-label">Active Trainees</div>
+                    <div className="spec-stat-label">Active trainees</div>
                     <div className="spec-stat-trend up">
                       <i className="bi bi-plus"></i> 3 new this week
                     </div>
@@ -304,7 +304,7 @@ export default function SpecialistDashboard() {
                   </div>
                   <div>
                     <div className="spec-stat-value">{totalApplicantsCount}</div>
-                    <div className="spec-stat-label">Total Course Applicants</div>
+                    <div className="spec-stat-label">Total course applicants</div>
                     <div className="spec-stat-trend up">
                       <span className="text-warning">{pendingAppsCount} pending review</span>
                     </div>
@@ -319,13 +319,13 @@ export default function SpecialistDashboard() {
                   </div>
                   <div>
                     <div className="spec-stat-value">${financials.availableBalance.toLocaleString()}</div>
-                    <div className="spec-stat-label">Available Payout</div>
+                    <div className="spec-stat-label">Available payout</div>
                     <button
                       type="button"
                       className="btn btn-link p-0 text-primary small text-decoration-none"
                       onClick={() => setShowWithdrawModal(true)}
                     >
-                      Withdraw Funds →
+                      Withdraw funds →
                     </button>
                   </div>
                 </div>
@@ -346,7 +346,7 @@ export default function SpecialistDashboard() {
                   className="btn btn-sm btn-outline-warning"
                   onClick={() => setActiveTab('applications')}
                 >
-                  Review Applications
+                  Review applications
                 </button>
               </div>
             )}
@@ -357,7 +357,7 @@ export default function SpecialistDashboard() {
                 <div className="spec-panel">
                   <div className="spec-panel-header">
                     <h3 className="spec-panel-title">
-                      <i className="bi bi-bar-chart-fill"></i> Monthly Revenue Growth (Last 6 Months)
+                      <i className="bi bi-bar-chart-fill"></i> Monthly revenue growth (last 6 months)
                     </h3>
                     <span className="text-muted small">Updated in real-time</span>
                   </div>
@@ -381,8 +381,8 @@ export default function SpecialistDashboard() {
                   </div>
 
                   <div className="d-flex justify-content-between pt-4 text-muted small">
-                    <span>Lifetime Gross Platform Volume: <strong>${financials.totalLifetime.toLocaleString()}</strong></span>
-                    <span>Average Client Retainer: <strong>${financials.averageClientValue}/mo</strong></span>
+                    <span>Lifetime gross platform volume: <strong>${financials.totalLifetime.toLocaleString()}</strong></span>
+                    <span>Average client retainer: <strong>${financials.averageClientValue}/mo</strong></span>
                   </div>
                 </div>
 
@@ -390,14 +390,14 @@ export default function SpecialistDashboard() {
                 <div className="spec-panel">
                   <div className="spec-panel-header">
                     <h3 className="spec-panel-title">
-                      <i className="bi bi-journal-check"></i> Active Coaching Courses &amp; Pricing
+                      <i className="bi bi-journal-check"></i> Active coaching courses &amp; pricing
                     </h3>
                     <button
                       type="button"
                       className="btn btn-sm btn-link text-primary text-decoration-none"
                       onClick={() => setActiveTab('plans')}
                     >
-                      Manage All Plans →
+                      Manage all plans →
                     </button>
                   </div>
 
@@ -405,7 +405,7 @@ export default function SpecialistDashboard() {
                     {plans.map((p) => (
                       <div key={p.id} className="col-md-4">
                         <div className={`plan-management-card ${p.featured ? 'featured' : ''}`}>
-                          {p.featured && <span className="plan-featured-tag">Most Popular</span>}
+                          {p.featured && <span className="plan-featured-tag">Most popular</span>}
                           <div className="plan-title-lg">{p.name}</div>
                           <div className="plan-price-display">
                             ${p.price}<span>{p.billing}</span>
@@ -431,7 +431,7 @@ export default function SpecialistDashboard() {
                             className="btn-li-outline btn-sm w-100 mt-auto"
                             onClick={() => handleOpenEditPlan(p)}
                           >
-                            <i className="bi bi-pencil-square me-1"></i> Edit Course &amp; Price
+                            <i className="bi bi-pencil-square me-1"></i> Edit course &amp; price
                           </button>
                         </div>
                       </div>
@@ -472,7 +472,7 @@ export default function SpecialistDashboard() {
                     className="btn-li-outline btn-sm w-100 mt-3"
                     onClick={() => setActiveTab('clients')}
                   >
-                    View All Trainees
+                    View all trainees
                   </button>
                 </div>
 
@@ -480,7 +480,7 @@ export default function SpecialistDashboard() {
                 <div className="spec-panel">
                   <div className="spec-panel-header">
                     <h3 className="spec-panel-title">
-                      <i className="bi bi-envelope-open"></i> Recent Inquiries
+                      <i className="bi bi-envelope-open"></i> Recent inquiries
                     </h3>
                   </div>
 
@@ -500,7 +500,7 @@ export default function SpecialistDashboard() {
                             setActiveTab('applications');
                           }}
                         >
-                          View Details &amp; Respond →
+                          View details &amp; respond →
                         </button>
                       </div>
                     ))}
@@ -516,7 +516,7 @@ export default function SpecialistDashboard() {
           <div className="fade-in-up">
             <div className="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
               <div>
-                <h2 className="h4 fw-bold text-heading mb-1">Your Coaching Courses &amp; Pricing Tiers</h2>
+                <h2 className="h4 fw-bold text-heading mb-1">Your coaching courses &amp; pricing tiers</h2>
                 <p className="text-muted mb-0">
                   Control what trainees pay, course titles, descriptions, and the exact checklist of what's included.
                 </p>
@@ -526,7 +526,7 @@ export default function SpecialistDashboard() {
                 className="btn-li-primary"
                 onClick={() => handleOpenEditPlan(null)}
               >
-                <i className="bi bi-plus-lg me-1"></i> Add New Course / Plan
+                <i className="bi bi-plus-lg me-1"></i> Add new course / plan
               </button>
             </div>
 
@@ -534,7 +534,7 @@ export default function SpecialistDashboard() {
               {plans.map((p) => (
                 <div key={p.id} className="col-md-6 col-lg-4">
                   <div className={`plan-management-card ${p.featured ? 'featured' : ''}`}>
-                    {p.featured && <span className="plan-featured-tag">Most Popular</span>}
+                    {p.featured && <span className="plan-featured-tag">Most popular</span>}
 
                     <div className="plan-header-top">
                       <div className="plan-title-lg">{p.name}</div>
@@ -554,7 +554,7 @@ export default function SpecialistDashboard() {
                       <span><strong>{p.applicantsCount || 0}</strong> People Applied · <strong>{p.enrolledCount || 0}</strong> Enrolled</span>
                     </div>
 
-                    <div className="plan-includes-heading">What's Included in this Course:</div>
+                    <div className="plan-includes-heading">What's included in this course:</div>
                     <ul className="plan-feature-list">
                       {p.includes.map((item, idx) => (
                         <li key={idx} className="plan-feature-item">
@@ -570,12 +570,12 @@ export default function SpecialistDashboard() {
                         className="btn-li-primary btn-sm flex-fill justify-content-center"
                         onClick={() => handleOpenEditPlan(p)}
                       >
-                        <i className="bi bi-pencil-square me-1"></i> Change Price &amp; Details
+                        <i className="bi bi-pencil-square me-1"></i> Change price &amp; details
                       </button>
                       <button
                         type="button"
                         className="btn-li-danger btn-sm"
-                        title="Delete Course"
+                        title="Delete course"
                         onClick={() => handleDeletePlan(p.id)}
                       >
                         <i className="bi bi-trash"></i>
@@ -593,17 +593,17 @@ export default function SpecialistDashboard() {
           <div className="fade-in-up">
             <div className="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
               <div>
-                <h2 className="h4 fw-bold text-heading mb-1">Trainee Course Applications &amp; Inquiries</h2>
+                <h2 className="h4 fw-bold text-heading mb-1">Trainee course applications &amp; inquiries</h2>
                 <p className="text-muted mb-0">
                   Review trainees who applied to your coaching programs. Accept candidates to enroll them directly into your client roster.
                 </p>
               </div>
               <div className="d-flex gap-2">
                 <span className="badge bg-surface border p-2 text-muted">
-                  Total Inquiries: <strong className="text-heading">{applications.length}</strong>
+                  Total inquiries: <strong className="text-heading">{applications.length}</strong>
                 </span>
                 <span className="badge bg-warning-soft text-warning border border-warning p-2">
-                  Pending Review: <strong>{pendingAppsCount}</strong>
+                  Pending review: <strong>{pendingAppsCount}</strong>
                 </span>
               </div>
             </div>
@@ -614,8 +614,8 @@ export default function SpecialistDashboard() {
                   <thead>
                     <tr>
                       <th>Trainee</th>
-                      <th>Applied Course</th>
-                      <th>Goal &amp; Focus</th>
+                      <th>Applied course</th>
+                      <th>Goal &amp; focus</th>
                       <th>Experience</th>
                       <th>Date</th>
                       <th>Status</th>
@@ -659,7 +659,7 @@ export default function SpecialistDashboard() {
                                 <button
                                   type="button"
                                   className="btn btn-sm btn-success px-2 py-1"
-                                  title="Accept & Enroll Trainee"
+                                  title="Accept & enroll trainee"
                                   onClick={() => handleUpdateAppStatus(app.id, 'accepted')}
                                 >
                                   <i className="bi bi-check-lg"></i> Accept
@@ -667,7 +667,7 @@ export default function SpecialistDashboard() {
                                 <button
                                   type="button"
                                   className="btn btn-sm btn-outline-danger px-2 py-1"
-                                  title="Decline Application"
+                                  title="Decline application"
                                   onClick={() => handleUpdateAppStatus(app.id, 'declined')}
                                 >
                                   <i className="bi bi-x-lg"></i>
@@ -679,7 +679,7 @@ export default function SpecialistDashboard() {
                                 className="btn btn-sm btn-outline-secondary px-2 py-1"
                                 onClick={() => setSelectedApp(app)}
                               >
-                                View Note
+                                View note
                               </button>
                             )}
                           </div>
@@ -708,7 +708,7 @@ export default function SpecialistDashboard() {
                 className="btn-li-outline btn-sm"
                 onClick={() => alert('Client workout builder opened. Select an athlete to assign new mesocycle.')}
               >
-                <i className="bi bi-clipboard2-pulse me-1"></i> Assign Workout Plan
+                <i className="bi bi-clipboard2-pulse me-1"></i> Assign workout plan
               </button>
             </div>
 
@@ -718,11 +718,11 @@ export default function SpecialistDashboard() {
                   <thead>
                     <tr>
                       <th>Client</th>
-                      <th>Enrolled Course</th>
-                      <th>Start Date</th>
-                      <th>Adherence Rate</th>
-                      <th>Latest Progress Metric</th>
-                      <th>Next Check-in</th>
+                      <th>Enrolled course</th>
+                      <th>Start date</th>
+                      <th>Adherence rate</th>
+                      <th>Latest progress metric</th>
+                      <th>Next check-in</th>
                       <th>Status</th>
                     </tr>
                   </thead>
@@ -774,7 +774,7 @@ export default function SpecialistDashboard() {
           <div className="fade-in-up">
             <div className="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
               <div>
-                <h2 className="h4 fw-bold text-heading mb-1">Financials, Revenue &amp; Payouts</h2>
+                <h2 className="h4 fw-bold text-heading mb-1">Financials, revenue &amp; payouts</h2>
                 <p className="text-muted mb-0">
                   Track course subscription earnings, average trainee value, and withdraw available funds.
                 </p>
@@ -797,7 +797,7 @@ export default function SpecialistDashboard() {
                   </div>
                   <div>
                     <div className="spec-stat-value">${financials.mrr.toLocaleString()}</div>
-                    <div className="spec-stat-label">Monthly Recurring Revenue</div>
+                    <div className="spec-stat-label">Monthly recurring revenue</div>
                     <div className="spec-stat-trend up">Calculated from active subscriptions</div>
                   </div>
                 </div>
@@ -810,7 +810,7 @@ export default function SpecialistDashboard() {
                   </div>
                   <div>
                     <div className="spec-stat-value">${financials.availableBalance.toLocaleString()}</div>
-                    <div className="spec-stat-label">Available to Cash Out</div>
+                    <div className="spec-stat-label">Available to cash out</div>
                     <div className="text-muted small">No hold period on verified accounts</div>
                   </div>
                 </div>
@@ -823,7 +823,7 @@ export default function SpecialistDashboard() {
                   </div>
                   <div>
                     <div className="spec-stat-value">${financials.totalLifetime.toLocaleString()}</div>
-                    <div className="spec-stat-label">Lifetime Platform Volume</div>
+                    <div className="spec-stat-label">Lifetime platform volume</div>
                     <div className="text-muted small">2025 - Present</div>
                   </div>
                 </div>
@@ -834,7 +834,7 @@ export default function SpecialistDashboard() {
             <div className="spec-panel p-0 overflow-hidden">
               <div className="p-3 border-bottom d-flex justify-content-between align-items-center">
                 <h3 className="spec-panel-title m-0">
-                  <i className="bi bi-receipt"></i> Recent Subscription Transactions
+                  <i className="bi bi-receipt"></i> Recent subscription transactions
                 </h3>
                 <span className="text-muted small">Automatic payout processing via Stripe Connect</span>
               </div>
@@ -845,7 +845,7 @@ export default function SpecialistDashboard() {
                     <tr>
                       <th>Tx ID</th>
                       <th>Client</th>
-                      <th>Course Plan</th>
+                      <th>Course plan</th>
                       <th>Amount</th>
                       <th>Date</th>
                       <th>Status</th>
@@ -880,7 +880,7 @@ export default function SpecialistDashboard() {
           <div className="fade-in-up">
             <div className="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
               <div>
-                <h2 className="h4 fw-bold text-heading mb-1">Manage Specialist Profile &amp; Bio</h2>
+                <h2 className="h4 fw-bold text-heading mb-1">Manage specialist profile &amp; bio</h2>
                 <p className="text-muted mb-0">
                   This information is displayed publicly on your coach directory page and modal profiles.
                 </p>
@@ -898,7 +898,7 @@ export default function SpecialistDashboard() {
                   <form onSubmit={handleSaveProfile}>
                     <div className="row g-3 mb-3">
                       <div className="col-md-6">
-                        <label className="form-label" htmlFor="spec-name">Full Professional Name</label>
+                        <label className="form-label" htmlFor="spec-name">Full professional name</label>
                         <input
                           id="spec-name"
                           type="text"
@@ -910,7 +910,7 @@ export default function SpecialistDashboard() {
                       </div>
 
                       <div className="col-md-6">
-                        <label className="form-label" htmlFor="spec-title">Professional Headline / Title</label>
+                        <label className="form-label" htmlFor="spec-title">Professional headline / title</label>
                         <input
                           id="spec-title"
                           type="text"
@@ -922,7 +922,7 @@ export default function SpecialistDashboard() {
                       </div>
 
                       <div className="col-md-6">
-                        <label className="form-label" htmlFor="spec-email">Contact Email</label>
+                        <label className="form-label" htmlFor="spec-email">Contact email</label>
                         <input
                           id="spec-email"
                           type="email"
@@ -945,7 +945,7 @@ export default function SpecialistDashboard() {
                       </div>
 
                       <div className="col-md-6">
-                        <label className="form-label" htmlFor="spec-rate">Base Hourly Consultation Rate ($)</label>
+                        <label className="form-label" htmlFor="spec-rate">Base hourly consultation rate ($)</label>
                         <div className="input-group">
                           <span className="input-group-text bg-surface-alt border text-muted">$</span>
                           <input
@@ -960,7 +960,7 @@ export default function SpecialistDashboard() {
                       </div>
 
                       <div className="col-md-6">
-                        <label className="form-label" htmlFor="spec-certifications">Certifications &amp; Accreditations</label>
+                        <label className="form-label" htmlFor="spec-certifications">Certifications &amp; accreditations</label>
                         <input
                           id="spec-certifications"
                           type="text"
@@ -971,7 +971,7 @@ export default function SpecialistDashboard() {
                       </div>
 
                       <div className="col-12">
-                        <label className="form-label" htmlFor="spec-bio">Biography &amp; Coaching Philosophy</label>
+                        <label className="form-label" htmlFor="spec-bio">Biography &amp; coaching philosophy</label>
                         <textarea
                           id="spec-bio"
                           rows="4"
@@ -982,7 +982,7 @@ export default function SpecialistDashboard() {
                       </div>
 
                       <div className="col-md-6">
-                        <label className="form-label" htmlFor="spec-instagram">Instagram / Social Handle</label>
+                        <label className="form-label" htmlFor="spec-instagram">Instagram / social handle</label>
                         <input
                           id="spec-instagram"
                           type="text"
@@ -993,7 +993,7 @@ export default function SpecialistDashboard() {
                       </div>
 
                       <div className="col-md-6">
-                        <label className="form-label" htmlFor="spec-location">Location / Remote Services</label>
+                        <label className="form-label" htmlFor="spec-location">Location / remote services</label>
                         <input
                           id="spec-location"
                           type="text"
@@ -1008,7 +1008,7 @@ export default function SpecialistDashboard() {
                     {profileSaveError && <p className="alert alert-danger" role="alert">{profileSaveError}</p>}
                     <div className="d-flex justify-content-end gap-2 pt-3 border-top">
                       <button type="submit" className="btn-li-primary" disabled={pictureBusy}>
-                        <i className="bi bi-save me-1"></i> Save Profile Changes
+                        <i className="bi bi-save me-1"></i> Save profile changes
                       </button>
                     </div>
                   </form>
@@ -1018,7 +1018,7 @@ export default function SpecialistDashboard() {
               {/* Profile Card Preview */}
               <div className="col-lg-4">
                 <div className="spec-panel">
-                  <h4 className="h6 text-muted uppercase fw-bold mb-3">Live Directory Card Preview</h4>
+                  <h4 className="h6 text-muted uppercase fw-bold mb-3">Live directory card preview</h4>
 
                   <div className="pro-card" style={{ maxWidth: '320px', margin: '0 auto' }}>
                     <div className="pro-card-img-wrap" style={{ height: '200px' }}>
@@ -1065,7 +1065,7 @@ export default function SpecialistDashboard() {
 
             <form onSubmit={handleSavePlan}>
               <div className="mb-3">
-                <label className="form-label" htmlFor="plan-name-input">Course / Plan Title *</label>
+                <label className="form-label" htmlFor="plan-name-input">Course / plan title *</label>
                 <input
                   id="plan-name-input"
                   type="text"
@@ -1079,7 +1079,7 @@ export default function SpecialistDashboard() {
 
               <div className="row g-3 mb-3">
                 <div className="col-6">
-                  <label className="form-label" htmlFor="plan-price-input">Course Price ($) *</label>
+                  <label className="form-label" htmlFor="plan-price-input">Course price ($) *</label>
                   <div className="input-group">
                     <span className="input-group-text bg-surface-alt border text-muted">$</span>
                     <input
@@ -1096,7 +1096,7 @@ export default function SpecialistDashboard() {
                 </div>
 
                 <div className="col-6">
-                  <label className="form-label" htmlFor="plan-billing-input">Billing Interval</label>
+                  <label className="form-label" htmlFor="plan-billing-input">Billing interval</label>
                   <select
                     id="plan-billing-input"
                     className="form-select"
@@ -1111,7 +1111,7 @@ export default function SpecialistDashboard() {
               </div>
 
               <div className="mb-3">
-                <label className="form-label" htmlFor="plan-desc-input">Short Description / Target Audience</label>
+                <label className="form-label" htmlFor="plan-desc-input">Short description / target audience</label>
                 <input
                   id="plan-desc-input"
                   type="text"
@@ -1131,14 +1131,14 @@ export default function SpecialistDashboard() {
                   onChange={(e) => setPlanForm({ ...planForm, featured: e.target.checked })}
                 />
                 <label className="form-check-label text-heading small" htmlFor="plan-featured-check">
-                  Highlight as "Most Popular" Plan
+                  Highlight as "Most popular" plan
                 </label>
               </div>
 
               {/* What's Included Editor */}
               <div className="mb-3">
                 <label className="form-label d-flex justify-content-between align-items-center">
-                  <span>What's Included in this Course:</span>
+                  <span>What's included in this course:</span>
                   <span className="text-muted small">({planForm.includes.length} items)</span>
                 </label>
 
@@ -1146,7 +1146,7 @@ export default function SpecialistDashboard() {
                   <input
                     type="text"
                     className="form-control form-control-sm"
-                    placeholder="Add deliverable (e.g. Weekly Video Check-in)..."
+                    placeholder="Add deliverable (e.g. Weekly Video Check-in)…"
                     value={newFeatureText}
                     onChange={(e) => setNewFeatureText(e.target.value)}
                     onKeyDown={(e) => {
@@ -1195,7 +1195,7 @@ export default function SpecialistDashboard() {
                   Cancel
                 </button>
                 <button type="submit" className="btn-li-primary btn-sm">
-                  <i className="bi bi-check-lg me-1"></i> Save Course &amp; Pricing
+                  <i className="bi bi-check-lg me-1"></i> Save course &amp; pricing
                 </button>
               </div>
             </form>
@@ -1217,17 +1217,17 @@ export default function SpecialistDashboard() {
             </div>
 
             <div className="mb-3">
-              <div className="text-muted small">Selected Course</div>
+              <div className="text-muted small">Selected course</div>
               <div className="fw-bold text-primary">{selectedApp.planName}</div>
             </div>
 
             <div className="mb-3">
-              <div className="text-muted small">Trainee Goal</div>
+              <div className="text-muted small">Trainee goal</div>
               <div className="fw-semi text-heading">{selectedApp.goal}</div>
             </div>
 
             <div className="mb-3">
-              <div className="text-muted small">Trainee Introduction &amp; Background</div>
+              <div className="text-muted small">Trainee introduction &amp; background</div>
               <div className="p-3 bg-surface-alt rounded border text-text small mt-1">
                 "{selectedApp.note}"
               </div>
@@ -1255,7 +1255,7 @@ export default function SpecialistDashboard() {
                     className="btn-li-primary btn-sm"
                     onClick={() => handleUpdateAppStatus(selectedApp.id, 'accepted')}
                   >
-                    Accept &amp; Enroll
+                    Accept &amp; enroll
                   </button>
                 </>
               )}
@@ -1271,13 +1271,13 @@ export default function SpecialistDashboard() {
             <div className="pro-benefit-icon green mx-auto mb-3" style={{ width: '60px', height: '60px', fontSize: '1.8rem' }}>
               <i className="bi bi-bank"></i>
             </div>
-            <h3 className="h4 fw-bold text-heading mb-2">Withdraw Payout Balance</h3>
+            <h3 className="h4 fw-bold text-heading mb-2">Withdraw payout balance</h3>
             <p className="text-muted small mb-4">
               Payouts are transferred directly to your verified bank account via Stripe Connect.
             </p>
 
             <div className="p-3 bg-surface-alt rounded border mb-4">
-              <div className="text-muted small">Available for Instant Payout</div>
+              <div className="text-muted small">Available for instant payout</div>
               <div className="fs-2 fw-bold text-primary">${financials.availableBalance.toLocaleString()}</div>
             </div>
 

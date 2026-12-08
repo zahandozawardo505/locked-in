@@ -17,13 +17,13 @@ export default function CommunityPosts() {
 <div className="posts-page-header fade-in-up">
 <div className="posts-header-left">
 <a href="/community" className="posts-back-link">
-<i className="bi bi-arrow-left"></i>{" Back to Community\n          "}</a>
+<i className="bi bi-arrow-left"></i>{" Back to community\n          "}</a>
 <h1 className="posts-page-title">
-{"Community Posts\n          "}</h1>
+{"Community posts\n          "}</h1>
 <p className="posts-header-sub">{"Real stories, real results. Browse the latest from our fitness family."}</p>
 </div>
 <a href="/community" className="btn-li-primary">
-<i className="bi bi-plus-lg"></i>{" Create Post\n        "}</a>
+<i className="bi bi-plus-lg"></i>{" Create post\n        "}</a>
 </div>
 
 <div className="posts-filters-bar fade-in-up fade-in-up-delay-1" id="posts-filters-bar">
@@ -41,8 +41,8 @@ export default function CommunityPosts() {
 <span className="feed-count" id="feed-count"></span>
 <select className="feed-sort-select" id="feed-sort" aria-label="Sort posts">
 <option value="newest">{"Newest"}</option>
-<option value="popular">{"Most Liked"}</option>
-<option value="comments">{"Most Comments"}</option>
+<option value="popular">{"Most liked"}</option>
+<option value="comments">{"Most comments"}</option>
 </select>
 </div>
 </div>
@@ -64,19 +64,19 @@ export default function CommunityPosts() {
 
 <div className="widget fade-in-up fade-in-up-delay-2">
 <div className="widget-title">
-<i className="bi bi-trophy-fill text-warning"></i>{" Top Contributors\n            "}</div>
+<i className="bi bi-trophy-fill text-warning"></i>{" Top contributors\n            "}</div>
 <div className="contributor-list" id="contributor-list"></div>
 </div>
 
 <div className="widget fade-in-up fade-in-up-delay-3">
 <div className="widget-title">
-<i className="bi bi-bar-chart-fill text-primary"></i>{" Activity This Week\n            "}</div>
+<i className="bi bi-bar-chart-fill text-primary"></i>{" Activity this week\n            "}</div>
 <div className="activity-stats" id="activity-stats"></div>
 </div>
 
 <div className="widget fade-in-up fade-in-up-delay-3">
 <div className="widget-title">
-<i className="bi bi-hash text-accent"></i>{" Trending Tags\n            "}</div>
+<i className="bi bi-hash text-accent"></i>{" Trending tags\n            "}</div>
 <div className="tags-cloud" id="tags-cloud"></div>
 </div>
 
@@ -84,7 +84,7 @@ export default function CommunityPosts() {
               "animationDelay": "0.5s"
             }}>
 <div className="widget-title">
-<i className="bi bi-shield-check text-success"></i>{" Community Guidelines\n            "}</div>
+<i className="bi bi-shield-check text-success"></i>{" Community guidelines\n            "}</div>
 <ul className="guidelines-list">
 <li><i className="bi bi-check2-circle text-success"></i>{"Be supportive & encouraging"}</li>
 <li><i className="bi bi-check2-circle text-success"></i>{"Share evidence-based advice"}</li>
@@ -102,7 +102,7 @@ export default function CommunityPosts() {
 <div className="modal-dialog modal-dialog-centered">
 <div className="modal-content">
 <div className="modal-header">
-<h5 className="modal-title"><i className="bi bi-flag text-danger me-2"></i>{"Report Post"}</h5>
+<h5 className="modal-title"><i className="bi bi-flag text-danger me-2"></i>{"Report post"}</h5>
 <button type="button" className="btn-close" data-bs-dismiss="modal"></button>
 </div>
 <div className="modal-body">
@@ -122,7 +122,7 @@ export default function CommunityPosts() {
 <div className="modal-footer">
 <button type="button" className="btn-li-outline" data-bs-dismiss="modal">{"Cancel"}</button>
 <button type="button" className="btn-li-danger" id="submit-report-btn">
-<i className="bi bi-flag-fill"></i>{" Submit Report\n          "}</button>
+<i className="bi bi-flag-fill"></i>{" Submit report\n          "}</button>
 </div>
 </div>
 </div>

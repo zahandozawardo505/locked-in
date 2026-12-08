@@ -152,11 +152,11 @@ function EditProfileForm({
                     <button className="btn btn-outline-secondary" type="button" onClick={resetForm} disabled={!dirty}>Reset unsaved changes</button>
                     <a className="btn btn-outline-secondary" href={profileHref} onClick={event => {
                   if (dirty && !window.confirm('Discard unsaved changes and return to your profile?')) event.preventDefault();
-                }}>Cancel / View profile</a>
+                }}>Cancel / view profile</a>
                   </div>
                 </form>
                 <ChangePasswordForm profileId={profileId} />
-              </> : <p className="alert alert-warning" role="alert">Sample profile not found. Choose a test user on the Profile page.</p>}
+              </> : <p className="alert alert-warning" role="alert">Sample profile not found. Choose a test user on the profile page.</p>}
             {!values && <a className="d-inline-block mt-3" href="/profile">Back to profiles</a>}
           </div>
         </div>

@@ -112,7 +112,7 @@ export default function Register() {
               </form>
 
             <p className="small mt-3">Already have an account? <a href="/login">Log in</a></p>
-            <a className="btn btn-success btn-sm px-3" href="/professionals/apply">Sign up as a Professional</a>
+            <a className="btn btn-success btn-sm px-3" href="/professionals/apply">Sign up as a professional</a>
           </div>
         </div>
       </main>

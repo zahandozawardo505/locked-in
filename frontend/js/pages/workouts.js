@@ -19,43 +19,43 @@ export default function initialize() {
   /* ── Demo data ────────────────────────────────────────────── */
   const UNIT = 'kg';
 
-  const GOALS     = ['Strength', 'Muscle Gain', 'Fat Loss', 'Endurance'];
+  const GOALS     = ['Strength', 'Muscle gain', 'Fat loss', 'Endurance'];
   const LEVELS    = ['Beginner', 'Intermediate', 'Advanced'];
-  const MUSCLES   = ['Chest', 'Back', 'Shoulders', 'Arms', 'Legs', 'Core', 'Full Body'];
+  const MUSCLES   = ['Chest', 'Back', 'Shoulders', 'Arms', 'Legs', 'Core', 'Full body'];
   const EQUIPMENT = ['Barbell', 'Dumbbells', 'Cable', 'Machine', 'Kettlebell', 'Bodyweight'];
 
   const EXERCISES = [
-    { id: 'bench-press',       name: 'Barbell Bench Press',    muscle: 'Chest',     equipment: 'Barbell',    goals: ['Strength', 'Muscle Gain'],              tip: 'Pin your shoulder blades back and drive through your feet.' },
-    { id: 'incline-db-press',  name: 'Incline Dumbbell Press', muscle: 'Chest',     equipment: 'Dumbbells',  goals: ['Muscle Gain'],                          tip: 'Set the bench to about 30° and lower the dumbbells to upper-chest level.' },
-    { id: 'push-up',           name: 'Push-Up',                muscle: 'Chest',     equipment: 'Bodyweight', goals: ['Muscle Gain', 'Endurance', 'Fat Loss'], tip: 'Keep a straight line from head to heels and touch the floor with your chest.' },
-    { id: 'overhead-press',    name: 'Overhead Press',         muscle: 'Shoulders', equipment: 'Barbell',    goals: ['Strength', 'Muscle Gain'],              tip: 'Squeeze your glutes and press the bar in a straight line over mid-foot.' },
-    { id: 'lateral-raise',     name: 'Dumbbell Lateral Raise', muscle: 'Shoulders', equipment: 'Dumbbells',  goals: ['Muscle Gain'],                          tip: 'Lead with the elbows and stop at shoulder height.' },
-    { id: 'face-pull',         name: 'Face Pull',              muscle: 'Shoulders', equipment: 'Cable',      goals: ['Muscle Gain', 'Endurance'],             tip: 'Pull the rope towards your eyes and rotate your hands outward.' },
+    { id: 'bench-press',       name: 'Barbell Bench Press',    muscle: 'Chest',     equipment: 'Barbell',    goals: ['Strength', 'Muscle gain'],              tip: 'Pin your shoulder blades back and drive through your feet.' },
+    { id: 'incline-db-press',  name: 'Incline Dumbbell Press', muscle: 'Chest',     equipment: 'Dumbbells',  goals: ['Muscle gain'],                          tip: 'Set the bench to about 30° and lower the dumbbells to upper-chest level.' },
+    { id: 'push-up',           name: 'Push-Up',                muscle: 'Chest',     equipment: 'Bodyweight', goals: ['Muscle gain', 'Endurance', 'Fat loss'], tip: 'Keep a straight line from head to heels and touch the floor with your chest.' },
+    { id: 'overhead-press',    name: 'Overhead Press',         muscle: 'Shoulders', equipment: 'Barbell',    goals: ['Strength', 'Muscle gain'],              tip: 'Squeeze your glutes and press the bar in a straight line over mid-foot.' },
+    { id: 'lateral-raise',     name: 'Dumbbell Lateral Raise', muscle: 'Shoulders', equipment: 'Dumbbells',  goals: ['Muscle gain'],                          tip: 'Lead with the elbows and stop at shoulder height.' },
+    { id: 'face-pull',         name: 'Face Pull',              muscle: 'Shoulders', equipment: 'Cable',      goals: ['Muscle gain', 'Endurance'],             tip: 'Pull the rope towards your eyes and rotate your hands outward.' },
     { id: 'deadlift',          name: 'Deadlift',               muscle: 'Back',      equipment: 'Barbell',    goals: ['Strength'],                             tip: 'Brace hard, keep the bar against your legs and push the floor away.' },
-    { id: 'pull-up',           name: 'Pull-Up',                muscle: 'Back',      equipment: 'Bodyweight', goals: ['Strength', 'Muscle Gain'],              tip: 'Start from a dead hang and pull until your chin clears the bar.' },
-    { id: 'barbell-row',       name: 'Barbell Row',            muscle: 'Back',      equipment: 'Barbell',    goals: ['Strength', 'Muscle Gain'],              tip: 'Hinge to about 45° and pull the bar to your lower ribs.' },
-    { id: 'lat-pulldown',      name: 'Lat Pulldown',           muscle: 'Back',      equipment: 'Cable',      goals: ['Muscle Gain'],                          tip: 'Pull the bar to your upper chest while keeping your torso tall.' },
-    { id: 'db-row',            name: 'One-Arm Dumbbell Row',   muscle: 'Back',      equipment: 'Dumbbells',  goals: ['Muscle Gain'],                          tip: 'Brace on the bench and row the dumbbell toward your hip.' },
-    { id: 'db-curl',           name: 'Dumbbell Curl',          muscle: 'Arms',      equipment: 'Dumbbells',  goals: ['Muscle Gain'],                          tip: 'Keep your elbows pinned to your sides and avoid swinging.' },
-    { id: 'triceps-pushdown',  name: 'Cable Triceps Pushdown', muscle: 'Arms',      equipment: 'Cable',      goals: ['Muscle Gain'],                          tip: 'Lock your elbows in place and fully straighten your arms at the bottom.' },
-    { id: 'back-squat',        name: 'Back Squat',             muscle: 'Legs',      equipment: 'Barbell',    goals: ['Strength', 'Muscle Gain'],              tip: 'Sit down between your hips with knees tracking over your toes.' },
-    { id: 'romanian-deadlift', name: 'Romanian Deadlift',      muscle: 'Legs',      equipment: 'Barbell',    goals: ['Muscle Gain'],                          tip: 'Push your hips back with soft knees until you feel the hamstrings stretch.' },
-    { id: 'leg-press',         name: 'Leg Press',              muscle: 'Legs',      equipment: 'Machine',    goals: ['Muscle Gain'],                          tip: 'Lower until your knees reach about 90° without your lower back lifting.' },
-    { id: 'walking-lunge',     name: 'Walking Lunge',          muscle: 'Legs',      equipment: 'Dumbbells',  goals: ['Muscle Gain', 'Fat Loss'],              tip: 'Take long steps and let the back knee lightly touch the floor.' },
-    { id: 'goblet-squat',      name: 'Goblet Squat',           muscle: 'Legs',      equipment: 'Kettlebell', goals: ['Muscle Gain', 'Endurance'],             tip: 'Hold the bell at your chest and keep your elbows inside your knees.' },
-    { id: 'calf-raise',        name: 'Standing Calf Raise',    muscle: 'Legs',      equipment: 'Machine',    goals: ['Muscle Gain', 'Endurance'],             tip: 'Pause for a second at the top and lower all the way down.' },
+    { id: 'pull-up',           name: 'Pull-Up',                muscle: 'Back',      equipment: 'Bodyweight', goals: ['Strength', 'Muscle gain'],              tip: 'Start from a dead hang and pull until your chin clears the bar.' },
+    { id: 'barbell-row',       name: 'Barbell Row',            muscle: 'Back',      equipment: 'Barbell',    goals: ['Strength', 'Muscle gain'],              tip: 'Hinge to about 45° and pull the bar to your lower ribs.' },
+    { id: 'lat-pulldown',      name: 'Lat Pulldown',           muscle: 'Back',      equipment: 'Cable',      goals: ['Muscle gain'],                          tip: 'Pull the bar to your upper chest while keeping your torso tall.' },
+    { id: 'db-row',            name: 'One-Arm Dumbbell Row',   muscle: 'Back',      equipment: 'Dumbbells',  goals: ['Muscle gain'],                          tip: 'Brace on the bench and row the dumbbell toward your hip.' },
+    { id: 'db-curl',           name: 'Dumbbell Curl',          muscle: 'Arms',      equipment: 'Dumbbells',  goals: ['Muscle gain'],                          tip: 'Keep your elbows pinned to your sides and avoid swinging.' },
+    { id: 'triceps-pushdown',  name: 'Cable Triceps Pushdown', muscle: 'Arms',      equipment: 'Cable',      goals: ['Muscle gain'],                          tip: 'Lock your elbows in place and fully straighten your arms at the bottom.' },
+    { id: 'back-squat',        name: 'Back Squat',             muscle: 'Legs',      equipment: 'Barbell',    goals: ['Strength', 'Muscle gain'],              tip: 'Sit down between your hips with knees tracking over your toes.' },
+    { id: 'romanian-deadlift', name: 'Romanian Deadlift',      muscle: 'Legs',      equipment: 'Barbell',    goals: ['Muscle gain'],                          tip: 'Push your hips back with soft knees until you feel the hamstrings stretch.' },
+    { id: 'leg-press',         name: 'Leg Press',              muscle: 'Legs',      equipment: 'Machine',    goals: ['Muscle gain'],                          tip: 'Lower until your knees reach about 90° without your lower back lifting.' },
+    { id: 'walking-lunge',     name: 'Walking Lunge',          muscle: 'Legs',      equipment: 'Dumbbells',  goals: ['Muscle gain', 'Fat loss'],              tip: 'Take long steps and let the back knee lightly touch the floor.' },
+    { id: 'goblet-squat',      name: 'Goblet Squat',           muscle: 'Legs',      equipment: 'Kettlebell', goals: ['Muscle gain', 'Endurance'],             tip: 'Hold the bell at your chest and keep your elbows inside your knees.' },
+    { id: 'calf-raise',        name: 'Standing Calf Raise',    muscle: 'Legs',      equipment: 'Machine',    goals: ['Muscle gain', 'Endurance'],             tip: 'Pause for a second at the top and lower all the way down.' },
     { id: 'hanging-leg-raise', name: 'Hanging Leg Raise',      muscle: 'Core',      equipment: 'Bodyweight', goals: ['Strength', 'Endurance'],                tip: 'Curl your pelvis up instead of only lifting your legs.' },
-    { id: 'cable-crunch',      name: 'Cable Crunch',           muscle: 'Core',      equipment: 'Cable',      goals: ['Muscle Gain'],                          tip: 'Crunch your ribs toward your hips while your hips stay still.' },
-    { id: 'mountain-climber',  name: 'Mountain Climber',       muscle: 'Core',      equipment: 'Bodyweight', goals: ['Fat Loss', 'Endurance'],                tip: 'Drive your knees fast while keeping your hips level with your shoulders.' },
-    { id: 'kettlebell-swing',  name: 'Kettlebell Swing',       muscle: 'Full Body', equipment: 'Kettlebell', goals: ['Fat Loss', 'Endurance'],                tip: 'Snap your hips forward. Your arms only guide the bell.' },
-    { id: 'burpee',            name: 'Burpee',                 muscle: 'Full Body', equipment: 'Bodyweight', goals: ['Fat Loss', 'Endurance'],                tip: 'Chest to the floor, then jump with your arms overhead.' },
+    { id: 'cable-crunch',      name: 'Cable Crunch',           muscle: 'Core',      equipment: 'Cable',      goals: ['Muscle gain'],                          tip: 'Crunch your ribs toward your hips while your hips stay still.' },
+    { id: 'mountain-climber',  name: 'Mountain Climber',       muscle: 'Core',      equipment: 'Bodyweight', goals: ['Fat loss', 'Endurance'],                tip: 'Drive your knees fast while keeping your hips level with your shoulders.' },
+    { id: 'kettlebell-swing',  name: 'Kettlebell Swing',       muscle: 'Full body', equipment: 'Kettlebell', goals: ['Fat loss', 'Endurance'],                tip: 'Snap your hips forward. Your arms only guide the bell.' },
+    { id: 'burpee',            name: 'Burpee',                 muscle: 'Full body', equipment: 'Bodyweight', goals: ['Fat loss', 'Endurance'],                tip: 'Chest to the floor, then jump with your arms overhead.' },
   ];
 
   // reps is the target shown to the user; weight is the starting weight in kg (0 = bodyweight).
   // photo identifies the local copy of each routine's original Unsplash photo.
   const ROUTINES = [
     {
-      id: 'push-day', name: 'Push Day', goal: 'Muscle Gain', level: 'Intermediate', duration: 55,
+      id: 'push-day', name: 'Push Day', goal: 'Muscle gain', level: 'Intermediate', duration: 55,
       muscles: ['Chest', 'Shoulders', 'Arms'], photo: '1584466977773-e625c37cdd50',
       description: 'Chest, shoulders and triceps. A heavy press first, then pump work to finish.',
       exercises: [
@@ -67,7 +67,7 @@ export default function initialize() {
       ],
     },
     {
-      id: 'pull-day', name: 'Pull Day', goal: 'Muscle Gain', level: 'Intermediate', duration: 50,
+      id: 'pull-day', name: 'Pull Day', goal: 'Muscle gain', level: 'Intermediate', duration: 50,
       muscles: ['Back', 'Shoulders', 'Arms'], photo: '1597452485669-2c7bb5fef90d',
       description: 'Vertical and horizontal pulls for a wider, thicker back, finished with biceps.',
       exercises: [
@@ -113,7 +113,7 @@ export default function initialize() {
       ],
     },
     {
-      id: 'full-body-starter', name: 'Full Body Starter', goal: 'Muscle Gain', level: 'Beginner', duration: 40,
+      id: 'full-body-starter', name: 'Full Body Starter', goal: 'Muscle gain', level: 'Beginner', duration: 40,
       muscles: ['Legs', 'Chest', 'Back', 'Core'], photo: '1576678927484-cc907957088c',
       description: 'A gentle full-body session to learn the basic movement patterns safely.',
       exercises: [
@@ -125,8 +125,8 @@ export default function initialize() {
       ],
     },
     {
-      id: 'fat-burn-circuit', name: 'Fat Burn Circuit', goal: 'Fat Loss', level: 'Beginner', duration: 30,
-      muscles: ['Full Body', 'Legs', 'Core'], photo: '1598971639058-fab3c3109a00',
+      id: 'fat-burn-circuit', name: 'Fat Burn Circuit', goal: 'Fat loss', level: 'Beginner', duration: 30,
+      muscles: ['Full body', 'Legs', 'Core'], photo: '1598971639058-fab3c3109a00',
       description: 'Fast-paced moves with short rests to keep your heart rate high the whole time.',
       exercises: [
         { ex: 'kettlebell-swing', sets: 4, reps: '15', rest: 45, weight: 16 },

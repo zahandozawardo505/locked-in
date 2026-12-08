@@ -23,7 +23,7 @@ export default function Community() {
 <p className="page-subtitle">{"Connect, share, and grow with fellow fitness enthusiasts"}</p>
 </div>
 <a href="/community/posts" className="btn-li-outline">
-<i className="bi bi-collection-play me-2"></i>{"Browse Demo Posts\n            "}</a>
+<i className="bi bi-collection-play me-2"></i>{"Browse demo posts\n            "}</a>
 </div>
 
 <div className="create-post-card fade-in-up fade-in-up-delay-1">
@@ -59,7 +59,7 @@ export default function Community() {
 </div>
 
 <div className="feed-filters fade-in-up fade-in-up-delay-2">
-<button className="filter-chip active" data-filter="all"><i className="bi bi-grid" aria-hidden="true"></i>{"All Posts"}</button>
+<button className="filter-chip active" data-filter="all"><i className="bi bi-grid" aria-hidden="true"></i>{"All posts"}</button>
 <button className="filter-chip" data-filter="tips"><i className="bi bi-lightbulb" aria-hidden="true"></i>{"Tips"}</button>
 <button className="filter-chip" data-filter="workout"><i className="bi bi-stopwatch" aria-hidden="true"></i>{"Workouts"}</button>
 <button className="filter-chip" data-filter="nutrition"><i className="bi bi-egg-fried" aria-hidden="true"></i>{"Nutrition"}</button>
@@ -87,7 +87,7 @@ export default function Community() {
             }}>
 <div className="widget-title" style={{
                 "color": "var(--color-heading)"
-              }}><i className="bi bi-collection"></i>{" Demo Posts Page"}</div>
+              }}><i className="bi bi-collection"></i>{" Demo posts page"}</div>
 <p style={{
                 "fontSize": "var(--fs-sm)",
                 "color": "var(--color-text-secondary)",
@@ -95,7 +95,7 @@ export default function Community() {
                 "lineHeight": "var(--lh-base)"
               }}>{"\n              Explore the dedicated demo feed with 12 curated fitness stories, workouts, polls, macros, and comments.\n            "}</p>
 <a href="/community/posts" className="btn-li-primary btn-sm w-100 text-center d-inline-block">
-<i className="bi bi-arrow-right-circle me-1"></i>{" Open Demo Posts Page\n            "}</a>
+<i className="bi bi-arrow-right-circle me-1"></i>{" Open demo posts page\n            "}</a>
 </div>
 
 <div className="widget fade-in-up fade-in-up-delay-2">
@@ -106,7 +106,7 @@ export default function Community() {
 <span className="community-stat-label">{"Members"}</span>
 </div>
 <div className="community-stat-item">
-<span className="community-stat-value">{"3.2K"}</span>
+<span className="community-stat-value">{"173"}</span>
 <span className="community-stat-label">{"Posts today"}</span>
 </div>
 <div className="community-stat-item">
@@ -121,7 +121,7 @@ export default function Community() {
 </div>
 
 <div className="widget fade-in-up fade-in-up-delay-3">
-<div className="widget-title"><i className="bi bi-fire text-accent"></i>{" Trending Topics"}</div>
+<div className="widget-title"><i className="bi bi-fire text-accent"></i>{" Trending topics"}</div>
 <div className="trending-item">
 <span className="trending-rank">{"1"}</span>
 <div>
@@ -160,7 +160,7 @@ export default function Community() {
 </div>
 
 <div className="widget fade-in-up fade-in-up-delay-4">
-<div className="widget-title"><i className="bi bi-person-plus text-primary"></i>{" Suggested People"}</div>
+<div className="widget-title"><i className="bi bi-person-plus text-primary"></i>{" Suggested people"}</div>
 <div className="suggested-user">
 <div className="avatar-placeholder sm" style={{
                   "background": "rgba(255,82,82,0.15)",
@@ -170,7 +170,7 @@ export default function Community() {
 <div className="suggested-user-name">{"Marcus Chen "}<i className="bi bi-patch-check-fill text-primary" style={{
                       "fontSize": "0.7rem"
                     }}></i></div>
-<div className="suggested-user-role">{"Personal Trainer"}</div>
+<div className="suggested-user-role">{"Personal trainer"}</div>
 </div>
 <button className="btn-li-outline btn-sm follow-btn" id="follow-mc">{"Follow"}</button>
 </div>
@@ -203,7 +203,7 @@ export default function Community() {
 <div className="widget fade-in-up fade-in-up-delay-4" style={{
               "animationDelay": "0.5s"
             }}>
-<div className="widget-title"><i className="bi bi-shield-check text-success"></i>{" Community Guidelines"}</div>
+<div className="widget-title"><i className="bi bi-shield-check text-success"></i>{" Community guidelines"}</div>
 <ul style={{
                 "listStyle": "none",
                 "padding": "0",
@@ -237,7 +237,7 @@ export default function Community() {
 <div className="modal-dialog modal-dialog-centered">
 <div className="modal-content">
 <div className="modal-header">
-<h5 className="modal-title"><i className="bi bi-flag text-danger me-2"></i>{"Report Post"}</h5>
+<h5 className="modal-title"><i className="bi bi-flag text-danger me-2"></i>{"Report post"}</h5>
 <button type="button" className="btn-close" data-bs-dismiss="modal"></button>
 </div>
 <div className="modal-body">
@@ -257,7 +257,7 @@ export default function Community() {
 <div className="modal-footer">
 <button type="button" className="btn-li-outline" data-bs-dismiss="modal">{"Cancel"}</button>
 <button type="button" className="btn-li-danger" id="submit-report-btn">
-<i className="bi bi-flag-fill"></i>{" Submit Report\n          "}</button>
+<i className="bi bi-flag-fill"></i>{" Submit report\n          "}</button>
 </div>
 </div>
 </div>

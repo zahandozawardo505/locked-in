@@ -11,7 +11,7 @@ export default function Profile() {
       <DemoAccountGate session={session}>
       <main className="profile-dashboard py-4 py-lg-5"><div className="container">
         <div className="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
-          <div><div className="fitness-eyebrow">LOCKED-IN · YOUR FITNESS SPACE</div><h1 className="h2 mb-0 fw-bold">Profile & fitness dashboard</h1></div>
+          <div><h1 className="h2 mb-0 fw-bold">Profile & fitness dashboard</h1></div>
           <a href="#history" className="btn btn-primary"><i className="bi bi-plus-lg me-2" aria-hidden="true" />Log weight</a>
         </div>
 
@@ -19,7 +19,7 @@ export default function Profile() {
 
         <div className="d-flex justify-content-between align-items-center flex-wrap gap-3 mt-4">
           <a href="/">Back to home</a>
-          <LogoutButton label="Log out / Switch account" />
+          <LogoutButton label="Log out / switch account" />
         </div>
       </div></main>
       </DemoAccountGate>

@@ -66,7 +66,7 @@ export default function initializePage() {
             </div>
           </div>
           <div class="col-md-8">
-            <div style="font-size:var(--fs-xs);font-weight:700;color:var(--color-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:var(--space-md);">Available Plans</div>
+            <div style="font-size:var(--fs-xs);font-weight:700;color:var(--color-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:var(--space-md);">Available plans</div>
             <div class="row g-3">
               ${c.plans.map((p,i) => `
                 <div class="col-md-4">

@@ -78,7 +78,7 @@ export default function Login() {
                 <h2 className="h5" id="login-success">You’re logged in</h2>
                 <p>Welcome back, {demoUser.fullName}!</p>
                 <a className="btn btn-success mb-3" href="/profile">Continue to my profile</a>
-                <LogoutButton className="btn btn-outline-success" label="Log out / Switch account" />
+                <LogoutButton className="btn btn-outline-success" label="Log out / switch account" />
               </section> : <form noValidate onSubmit={handleSubmit} aria-busy={loggingIn}>
                 <fieldset disabled={loggingIn}>
                 <legend className="visually-hidden">Login details</legend>
@@ -129,7 +129,7 @@ export default function Login() {
                     </tbody>
                   </table>
                 </div>
-                <p className="small text-body-secondary">Created by <code>python manage.py seed_demo</code>. If you changed a password in Edit Profile, use the new one.</p>
+                <p className="small text-body-secondary">Created by <code>python manage.py seed_demo</code>. If you changed a password in edit profile, use the new one.</p>
               </section>}
 
             <p className="small mt-3">Don’t have an account? <a href="/register">Register</a></p>

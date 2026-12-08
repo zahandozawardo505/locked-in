@@ -270,7 +270,7 @@ export default function initialize() {
               <div>
                 <div class="user-name d-flex align-items-center gap-1">
                   ${u.name}
-                  ${u.validity === 'Verified & Valid' ? '<i class="bi bi-patch-check-fill text-primary" title="Verified & Valid Account" style="font-size:12px;"></i>' : ''}
+                  ${u.validity === 'Verified & Valid' ? '<i class="bi bi-patch-check-fill text-primary" title="Verified & valid account" style="font-size:12px;"></i>' : ''}
                 </div>
                 <div class="user-email">${u.email}</div>
               </div>
@@ -300,7 +300,7 @@ export default function initialize() {
           <td>
             <div class="d-flex align-items-center gap-1">
               <!-- Review Dossier Button -->
-              <button class="btn-action-icon primary review-user-btn" title="Audit User & Validity Dossier" data-user-id="${u.id}">
+              <button class="btn-action-icon primary review-user-btn" title="Audit user & validity dossier" data-user-id="${u.id}">
                 <i class="bi bi-shield-check"></i>
               </button>
               <!-- Quick Validity Toggle -->
@@ -308,24 +308,24 @@ export default function initialize() {
                 <i class="bi ${u.validity === 'Verified & Valid' ? 'bi-shield-slash' : 'bi-award'}"></i>
               </button>
               <!-- Edit User Button -->
-              <button class="btn-action-icon edit-user-btn" title="Edit User Details" data-user-id="${u.id}">
+              <button class="btn-action-icon edit-user-btn" title="Edit user details" data-user-id="${u.id}">
                 <i class="bi bi-pencil-square"></i>
               </button>
               <!-- Dropdown Menu -->
               <div class="dropdown">
-                <button class="btn-action-icon" data-bs-toggle="dropdown" title="More Actions">
+                <button class="btn-action-icon" data-bs-toggle="dropdown" title="More actions">
                   <i class="bi bi-three-dots-vertical"></i>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end">
-                  <li><a class="dropdown-item review-user-btn" href="#" data-user-id="${u.id}"><i class="bi bi-file-earmark-person me-2"></i>Full Review Dossier</a></li>
-                  <li><a class="dropdown-item impersonate-user-btn" href="#" data-user-id="${u.id}"><i class="bi bi-box-arrow-in-right me-2"></i>Log in as this User</a></li>
+                  <li><a class="dropdown-item review-user-btn" href="#" data-user-id="${u.id}"><i class="bi bi-file-earmark-person me-2"></i>Full review dossier</a></li>
+                  <li><a class="dropdown-item impersonate-user-btn" href="#" data-user-id="${u.id}"><i class="bi bi-box-arrow-in-right me-2"></i>Log in as this user</a></li>
                   <li><hr class="dropdown-divider"></li>
-                  ${u.status === 'Active' ? `<li><a class="dropdown-item suspend-user-btn text-warning" href="#" data-user-id="${u.id}"><i class="bi bi-pause-circle me-2"></i>Suspend Account</a></li>` : ''}
-                  ${u.status === 'Suspended' ? `<li><a class="dropdown-item activate-user-btn text-success" href="#" data-user-id="${u.id}"><i class="bi bi-play-circle me-2"></i>Reactivate Account</a></li>` : ''}
-                  ${u.status !== 'Banned' ? `<li><a class="dropdown-item ban-user-btn text-danger" href="#" data-user-id="${u.id}"><i class="bi bi-slash-circle me-2"></i>Ban Account</a></li>` : ''}
-                  <li><a class="dropdown-item warn-user-btn text-warning" href="#" data-user-id="${u.id}"><i class="bi bi-exclamation-triangle me-2"></i>Issue Warning</a></li>
+                  ${u.status === 'Active' ? `<li><a class="dropdown-item suspend-user-btn text-warning" href="#" data-user-id="${u.id}"><i class="bi bi-pause-circle me-2"></i>Suspend account</a></li>` : ''}
+                  ${u.status === 'Suspended' ? `<li><a class="dropdown-item activate-user-btn text-success" href="#" data-user-id="${u.id}"><i class="bi bi-play-circle me-2"></i>Reactivate account</a></li>` : ''}
+                  ${u.status !== 'Banned' ? `<li><a class="dropdown-item ban-user-btn text-danger" href="#" data-user-id="${u.id}"><i class="bi bi-slash-circle me-2"></i>Ban account</a></li>` : ''}
+                  <li><a class="dropdown-item warn-user-btn text-warning" href="#" data-user-id="${u.id}"><i class="bi bi-exclamation-triangle me-2"></i>Issue warning</a></li>
                   <li><hr class="dropdown-divider"></li>
-                  <li><a class="dropdown-item delete-user-btn text-danger" href="#" data-user-id="${u.id}"><i class="bi bi-trash me-2"></i>Delete User</a></li>
+                  <li><a class="dropdown-item delete-user-btn text-danger" href="#" data-user-id="${u.id}"><i class="bi bi-trash me-2"></i>Delete user</a></li>
                 </ul>
               </div>
             </div>
@@ -461,7 +461,7 @@ export default function initialize() {
     container.innerHTML = warnings.map(w => `
       <div class="p-2 mb-2" style="background:var(--color-danger-soft);border-radius:var(--radius-sm);border-left:3px solid var(--color-danger);font-size:var(--fs-xs);">
         <div class="d-flex justify-content-between">
-          <strong class="text-danger"><i class="bi bi-exclamation-circle me-1"></i>Official Warning</strong>
+          <strong class="text-danger"><i class="bi bi-exclamation-circle me-1"></i>Official warning</strong>
           <span class="text-muted">${w.date}</span>
         </div>
         <div class="text-body mt-1">${w.note}</div>
@@ -831,7 +831,7 @@ export default function initialize() {
       <tr data-post-id="${p.id}">
         <td>
           <div class="d-flex align-items-center gap-2">
-            ${p.isPinned ? '<i class="bi bi-pin-angle-fill text-warning" title="Pinned Post"></i>' : ''}
+            ${p.isPinned ? '<i class="bi bi-pin-angle-fill text-warning" title="Pinned post"></i>' : ''}
             <div>
               <div style="font-weight:var(--fw-medium);color:var(--color-heading);">${p.title}</div>
               <small class="text-muted" style="display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;max-width:340px;">${p.content}</small>
@@ -856,7 +856,7 @@ export default function initialize() {
         </td>
         <td>
           <div class="d-flex gap-1">
-            <button class="btn-action-icon edit-post-btn" title="Edit Post Content" data-post-id="${p.id}">
+            <button class="btn-action-icon edit-post-btn" title="Edit post content" data-post-id="${p.id}">
               <i class="bi bi-pencil"></i>
             </button>
             <button class="btn-action-icon ${p.isPinned ? 'warning' : ''} toggle-pin-post-btn" title="${p.isPinned ? 'Unpin' : 'Pin to top'}" data-post-id="${p.id}">
@@ -865,7 +865,7 @@ export default function initialize() {
             <button class="btn-action-icon ${p.commentsLocked ? 'warning' : ''} toggle-lock-comments-btn" title="${p.commentsLocked ? 'Unlock comments' : 'Lock comments'}" data-post-id="${p.id}">
               <i class="bi ${p.commentsLocked ? 'bi-lock-fill' : 'bi-unlock'}"></i>
             </button>
-            <button class="btn-action-icon danger delete-post-btn" title="Delete Post" data-post-id="${p.id}">
+            <button class="btn-action-icon danger delete-post-btn" title="Delete post" data-post-id="${p.id}">
               <i class="bi bi-trash"></i>
             </button>
           </div>
@@ -1063,7 +1063,7 @@ export default function initialize() {
       <tr data-exercise-id="${ex.id}">
         <td>
           <div class="d-flex align-items-center gap-2">
-            ${ex.featured ? '<i class="bi bi-star-fill text-warning" title="Featured Exercise"></i>' : ''}
+            ${ex.featured ? '<i class="bi bi-star-fill text-warning" title="Featured exercise"></i>' : ''}
             <div>
               <div style="font-weight:var(--fw-medium);color:var(--color-heading);">${ex.name}</div>
               <small class="text-muted" style="display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;max-width:320px;">${ex.instructions}</small>
@@ -1084,10 +1084,10 @@ export default function initialize() {
         </td>
         <td>
           <div class="d-flex gap-1">
-            <button class="btn-action-icon edit-exercise-btn" data-exercise-id="${ex.id}" title="Edit Exercise">
+            <button class="btn-action-icon edit-exercise-btn" data-exercise-id="${ex.id}" title="Edit exercise">
               <i class="bi bi-pencil"></i>
             </button>
-            <button class="btn-action-icon danger delete-exercise-btn" data-exercise-id="${ex.id}" title="Delete Exercise">
+            <button class="btn-action-icon danger delete-exercise-btn" data-exercise-id="${ex.id}" title="Delete exercise">
               <i class="bi bi-trash"></i>
             </button>
           </div>
@@ -1237,12 +1237,12 @@ export default function initialize() {
 
         <div class="qualification-summary">${app.summary}</div>
 
-        ${app.notes ? `<div class="p-2 mb-3 small" style="background:var(--color-surface-alt);border-radius:var(--radius-sm);"><strong class="text-muted">Admin Note:</strong> ${app.notes}</div>` : ''}
+        ${app.notes ? `<div class="p-2 mb-3 small" style="background:var(--color-surface-alt);border-radius:var(--radius-sm);"><strong class="text-muted">Admin note:</strong> ${app.notes}</div>` : ''}
 
         ${app.status === 'pending' ? `
         <div class="application-actions">
           <button class="btn-li-primary approve-app-btn" data-app-id="${app.id}">
-            <i class="bi bi-award me-1"></i> Approve & Grant Validity
+            <i class="bi bi-award me-1"></i> Approve & grant validity
           </button>
           <button class="btn-li-danger reject-app-btn" data-app-id="${app.id}">
             <i class="bi bi-x-lg me-1"></i> Reject
@@ -1363,7 +1363,7 @@ export default function initialize() {
         </div>
 
         <div class="report-content-preview">
-          <small class="text-muted d-block mb-1"><i class="bi bi-quote me-1"></i>Flagged Content Preview</small>
+          <small class="text-muted d-block mb-1"><i class="bi bi-quote me-1"></i>Flagged content preview</small>
           ${r.contentPreview}
         </div>
 
@@ -1372,7 +1372,7 @@ export default function initialize() {
           <span><i class="bi bi-calendar me-1"></i>${new Date(r.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
         </div>
 
-        ${r.actionTaken ? `<div class="p-2 mb-3 small" style="background:var(--color-surface-alt);border-radius:var(--radius-sm);border-left:3px solid var(--color-success);"><strong class="text-success">Action Taken:</strong> ${r.actionTaken}</div>` : ''}
+        ${r.actionTaken ? `<div class="p-2 mb-3 small" style="background:var(--color-surface-alt);border-radius:var(--radius-sm);border-left:3px solid var(--color-success);"><strong class="text-success">Action taken:</strong> ${r.actionTaken}</div>` : ''}
 
         ${r.status !== 'resolved' ? `
         <div class="report-actions flex-wrap">
@@ -1383,16 +1383,16 @@ export default function initialize() {
             <i class="bi bi-check-lg me-1"></i> Resolve
           </button>
           <button class="btn-li-danger action-ban-from-report-btn" data-report-id="${r.id}" data-target-name="${r.targetName}">
-            <i class="bi bi-slash-circle me-1"></i> Suspend / Ban User
+            <i class="bi bi-slash-circle me-1"></i> Suspend / ban user
           </button>
           <button class="btn-li-outline action-delete-content-btn" data-report-id="${r.id}">
-            <i class="bi bi-trash me-1"></i> Remove Content
+            <i class="bi bi-trash me-1"></i> Remove content
           </button>
         </div>
         ` : `
         <div class="d-flex align-items-center gap-2">
           <i class="bi bi-check-circle-fill text-success"></i>
-          <span class="text-muted" style="font-size:var(--fs-sm);">Report Resolved & Closed</span>
+          <span class="text-muted" style="font-size:var(--fs-sm);">Report resolved & closed</span>
         </div>
         `}
       </div>
@@ -1521,8 +1521,8 @@ export default function initialize() {
     preview.style.display = 'flex';
     preview.className = `announcement-banner-preview ${type}`;
     preview.innerHTML = `
-      <span><i class="bi bi-megaphone-fill me-2"></i>${text || 'Banner message preview...'}</span>
-      <span class="badge bg-dark text-light">Live Preview</span>
+      <span><i class="bi bi-megaphone-fill me-2"></i>${text || 'Banner message preview…'}</span>
+      <span class="badge bg-dark text-light">Live preview</span>
     `;
   }
 

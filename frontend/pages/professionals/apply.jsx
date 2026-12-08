@@ -158,18 +158,18 @@ export default function ProfessionalApply() {
         {/* Navigation back */}
         <div className="d-flex justify-content-between align-items-center mb-3">
           <a href="/" className="pro-back-btn">
-            <i className="bi bi-arrow-left"></i> Back to Home
+            <i className="bi bi-arrow-left"></i> Back to home
           </a>
-          <span className="badge bg-surface border text-muted">Verified Pro Roster</span>
+          <span className="badge bg-surface border text-muted">Verified Pro roster</span>
         </div>
 
         {/* Header */}
         <header className="pro-apply-header fade-in-up">
           <div className="pro-badge-header">
-            <i className="bi bi-patch-check-fill"></i> Locked-In Professional Network
+            <i className="bi bi-patch-check-fill"></i> Locked-In professional network
           </div>
           <h1 className="pro-apply-title">
-            Sign Up as a <span className="accent">Coach</span> or <span className="accent">Nutritionist</span>
+            Sign up as a <span className="accent">Coach</span> or <span className="accent">Nutritionist</span>
           </h1>
           <p className="pro-apply-subtitle">
             Monetize your fitness expertise, publish workout programs, track real client progress, and get discovered by thousands of active trainees.
@@ -185,7 +185,7 @@ export default function ProfessionalApply() {
                   <i className="bi bi-people-fill"></i>
                 </div>
                 <div>
-                  <div className="pro-benefit-title">Active Trainee Client Flow</div>
+                  <div className="pro-benefit-title">Active trainee client flow</div>
                   <p className="pro-benefit-desc">
                     Get discovered in our certified directory and receive direct client inquiries without expensive ads.
                   </p>
@@ -198,7 +198,7 @@ export default function ProfessionalApply() {
                   <i className="bi bi-sliders"></i>
                 </div>
                 <div>
-                  <div className="pro-benefit-title">Full Workout & Macro Tools</div>
+                  <div className="pro-benefit-title">Full workout & macro tools</div>
                   <p className="pro-benefit-desc">
                     Assign custom set-and-rep routines, log meal guidelines, and monitor client adherence in real-time.
                   </p>
@@ -211,7 +211,7 @@ export default function ProfessionalApply() {
                   <i className="bi bi-shield-check"></i>
                 </div>
                 <div>
-                  <div className="pro-benefit-title">Verified Credential Badge</div>
+                  <div className="pro-benefit-title">Verified credential badge</div>
                   <p className="pro-benefit-desc">
                     Stand out with official credential verification (NASM, ACE, CSCS, RD) to build immediate client trust.
                   </p>
@@ -240,15 +240,15 @@ export default function ProfessionalApply() {
                     <span className="fw-bold font-monospace">#{successData.id}</span>
                   </div>
                   <div className="d-flex justify-content-between py-1 border-bottom">
-                    <span className="text-muted small">Registered Email</span>
+                    <span className="text-muted small">Registered email</span>
                     <span className="fw-semi text-heading">{successData.email}</span>
                   </div>
                   <div className="d-flex justify-content-between py-1 border-bottom">
-                    <span className="text-muted small">Selected Role</span>
+                    <span className="text-muted small">Selected role</span>
                     <span className="badge bg-primary-soft text-primary">{successData.role}</span>
                   </div>
                   <div className="d-flex justify-content-between py-1">
-                    <span className="text-muted small">Initial Status</span>
+                    <span className="text-muted small">Initial status</span>
                     <span className="badge bg-warning-soft text-warning">Demo active · not verified</span>
                   </div>
                 </div>
@@ -259,10 +259,10 @@ export default function ProfessionalApply() {
                     <i className="bi bi-speedometer2 me-1"></i> Log in to Pro Portal
                   </a>
                   <a href="/" className="btn-li-outline">
-                    <i className="bi bi-house-door-fill me-1"></i> Return to Home
+                    <i className="bi bi-house-door-fill me-1"></i> Return to home
                   </a>
                   <a href="/coaches" className="btn-li-outline">
-                    <i className="bi bi-person-workspace me-1"></i> Browse Coaches Directory
+                    <i className="bi bi-person-workspace me-1"></i> Browse coaches directory
                   </a>
                   <button
                     type="button"
@@ -277,7 +277,7 @@ export default function ProfessionalApply() {
                       setAgreedTerms(false);
                     }}
                   >
-                    Submit Another Application
+                    Submit another application
                   </button>
                 </div>
               </div>
@@ -287,7 +287,7 @@ export default function ProfessionalApply() {
                   {/* Section 1: Role Type */}
                   <div className="pro-form-section">
                     <div className="pro-section-title">
-                      <i className="bi bi-person-badge"></i> Step 1: Select Your Professional Role
+                      <i className="bi bi-person-badge"></i> Step 1: Select your professional role
                     </div>
                     <p className="pro-section-desc">
                       Choose your primary domain so we can match you with the right trainees and feature your profile in our directory.
@@ -326,7 +326,7 @@ export default function ProfessionalApply() {
                   {/* Section 2: Personal & Contact Details */}
                   <div className="pro-form-section">
                     <div className="pro-section-title">
-                      <i className="bi bi-person-vcard"></i> Step 2: Contact & Account Information
+                      <i className="bi bi-person-vcard"></i> Step 2: Contact & account information
                     </div>
                     <p className="pro-section-desc">
                       Your public profile name and verified email address for client communications.
@@ -335,7 +335,7 @@ export default function ProfessionalApply() {
                     <div className="row g-3">
                       <div className="col-md-6">
                         <label className="form-label" htmlFor="pro-fullName">
-                          Full Legal / Brand Name *
+                          Full legal / brand name *
                         </label>
                         <input
                           id="pro-fullName"
@@ -350,7 +350,7 @@ export default function ProfessionalApply() {
 
                       <div className="col-md-6">
                         <label className="form-label" htmlFor="pro-email">
-                          Professional Email Address *
+                          Professional email address *
                         </label>
                         <input
                           id="pro-email"
@@ -365,7 +365,7 @@ export default function ProfessionalApply() {
 
                       <div className="col-md-6">
                         <label className="form-label" htmlFor="pro-phone">
-                          Phone / WhatsApp (Optional)
+                          Phone / WhatsApp (optional)
                         </label>
                         <input
                           id="pro-phone"
@@ -379,7 +379,7 @@ export default function ProfessionalApply() {
 
                       <div className="col-md-6">
                         <label className="form-label" htmlFor="pro-password">
-                          Account Password (Demo Setup)
+                          Account password (demo setup)
                         </label>
                         <input
                           id="pro-password"
@@ -405,14 +405,14 @@ export default function ProfessionalApply() {
                   {/* Section 3: Credentials & Experience */}
                   <div className="pro-form-section">
                     <div className="pro-section-title">
-                      <i className="bi bi-award"></i> Step 3: Credentials & Specialties
+                      <i className="bi bi-award"></i> Step 3: Credentials & specialties
                     </div>
                     <p className="pro-section-desc">
                       Highlight your certified background to pass our credential review and earn your verified badge.
                     </p>
 
                     <div className="mb-4">
-                      <label className="form-label d-block mb-2">Years of Active Coaching Experience</label>
+                      <label className="form-label d-block mb-2">Years of active coaching experience</label>
                       <div className="exp-pills-wrap">
                         {EXPERIENCE_OPTIONS.map((exp) => (
                           <div
@@ -431,7 +431,7 @@ export default function ProfessionalApply() {
                     <div className="row g-3 mb-4">
                       <div className="col-md-8">
                         <label className="form-label" htmlFor="pro-certifications">
-                          Certifications, Degrees & Accreditations *
+                          Certifications, degrees & accreditations *
                         </label>
                         <input
                           id="pro-certifications"
@@ -449,7 +449,7 @@ export default function ProfessionalApply() {
 
                       <div className="col-md-4">
                         <label className="form-label" htmlFor="pro-certId">
-                          License or Certificate ID
+                          License or certificate ID
                         </label>
                         <input
                           id="pro-certId"
@@ -464,7 +464,7 @@ export default function ProfessionalApply() {
 
                     {/* Specialty chips */}
                     <div className="mb-4">
-                      <label className="form-label d-block mb-1">Select Your Primary Coaching Specialties</label>
+                      <label className="form-label d-block mb-1">Select your primary coaching specialties</label>
                       <small className="text-muted d-block mb-2">Click to toggle your main areas of expertise:</small>
                       <div className="specialty-chips-wrap">
                         {SPECIALTY_OPTIONS.map((spec) => {
@@ -489,7 +489,7 @@ export default function ProfessionalApply() {
                     <div className="row g-3">
                       <div className="col-md-4">
                         <label className="form-label" htmlFor="pro-rate">
-                          Starting Monthly Client Rate ($/mo)
+                          Starting monthly client rate ($/mo)
                         </label>
                         <div className="input-group">
                           <span className="input-group-text bg-surface-alt border text-muted">$</span>
@@ -525,7 +525,7 @@ export default function ProfessionalApply() {
                   {/* Section 4: Bio & Philosophy */}
                   <div className="pro-form-section">
                     <div className="pro-section-title">
-                      <i className="bi bi-chat-square-quote"></i> Step 4: Coaching Philosophy & Bio
+                      <i className="bi bi-chat-square-quote"></i> Step 4: Coaching philosophy & bio
                     </div>
                     <p className="pro-section-desc">
                       Introduce yourself to future clients. Share your training methodology and who you best serve.
@@ -533,13 +533,13 @@ export default function ProfessionalApply() {
 
                     <div className="mb-3">
                       <label className="form-label" htmlFor="pro-bio">
-                        Coaching Bio / Method Summary *
+                        Coaching bio / method summary *
                       </label>
                       <textarea
                         id="pro-bio"
                         rows="4"
                         className={`form-control ${errors.bio ? 'is-invalid' : ''}`}
-                        placeholder="Tell clients about your approach, client success milestones, and what makes your coaching unique..."
+                        placeholder="Tell clients about your approach, client success milestones, and what makes your coaching unique…"
                         value={bio}
                         onChange={(e) => setBio(e.target.value)}
                       ></textarea>
@@ -556,7 +556,7 @@ export default function ProfessionalApply() {
                       />
                       <label className="form-check-label" htmlFor="pro-agreedTerms">
                         I confirm that the credentials provided are accurate and agree to adhere to the{' '}
-                        <strong className="text-heading">Locked-In Professional Code of Ethics</strong> and client safety guidelines.
+                        <strong className="text-heading">Locked-In professional code of ethics</strong> and client safety guidelines.
                       </label>
                       {errors.agreedTerms && (
                         <div className="invalid-feedback d-block">{errors.agreedTerms}</div>
@@ -570,11 +570,11 @@ export default function ProfessionalApply() {
                       {isSubmitting ? (
                         <>
                           <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-                          Submitting Application...
+                          Submitting application…
                         </>
                       ) : (
                         <>
-                          <i className="bi bi-lightning-charge-fill"></i> Submit Pro Application &amp; Join Roster
+                          <i className="bi bi-lightning-charge-fill"></i> Submit Pro application &amp; join roster
                         </>
                       )}
                     </button>
