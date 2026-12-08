@@ -632,12 +632,12 @@ export default function AdminDashboard() {
 <div className="validity-hero-card mb-3">
 <div className="d-flex justify-content-between align-items-center mb-3">
 <div>
-<div className="text-muted small text-uppercase fw-bold letter-spacing-1">{"Current validity status"}</div>
+<div className="text-muted small fw-semibold">{"Current validity status"}</div>
 <div id="dossierValidityBadge" className="badge-validity valid mt-1 fs-6">
 <i className="bi bi-patch-check-fill"></i>{" Verified & valid\n                    "}</div>
 </div>
 <div className="text-end">
-<div className="text-muted small text-uppercase fw-bold">{"Validity expiry"}</div>
+<div className="text-muted small fw-semibold">{"Validity expiry"}</div>
 <div className="fw-bold text-light" id="dossierValidityExpiry">{"2027-10-15"}</div>
 </div>
 </div>

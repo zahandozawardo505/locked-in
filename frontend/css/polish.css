@@ -126,3 +126,81 @@ html body { padding-top: calc(var(--navbar-height) + var(--announcement-height, 
 
 /* Sidebar widget icons take the secondary text color, not their own. */
 .site-layout .site-content .widget-title > .bi[class] { color: var(--color-text-secondary) !important; font-size: 1rem; }
+
+
+/* ── Type ─────────────────────────────────────────────────── */
+
+/* Sentence case labels: no forced capitals, no wide tracking. These are
+   every rule that set text-transform: uppercase (the logo keeps its caps). */
+.site-layout :is(
+  .admin-sidebar .sidebar-heading, .footer-locked-in .footer-heading, .lh-pro-badge, .lh-today-head small, .lh-today-link small, .nutrition-page .result-label,
+  .page-admin-applications .admin-table thead th, .page-admin-applications .audit-badge, .page-admin-applications .meta-label, .page-admin-applications .report-reason .reason-label, .page-admin-applications .report-target-type, .page-admin-dashboard .admin-badge-pulse,
+  .page-admin-dashboard .admin-table thead th, .page-admin-dashboard .audit-badge, .page-admin-dashboard .meta-label, .page-admin-dashboard .report-reason .reason-label, .page-admin-dashboard .report-target-type, .page-admin-reports .admin-table thead th,
+  .page-admin-reports .audit-badge, .page-admin-reports .meta-label, .page-admin-reports .report-reason .reason-label, .page-admin-reports .report-target-type, .page-admin-users .admin-table thead th, .page-admin-users .audit-badge,
+  .page-admin-users .meta-label, .page-admin-users .report-reason .reason-label, .page-admin-users .report-target-type, .page-coaches .footer-heading, .page-coaches .plan-name, .page-coaches .verified-badge,
+  .page-home .btn-hero-pro-badge, .page-home .footer-heading, .page-home .hero-stat-label, .page-home .hero-tag, .page-home .plan-name, .page-nutrition .nutrition-page .result-label,
+  .page-nutritionists .footer-heading, .page-nutritionists .plan-name, .page-nutritionists .verified-badge, .page-workout-details .wk-banner-title, .page-workout-details .wk-best-muscle, .page-workout-details .wk-btn,
+  .page-workout-details .wk-empty-title, .page-workout-details .wk-ex-name, .page-workout-details .wk-feature-label, .page-workout-details .wk-feature-title, .page-workout-details .wk-filter-label, .page-workout-details .wk-h2,
+  .page-workout-details .wk-h3, .page-workout-details .wk-lift-title h2, .page-workout-details .wk-log-date span, .page-workout-details .wk-log-name, .page-workout-details .wk-log-volume span, .page-workout-details .wk-muscle-name,
+  .page-workout-details .wk-new, .page-workout-details .wk-number span, .page-workout-details .wk-poster-name, .page-workout-details .wk-poster-specs dt, .page-workout-details .wk-pr-type, .page-workout-details .wk-rest-label,
+  .page-workout-details .wk-rest-skip, .page-workout-details .wk-session-name, .page-workout-details .wk-set-header, .page-workout-details .wk-summary-heading, .page-workout-details .wk-summary-hero h3, .page-workout-details .wk-tabs .nav-link,
+  .page-workout-details .wk-tile-tags, .page-workout-details .wk-tile-title, .page-workout-details .wk-title, .page-workout-details .wk-week-label, .page-workout-details .wk-week-text strong, .page-workout-details[data-page^="workout"] .footer-locked-in .footer-brand,
+  .page-workout-session .wk-banner-title, .page-workout-session .wk-best-muscle, .page-workout-session .wk-btn, .page-workout-session .wk-empty-title, .page-workout-session .wk-ex-name, .page-workout-session .wk-feature-label,
+  .page-workout-session .wk-feature-title, .page-workout-session .wk-filter-label, .page-workout-session .wk-h2, .page-workout-session .wk-h3, .page-workout-session .wk-lift-title h2, .page-workout-session .wk-log-date span,
+  .page-workout-session .wk-log-name, .page-workout-session .wk-log-volume span, .page-workout-session .wk-muscle-name, .page-workout-session .wk-new, .page-workout-session .wk-number span, .page-workout-session .wk-poster-name,
+  .page-workout-session .wk-poster-specs dt, .page-workout-session .wk-pr-type, .page-workout-session .wk-rest-label, .page-workout-session .wk-rest-skip, .page-workout-session .wk-session-name, .page-workout-session .wk-set-header,
+  .page-workout-session .wk-summary-heading, .page-workout-session .wk-summary-hero h3, .page-workout-session .wk-tabs .nav-link, .page-workout-session .wk-tile-tags, .page-workout-session .wk-tile-title, .page-workout-session .wk-title,
+  .page-workout-session .wk-week-label, .page-workout-session .wk-week-text strong, .page-workout-session[data-page^="workout"] .footer-locked-in .footer-brand, .page-workouts .wk-banner-title, .page-workouts .wk-best-muscle, .page-workouts .wk-btn,
+  .page-workouts .wk-empty-title, .page-workouts .wk-ex-name, .page-workouts .wk-feature-label, .page-workouts .wk-feature-title, .page-workouts .wk-filter-label, .page-workouts .wk-h2,
+  .page-workouts .wk-h3, .page-workouts .wk-lift-title h2, .page-workouts .wk-log-date span, .page-workouts .wk-log-name, .page-workouts .wk-log-volume span, .page-workouts .wk-muscle-name,
+  .page-workouts .wk-new, .page-workouts .wk-number span, .page-workouts .wk-poster-name, .page-workouts .wk-poster-specs dt, .page-workouts .wk-pr-type, .page-workouts .wk-rest-label,
+  .page-workouts .wk-rest-skip, .page-workouts .wk-session-name, .page-workouts .wk-set-header, .page-workouts .wk-summary-heading, .page-workouts .wk-summary-hero h3, .page-workouts .wk-tabs .nav-link,
+  .page-workouts .wk-tile-tags, .page-workouts .wk-tile-title, .page-workouts .wk-title, .page-workouts .wk-week-label, .page-workouts .wk-week-text strong, .page-workouts[data-page^="workout"] .footer-locked-in .footer-brand,
+  .plan-featured-tag, .plan-includes-heading, .pro-badge-header, .pro-form-card .form-label, .site-layout .eyebrow, .site-layout .page-home .lh-hero-stats .hero-stat-label,
+  .spec-stat-label, .spec-table th, .spec-verified-badge, .table-li thead th, .wk-banner-title, .wk-best-muscle,
+  .wk-btn, .wk-empty-title, .wk-ex-name, .wk-feature-label, .wk-feature-title, .wk-filter-label,
+  .wk-h2, .wk-h3, .wk-lift-title h2, .wk-log-date span, .wk-log-name, .wk-log-volume span,
+  .wk-muscle-name, .wk-new, .wk-number span, .wk-poster-name, .wk-poster-specs dt, .wk-pr-type,
+  .wk-rest-label, .wk-rest-skip, .wk-session-name, .wk-set-header, .wk-summary-heading, .wk-summary-hero h3,
+  .wk-tabs .nav-link, .wk-tile-tags, .wk-tile-title, .wk-title, .wk-week-label, .wk-week-text strong,
+  body[data-page^="workout"] .footer-locked-in .footer-brand
+) { text-transform: none !important; letter-spacing: 0 !important; }
+.site-layout .page-coaches .plan-card.featured::before,
+.site-layout .page-home .plan-card.featured::before,
+.site-layout .page-nutritionists .plan-card.featured::before { text-transform: none !important; letter-spacing: 0 !important; }
+.site-layout .eyebrow, .site-layout .fitness-eyebrow, .site-layout .lh-today-head small,
+.site-layout .lh-today-link small, .site-layout .lh-pro-badge { text-transform: none; letter-spacing: 0; }
+
+/* Section labels: the pink dash stays, the text reads as a normal label. */
+.site-layout .eyebrow { font-size: 0.8125rem; font-weight: 500; }
+.site-layout .fitness-eyebrow { font-size: 0.8125rem; font-weight: 500; margin-bottom: 4px; }
+
+/* Headings: Archivo stays; 600 instead of 700 reads more refined. */
+.site-layout :is(h1, h2, h3, h4, h5, h6),
+.site-layout .site-content :is(h1, h2, h3, h4, h5, h6)[class],
+.site-layout .site-content :is(h1, h2, h3, h4, h5, h6).fw-bold,
+.site-layout .page-home .lh-hero-copy .hero-title { font-weight: 600 !important; }
+.site-layout :is(h1, h2, h3, h4) { text-wrap: balance; }
+.site-layout .site-content p { text-wrap: pretty; }
+.site-layout .site-content :is(.pro-card-price strong, .coach-price strong, .nutri-price strong, .hero-stat-value, .lh-community-stats strong) { font-weight: 600; }
+
+/* The italic serif accent lives in the hero and the closing call to action
+   only (approved); section titles use the heading face throughout. */
+.site-layout .site-content .section-heading h2 > span:first-child,
+.site-layout .site-content .lh-community-title .serif-accent {
+  font-family: inherit;
+  font-style: normal;
+  font-size: inherit;
+  font-stretch: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  color: inherit !important;
+}
+
+/* Figures that change or sit in columns keep a fixed width per digit. */
+.site-layout .site-content :is(.mono, [data-count], .stat-value, .hero-stat-value, .fitness-stat-value,
+  .community-stat-value, .spec-stat-value, .lh-community-stats strong, .lh-ring-label strong,
+  .pro-card-price, .coach-price, .nutri-price, .coach-stat-value, .nutri-stat-value, .wk-number, td) {
+  font-variant-numeric: tabular-nums;
+}

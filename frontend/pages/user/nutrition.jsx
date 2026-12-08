@@ -14,7 +14,7 @@ export default function Nutrition() {
 <div className="container">
 <header className="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
 <div>
-<p className="text-primary fw-semibold text-uppercase small mb-2">{"Fuel your progress"}</p>
+<p className="text-primary fw-semibold small mb-2">{"Fuel your progress"}</p>
 <h1 className="mb-2">{"Nutrition tracker"}</h1>
 <p className="text-secondary mb-0">{"Set a daily target, log what you eat, and keep your plan in view."}</p>
 </div>
