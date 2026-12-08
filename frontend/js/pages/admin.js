@@ -169,9 +169,10 @@ export default function initialize() {
     // Sparkline bars simulation
     document.querySelectorAll('.spark-bars').forEach(container => {
       const bars = container.querySelectorAll('.spark-bar');
-      const heights = [35, 52, 68, 45, 82, 64, 94, 70, 78, 88, 60, 75];
+      const heights = [42, 58, 64, 51, 76, 68, 88];
       bars.forEach((bar, i) => {
         bar.style.height = (heights[i % heights.length]) + '%';
+        bar.classList.toggle('is-current', i === bars.length - 1);
       });
     });
   }

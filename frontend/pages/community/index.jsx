@@ -97,7 +97,7 @@ export default function Community() {
                 "marginBottom": "var(--space-md)",
                 "lineHeight": "var(--lh-base)"
               }}>{"\n              Explore the dedicated demo feed with 12 curated fitness stories, workouts, polls, macros, and comments.\n            "}</p>
-<a href="/community/posts" className="btn-li-primary btn-sm w-100 text-center d-inline-block">
+<a href="/community/posts" className="btn-li-outline btn-sm w-100 text-center d-inline-block">
 <i className="bi bi-arrow-right-circle me-1" aria-hidden="true"></i>{" Open demo posts page\n            "}</a>
 </div>
 

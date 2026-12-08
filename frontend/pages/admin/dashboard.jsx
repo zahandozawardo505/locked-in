@@ -119,11 +119,6 @@ export default function AdminDashboard() {
 <div className="spark-bar"></div>
 <div className="spark-bar"></div>
 <div className="spark-bar"></div>
-<div className="spark-bar"></div>
-<div className="spark-bar"></div>
-<div className="spark-bar"></div>
-<div className="spark-bar"></div>
-<div className="spark-bar"></div>
 </div>
 <div className="d-flex justify-content-between mt-3 text-muted" style={{
                 "fontSize": "var(--fs-xs)"

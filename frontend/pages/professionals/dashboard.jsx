@@ -180,12 +180,12 @@ export default function SpecialistDashboard() {
                   <span className="spec-verified-badge">
                     <i className="bi bi-patch-check-fill" aria-hidden="true"></i> {profile.validity}
                   </span>
-                  <span className="badge bg-surface-alt border text-primary">
-                    <i className="bi bi-star-fill me-1" aria-hidden="true"></i> {profile.reviewsCount ? `${profile.rating} · ${profile.reviewsCount} reviews` : 'No reviews yet'}
+                  <span className="spec-verified-badge">
+                    <i className="bi bi-star-fill" aria-hidden="true"></i> {profile.reviewsCount ? `${profile.rating} · ${profile.reviewsCount} reviews` : 'No reviews yet'}
                   </span>
                 </div>
                 <p className="spec-title">
-                  {profile.title} · <span className="text-secondary">{profile.location}</span>
+                  {profile.title}{profile.location ? <> · <span className="text-secondary">{profile.location}</span></> : null}
                 </p>
               </div>
             </div>
@@ -303,7 +303,7 @@ export default function SpecialistDashboard() {
                     <div className="spec-stat-value">{totalApplicantsCount}</div>
                     <div className="spec-stat-label">Total course applicants</div>
                     <div className="spec-stat-trend up">
-                      <span className="text-warning">{pendingAppsCount} pending review</span>
+                      <span className={pendingAppsCount ? 'text-warning' : undefined}>{pendingAppsCount ? `${pendingAppsCount} pending review` : 'None pending'}</span>
                     </div>
                   </div>
                 </div>
@@ -314,13 +314,17 @@ export default function SpecialistDashboard() {
                   <div>
                     <div className="spec-stat-value">${financials.availableBalance.toLocaleString()}</div>
                     <div className="spec-stat-label">Available payout</div>
-                    <button
-                      type="button"
-                      className="btn btn-link p-0 text-primary small text-decoration-none"
-                      onClick={() => setShowWithdrawModal(true)}
-                    >
-                      Withdraw funds →
-                    </button>
+                    {financials.availableBalance > 0 ? (
+                      <button
+                        type="button"
+                        className="btn btn-link p-0 text-primary small text-decoration-none"
+                        onClick={() => setShowWithdrawModal(true)}
+                      >
+                        Withdraw funds →
+                      </button>
+                    ) : (
+                      <div className="spec-stat-trend">Nothing to withdraw yet</div>
+                    )}
                   </div>
                 </div>
               </div>
@@ -355,12 +359,13 @@ export default function SpecialistDashboard() {
                     </h3>
                                       </div>
 
+                  {financials.monthlyRevenue.some((item) => item.revenue > 0) ? (
                   <div className="revenue-bars-grid">
-                    {financials.monthlyRevenue.map((item) => {
-                      const maxRev = 5000;
+                    {financials.monthlyRevenue.map((item, index, months) => {
+                      const maxRev = Math.max(...months.map((month) => month.revenue), 1);
                       const heightPct = Math.round((item.revenue / maxRev) * 100);
                       return (
-                        <div key={item.month} className="revenue-bar-col">
+                        <div key={item.month} className={`revenue-bar-col${index === months.length - 1 ? ' is-current' : ''}`}>
                           <span className="revenue-bar-val">${item.revenue}</span>
                           <div
                             className="revenue-bar-fill"
@@ -372,6 +377,12 @@ export default function SpecialistDashboard() {
                       );
                     })}
                   </div>
+                  ) : (
+                    <div className="spec-empty">
+                      <p className="mb-1 text-heading">No revenue yet</p>
+                      <p className="mb-0 text-muted small">When members join a paid plan, each month’s total shows here.</p>
+                    </div>
+                  )}
 
                   <div className="d-flex justify-content-between pt-4 text-muted small">
                     <span>Lifetime gross platform volume: <strong>${financials.totalLifetime.toLocaleString()}</strong></span>
@@ -445,6 +456,7 @@ export default function SpecialistDashboard() {
                   </div>
 
                   <div className="d-flex flex-column gap-3">
+                    {!clients.length && <p className="spec-empty-line">No check-ins scheduled. Clients appear here once they join a plan.</p>}
                     {clients.slice(0, 4).map((c) => (
                       <div key={c.id} className="p-2 rounded bg-surface-alt border d-flex justify-content-between align-items-center">
                         <div>
@@ -452,7 +464,7 @@ export default function SpecialistDashboard() {
                           <div className="text-muted small">{c.planName} · <span className="text-primary">{c.adherence}% adherence</span></div>
                         </div>
                         <div className="text-end">
-                          <span className="badge bg-surface text-warning border" style={{ fontSize: '10px' }}>
+                          <span className="spec-checkin-date">
                             {c.nextCheckIn}
                           </span>
                         </div>
@@ -478,6 +490,7 @@ export default function SpecialistDashboard() {
                   </div>
 
                   <div className="d-flex flex-column gap-3">
+                    {!applications.length && <p className="spec-empty-line">No inquiries yet.</p>}
                     {applications.slice(0, 3).map((app) => (
                       <div key={app.id} className="p-2 rounded bg-surface-alt border">
                         <div className="d-flex justify-content-between align-items-center mb-1">
