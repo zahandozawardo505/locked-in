@@ -208,3 +208,6 @@
   font-size: var(--fs-xs);
   color: var(--color-muted);
 }
+
+/* ── 6. Motion: nothing tweens layout on these pages ─────── */
+.site-layout .site-content [class*="page-admin-"] .trust-fill { transition: none; }
