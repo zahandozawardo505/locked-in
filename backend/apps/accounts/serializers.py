@@ -54,6 +54,11 @@ class ProfileUpdateSerializer(serializers.Serializer):
     email = serializers.CharField(allow_blank=True, max_length=300)
     bio = serializers.CharField(allow_blank=True, max_length=500, required=False, default='')
     activityLevel = serializers.CharField(allow_blank=True, required=False, default='')
+    profilePicture = serializers.CharField(allow_blank=True, required=False, max_length=2800000, trim_whitespace=False)
+
+    def validate_profilePicture(self, value):
+        from .profile_picture import normalize_profile_picture
+        return normalize_profile_picture(value)
 
     def validate(self, data):
         errors = {}

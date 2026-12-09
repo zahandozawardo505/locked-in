@@ -131,7 +131,9 @@ These parts are not built yet and are good tasks to pick up:
 - **Admin dashboard**: its moderation lists (reports, applications) are saved
   as one document; turning them into real tables, and showing new professional
   applications from `ProfessionalProfile.application`, is a natural next step.
-- **Profile pictures** are still stored only in the browser.
+- **Member profile pictures** are uploaded in Edit Profile and saved to the account;
+  JPEG, PNG, and WebP inputs up to 2 MB are resized to 512 px and validated by the server.
+  Pro Portal's separate specialist picture is still stored only in the browser.
 
 ## Frontend structure
 

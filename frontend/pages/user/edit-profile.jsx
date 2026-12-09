@@ -5,6 +5,7 @@ import useDemoSession from '../../hooks/useDemoSession.js';
 import DemoAccountGate from '../../components/DemoAccountGate.jsx';
 import { notifySessionChanged } from '../../js/pages/demo-session.js';
 import ChangePasswordForm from '../../components/ChangePasswordForm.jsx';
+import ProfilePictureUpload from '../../components/ProfilePictureUpload.jsx';
 const fields = [{
   name: 'fullName',
   label: 'Full name',
@@ -46,12 +47,13 @@ function EditProfileForm({
   const errors = values ? validateProfile(values) : {};
   const dirty = values && fields.some(({
     name
-  }) => values[name] !== savedProfile[name]);
+  }) => values[name] !== savedProfile[name]) || Boolean(values && (values.profilePicture || '') !== (savedProfile.profilePicture || ''));
+  const [pictureBusy, setPictureBusy] = useState(false);
   const [saving, setSaving] = useState(false);
   const [serverErrors, setServerErrors] = useState({});
   async function handleSubmit(event) {
     event.preventDefault();
-    if (saving) return;
+    if (saving || pictureBusy) return;
     setSubmitted(true);
     setMessage(null);
     const invalid = fields.find(({
@@ -63,7 +65,7 @@ function EditProfileForm({
     }
     setSaving(true);
     try {
-      await updateProfile({ fullName: values.fullName, email: values.email, bio: values.bio, activityLevel: values.activityLevel });
+      await updateProfile({ fullName: values.fullName, email: values.email, bio: values.bio, activityLevel: values.activityLevel, profilePicture: values.profilePicture || '' });
     } catch (error) {
       setServerErrors(error.errors || {});
       setMessage({ type: 'danger', text: `${error.detail} Your changes are still in the form.` });
@@ -106,6 +108,10 @@ function EditProfileForm({
                 {message && <div className={`alert alert-${message.type}`} role={message.type === 'danger' ? 'alert' : 'status'}>{message.text}</div>}
                 <form noValidate onSubmit={handleSubmit}>
                   <p className="small">Name and email are required. Other fields are optional.</p>
+                  <ProfilePictureUpload id="member-picture" value={values.profilePicture} emptyValue="" disabled={saving} onBusyChange={setPictureBusy}
+                    onChange={picture => { setValues(current => ({ ...current, profilePicture: picture })); setMessage(null); setServerErrors(current => ({ ...current, profilePicture: '' })); }}
+                    helpText="JPEG, PNG, or WebP · up to 2 MB. Images are resized to 512 pixels. Preview your photo, then select Save changes to save it to your account." />
+                  {serverErrors.profilePicture && <p className="text-danger small" role="alert">{serverErrors.profilePicture}</p>}
                   {fields.map(({
                 name,
                 label,
@@ -148,8 +154,8 @@ function EditProfileForm({
                       </div>;
               })}
                   <div className="d-flex gap-2 flex-wrap">
-                    <button className="btn btn-primary" type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save changes'}</button>
-                    <button className="btn btn-outline-secondary" type="button" onClick={resetForm} disabled={!dirty}>Reset unsaved changes</button>
+                    <button className="btn btn-primary" type="submit" disabled={saving || pictureBusy}>{saving ? 'Saving…' : 'Save changes'}</button>
+                    <button className="btn btn-outline-secondary" type="button" onClick={resetForm} disabled={!dirty || saving || pictureBusy}>Reset unsaved changes</button>
                     <a className="btn btn-outline-secondary" href={profileHref} onClick={event => {
                   if (dirty && !window.confirm('Discard unsaved changes and return to your profile?')) event.preventDefault();
                 }}>Cancel / view profile</a>

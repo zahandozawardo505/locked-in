@@ -133,7 +133,7 @@ export default function Navbar() {
               </button>
             )}
             <a className="profile-btn" href="/profile" title="View my profile" aria-label={`My profile: ${session.fullName}`} aria-current={isProfile ? 'page' : undefined} onClick={() => setExpanded(false)}>
-               <i className="bi bi-person-circle fs-5 navbar-profile-icon" aria-hidden="true" />
+               {session.profilePicture ? <img src={session.profilePicture} alt="" width={28} height={28} className="rounded-circle object-fit-cover flex-shrink-0" /> : <i className="bi bi-person-circle fs-5 navbar-profile-icon" aria-hidden="true" />}
                <span className="d-none d-sm-inline small navbar-account-name">{session.fullName}</span>
             </a>
               </> : (

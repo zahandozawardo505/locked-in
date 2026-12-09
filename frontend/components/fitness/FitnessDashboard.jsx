@@ -134,7 +134,7 @@ export default function FitnessDashboard({ profile }) {
       <aside className="col-12 col-xl-3">
         <div className="fitness-sidebar">
           <div className="fitness-panel text-center mb-3">
-            <div className="fitness-avatar mx-auto mb-3" aria-hidden="true">{profile.fullName.split(/\s+/).slice(0, 2).map((part) => part[0]).join('')}</div>
+            {profile.profilePicture ? <img className="fitness-avatar fitness-profile-picture mx-auto mb-3" src={profile.profilePicture} alt={`${profile.fullName}'s profile`} width={72} height={72} /> : <div className="fitness-avatar mx-auto mb-3" aria-hidden="true">{profile.fullName.split(/\s+/).slice(0, 2).map((part) => part[0]).join('')}</div>}
             <h2 className="h5 mb-1">{profile.fullName}</h2>
             <p className="small text-body-secondary text-break mb-2">{profile.email}</p>
             <span className="badge rounded-pill fitness-sample-badge">{profile.role === 'professional' ? 'Professional' : profile.role === 'admin' ? 'Admin' : 'Member'}</span>

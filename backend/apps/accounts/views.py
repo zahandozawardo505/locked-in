@@ -82,7 +82,9 @@ class MeView(APIView):
         user.email = data['email'].strip().lower()
         user.bio = data['bio'].strip()
         user.activity_level = data['activityLevel']
-        user.save(update_fields=['full_name', 'email', 'bio', 'activity_level'])
+        if 'profilePicture' in data:
+            user.profile_picture = data['profilePicture']
+        user.save(update_fields=['full_name', 'email', 'bio', 'activity_level', 'profile_picture'])
         return Response(profile_for(user))
 
 

@@ -13,6 +13,7 @@ def profile_for(user):
         'memberSince': user.date_joined.strftime('%B %Y'),
         'bio': user.bio,
         'activityLevel': user.activity_level,
+        'profilePicture': user.profile_picture,
     }
     if user.is_professional and hasattr(user, 'professional_profile'):
         profile['professionalType'] = user.professional_profile.professional_type

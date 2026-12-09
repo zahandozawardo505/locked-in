@@ -38,6 +38,7 @@ class User(AbstractUser):
     full_name = models.CharField(max_length=100)
     role = models.CharField(max_length=20, choices=Role.choices, default=Role.MEMBER)
     bio = models.CharField(max_length=500, blank=True)
+    profile_picture = models.TextField(blank=True, default='')
     activity_level = models.CharField(
         max_length=20, blank=True, choices=[(level, level) for level in ACTIVITY_LEVELS],
     )

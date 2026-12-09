@@ -24,6 +24,9 @@ html body { background: var(--color-bg); background-attachment: scroll; }
 .site-layout .navbar.navbar-locked-in .nav-link.active::after { background: var(--color-primary); }
 .site-layout .navbar.navbar-locked-in .account-flip:is(:hover, :focus-visible) { color: var(--color-on-primary); }
 .site-layout .navbar.navbar-locked-in .account-flip:is(:hover, :focus-visible) .navbar-profile-icon { color: var(--color-on-primary); }
+.site-layout .navbar.navbar-locked-in .account-flip-back,
+.site-layout .navbar.navbar-locked-in .account-flip-back .navbar-profile-icon,
+.site-layout .navbar.navbar-locked-in .account-flip-back span { color: #000 !important; }
 
 /* Main call to action: volt fill, dark label, no glow */
 .site-layout :is(.btn-pink, .btn-cta-pink),

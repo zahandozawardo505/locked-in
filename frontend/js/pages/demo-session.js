@@ -7,8 +7,8 @@ export { sessionEvent };
 export function getDemoSession(storage) {
   const saved = readSession(storage ?? globalThis.sessionStorage);
   if (!saved) return null;
-  const { id, fullName, email, role, professionalType } = saved.profile;
-  return { profileId: id, fullName, email, role: role || 'member', professionalType };
+  const { id, fullName, email, role, professionalType, profilePicture } = saved.profile;
+  return { profileId: id, fullName, email, role: role || 'member', professionalType, ...(profilePicture ? { profilePicture } : {}) };
 }
 
 export function getImpersonator(storage) {
