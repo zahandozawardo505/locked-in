@@ -80,7 +80,7 @@ npm run build                                # production build check
   write needs the CSRF token, which `frontend/js/api/client.js` sends for you.
 - **Your data**: on every page load `frontend/js/api/sync.js` fetches
   `/api/auth/bootstrap/` (profile, goals, weights, measurements, food diary,
-  workouts, Pro Portal or admin data) into the browser cache the page scripts
+  workouts, custom routines, Pro Portal or admin data) into the browser cache the page scripts
   read. When a page saves, `push()` sends the change to the API in the
   background. If a save fails, a warning appears at the bottom of the screen.
 - **Permissions** are checked by the server: members can only see their own
@@ -94,37 +94,46 @@ npm run build                                # production build check
 | Accounts      | `POST auth/register/`, `auth/login/`, `auth/logout/`, `auth/password/` · `GET/PATCH auth/me/` · `GET auth/bootstrap/`                         |
 | Progress      | `GET/PUT progress/` · `POST progress/weights/` · `DELETE progress/weights/<id>/` · `PATCH progress/goals/<id>/`                               |
 | Nutrition     | `GET/PUT nutrition/` · `POST nutrition/meals/`                                                                                                |
-| Workouts      | `GET/PUT workouts/history/` · `GET/PUT/DELETE workouts/active/`                                                                               |
+| Workouts      | `GET/PUT workouts/history/` · `GET/PUT/DELETE workouts/active/` · `GET/PUT workouts/routines/` (custom routines)                              |
 | Professionals | `GET professionals/` · `POST professionals/register/` · `GET/PUT professionals/portal/`                                                       |
-| Community     | `GET/POST community/posts/` · `GET community/activity/?posts=…` · `POST community/posts/<key>/like/` · `POST community/posts/<key>/comments/` |
+| Coaching      | `GET coaching/professionals/<id>/` · `GET/POST coaching/plans/` · `PATCH/DELETE coaching/plans/<id>/` · `GET coaching/subscribers/` · `GET/POST coaching/subscriptions/` · `PATCH coaching/subscriptions/<id>/` |
+| Messages      | `GET/POST messages/threads/` · `GET/POST messages/threads/<id>/messages/` (JSON or multipart with a file) · `GET messages/attachments/<id>/` |
+| Community     | `GET/POST community/posts/` · `PATCH/DELETE community/posts/<key>/` · `GET community/activity/?posts=…` · `POST community/posts/<key>/like/` · `POST community/posts/<key>/comments/` · `POST/GET community/reports/` · `PATCH community/reports/<id>/` · `GET community/users/<id>/` |
 | Site & admin  | `GET site/settings/` · `GET/PUT site/admin-store/` · `GET site/users/`                                                                        |
 
 All paths start with `/api/`.
 
-## Open for the team
+## What is built
 
-These parts are not built yet and are good tasks to pick up:
+- **Coaching** (`backend/apps/coaching/`): professionals publish workout, meal and
+  coaching plans with content; members subscribe, the professional accepts or
+  declines, and the member reads the plan on `/coaching`. No payments are taken.
+  The Pro Portal's plans, applications and clients come from these tables.
+- **Messaging** (`backend/apps/messaging/`): `/messages` is a private chat between a
+  member and a professional who share a pending or active subscription. PDF and
+  image files up to 5 MB are checked on the server, stored under `backend/media/`,
+  and only the two people in the chat can download them.
+- **Custom routines**: members build their own routines on `/exercises`
+  (Create routine); they are saved with `workouts/routines/`.
+- **Training summary**: the Training tab of `/profile` shows weekly volume and
+  personal records from the saved workouts.
+- **Community**: members post, edit and delete their own posts, open member
+  profiles, and report posts or members; reports go to `/admin/reports`.
 
-- **Coaching** (`backend/apps/coaching/`): members subscribing to a coach or nutritionist.
-  The Pro Portal could then show real clients instead of its own saved list.
-- **Messaging** (`backend/apps/messaging/`): the `/messages` page is a placeholder.
-- **Member-written community posts**: the API exists (`POST community/posts/`);
-  the feed still shows the 12 sample posts plus real likes and comments.
-- **Coach and nutritionist directories** still use sample profiles;
-  `GET /api/professionals/` lists real professional accounts.
-- **Admin dashboard**: its moderation lists (reports, applications) are saved
-  as one document; turning them into real tables, and showing new professional
-  applications from `ProfessionalProfile.application`, is a natural next step.
-- **Member profile pictures** are uploaded in Edit Profile and saved to the account;
-  JPEG, PNG, and WebP inputs up to 2 MB are resized to 512 px and validated by the server.
-  Pro Portal's separate specialist picture is still stored only in the browser.
+### Known limits
+
+- Coach and nutritionist pages show real professional accounts at the top and
+  the original sample profiles below them (marked "Sample profile").
+- The admin dashboard's applications list and audit log are still saved as one
+  JSON document (`AdminDocument`); member reports have their own table.
+- New messages are fetched every 5 seconds; there is no push or e-mail notification.
 
 ## Frontend structure
 
 - `frontend/index.html` is Vite's root shell; all pages are in `frontend/pages/**/*.jsx`.
 - `frontend/main.jsx` loads styles, fetches the session, then renders `App.jsx`.
-- `frontend/App.jsx` picks the page and renders the shared navbar, footer,
-  chat panel and save-status banner. **Do not add another navbar inside a page.**
+- `frontend/App.jsx` picks the page and renders the shared navbar, footer
+  and save-status banner. **Do not add another navbar inside a page.**
 - Page logic lives in `frontend/js/pages/*.js` controllers started by each page.
 - Styles: `css/variables.css` holds the colour and type tokens, `css/brand.css`
   the shared look, and `css/pages/` the per-page styles.
@@ -136,8 +145,8 @@ Add a page by creating a JSX component and registering it in `App.jsx`.
 `/`, `/login`, `/register`, `/profile`, `/profile/edit`, `/coaches`,
 `/nutritionists`, `/community/posts`, `/exercises`, `/exercises/details?id=push-day`,
 `/exercises/session?id=push-day`, `/tracker`, `/professionals/apply`,
-`/professionals/dashboard`, `/admin`, `/admin/users`, `/admin/applications`,
-`/admin/reports`.
+`/professionals/dashboard`, `/professionals/details?id=<id>`, `/coaching`, `/messages`,
+`/about`, `/admin`, `/admin/users`, `/admin/applications`, `/admin/reports`.
 
 Production hosting must send unknown paths to `/index.html` and `/api/` to Django.
 
