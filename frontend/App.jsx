@@ -57,7 +57,7 @@ export default function App({ connection = 'signed-out' }) {
           {Page ? (isAdminRoute(pathname) ? <AdminGate><Page /></AdminGate> : isProfessionalRoute(pathname) ? <ProfessionalGate><Page /></ProfessionalGate> : <Page />) : <main className="container py-5"><h1>Page not found</h1><a href="/">Return home</a></main>}
         </Suspense>
       </div>
-      <footer className="site-footer"><div className="container d-flex justify-content-between flex-wrap gap-2"><span>Locked-In · Fitness, coaching & nutrition</span><span>Fitness, nutrition &amp; coaching tracker</span></div></footer>
+      <footer className="site-footer"><div className="container d-flex justify-content-between flex-wrap gap-2"><span>Locked-In · Fitness, coaching & nutrition</span><a href="/about">About the project</a></div></footer>
       <SyncStatus connection={connection} />
     </div>
   );

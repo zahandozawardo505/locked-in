@@ -19,7 +19,7 @@ const navigation = [
   { label: 'Admin', href: '/admin', icon: 'shield-lock' },
 ];
 
-// Default navigation for all pages. Unimplemented destinations stay disabled.
+// Default navigation for all pages.
 export default function Navbar() {
   const [expanded, setExpanded] = useState(false);
   const [returningToAdmin, setReturningToAdmin] = useState(false);
@@ -75,20 +75,14 @@ export default function Navbar() {
               const isActive = (label === 'Home' && isHome) || (label === 'Coaches' && isCoaches) || (label === 'Nutritionists' && isNutritionists) || (label === 'Pro Portal' && isProDashboard) || (label === 'Community' && isCommunity) || (label === 'Tracker' && isTracker) || (label === 'Exercises' && isExercises) || (label === 'Admin' && isAdmin);
               return (
                 <li className="nav-item" key={label}>
-                  {href ? (
-                    <a
-                      className={`nav-link${isActive ? ' active' : ''}`}
-                      href={href}
-                      aria-current={isActive ? 'page' : undefined}
-                      onClick={() => setExpanded(false)}
-                    >
-                      <i className={`bi bi-${icon} me-1`} aria-hidden="true" />{label}
-                    </a>
-                  ) : (
-                    <span className="nav-link disabled" aria-disabled="true" title="Coming soon">
-                      <i className={`bi bi-${icon} me-1`} aria-hidden="true" />{label}
-                    </span>
-                  )}
+                  <a
+                    className={`nav-link${isActive ? ' active' : ''}`}
+                    href={href}
+                    aria-current={isActive ? 'page' : undefined}
+                    onClick={() => setExpanded(false)}
+                  >
+                    <i className={`bi bi-${icon} me-1`} aria-hidden="true" />{label}
+                  </a>
                 </li>
               );
             })}
