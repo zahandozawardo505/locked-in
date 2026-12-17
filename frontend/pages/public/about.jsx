@@ -11,7 +11,7 @@ const features = [
 
 const team = [
   ['Marwan Mohamed', 'Team leader', 'Professionals, coaching plans, subscriptions and messaging, backend setup, security, documents'],
-  ['Abdelrahman Yasser', 'Accounts and dashboard', 'Registration, login, profile, goals, measurements, weight history, navigation bar, demo data'],
+  ['Abderahman Yasser', 'Accounts and dashboard', 'Registration, login, profile, goals, measurements, weight history, navigation bar, demo data'],
   ['Mohamed Mohanad', 'Workouts', 'Exercise catalogue, routines, custom routines, live sessions, history and records'],
   ['Adham Mohamed', 'Nutrition', 'BMI and calorie calculators, macro targets, food diary, meal-plan viewing'],
   ['Youssef Sherif', 'Community and admin', 'Posts, moderation, reports, member profiles, user management, site settings'],
