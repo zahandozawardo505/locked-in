@@ -3,7 +3,7 @@
    LOCKED-IN — Community Page Logic (community.js)
    ============================================================ */
 
-import { AdminStore } from './admin-store.js';
+import { bindCommunityModeration, editedLabel, moderationMenuItems } from './community-moderation.js';
 import { commentAuthor, requireCommentAuthor, requirePostAuthor } from './community-account.js';
 import {
   escapeHtml,
@@ -188,7 +188,7 @@ export default function initialize() {
             <div class="post-author-role">
               ${escapeHtml(post.author.role)}
               <span>·</span>
-              <span>${relTime(post.timestamp)}</span>
+              <span>${relTime(post.timestamp)}</span>${editedLabel(post)}
               <span>·</span>
               ${categoryBadgeHTML(post.category)}
             </div>
@@ -201,6 +201,7 @@ export default function initialize() {
               <li><a class="dropdown-item" href="#" data-action="save" data-post-id="${escapeHtml(post.id)}"><i class="bi bi-bookmark me-2"></i>Save post</a></li>
               <li><a class="dropdown-item" href="#" data-action="follow-author" data-post-id="${escapeHtml(post.id)}"><i class="bi bi-person-plus me-2"></i>Follow ${firstName}</a></li>
               <li><a class="dropdown-item" href="#" data-action="share" data-post-id="${escapeHtml(post.id)}"><i class="bi bi-share me-2"></i>Copy link</a></li>
+              ${moderationMenuItems(post)}
               <li><hr class="dropdown-divider"></li>
               <li><a class="dropdown-item text-danger report-post-btn" href="#" data-post-id="${escapeHtml(post.id)}"><i class="bi bi-flag me-2"></i>Report post</a></li>
             </ul>
@@ -636,64 +637,18 @@ export default function initialize() {
     });
   }
 
-  /* ── Report post modal ───────────────────────────────────────── */
-  let reportingPostId = null;
-
-  document.addEventListener('click', e => {
-    const btn = e.target.closest('.report-post-btn');
-    if (!btn) return;
-    e.preventDefault();
-    reportingPostId = btn.dataset.postId;
-    document.querySelectorAll('#reportModal .report-reason-list li')
-      .forEach(li => li.classList.remove('selected'));
-    const modalEl = document.getElementById('reportModal');
-    if (modalEl) new bootstrap.Modal(modalEl).show();
+  /* ── Edit, delete, report and member profiles (community-moderation.js) ── */
+  bindCommunityModeration({
+    findPost: id => visiblePosts.find(p => String(p.id) === String(id)),
+    onEdited: (id, changes) => {
+      visiblePosts = visiblePosts.map(p => (String(p.id) === String(id) ? { ...p, ...changes } : p));
+      renderFeed();
+    },
+    onDeleted: id => {
+      visiblePosts = visiblePosts.filter(p => String(p.id) !== String(id));
+      renderFeed();
+    },
   });
-
-  document.querySelectorAll('#reportModal .report-reason-list li').forEach(li => {
-    li.addEventListener('click', () => {
-      document.querySelectorAll('#reportModal .report-reason-list li')
-        .forEach(l => l.classList.remove('selected'));
-      li.classList.add('selected');
-    });
-  });
-
-  const submitReportBtn = document.getElementById('submit-report-btn');
-  if (submitReportBtn) {
-    submitReportBtn.addEventListener('click', () => {
-      const selected = document.querySelector('#reportModal .report-reason-list li.selected');
-      if (!selected) {
-        if (typeof showToast === 'function') showToast('Please select a reason.', 'warning');
-        return;
-      }
-      const reasonText = selected.textContent.trim();
-
-      if (reportingPostId) {
-        const post = visiblePosts.find(p => String(p.id) === String(reportingPostId));
-        const reporter = commentAuthor();
-        if (post) {
-          const plainPreview = String(post.content || '').replace(/<[^>]+>/g, '');
-          AdminStore.fileReport({
-            type: 'Post',
-            targetName: post.author.name,
-            targetInitials: post.author.initials,
-            targetId: post.id,
-            reason: reasonText,
-            description: `Community member flagged this post for ${reasonText}.`,
-            contentPreview: plainPreview.length > 120 ? plainPreview.slice(0, 120) + '…' : plainPreview,
-            reportedBy: reporter ? reporter.name : 'Community Member',
-            priority: reasonText.toLowerCase().includes('dangerous') || reasonText.toLowerCase().includes('harassment') ? 'high' : 'medium',
-          });
-        }
-      }
-
-      const modalInst = bootstrap.Modal.getInstance(document.getElementById('reportModal'));
-      if (modalInst) modalInst.hide();
-      if (typeof showToast === 'function')
-        showToast('Report submitted. Thank you for helping keep the community safe.', 'info');
-      reportingPostId = null;
-    });
-  }
 
   /* ── Sidebar: follow buttons ─────────────────────────────────── */
   document.querySelectorAll('.follow-btn').forEach(btn => {

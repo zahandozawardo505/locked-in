@@ -90,7 +90,7 @@ class ModerationTests(TestCase):
 
     def test_reports_reach_admins_who_can_remove_content(self):
         """UT-123 (LI-SR-6.3, LI-SR-7.3): Member reports a post and a user; admin resolves and removes the post."""
-        post_report = self.other_client.post('/api/community/reports/', {'targetType': 'post', 'postKey': self.key, 'reason': 'Spam or advertising'}, format='json')
+        post_report = self.other_client.post('/api/community/reports/', {'targetType': 'post', 'postKey': self.key, 'reason': 'Spam or misleading content'}, format='json')
         self.assertEqual(post_report.status_code, 201)
         self.assertEqual(post_report.json()['targetName'], 'Alex Smith')
         user_report = self.other_client.post('/api/community/reports/', {'targetType': 'user', 'userId': self.author.id, 'reason': 'Fake account or bot', 'details': 'Copies posts'}, format='json')
@@ -106,10 +106,10 @@ class ModerationTests(TestCase):
         """UT-124 (LI-SR-6.3): Reports need a known reason and target, and nobody reports themselves."""
         bad_reason = self.other_client.post('/api/community/reports/', {'targetType': 'post', 'postKey': self.key, 'reason': 'Bored'}, format='json')
         self.assertEqual(bad_reason.status_code, 400)
-        self_report = self.author_client.post('/api/community/reports/', {'targetType': 'user', 'userId': self.author.id, 'reason': 'Other'}, format='json')
+        self_report = self.author_client.post('/api/community/reports/', {'targetType': 'user', 'userId': self.author.id, 'reason': 'Other reason'}, format='json')
         self.assertEqual(self_report.status_code, 400)
-        self.assertEqual(self.other_client.post('/api/community/reports/', {'targetType': 'user', 'userId': 'x', 'reason': 'Other'}, format='json').status_code, 400)
-        self.assertEqual(APIClient().post('/api/community/reports/', {'targetType': 'post', 'postKey': '101', 'reason': 'Other'}, format='json').status_code, 403)
+        self.assertEqual(self.other_client.post('/api/community/reports/', {'targetType': 'user', 'userId': 'x', 'reason': 'Other reason'}, format='json').status_code, 400)
+        self.assertEqual(APIClient().post('/api/community/reports/', {'targetType': 'post', 'postKey': '101', 'reason': 'Other reason'}, format='json').status_code, 403)
 
     def test_public_member_profile(self):
         """UT-125 (LI-SR-6.4): Anyone can open a member's community profile with counts and recent posts."""

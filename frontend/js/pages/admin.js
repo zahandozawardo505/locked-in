@@ -7,6 +7,7 @@
 
 import { impersonateUser } from '../api/auth.js';
 import { readSession } from '../api/sync.js';
+import { api } from '../api/client.js';
 import { AdminStore } from './admin-store.js';
 import { escapeHtml as escHtml } from './community-feed-helpers.js';
 
@@ -15,6 +16,34 @@ export default function initialize() {
 
   // State
   let currentActiveTab = 'overview';
+  // Reports members filed on the community pages (/api/community/reports/). Server text is escaped before rendering.
+  let serverReports = [];
+  const openServerReports = () => serverReports.filter(r => r.status === 'open').length;
+  function loadServerReports() {
+    api('/community/reports/').then(list => {
+      serverReports = list.map(r => ({
+        id: `s${r.id}`, serverId: r.id, server: true, type: r.targetType === 'user' ? 'User' : 'Post',
+        targetName: escHtml(r.targetName), targetInitials: escHtml(r.targetName.split(' ').map(w => w[0] || '').join('').slice(0, 2).toUpperCase()),
+        targetUserId: r.targetUserId, postKey: r.postKey, reason: escHtml(r.reason),
+        description: escHtml(r.details || `Reported for: ${r.reason}`), contentPreview: escHtml(r.contentPreview || 'No preview.'),
+        reportedBy: escHtml(r.reportedBy), date: r.createdAt, status: r.status, priority: r.priority, actionTaken: escHtml(r.actionTaken),
+      }));
+      renderReportsList();
+      renderDashboardStats();
+      updateSubnavBadges();
+    }).catch(() => {});
+  }
+  async function updateServerReport(report, status, actionTaken = '', removeContent = false) {
+    try {
+      await api(`/community/reports/${report.serverId}/`, { method: 'PATCH', body: { status, actionTaken, removeContent } });
+      loadServerReports();
+      return true;
+    } catch (error) {
+      window.showToast(error.detail || 'Could not update the report.', 'danger');
+      return false;
+    }
+  }
+  const findServerReport = id => serverReports.find(r => r.id === String(id));
   let activeReviewUserId = null;
 
   /* ───────────────────────────────────────────────────────────
@@ -128,7 +157,7 @@ export default function initialize() {
   function updateSubnavBadges() {
     const store = AdminStore.getStore();
     const pendingApps = store.applications.filter(a => a.status === 'pending').length;
-    const openReports = store.reports.filter(r => r.status === 'open').length;
+    const openReports = store.reports.filter(r => r.status === 'open').length + openServerReports();
     const usersCount = store.users.length;
 
     const appBadge = document.getElementById('badge-nav-apps');
@@ -157,7 +186,7 @@ export default function initialize() {
     const totalUsers = store.users.length;
     const verifiedPros = store.users.filter(u => (u.role === 'Coach' || u.role === 'Nutritionist') && u.validity === 'Verified & Valid').length;
     const pendingApps = store.applications.filter(a => a.status === 'pending').length;
-    const openReports = store.reports.filter(r => r.status === 'open').length;
+    const openReports = store.reports.filter(r => r.status === 'open').length + openServerReports();
     const totalPosts = store.posts.length;
 
     const elTotalUsers = document.getElementById('stat-total-users');
@@ -1424,7 +1453,7 @@ export default function initialize() {
     const container = document.getElementById('reports-list');
     if (!container) return;
 
-    const reports = AdminStore.getReports();
+    const reports = [...serverReports, ...AdminStore.getReports()];
     const filterVal = document.getElementById('report-status-filter')?.value || '';
     const filtered = filterVal ? reports.filter(r => r.status === filterVal) : reports;
 
@@ -1445,7 +1474,7 @@ export default function initialize() {
             <div class="avatar-placeholder sm" style="background:rgba(255,82,82,0.2);color:#ff5252;font-weight:700;">${r.targetInitials}</div>
             <div>
               <div style="font-weight:var(--fw-medium);color:var(--color-heading);font-size:var(--fs-sm);">${r.targetName}</div>
-              <div class="report-target-type">${r.type}</div>
+              <div class="report-target-type">${r.type}${r.server ? ' · filed by a member' : ''}</div>
             </div>
           </div>
           <div class="d-flex gap-2 align-items-center">
@@ -1503,6 +1532,10 @@ export default function initialize() {
     const markReviewBtn = e.target.closest('.mark-review-btn');
     if (markReviewBtn) {
       const rId = markReviewBtn.dataset.reportId;
+      if (findServerReport(rId)) {
+        if (await updateServerReport(findServerReport(rId), 'under-review')) window.showToast('Report marked as Under Review.', 'info');
+        return;
+      }
       AdminStore.setReportStatus(rId, 'under-review');
       renderReportsList();
       window.showToast('Report marked as Under Review.', 'info');
@@ -1514,6 +1547,10 @@ export default function initialize() {
     if (resolveBtn) {
       const rId = resolveBtn.dataset.reportId;
       const note = prompt('Enter resolution notes:', 'Report reviewed and resolved by safety team.');
+      if (note !== null && findServerReport(rId)) {
+        if (await updateServerReport(findServerReport(rId), 'resolved', note)) window.showToast('Report resolved.', 'success');
+        return;
+      }
       if (note !== null) {
         AdminStore.resolveReport(rId, note);
         renderReportsList();
@@ -1535,6 +1572,15 @@ export default function initialize() {
         confirmText: 'Suspend & Resolve',
         type: 'danger',
       });
+      const serverReport = findServerReport(rId);
+      if (confirmed && serverReport) {
+        if (serverReport.targetUserId) AdminStore.setUserStatus(serverReport.targetUserId, 'Suspended');
+        if (await updateServerReport(serverReport, 'resolved', `User ${targetName} suspended.`)) {
+          renderUsersTable();
+          window.showToast(`${targetName} suspended and report resolved.`, 'warning');
+        }
+        return;
+      }
       if (confirmed) {
         // Find user by name
         const user = AdminStore.getUsers().find(u => u.name.toLowerCase() === targetName.toLowerCase());
@@ -1556,6 +1602,12 @@ export default function initialize() {
     const delContentBtn = e.target.closest('.action-delete-content-btn');
     if (delContentBtn) {
       const rId = delContentBtn.dataset.reportId;
+      if (findServerReport(rId)) {
+        if (await updateServerReport(findServerReport(rId), 'resolved', 'Flagged post was removed from the community feed.', true)) {
+          window.showToast('Content removed and report resolved.', 'success');
+        }
+        return;
+      }
       AdminStore.resolveReport(rId, 'Flagged content was removed from platform.');
       renderReportsList();
       renderDashboardStats();
@@ -1747,6 +1799,7 @@ export default function initialize() {
 
   // Initialize synchronously from hydrated cache, then refresh real accounts from server
   initTabNavigation();
+  loadServerReports();
   AdminStore.syncUsersFromServer().catch(() => {});
 
   // Keep users table fresh if another browser tab registers an account while admin is open

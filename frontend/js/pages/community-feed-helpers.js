@@ -88,6 +88,7 @@ export function mapServerPost(raw, paletteLength = 6) {
     shares: 0,
     liked: false,
     timestamp: raw.createdAt || new Date().toISOString(),
+    editedAt: raw.editedAt || null,
     comments_data: [],
   };
 }

@@ -133,8 +133,9 @@ def delete_post(user, post_key):
     raise PermissionDenied('You can only delete your own posts.')
 
 
-REPORT_REASONS = {'Spam or advertising', 'Harassment or bullying', 'Dangerous or false advice', 'Fake account or bot',
-                  'Inappropriate content', 'Other'}
+# The labels of the report dialog on the community pages.
+REPORT_REASONS = {'Spam or misleading content', 'Harassment or bullying', 'Dangerous health advice',
+                  'Intellectual property violation', 'Fake account or bot', 'Other reason'}
 
 
 def file_report(reporter, target_type, reason, details='', post_key='', user_id=None):
@@ -171,7 +172,7 @@ def report_json(report):
         'reason': report.reason, 'details': report.details, 'contentPreview': report.content_preview,
         'reportedBy': report.reporter.full_name, 'status': report.status, 'actionTaken': report.action_taken,
         'createdAt': report.created_at.isoformat(),
-        'priority': 'high' if report.reason in ('Harassment or bullying', 'Dangerous or false advice') else 'medium',
+        'priority': 'high' if report.reason in ('Harassment or bullying', 'Dangerous health advice') else 'medium',
     }
 
 
