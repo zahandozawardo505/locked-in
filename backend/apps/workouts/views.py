@@ -27,3 +27,13 @@ class ActiveWorkoutView(APIView):
     def delete(self, request):
         services.save_active(request.user, None)
         return JsonResponse(None, safe=False)
+
+
+class CustomRoutinesView(APIView):
+    """GET or PUT the routines this user built."""
+
+    def get(self, request):
+        return Response(services.routines_for(request.user))
+
+    def put(self, request):
+        return Response(services.replace_routines(request.user, request.data))

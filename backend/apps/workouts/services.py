@@ -10,7 +10,7 @@ from django.db import transaction
 from django.utils import timezone
 from rest_framework.exceptions import ValidationError
 
-from .models import ActiveWorkout, WorkoutSession, WorkoutSet
+from .models import ActiveWorkout, CustomRoutine, WorkoutSession, WorkoutSet
 
 MAX_SESSIONS = 5000
 MAX_ACTIVE_BYTES = 200_000
@@ -41,7 +41,7 @@ def history_for(user):
 
 def export_for(user):
     active = ActiveWorkout.objects.filter(user=user).first()
-    return {'history': history_for(user), 'active': active.state if active else None}
+    return {'history': history_for(user), 'active': active.state if active else None, 'routines': routines_for(user)}
 
 
 def _parse_started(value):
@@ -111,3 +111,57 @@ def save_active(user, state):
         raise ValidationError({'active': 'The workout in progress is not valid.'})
     ActiveWorkout.objects.update_or_create(user=user, defaults={'state': state})
     return state
+
+
+MAX_ROUTINES = 50
+GOALS = {'', 'Strength', 'Muscle gain', 'Fat loss', 'Endurance'}
+
+
+def routines_for(user):
+    return [{'id': routine.client_id, 'name': routine.name, 'goal': routine.goal, 'description': routine.description,
+             'exercises': routine.exercises} for routine in user.custom_routines.all()]
+
+
+def _validate_routine(index, routine):
+    where = f'Routine {index}'
+    if not isinstance(routine, dict):
+        raise ValidationError({'routines': f'{where} must be an object.'})
+    if not isinstance(routine.get('id'), str) or not routine['id'].startswith('custom-') or len(routine['id']) > 80:
+        raise ValidationError({'routines': f'{where} needs an id that starts with "custom-".'})
+    name = routine.get('name')
+    if not isinstance(name, str) or not name.strip() or len(name) > 80 or any(ch in name for ch in '<>'):
+        raise ValidationError({'routines': f'{where} needs a name of at most 80 characters.'})
+    if routine.get('goal', '') not in GOALS or len(str(routine.get('description', ''))) > 300:
+        raise ValidationError({'routines': f'{where} has an invalid goal or description.'})
+    exercises = routine.get('exercises')
+    if not isinstance(exercises, list) or not 1 <= len(exercises) <= 20:
+        raise ValidationError({'routines': f'{where} needs between 1 and 20 exercises.'})
+    for item in exercises:
+        if not isinstance(item, dict) or not isinstance(item.get('ex'), str) or not item['ex'] or len(item['ex']) > 80:
+            raise ValidationError({'routines': f'{where} has an exercise without an id.'})
+        sets, rest, weight = item.get('sets'), item.get('rest'), item.get('weight')
+        if (not isinstance(sets, int) or isinstance(sets, bool) or not 1 <= sets <= 10
+                or not isinstance(rest, int) or isinstance(rest, bool) or not 0 <= rest <= 600
+                or not isinstance(weight, (int, float)) or isinstance(weight, bool) or not 0 <= weight <= 1000
+                or not isinstance(item.get('reps'), str) or not item['reps'] or len(item['reps']) > 10):
+            raise ValidationError({'routines': f'{where} has an exercise with invalid sets, reps, rest or weight.'})
+
+
+@transaction.atomic
+def replace_routines(user, routines):
+    if not isinstance(routines, list) or len(routines) > MAX_ROUTINES:
+        raise ValidationError({'routines': f'Send at most {MAX_ROUTINES} routines as a list.'})
+    ids = set()
+    for index, routine in enumerate(routines, start=1):
+        _validate_routine(index, routine)
+        if routine['id'] in ids:
+            raise ValidationError({'routines': f'Routine {index} repeats an id.'})
+        ids.add(routine['id'])
+    user.custom_routines.all().delete()
+    CustomRoutine.objects.bulk_create([
+        CustomRoutine(user=user, client_id=routine['id'], name=routine['name'].strip(), goal=routine.get('goal', ''),
+                      description=str(routine.get('description', '')).strip(), position=position,
+                      exercises=[{key: item[key] for key in ('ex', 'sets', 'reps', 'rest', 'weight')} for item in routine['exercises']])
+        for position, routine in enumerate(routines)
+    ])
+    return routines_for(user)

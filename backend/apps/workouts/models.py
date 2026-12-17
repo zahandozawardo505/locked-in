@@ -39,3 +39,26 @@ class ActiveWorkout(models.Model):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='active_workout')
     state = models.JSONField()
     updated_at = models.DateTimeField(auto_now=True)
+
+
+class CustomRoutine(models.Model):
+    """A routine a member built from the exercise catalogue.
+
+    `exercises` is a list like the built-in routines in workouts.js:
+    [{"ex": "bench-press", "sets": 3, "reps": "8-10", "rest": 90, "weight": 40}].
+    """
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='custom_routines')
+    client_id = models.CharField(max_length=80)
+    name = models.CharField(max_length=80)
+    goal = models.CharField(max_length=30, blank=True)
+    description = models.CharField(max_length=300, blank=True)
+    exercises = models.JSONField(default=list)
+    position = models.PositiveIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['position', 'id']
+        constraints = [models.UniqueConstraint(fields=['user', 'client_id'], name='unique_custom_routine_client_id')]
+
+    def __str__(self):
+        return self.name

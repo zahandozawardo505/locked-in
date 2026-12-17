@@ -32,3 +32,14 @@ class WorkoutTests(TestCase):
         self.assertEqual(self.client.get('/api/workouts/active/').json(), state)
         self.client.delete('/api/workouts/active/')
         self.assertIsNone(self.client.get('/api/workouts/active/').json())
+
+    def test_custom_routines_round_trip(self):
+        """UT-116 (LI-SR-4.7): Save, reload and validate custom routines."""
+        routine = {'id': 'custom-1', 'name': 'Home upper body', 'goal': 'Muscle gain', 'description': 'Dumbbells only',
+                   'exercises': [{'ex': 'db-row', 'sets': 3, 'reps': '10', 'rest': 60, 'weight': 20}]}
+        self.assertEqual(self.client.put('/api/workouts/routines/', [routine], format='json').json(), [routine])
+        self.assertEqual(self.client.get('/api/auth/bootstrap/').json()['workouts']['routines'], [routine])
+        for bad in ({**routine, 'id': 'push-day'}, {**routine, 'exercises': []}, {**routine, 'name': ' '},
+                    {**routine, 'exercises': [{**routine['exercises'][0], 'sets': 0}]}):
+            self.assertEqual(self.client.put('/api/workouts/routines/', [bad], format='json').status_code, 400)
+        self.assertEqual(self.client.get('/api/workouts/routines/').json(), [routine])

@@ -61,6 +61,7 @@ export default function Workouts() {
 <div className="wk-results">
 <span id="routine-results" aria-live="polite"></span>
 <button type="button" className="wk-link-btn" id="routine-clear" hidden={true}>{"Clear filters"}</button>
+<button type="button" className="wk-btn wk-btn-primary ms-auto" id="routine-create"><i className="bi bi-plus-lg" aria-hidden="true"></i>{"Create routine"}</button>
 </div>
 <div className="wk-tile-grid" id="routine-grid"></div>
 </section>

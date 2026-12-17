@@ -11,7 +11,8 @@
    are kept in localStorage so the three pages share them.
    ============================================================ */
 
-import { push } from '../api/sync.js';
+import { flushPendingSaves, push } from '../api/sync.js';
+import { MAX_EXERCISES, newRoutineId, routineProblems, toRoutine, upsertRoutine } from './custom-routines.js';
 
 export default function initialize() {
   'use strict';
@@ -53,7 +54,7 @@ export default function initialize() {
 
   // reps is the target shown to the user; weight is the starting weight in kg (0 = bodyweight).
   // photo identifies the local copy of each routine's original Unsplash photo.
-  const ROUTINES = [
+  const BUILT_IN_ROUTINES = [
     {
       id: 'push-day', name: 'Push Day', goal: 'Muscle gain', level: 'Intermediate', duration: 55,
       muscles: ['Chest', 'Shoulders', 'Arms'], photo: '1584466977773-e625c37cdd50',
@@ -157,6 +158,7 @@ export default function initialize() {
   const STORAGE = {
     history: 'lockedin.workouts.history',   // finished sessions
     active:  'lockedin.workouts.active',    // the workout in progress
+    routines: 'lockedin.workouts.routines', // routines the member built
   };
 
   // localStorage can be blocked (private mode, strict settings); the demo still works for the visit.
@@ -169,6 +171,7 @@ export default function initialize() {
       // Signed-in users also save to the server (ignored for guests).
       if (key === STORAGE.history) push('workoutHistory', value);
       if (key === STORAGE.active) push('workoutActive', value, 1000);
+      if (key === STORAGE.routines) push('workoutRoutines', value, 0);
     },
     remove(key) {
       try { localStorage.removeItem(key); } catch { /* nothing to remove */ }
@@ -180,6 +183,10 @@ export default function initialize() {
   /* ── Helpers ──────────────────────────────────────────────── */
   const exerciseById = id => EXERCISES.find(e => e.id === id);
   const routineById  = id => ROUTINES.find(r => r.id === id);
+  const savedCustomRoutines = () => (Array.isArray(store.get(STORAGE.routines)) ? store.get(STORAGE.routines) : []);
+  // Built-in routines first, then the ones this member built (see custom-routines.js).
+  const ROUTINES = [...BUILT_IN_ROUTINES,
+    ...savedCustomRoutines().map(r => toRoutine(r, { exerciseById, builtIn: BUILT_IN_ROUTINES })).filter(r => r.exercises.length)];
   const getParam     = name => new URLSearchParams(window.location.search).get(name);
   const notify       = (message, type = 'success') => { if (typeof showToast === 'function') showToast(message, type); };
   const confirmBox   = options => (typeof confirmAction === 'function'
@@ -443,6 +450,109 @@ export default function initialize() {
       : 'Try a different combination of filters.');
   }
 
+  /* ── Routine builder (custom routines) ────────────────────── */
+  function initRoutineBuilder() {
+    const createButton = document.getElementById('routine-create');
+    if (!createButton) return;
+    document.body.insertAdjacentHTML('beforeend', `
+      <div class="modal fade" id="routineBuilder" tabindex="-1" aria-labelledby="routineBuilderTitle" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+          <form class="modal-content wk-builder" novalidate>
+            <div class="modal-header">
+              <h2 class="modal-title h5" id="routineBuilderTitle">Create routine</h2>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row g-3 mb-3">
+                <div class="col-md-7"><label class="form-label" for="rb-name">Name</label><input id="rb-name" class="form-control-li" maxlength="80" placeholder="Home upper body"></div>
+                <div class="col-md-5"><label class="form-label" for="rb-goal">Goal</label><select id="rb-goal" class="form-select-li">${GOALS.map(g => `<option>${g}</option>`).join('')}</select></div>
+                <div class="col-12"><label class="form-label" for="rb-desc">Notes (optional)</label><input id="rb-desc" class="form-control-li" maxlength="300" placeholder="Dumbbells only, 3 times a week"></div>
+              </div>
+              <div class="wk-builder-head"><span>Exercise</span><span>Sets</span><span>Reps</span><span>Rest (s)</span><span>Weight (${UNIT})</span><span></span></div>
+              <div id="rb-rows"></div>
+              <button type="button" class="wk-link-btn mt-2" id="rb-add"><i class="bi bi-plus-lg"></i> Add exercise</button>
+              <div class="text-danger small mt-3" id="rb-errors" role="alert"></div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="wk-btn wk-btn-ghost" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="wk-btn wk-btn-primary">Save routine</button>
+            </div>
+          </form>
+        </div>
+      </div>`);
+    const modalEl = document.getElementById('routineBuilder');
+    const form = modalEl.querySelector('form');
+    const rows = document.getElementById('rb-rows');
+    const options = MUSCLES.map(m => `<optgroup label="${m}">${EXERCISES.filter(e => e.muscle === m).map(e => `<option value="${e.id}">${e.name}</option>`).join('')}</optgroup>`).join('');
+    let editingId = null;
+
+    const addRow = (item = { ex: 'bench-press', sets: 3, reps: '8-10', rest: 90, weight: 20 }) => {
+      if (rows.children.length >= MAX_EXERCISES) return;
+      rows.insertAdjacentHTML('beforeend', `
+        <div class="wk-builder-row">
+          <select class="form-select-li" aria-label="Exercise" data-field="ex">${options}</select>
+          <input class="form-control-li" type="number" min="1" max="10" aria-label="Sets" data-field="sets" value="${item.sets}">
+          <input class="form-control-li" aria-label="Reps" data-field="reps" maxlength="7" value="${escapeHTML(item.reps)}">
+          <input class="form-control-li" type="number" min="0" max="600" step="15" aria-label="Rest in seconds" data-field="rest" value="${item.rest}">
+          <input class="form-control-li" type="number" min="0" max="1000" step="0.5" aria-label="Weight" data-field="weight" value="${item.weight}">
+          <button type="button" class="wk-link-btn" data-remove-row aria-label="Remove exercise"><i class="bi bi-x-lg"></i></button>
+        </div>`);
+      rows.lastElementChild.querySelector('[data-field="ex"]').value = item.ex;
+    };
+
+    const open = (routine) => {
+      editingId = routine?.id || null;
+      modalEl.querySelector('.modal-title').textContent = routine ? 'Edit routine' : 'Create routine';
+      document.getElementById('rb-name').value = routine?.name || '';
+      document.getElementById('rb-goal').value = routine?.goal || GOALS[0];
+      document.getElementById('rb-desc').value = routine?.description || '';
+      document.getElementById('rb-errors').textContent = '';
+      rows.innerHTML = '';
+      (routine?.exercises || [undefined]).forEach(item => addRow(item));
+      bootstrap.Modal.getOrCreateInstance(modalEl).show();
+    };
+
+    const saveAndReload = async (list, message) => {
+      store.set(STORAGE.routines, list);
+      notify(message);
+      await flushPendingSaves();
+      window.location.reload();
+    };
+
+    createButton.addEventListener('click', () => open(null));
+    document.getElementById('rb-add').addEventListener('click', () => addRow());
+    rows.addEventListener('click', e => { if (e.target.closest('[data-remove-row]')) e.target.closest('.wk-builder-row').remove(); });
+    document.getElementById('routine-grid').addEventListener('click', async e => {
+      const editId = e.target.closest('[data-edit-routine]')?.dataset.editRoutine;
+      const deleteId = e.target.closest('[data-delete-routine]')?.dataset.deleteRoutine;
+      if (editId) open(savedCustomRoutines().find(r => r.id === editId));
+      if (deleteId) {
+        const routine = savedCustomRoutines().find(r => r.id === deleteId);
+        if (routine && await confirmBox({ title: 'Delete routine?', message: `Delete "${routine.name}"? Your workout history stays.`, confirmText: 'Delete' })) {
+          await saveAndReload(savedCustomRoutines().filter(r => r.id !== deleteId), 'Routine deleted');
+        }
+      }
+    });
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const draft = {
+        id: editingId || newRoutineId(),
+        name: document.getElementById('rb-name').value.trim(),
+        goal: document.getElementById('rb-goal').value,
+        description: document.getElementById('rb-desc').value.trim(),
+        exercises: [...rows.children].map(row => {
+          const value = field => row.querySelector(`[data-field="${field}"]`).value.trim();
+          return { ex: value('ex'), sets: Number(value('sets')), reps: value('reps'), rest: Number(value('rest')), weight: Number(value('weight')) };
+        }),
+      };
+      const problems = routineProblems(draft, exerciseById);
+      document.getElementById('rb-errors').innerHTML = problems.map(escapeHTML).join('<br>');
+      if (problems.length) return;
+      bootstrap.Modal.getOrCreateInstance(modalEl).hide();
+      await saveAndReload(upsertRoutine(savedCustomRoutines(), draft), editingId ? 'Routine updated' : 'Routine saved. Start it from Routines.');
+    });
+  }
+
   /* ════════════════════════════════════════════════════════════
      PAGE: Workout library (/exercises)
      ════════════════════════════════════════════════════════════ */
@@ -465,9 +575,10 @@ export default function initialize() {
         <article class="wk-tile">
           <div class="wk-photo"><img src="${photoUrl(r.photo, 900, 560)}" alt="" width="900" height="560" loading="lazy" decoding="async"></div>
           <div class="wk-tile-body">
-            <div class="wk-tile-tags"><span>${r.goal}</span><span>${levelBars(r.level)}${r.level}</span></div>
-            <h3 class="wk-tile-title"><a href="/exercises/details?id=${r.id}">${r.name}</a></h3>
+            <div class="wk-tile-tags"><span>${r.goal}</span>${r.custom ? '<span><i class="bi bi-person"></i>Your routine</span>' : `<span>${levelBars(r.level)}${r.level}</span>`}</div>
+            <h3 class="wk-tile-title"><a href="/exercises/details?id=${r.id}">${escapeHTML(r.name)}</a></h3>
             <div class="wk-stats-line"><span>${fmtMinutes(r.duration)}</span><span>${plural(r.exercises.length, 'exercise')}</span><span>${totalSets} sets</span></div>
+            ${r.custom ? `<div class="wk-custom-actions"><button type="button" class="wk-link-btn" data-edit-routine="${r.id}">Edit</button><button type="button" class="wk-link-btn" data-delete-routine="${r.id}">Delete</button></div>` : ''}
           </div>
           <a href="/exercises/session?id=${r.id}" class="wk-tile-start" aria-label="Start ${r.name}" title="Start workout"><i class="bi bi-play-fill"></i></a>
         </article>`;
@@ -495,6 +606,8 @@ export default function initialize() {
           : noMatches(f.raw, 'routines');
       },
     });
+
+    initRoutineBuilder();
 
     /* ── Exercise library ─────────────────────────────────── */
     function exerciseRow(e) {

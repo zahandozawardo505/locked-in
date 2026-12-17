@@ -16,7 +16,7 @@ export const SESSION_KEY = 'locked-in:session';
 export const sessionEvent = 'locked-in:session-changed';
 export const syncErrorEvent = 'locked-in:sync-error';
 export const dataRefreshedEvent = 'locked-in:data-refreshed';
-export const WORKOUT_KEYS = { history: 'lockedin.workouts.history', active: 'lockedin.workouts.active' };
+export const WORKOUT_KEYS = { history: 'lockedin.workouts.history', active: 'lockedin.workouts.active', routines: 'lockedin.workouts.routines' };
 export const ADMIN_STORE_KEY = 'lockedin_admin_store_v1';
 export const ADMIN_USERS_KEY = 'lockedin_admin_users_v1';
 export const SITE_SETTINGS_KEY = 'lockedin_site_settings_v1';
@@ -64,6 +64,7 @@ export function hydrate(bootstrap) {
   if (bootstrap.workouts) {
     writeJson(local, WORKOUT_KEYS.history, bootstrap.workouts.history);
     writeJson(local, WORKOUT_KEYS.active, bootstrap.workouts.active);
+    writeJson(local, WORKOUT_KEYS.routines, bootstrap.workouts.routines ?? []);
   }
   if ('adminStore' in bootstrap) writeJson(local, ADMIN_STORE_KEY, bootstrap.adminStore);
   if ('adminUsers' in bootstrap) writeJson(session, ADMIN_USERS_KEY, bootstrap.adminUsers);
@@ -130,6 +131,7 @@ const routes = {
   fitness: () => ['PUT', '/progress/'],
   nutrition: () => ['PUT', '/nutrition/'],
   workoutHistory: () => ['PUT', '/workouts/history/'],
+  workoutRoutines: () => ['PUT', '/workouts/routines/'],
   workoutActive: (data) => (data === null ? ['DELETE', '/workouts/active/'] : ['PUT', '/workouts/active/']),
   portal: () => ['PUT', '/professionals/portal/'],
   adminStore: () => ['PUT', '/site/admin-store/'],

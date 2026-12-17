@@ -16,7 +16,7 @@ from apps.messaging.models import Message, Thread
 from apps.nutrition.models import Meal, NutritionDay
 from apps.professionals.models import ProfessionalProfile
 from apps.progress.models import Goal, Measurement, TrackerSettings, WeightEntry
-from apps.workouts.models import WorkoutSession, WorkoutSet
+from apps.workouts.models import ActiveWorkout, CustomRoutine, WorkoutSession, WorkoutSet
 
 ACCOUNTS = [
     # key, name, email, password, role, bio, activity, weight offset, height, goals
@@ -87,7 +87,7 @@ class Command(BaseCommand):
             if not created and not reset:
                 self.stdout.write(f'  kept    {email}')
                 continue
-            for model in (Goal, WeightEntry, Measurement, NutritionDay, WorkoutSession):
+            for model in (Goal, WeightEntry, Measurement, NutritionDay, WorkoutSession, CustomRoutine, ActiveWorkout):
                 model.objects.filter(user=user).delete()
             TrackerSettings.objects.get_or_create(user=user)
             self._fill(user, key, index, today, offset, height, goals)
