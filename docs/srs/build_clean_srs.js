@@ -548,7 +548,8 @@ function buildDocumentContent(tocData = null) {
     ["1.0-draft", "October 15, 2024", "Development Team", "Initial requirements elicitation and natural language draft."],
     ["1.0-final", "October 27, 2024", "Engineering Team", "Formal release: linked User Requirements and System Requirements as feature definitions and detailed technical explanations."],
     ["1.1", "December 17, 2026", "Engineering Team", "Removed the AI Assistant feature, which the team dropped: LI-SR-6.4 deleted and Feature 6 renamed to Community Hub & Social Collaboration."],
-    ["1.2", "December 17, 2026", "Engineering Team", "Updated the architecture to match the delivered system: Django REST API with a database, server-side PBKDF2 password hashing, session cookies and CSRF protection."]
+    ["1.2", "December 17, 2026", "Engineering Team", "Updated the architecture to match the delivered system: Django REST API with a database, server-side PBKDF2 password hashing, session cookies and CSRF protection."],
+    ["1.3", "December 17, 2026", "Engineering Team", "Added LI-SR-2.7 (training summary), LI-SR-4.7 (custom routines), LI-SR-5.7 (coaching plans and subscriptions), LI-SR-5.8 (messaging with files) and LI-SR-6.4 (edit own posts, member profiles); LI-SR-6.3 now also covers reports on member accounts."]
   ];
   elements.push(createStyledTable(revHeaders, revRows, [14, 18, 22, 46]));
 
@@ -729,8 +730,8 @@ function buildDocumentContent(tocData = null) {
     true
   ));
   elements.push(createBullet("Target User Personas:", "General Trainees (Alex, Sara) tracking weight loss and muscular development."));
-  elements.push(createBullet("User-Facing Capability:", "Log daily weight entries with automatic unit toggle (kg/lb), capture circumference measurements (chest, waist, hips), inspect SVG trend graphs across 30d/90d/all-time horizons, and track goals with progress bars."));
-  elements.push(createBullet("Linked System Requirement:", "Expanded in Section 5.2 with Technical Feature Explanation and detailed specifications [LI-SR-2.1] through [LI-SR-2.6]."));
+  elements.push(createBullet("User-Facing Capability:", "Log daily weight entries with automatic unit toggle (kg/lb), capture circumference measurements (chest, waist, hips), inspect SVG trend graphs across 30d/90d/all-time horizons, track goals with progress bars, and see a training summary with weekly volume and personal records."));
+  elements.push(createBullet("Linked System Requirement:", "Expanded in Section 5.2 with Technical Feature Explanation and detailed specifications [LI-SR-2.1] through [LI-SR-2.7]."));
 
   // 4.3 Feature 3
   elements.push(createHeading2("4.3", "Feature 3: Daily Food Logging & Macronutrient Tracking"));
@@ -753,32 +754,32 @@ function buildDocumentContent(tocData = null) {
     true
   ));
   elements.push(createBullet("Target User Personas:", "Strength Athlete (Omar) executing heavy compound lifts; Solo Trainee (Alex)."));
-  elements.push(createBullet("User-Facing Capability:", "Search exercises by muscle group and equipment, launch routine sessions, record completed sets with reps and load, manage rest intervals via an adjustable countdown timer, and view total tonnage lifted and new PRs."));
-  elements.push(createBullet("Linked System Requirement:", "Expanded in Section 5.4 with Technical Feature Explanation and detailed specifications [LI-SR-4.1] through [LI-SR-4.6]."));
+  elements.push(createBullet("User-Facing Capability:", "Search exercises by muscle group and equipment, launch built-in or self-built routine sessions, record completed sets with reps and load, manage rest intervals via an adjustable countdown timer, and view total tonnage lifted and new PRs."));
+  elements.push(createBullet("Linked System Requirement:", "Expanded in Section 5.4 with Technical Feature Explanation and detailed specifications [LI-SR-4.1] through [LI-SR-4.7]."));
 
   // 4.5 Feature 5
   elements.push(createHeading2("4.5", "Feature 5: Professional Coaching Portal & Directory"));
   elements.push(createRequirement(
     "LI-UR-5",
-    "provide a specialized professional coaching portal and public discovery directory allowing certified trainers and nutritionists to submit credentials, publish service packages, review trainee coaching applications, and manage client rosters.",
+    "provide a specialized professional coaching portal and public discovery directory allowing certified trainers and nutritionists to submit credentials, publish coaching plans that trainees subscribe to, review subscription requests, manage client rosters, and exchange private messages and files with their clients.",
     "Bridges the commercial gap between certified practitioners seeking clients and trainees seeking professional guidance.",
     true
   ));
   elements.push(createBullet("Target User Personas:", "Certified Personal Trainer (David), Sports Nutritionist (Elena), Trainee (Alex)."));
-  elements.push(createBullet("User-Facing Capability:", "Professionals submit credential applications, manage coaching packages with pricing, review incoming trainee requests, and manage client overviews, while trainees browse the public directory."));
-  elements.push(createBullet("Linked System Requirement:", "Expanded in Section 5.5 with Technical Feature Explanation and detailed specifications [LI-SR-5.1] through [LI-SR-5.6]."));
+  elements.push(createBullet("User-Facing Capability:", "Professionals submit credential applications, publish workout, meal and coaching plans with pricing and plan content, accept or decline subscription requests, manage client overviews and message their clients, while trainees browse the public directory, subscribe to a plan, read the plan once accepted, and message their professional."));
+  elements.push(createBullet("Linked System Requirement:", "Expanded in Section 5.5 with Technical Feature Explanation and detailed specifications [LI-SR-5.1] through [LI-SR-5.8]."));
 
   // 4.6 Feature 6
   elements.push(createHeading2("4.6", "Feature 6: Community Hub & Social Collaboration"));
   elements.push(createRequirement(
     "LI-UR-6",
-    "provide a community social feed enabling users to share fitness updates by category, engage through likes and comments, and report inappropriate content.",
+    "provide a community social feed enabling users to share fitness updates by category, engage through likes and comments, edit or delete their own posts, view member profiles, and report inappropriate posts or accounts.",
     "Builds an encouraging social ecosystem that boosts user engagement and retention.",
     true
   ));
   elements.push(createBullet("Target User Personas:", "Active Community Members, Solo Trainees seeking workout tips."));
-  elements.push(createBullet("User-Facing Capability:", "Publish categorized updates, like and comment on peer posts, and report community guideline violations."));
-  elements.push(createBullet("Linked System Requirement:", "Expanded in Section 5.6 with Technical Feature Explanation and detailed specifications [LI-SR-6.1] through [LI-SR-6.3]."));
+  elements.push(createBullet("User-Facing Capability:", "Publish, edit and delete categorized updates, like and comment on peer posts, open member profiles, and report posts or members that break community guidelines."));
+  elements.push(createBullet("Linked System Requirement:", "Expanded in Section 5.6 with Technical Feature Explanation and detailed specifications [LI-SR-6.1] through [LI-SR-6.4]."));
 
   // 4.7 Feature 7
   elements.push(createHeading2("4.7", "Feature 7: Administrative Governance & Content Moderation"));
@@ -801,11 +802,11 @@ function buildDocumentContent(tocData = null) {
   const linkHeaders = ["Feature #", "Feature Name (User Requirement)", "User Req ID", "Technical Focus", "Linked System Reqs", "Section Ref"];
   const linkRows = [
     ["1", "User Identity & Authentication", "LI-UR-1", "Registration, server login, RBAC", "LI-SR-1.1 to 1.5", "Section 5.1"],
-    ["2", "Health Metrics & Body Tracking", "LI-UR-2", "Weight validation, SVG vector charts, goals", "LI-SR-2.1 to 2.6", "Section 5.2"],
+    ["2", "Health Metrics & Body Tracking", "LI-UR-2", "Weight validation, SVG vector charts, goals, training stats", "LI-SR-2.1 to 2.7", "Section 5.2"],
     ["3", "Food Logging & Nutrition Tracking", "LI-UR-3", "Daily food diary, Mifflin-St Jeor, carb floor", "LI-SR-3.1 to 3.5", "Section 5.3"],
-    ["4", "Exercise Catalog & Workout Runner", "LI-UR-4", "Routine runner, rest timer, volume, PRs", "LI-SR-4.1 to 4.6", "Section 5.4"],
-    ["5", "Professional Coaching Portal", "LI-UR-5", "Credential submission, plans, application review", "LI-SR-5.1 to 5.6", "Section 5.5"],
-    ["6", "Community Hub & Social Collaboration", "LI-UR-6", "Social feed, likes/comments, report modal", "LI-SR-6.1 to 6.3", "Section 5.6"],
+    ["4", "Exercise Catalog & Workout Runner", "LI-UR-4", "Routine runner, custom routines, rest timer, volume, PRs", "LI-SR-4.1 to 4.7", "Section 5.4"],
+    ["5", "Professional Coaching Portal", "LI-UR-5", "Credential submission, plans, subscriptions, messaging", "LI-SR-5.1 to 5.8", "Section 5.5"],
+    ["6", "Community Hub & Social Collaboration", "LI-UR-6", "Social feed, likes/comments, own-post edits, profiles, reports", "LI-SR-6.1 to 6.4", "Section 5.6"],
     ["7", "Administrative Governance", "LI-UR-7", "User management, credential queue, reports", "LI-SR-7.1 to 7.3", "Section 5.7"]
   ];
   elements.push(createStyledTable(linkHeaders, linkRows, [10, 24, 12, 28, 14, 12]));
@@ -916,6 +917,12 @@ function buildDocumentContent(tocData = null) {
     "Enhances user adherence and motivation through tangible goal tracking.",
     true
   ));
+  elements.push(createRequirement(
+    "LI-SR-2.7",
+    "show a training summary on the member dashboard: workouts this week, sessions and minutes in the last 30 days, lifted volume per week for the last 8 weeks, and a personal records table comparing the first and best set of each exercise.",
+    "Shows members whether their training is moving forward without opening every past session.",
+    true
+  ));
 
   // 5.3 Feature 3
   elements.push(createHeading2("5.3", "Feature 3: Daily Food Logging & Macronutrient Tracking"));
@@ -974,7 +981,7 @@ function buildDocumentContent(tocData = null) {
 
   elements.push(createHeading3("5.4.1", "Technical Feature Explanation"));
   elements.push(createParagraph(
-    "The exercise and workout execution engine coordinates resistance training tracking in the browser. The exercise catalog indexes movements across primary muscle groups (Chest, Back, Legs, Shoulders, Arms, Core) and equipment categories (Barbell, Dumbbell, Cable, Machine, Bodyweight), allowing multi-attribute filtering. Trainees can browse curated routines or launch live training sessions. The interactive workout runner manages session state in client memory, tracking elapsed workout time, active exercise index, scheduled sets, completed sets, target repetitions, actual repetitions, and load lifted. Between resistance sets, the runner initiates a visual rest countdown timer with high-contrast UI display, auditory/visual alerts, dynamic interval adjustment (+15s / -15s), pause, and skip controls. Upon completing a session, the system calculates cumulative workout volume (the sum of weight × completed repetitions across all sets), compares individual set performances against historical maxima to detect new personal record (PR) achievements, and commits the completed workout session to sessionStorage, updating the user's History and Records tabs."
+    "The exercise and workout execution engine coordinates resistance training tracking in the browser. The exercise catalog indexes movements across primary muscle groups (Chest, Back, Legs, Shoulders, Arms, Core) and equipment categories (Barbell, Dumbbell, Cable, Machine, Bodyweight), allowing multi-attribute filtering. Trainees can browse curated routines, build and save their own routines from the catalog, or launch live training sessions. The interactive workout runner keeps session state on the server while it runs, tracking elapsed workout time, active exercise index, scheduled sets, completed sets, target repetitions, actual repetitions, and load lifted. Between resistance sets, the runner initiates a visual rest countdown timer with high-contrast UI display, auditory/visual alerts, dynamic interval adjustment (+15s / -15s), pause, and skip controls. Upon completing a session, the system calculates cumulative workout volume (the sum of weight × completed repetitions across all sets), compares individual set performances against historical maxima to detect new personal record (PR) achievements, and saves the completed workout session to the server, updating the user's History and Records tabs and the training summary on the dashboard."
   ));
 
   elements.push(createHeading3("5.4.2", "System Requirements Specification"));
@@ -1014,6 +1021,12 @@ function buildDocumentContent(tocData = null) {
     "Protects user effort and ensures reliable set tracking during intense gym sessions.",
     true
   ));
+  elements.push(createRequirement(
+    "LI-SR-4.7",
+    "allow members to build, edit, and delete their own workout routines from the exercise catalog, setting sets, repetitions, rest, and starting weight for each exercise; custom routines are validated and saved on the server and run in the workout session runner like built-in routines.",
+    "Lets members follow their own program instead of only the fixed routines.",
+    true
+  ));
 
   // 5.5 Feature 5
   elements.push(createHeading2("5.5", "Feature 5: Professional Coaching Portal & Directory"));
@@ -1021,12 +1034,12 @@ function buildDocumentContent(tocData = null) {
     "5",
     "Professional Coaching Portal & Directory",
     "LI-UR-5",
-    "The system shall provide a specialized professional coaching portal and public discovery directory allowing certified trainers and nutritionists to submit credentials, publish service packages, review trainee coaching applications, and manage client rosters."
+    "The system shall provide a specialized professional coaching portal and public discovery directory allowing certified trainers and nutritionists to submit credentials, publish coaching plans that trainees subscribe to, review subscription requests, manage client rosters, and exchange private messages and files with their clients."
   ));
 
   elements.push(createHeading3("5.5.1", "Technical Feature Explanation"));
   elements.push(createParagraph(
-    "The professional coaching portal supports certified fitness professionals in delivering commercial services on Locked-In. Practitioners apply by submitting structured verification credentials, including governing body certifications (e.g., NASM, ACE, CSCS, CISSN), certification license identifiers, years of experience, coaching specialties, and a professional biography. The public coach and nutritionist directory allows trainees to discover certified professionals, search by name, and filter by specialty tags (e.g., Strength & Conditioning, Hypertrophy, Clinical Nutrition, Fat Loss). Verified professionals access the dedicated Professional Dashboard (/professionals/*) protected by role-gated routes. Through this dashboard, professionals manage service packages (creating, editing, and archiving coaching plans with title, description, monthly pricing, and service entitlements), review pending client applications with applicant goals, accept or decline coaching requests, and view an overview of their active client roster and financial metrics."
+    "The professional coaching portal supports certified fitness professionals in delivering commercial services on Locked-In. Practitioners apply by submitting structured verification credentials, including governing body certifications (e.g., NASM, ACE, CSCS, CISSN), certification license identifiers, years of experience, coaching specialties, and a professional biography. The public coach and nutritionist directory allows trainees to discover certified professionals, search by name, and filter by specialty tags (e.g., Strength & Conditioning, Hypertrophy, Clinical Nutrition, Fat Loss). Verified professionals access the dedicated Professional Dashboard (/professionals/*) protected by role-gated routes. Through this dashboard, professionals manage service packages (creating, editing, and archiving coaching plans with title, description, monthly pricing, and service entitlements), review pending subscription requests with applicant goals, accept or decline them, and view an overview of their active client roster and financial metrics. Each plan carries its content (for example, the days of a workout program or the meals of a meal plan), which only members with an accepted subscription can read; no payment is taken by the system. A member and a professional who share a pending or active subscription can exchange private messages with PDF and image attachments."
   ));
 
   elements.push(createHeading3("5.5.2", "System Requirements Specification"));
@@ -1066,6 +1079,18 @@ function buildDocumentContent(tocData = null) {
     "Ensures professionals can maintain an accurate and up-to-date public profile.",
     true
   ));
+  elements.push(createRequirement(
+    "LI-SR-5.7",
+    "allow professionals to publish workout, meal, and coaching plans with a price, billing period (monthly, weekly, or one-time), included features, and plan content, and allow members to request a subscription with a goal and a note; the professional accepts or declines each request, a member can cancel at any time, plan content is shown only to members with an active subscription, and no payment is taken by the system.",
+    "Connects trainees with professionals and delivers the plan itself inside the platform.",
+    true
+  ));
+  elements.push(createRequirement(
+    "LI-SR-5.8",
+    "provide private messaging between a member and a professional who share a pending or active subscription, with unread counts, read receipts, and file attachments (PDF, PNG, JPEG, GIF, or WEBP up to 5 MB, checked by extension and file content), where attachments can be downloaded only by the two people in the conversation.",
+    "Lets professionals answer questions and share plans and progress photos privately and safely.",
+    true
+  ));
 
   // 5.6 Feature 6
   elements.push(createHeading2("5.6", "Feature 6: Community Hub & Social Collaboration"));
@@ -1073,12 +1098,12 @@ function buildDocumentContent(tocData = null) {
     "6",
     "Community Hub & Social Collaboration",
     "LI-UR-6",
-    "The system shall provide a community social feed enabling users to share fitness updates by category, engage through likes and comments, and report inappropriate content."
+    "The system shall provide a community social feed enabling users to share fitness updates by category, engage through likes and comments, edit or delete their own posts, view member profiles, and report inappropriate posts or accounts."
   ));
 
   elements.push(createHeading3("5.6.1", "Technical Feature Explanation"));
   elements.push(createParagraph(
-    "The community hub establishes a collaborative environment that encourages peer motivation and accountability. Authenticated users publish fitness updates categorized by topic (General, Tip, Workout, Nutrition, Progress, Question). The feed provides dynamic engagement features, allowing users to like posts, author threaded comments, and sort feed items by timestamp, total likes, or discussion activity. To maintain community safety, an abuse reporting modal allows members to flag abusive, misleading, or promotional content with structured violation reasons (spam, harassment, harmful advice, bot activity), submitting reports directly to the administrative moderation queue."
+    "The community hub establishes a collaborative environment that encourages peer motivation and accountability. Authenticated users publish fitness updates categorized by topic (General, Tip, Workout, Nutrition, Progress, Question). The feed provides dynamic engagement features, allowing users to like posts, author threaded comments, and sort feed items by timestamp, total likes, or discussion activity. To maintain community safety, an abuse reporting modal allows members to flag abusive, misleading, or promotional content with structured violation reasons (spam, harassment, harmful advice, bot activity), submitting reports directly to the administrative moderation queue. Members can also report another member's account, open a member's public profile (name, bio, post count, likes received and recent posts), and edit or delete their own posts; edited posts are marked as edited."
   ));
 
   elements.push(createHeading3("5.6.2", "System Requirements Specification"));
@@ -1096,8 +1121,14 @@ function buildDocumentContent(tocData = null) {
   ));
   elements.push(createRequirement(
     "LI-SR-6.3",
-    "provide an explicit abuse reporting mechanism via a report modal, capturing violation category and explanatory details, and routing flagged posts to the admin queue.",
+    "provide an explicit abuse reporting mechanism via a report modal for both posts and member accounts, capturing violation category and explanatory details, saving each report on the server, and routing it to the admin moderation queue, where an administrator can resolve it and remove the reported post.",
     "Protects community safety and integrity through community-driven content flagging.",
+    true
+  ));
+  elements.push(createRequirement(
+    "LI-SR-6.4",
+    "allow authors to edit their own posts (shown as edited) and delete them, and allow any user to open a member's public community profile showing name, bio, post count, likes received, and recent posts, without revealing the email address.",
+    "Gives members control over what they publish and context about who they are talking to.",
     true
   ));
 
@@ -1306,11 +1337,11 @@ function buildDocumentContent(tocData = null) {
   const rtmHeaders = ["Feature & User Req", "Linked System Requirements", "Primary Use Case", "Verification Test Suite"];
   const rtmRows = [
     ["Feature 1: User Identity & Auth\n[LI-UR-1]", "LI-SR-1.1 to 1.5\n(Registration, Sessions, RBAC)", "UC-01 (Authenticate & Initialize)", "TC-AUTH-01 (Login, CSRF, Throttle & Route Gates)"],
-    ["Feature 2: Health Metrics & Goals\n[LI-UR-2]", "LI-SR-2.1 to 2.6\n(Weight, Measurements, SVG Charts)", "UC-02 (Log Weight & Metrics)", "TC-METRIC-01 (Boundary Validation & Duplicate Prevention)"],
+    ["Feature 2: Health Metrics & Goals\n[LI-UR-2]", "LI-SR-2.1 to 2.7\n(Weight, Measurements, SVG Charts, Training Stats)", "UC-02 (Log Weight & Metrics)", "TC-METRIC-01 (Boundary Validation & Duplicate Prevention)"],
     ["Feature 3: Daily Food Logging\n[LI-UR-3]", "LI-SR-3.1 to 3.5\n(Food Diary, Mifflin-St Jeor, Carb Floor)", "UC-03 (Log Daily Food Items)", "TC-NUTRI-01 (Macro Summation & Target Comparison)"],
-    ["Feature 4: Exercise & Workout Runner\n[LI-UR-4]", "LI-SR-4.1 to 4.6\n(Routine Runner, Rest Timer, PRs)", "UC-04 (Execute Active Workout)", "TC-WORKOUT-01 (Session Runner & Rest Timer)"],
-    ["Feature 5: Professional Coaching\n[LI-UR-5]", "LI-SR-5.1 to 5.6\n(Credentials, Plans, Directory, Review)", "UC-05 (Apply Pro) & UC-06 (Browse Directory)", "TC-PRO-01 (Credential Submission & Plan Management)"],
-    ["Feature 6: Community Hub\n[LI-UR-6]", "LI-SR-6.1 to 6.3\n(Feed, Likes, Reports)", "UC-08 (Interact in Community Feed)", "TC-COMM-01 (Feed Engagement & Report Modal)"],
+    ["Feature 4: Exercise & Workout Runner\n[LI-UR-4]", "LI-SR-4.1 to 4.7\n(Routine Runner, Custom Routines, Rest Timer, PRs)", "UC-04 (Execute Active Workout), UC-20 (Build Custom Routine)", "TC-WORKOUT-01 (Session Runner & Rest Timer)"],
+    ["Feature 5: Professional Coaching\n[LI-UR-5]", "LI-SR-5.1 to 5.8\n(Credentials, Plans, Subscriptions, Messaging)", "UC-05 (Apply Pro), UC-06 (Browse Directory), UC-18 (Subscribe), UC-19 (Message)", "TC-PRO-01 (Credential Submission & Plan Management)"],
+    ["Feature 6: Community Hub\n[LI-UR-6]", "LI-SR-6.1 to 6.4\n(Feed, Likes, Reports, Profiles)", "UC-08 (Interact in Community Feed), UC-11 (Report), UC-21 (Edit Own Post)", "TC-COMM-01 (Feed Engagement & Report Modal)"],
     ["Feature 7: Admin Governance\n[LI-UR-7]", "LI-SR-7.1 to 7.3\n(User Mgmt, Credential Queue, Reports)", "UC-07 (Moderate Community Reports)", "TC-ADMIN-01 (User Management & Application Review)"]
   ];
   elements.push(createStyledTable(rtmHeaders, rtmRows, [26, 26, 22, 26]));
