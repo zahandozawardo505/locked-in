@@ -46,11 +46,11 @@ Each figure also has an `.svg` copy, which stays sharp at any zoom.
 - Admin reports, professional applications and the audit log are stored as one
   JSON document (`AdminDocument`), not as tables. The same goes for the Pro
   Portal (`PortalDocument`). A stronger data design would give each its own table.
-- The apply page creates the professional's account and `ProfessionalProfile`,
-  but the admin's application queue lives in `AdminDocument`, so a new
-  applicant does not show up there yet, and approving does not set
-  `ProfessionalProfile.verified`.
-- The `coaching` and `messaging` apps have no models yet.
+- A professional who signs up gets an account and a `ProfessionalProfile`
+  with `verified = false`. The admin queue lists real applicants from
+  `/api/site/users/`, and approving sends `PATCH {verified: true}`.
+- The `coaching` and `messaging` apps have no models yet. Neither is needed
+  for the SRS: the Pro Portal covers Feature 5, and messaging is future work.
 
 ## Change a diagram
 

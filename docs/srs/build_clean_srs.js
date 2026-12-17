@@ -534,12 +534,12 @@ function buildDocumentContent(tocData = null) {
   elements.push(createHeading1("1", "Preface", false));
 
   elements.push(createParagraph(
-    "This document establishes the official Software Requirements Specification (SRS) for Locked-In, a web-based fitness tracking, professional coaching directory, and community health platform delivered as a frontend demonstration application. Following software engineering standards (Sommerville, Chapter 4), this specification provides an unambiguous description of implemented system services, operational behavior, and constraints as realized in the current Version 1.0 deliverable."
+    "This document establishes the official Software Requirements Specification (SRS) for Locked-In, a web-based fitness tracking, professional coaching directory, and community health platform delivered as a full-stack web application. Following software engineering standards (Sommerville, Chapter 4), this specification provides an unambiguous description of implemented system services, operational behavior, and constraints as realized in the current Version 1.0 deliverable."
   ));
 
   elements.push(createHeading2("1.1", "Purpose and Scope"));
   elements.push(createParagraph(
-    "The primary objective of this SRS is to define WHAT services the system delivers to stakeholders, documenting the implemented features of the Locked-In frontend demonstration. The application is built as a client-side single-page application (SPA) using React with Vite, Bootstrap for styling, and browser sessionStorage for data persistence. All functionality operates entirely within the browser without a live backend server or database. This specification serves as the formal baseline for evaluation, testing, and acceptance review."
+    "The primary objective of this SRS is to define WHAT services the system delivers to stakeholders, documenting the implemented features of the Locked-In web application. The application is built as a single-page application (SPA) using React with Vite and Bootstrap, backed by a Django REST API that stores all user data in a relational database. This specification serves as the formal baseline for evaluation, testing, and acceptance review."
   ));
 
   elements.push(createHeading2("1.2", "Document Revision History"));
@@ -547,7 +547,8 @@ function buildDocumentContent(tocData = null) {
   const revRows = [
     ["1.0-draft", "October 15, 2024", "Development Team", "Initial requirements elicitation and natural language draft."],
     ["1.0-final", "October 27, 2024", "Engineering Team", "Formal release: linked User Requirements and System Requirements as feature definitions and detailed technical explanations."],
-    ["1.1", "December 17, 2026", "Engineering Team", "Removed the AI Assistant feature, which the team dropped: LI-SR-6.4 deleted and Feature 6 renamed to Community Hub & Social Collaboration."]
+    ["1.1", "December 17, 2026", "Engineering Team", "Removed the AI Assistant feature, which the team dropped: LI-SR-6.4 deleted and Feature 6 renamed to Community Hub & Social Collaboration."],
+    ["1.2", "December 17, 2026", "Engineering Team", "Updated the architecture to match the delivered system: Django REST API with a database, server-side PBKDF2 password hashing, session cookies and CSRF protection."]
   ];
   elements.push(createStyledTable(revHeaders, revRows, [14, 18, 22, 46]));
 
@@ -577,7 +578,7 @@ function buildDocumentContent(tocData = null) {
   elements.push(createHeading2("2.2", "System Objectives"));
   elements.push(createParagraph("The core strategic objectives of the Locked-In platform include:"));
   elements.push(createBullet("Holistic Health & Metric Tracking:", "Enable users to log daily body weight with duplicate prevention, record body measurements (height, waist, chest, hips), set quantified fitness goals with progress bars, log daily food intake with macronutrient tracking, and view physiological trends via lightweight client-rendered SVG charts."));
-  elements.push(createBullet("Interactive Workout Runner:", "Provide an interactive workout session engine with rest countdown timers, set/rep/weight logging, volume calculation, and personal record (PR) detection, with session data persisted in browser tab storage."));
+  elements.push(createBullet("Interactive Workout Runner:", "Provide an interactive workout session engine with rest countdown timers, set/rep/weight logging, volume calculation, and personal record (PR) detection, with session data saved to the server."));
   elements.push(createBullet("Dedicated Professional Dashboard:", "Supply certified coaches and nutritionists with a dashboard to manage service plans, review client applications, view client overviews, and manage their professional profile."));
   elements.push(createBullet("Professional Discovery:", "Provide searchable coach and nutritionist directory pages allowing trainees to browse certified professional profiles filtered by specialty."));
   elements.push(createBullet("Community Socialization:", "Foster peer accountability via a moderated community feed with category-based post organization, likes, comments, and an abuse reporting mechanism."));
@@ -610,9 +611,9 @@ function buildDocumentContent(tocData = null) {
   ];
   elements.push(createStyledTable(stakeholderHeaders, stakeholderRows, [22, 28, 50]));
 
-  elements.push(createHeading2("2.4", "Architecture Baseline: Modular Monolith Scaffolding & React SPA"));
+  elements.push(createHeading2("2.4", "Architecture Baseline: Django Modular Monolith & React SPA"));
   elements.push(createParagraph(
-    "Locked-In Version 1.0 is delivered as a client-side single-page application (SPA) built with React (JSX) and the Vite build system, styled with Bootstrap and modular CSS. All data is persisted in browser sessionStorage, providing tab-scoped persistence without requiring a backend server or database. The backend directory contains Django scaffolding structured as a modular monolith organized into domain applications (accounts, coaching, nutrition, workouts, community, professionals) for future development. The application uses demo accounts with PBKDF2-hashed passwords (via the Web Crypto API) for authentication simulation. Role-Based Access Control (RBAC) is enforced at the route level using React gate components (AdminGate, ProfessionalGate)."
+    "Locked-In Version 1.0 is delivered as a single-page application (SPA) built with React (JSX) and the Vite build system, styled with Bootstrap and modular CSS, talking to a REST API built with Django 5.1 and Django REST Framework. The backend is a modular monolith organized into domain applications (accounts, professionals, progress, nutrition, workouts, community, administration) and stores all data in a relational database (SQLite in development). Users sign in with email and password; passwords are hashed on the server with PBKDF2-SHA256, and the signed-in state is kept in a server session cookie protected by a CSRF token. The browser keeps a short-lived copy of the user's data in sessionStorage so pages load instantly, and every change is saved back to the API. Role-Based Access Control (RBAC) is enforced on the server by permission classes (IsProfessional, IsPlatformAdmin) and in the interface by React gate components (AdminGate, ProfessionalGate)."
   ));
 
   elements.push(createHeading2("2.5", "Definitions, Acronyms, and Abbreviations"));
@@ -621,7 +622,7 @@ function buildDocumentContent(tocData = null) {
     ["SRS", "Software Requirements Specification; this official baseline document."],
     ["RBAC", "Role-Based Access Control; security mechanism restricting portal views according to user roles (Trainee, Coach, Nutritionist, Admin)."],
     ["TDD", "Test-Driven Development; writing automated unit tests prior to functional code implementation."],
-    ["PBKDF2", "Password-Based Key Derivation Function 2; cryptographic algorithm utilizing HMAC-SHA256 and unique salts for demo password verification via the Web Crypto API."],
+    ["PBKDF2", "Password-Based Key Derivation Function 2; password hashing algorithm (HMAC-SHA256, 870,000 iterations, unique salt per user) used by Django to store passwords on the server."],
     ["SPA", "Single-Page Application; a web application that loads a single HTML shell and dynamically renders content via JavaScript without full page reloads."],
     ["SVG", "Scalable Vector Graphics; XML-based vector format used for lightweight, client-side dynamic chart rendering without third-party services."],
     ["RPE", "Rating of Perceived Exertion; 1-10 subjective scale quantifying resistance training set intensity."],
@@ -716,7 +717,7 @@ function buildDocumentContent(tocData = null) {
     true
   ));
   elements.push(createBullet("Target User Personas:", "General Trainee (Alex), Certified Coach (David), Platform Administrator (Nina)."));
-  elements.push(createBullet("User-Facing Capability:", "Users register with validated inputs, sign in using secure demo credentials, update personal bios, and navigate role-appropriate portals without unauthorized exposure of professional or admin tools."));
+  elements.push(createBullet("User-Facing Capability:", "Users register with validated inputs, sign in with their email and password, update personal bios, and navigate role-appropriate portals without unauthorized exposure of professional or admin tools."));
   elements.push(createBullet("Linked System Requirement:", "Expanded in Section 5.1 with Technical Feature Explanation and detailed specifications [LI-SR-1.1] through [LI-SR-1.5]."));
 
   // 4.2 Feature 2
@@ -799,7 +800,7 @@ function buildDocumentContent(tocData = null) {
 
   const linkHeaders = ["Feature #", "Feature Name (User Requirement)", "User Req ID", "Technical Focus", "Linked System Reqs", "Section Ref"];
   const linkRows = [
-    ["1", "User Identity & Authentication", "LI-UR-1", "Registration, PBKDF2 verify, RBAC route gates", "LI-SR-1.1 to 1.5", "Section 5.1"],
+    ["1", "User Identity & Authentication", "LI-UR-1", "Registration, server login, RBAC", "LI-SR-1.1 to 1.5", "Section 5.1"],
     ["2", "Health Metrics & Body Tracking", "LI-UR-2", "Weight validation, SVG vector charts, goals", "LI-SR-2.1 to 2.6", "Section 5.2"],
     ["3", "Food Logging & Nutrition Tracking", "LI-UR-3", "Daily food diary, Mifflin-St Jeor, carb floor", "LI-SR-3.1 to 3.5", "Section 5.3"],
     ["4", "Exercise Catalog & Workout Runner", "LI-UR-4", "Routine runner, rest timer, volume, PRs", "LI-SR-4.1 to 4.6", "Section 5.4"],
@@ -829,7 +830,7 @@ function buildDocumentContent(tocData = null) {
 
   elements.push(createHeading3("5.1.1", "Technical Feature Explanation"));
   elements.push(createParagraph(
-    "The user identity and authentication subsystem governs account lifecycle and access control within the client-side React architecture. During account creation, registration inputs are validated in real time against strict syntactic rules: email addresses must conform to standard domain formatting, and passwords must have a minimum length of 8 characters containing at least one alphabetical letter and one numeric digit with zero whitespace. For demonstration authentication, passwords are verified using the PBKDF2 key derivation algorithm (utilizing HMAC-SHA256, 10,000 iterations, and a distinct pseudo-random cryptographic salt) executed natively via the Web Crypto API (window.crypto.subtle). Upon successful authentication, user identity and assigned role tokens ('trainee', 'coach', 'nutritionist', or 'admin') are stored in browser sessionStorage. Role-Based Access Control (RBAC) is enforced at the React Router level using wrapper gate components: AdminGate restricts access to administrative management consoles (/admin/*), while ProfessionalGate restricts access to coaching tools (/professionals/*). Unauthenticated or unauthorized navigation attempts trigger immediate redirection to the login route with appropriate contextual messaging."
+    "The user identity and authentication subsystem governs account lifecycle and access control across the React interface and the Django API. During account creation, registration inputs are validated in real time against strict syntactic rules: email addresses must conform to standard domain formatting, and passwords must have a minimum length of 8 characters containing at least one alphabetical letter and one numeric digit with zero whitespace. The same rules are checked again by the server, which hashes passwords with Django's PBKDF2-SHA256 hasher (870,000 iterations and a unique salt per user) and never stores them in plain text. Login attempts are limited to 20 per minute per client. On successful authentication the server starts a session (an HttpOnly cookie) and returns the user's profile and role ('member', 'professional', or 'admin'); every write request must carry the matching CSRF token. Role-Based Access Control (RBAC) is enforced on the server by permission classes on each API view, and in the interface by wrapper gate components: AdminGate restricts access to administrative management consoles (/admin/*), while ProfessionalGate restricts access to coaching tools (/professionals/*). Unauthenticated or unauthorized navigation attempts trigger immediate redirection to the login route with appropriate contextual messaging."
   ));
 
   elements.push(createHeading3("5.1.2", "System Requirements Specification"));
@@ -847,8 +848,8 @@ function buildDocumentContent(tocData = null) {
   ));
   elements.push(createRequirement(
     "LI-SR-1.3",
-    "verify demo account passwords using the PBKDF2 algorithm with SHA-256 via the Web Crypto API and a distinct pseudo-random cryptographic salt.",
-    "Demonstrates secure password verification practices even within the frontend demo environment.",
+    "store and verify passwords on the server using the PBKDF2 algorithm with SHA-256 and a unique salt per user, keep the signed-in state in a server session cookie, require a CSRF token on every write request, and limit login attempts to 20 per minute.",
+    "Protects user credentials and sessions against theft, forgery, and password guessing.",
     true
   ));
   elements.push(createRequirement(
@@ -859,7 +860,7 @@ function buildDocumentContent(tocData = null) {
   ));
   elements.push(createRequirement(
     "LI-SR-1.5",
-    "allow authenticated users to modify their personal profile details (display name, email, biography up to 500 characters, activity level) and change their demo password with prior current-password verification.",
+    "allow authenticated users to modify their personal profile details (display name, email, biography up to 500 characters, activity level) and change their password with prior current-password verification.",
     "Empowers users to maintain current contact and fitness readiness information.",
     true
   ));
@@ -1003,13 +1004,13 @@ function buildDocumentContent(tocData = null) {
   ));
   elements.push(createRequirement(
     "LI-SR-4.5",
-    "record completed workout sessions into the user's training history in browser tab storage, calculating total tonnage lifted and identifying personal record (PR) milestones with a dedicated Records view.",
+    "record completed workout sessions into the user's training history on the server, calculating total tonnage lifted and identifying personal record (PR) milestones with a dedicated Records view.",
     "Supports the physiological principle of progressive overload by quantifying cumulative workout volume.",
     true
   ));
   elements.push(createRequirement(
     "LI-SR-4.6",
-    "preserve active workout session state in sessionStorage throughout browser navigation within the same tab, preventing data loss during active training sessions.",
+    "preserve active workout session state on the server while the user navigates between pages, so an unfinished session can be resumed and no logged sets are lost.",
     "Protects user effort and ensures reliable set tracking during intense gym sessions.",
     true
   ));
@@ -1147,11 +1148,11 @@ function buildDocumentContent(tocData = null) {
     "Inputs": "User profile identifier, date of measurement (ISO 8601), weight value (positive float), unit flag (kg or lb), optional textual note (max 200 chars).",
     "Source": "Fitness Dashboard weight entry form submitted by authenticated trainee.",
     "Outputs": "Updated weight history array, SVG path definition coordinates, chart range filtering.",
-    "Destination": "Browser sessionStorage (tab-scoped), Profile SVG chart DOM node.",
-    "Action": "1. Verify user authentication via demo session.\n2. Convert entered weight to canonical kilograms if input unit is lb (kg = value / 2.2046226218).\n3. Validate that weight is within limits (20.0 kg to 500.0 kg).\n4. Check if an entry already exists for the specified date. If exists, prompt user to edit the existing record or cancel.\n5. Commit record to sessionStorage.\n6. Re-index chronological dataset.\n7. Recompute SVG coordinate scale and polyline path for the active chart range (30d, 90d, or all-time).\n8. Emit success confirmation to user interface.",
-    "Requires": "Authenticated demo session; active browser DOM.",
-    "Pre-condition": "User must be authenticated via demo login. Form input must contain valid numeric date and weight within limits.",
-    "Post-condition": "Weight record stored in sessionStorage; SVG chart re-rendered reflecting new entry without full page refresh.",
+    "Destination": "WeightEntry table in the database (via PUT /api/progress/), Profile SVG chart DOM node.",
+    "Action": "1. Verify the user's server session.\n2. Convert entered weight to canonical kilograms if input unit is lb (kg = value / 2.2046226218).\n3. Validate that weight is within limits (20.0 kg to 500.0 kg).\n4. Check if an entry already exists for the specified date. If exists, prompt user to edit the existing record or cancel.\n5. Save the record to the database through the API.\n6. Re-index chronological dataset.\n7. Recompute SVG coordinate scale and polyline path for the active chart range (30d, 90d, or all-time).\n8. Emit success confirmation to user interface.",
+    "Requires": "Authenticated server session; reachable API server.",
+    "Pre-condition": "User must be logged in. Form input must contain valid numeric date and weight within limits.",
+    "Post-condition": "Weight record stored in the database; SVG chart re-rendered reflecting new entry without full page refresh.",
     "Side effects": "Recalculates milestone goal completion percentage bar if target weight goal is active."
   };
   elements.push(createFormBasedSpec(spec1));
@@ -1217,9 +1218,9 @@ function buildDocumentContent(tocData = null) {
   // 5.10 Operational Scenarios
   elements.push(createHeading2("5.10", "Operational Scenario: Active Workout Session"));
   const scenario1 = {
-    "INITIAL ASSUMPTION": "Trainee 'Alex' is authenticated in the demo session on a device at `/exercises/session`. The browser tab has sessionStorage available.",
-    "NORMAL FLOW OF EVENTS": "1. Alex selects a routine and taps 'Start Workout Session'. The master workout timer initializes and loads Exercise 1: 'Barbell Incline Bench Press (Target: 4 sets x 10 reps @ 75 kg)'.\n2. Alex performs Set 1, completes 10 reps, enters the weight, and taps the checkmark button next to Set 1.\n3. The system records Set 1 (750 kg volume) and starts a countdown rest timer displayed in a high-contrast overlay bar.\n4. Alex can adjust the rest duration (+15s / -15s), pause, or skip the timer.\n5. When the countdown reaches 00:00, the next set input card is activated.\n6. Alex completes the remaining sets across all scheduled exercises.\n7. Alex taps 'Finish'. The system calculates cumulative volume and total duration.\n8. Alex taps 'Save Workout'. The session commits to sessionStorage and is available in the History and Records tabs.",
-    "WHAT CAN GO WRONG": "• Browser tab closure: Since data is persisted in sessionStorage, closing the tab discards unsaved workout data. The user should save completed workouts promptly.\n• Invalid input: Entering a negative load value triggers an immediate inline rejection warning.",
+    "INITIAL ASSUMPTION": "Trainee 'Alex' is logged in on a device at `/exercises/session` and the API server is reachable.",
+    "NORMAL FLOW OF EVENTS": "1. Alex selects a routine and taps 'Start Workout Session'. The master workout timer initializes and loads Exercise 1: 'Barbell Incline Bench Press (Target: 4 sets x 10 reps @ 75 kg)'.\n2. Alex performs Set 1, completes 10 reps, enters the weight, and taps the checkmark button next to Set 1.\n3. The system records Set 1 (750 kg volume) and starts a countdown rest timer displayed in a high-contrast overlay bar.\n4. Alex can adjust the rest duration (+15s / -15s), pause, or skip the timer.\n5. When the countdown reaches 00:00, the next set input card is activated.\n6. Alex completes the remaining sets across all scheduled exercises.\n7. Alex taps 'Finish'. The system calculates cumulative volume and total duration.\n8. Alex taps 'Save Workout'. The session is saved to the server and is available in the History and Records tabs.",
+    "WHAT CAN GO WRONG": "• Lost connection: If the API server cannot be reached, the save fails and the session stays open so the user can retry.\n• Invalid input: Entering a negative load value triggers an immediate inline rejection warning.",
     "OTHER CONCURRENT ACTIVITIES": "The workout session timer runs continuously; the rest timer overlay provides visual countdown without blocking the UI.",
     "SYSTEM STATE ON COMPLETION": "The workout session is committed to the History tab. The user's PRs are recalculated and displayed in the Records tab. A workout summary modal shows total sets, reps, volume, duration, and any new PRs achieved."
   };
@@ -1233,9 +1234,9 @@ function buildDocumentContent(tocData = null) {
       "UC-01",
       "Authenticate & Initialize Session",
       "Trainee / Pro / Admin",
-      "User holds registered demo credentials.",
-      "User inputs email and password; system verifies credentials via PBKDF2; role-based gate renders corresponding dashboard.",
-      "Demo session initialized in sessionStorage; role permissions active."
+      "User holds a registered account.",
+      "User inputs email and password; server verifies the PBKDF2 password hash and starts a session; role-based gate renders corresponding dashboard.",
+      "Server session started; role permissions active."
     ],
     [
       "UC-02",
@@ -1243,7 +1244,7 @@ function buildDocumentContent(tocData = null) {
       "Trainee",
       "Trainee is authenticated.",
       "Trainee inputs weight and measurements; system validates boundaries and single entry per date; updates dataset; re-renders SVG trend lines.",
-      "Measurement persisted in sessionStorage; SVG chart reflects updated trend."
+      "Measurement saved to the database; SVG chart reflects updated trend."
     ],
     [
       "UC-03",
@@ -1258,7 +1259,7 @@ function buildDocumentContent(tocData = null) {
       "Execute Active Workout Session",
       "Trainee",
       "Exercise routine selected.",
-      "Trainee launches session; logs sets, reps, and weight; rest timer assists recovery; completion summary saved to sessionStorage.",
+      "Trainee launches session; logs sets, reps, and weight; rest timer assists recovery; completion summary saved to the server.",
       "Workout logged to history; volume tonnage recorded; PRs updated."
     ],
     [
@@ -1304,7 +1305,7 @@ function buildDocumentContent(tocData = null) {
 
   const rtmHeaders = ["Feature & User Req", "Linked System Requirements", "Primary Use Case", "Verification Test Suite"];
   const rtmRows = [
-    ["Feature 1: User Identity & Auth\n[LI-UR-1]", "LI-SR-1.1 to 1.5\n(Registration, PBKDF2, RBAC)", "UC-01 (Authenticate & Initialize)", "TC-AUTH-01 (PBKDF2 Verify, Demo Accounts & Route Gates)"],
+    ["Feature 1: User Identity & Auth\n[LI-UR-1]", "LI-SR-1.1 to 1.5\n(Registration, Sessions, RBAC)", "UC-01 (Authenticate & Initialize)", "TC-AUTH-01 (Login, CSRF, Throttle & Route Gates)"],
     ["Feature 2: Health Metrics & Goals\n[LI-UR-2]", "LI-SR-2.1 to 2.6\n(Weight, Measurements, SVG Charts)", "UC-02 (Log Weight & Metrics)", "TC-METRIC-01 (Boundary Validation & Duplicate Prevention)"],
     ["Feature 3: Daily Food Logging\n[LI-UR-3]", "LI-SR-3.1 to 3.5\n(Food Diary, Mifflin-St Jeor, Carb Floor)", "UC-03 (Log Daily Food Items)", "TC-NUTRI-01 (Macro Summation & Target Comparison)"],
     ["Feature 4: Exercise & Workout Runner\n[LI-UR-4]", "LI-SR-4.1 to 4.6\n(Routine Runner, Rest Timer, PRs)", "UC-04 (Execute Active Workout)", "TC-WORKOUT-01 (Session Runner & Rest Timer)"],
@@ -1342,8 +1343,8 @@ function buildDocumentContent(tocData = null) {
   elements.push(createHeading3("6.1.2", "Space and Storage Requirements"));
   elements.push(createRequirement(
     "LI-NFR-2.1",
-    "restrict browser sessionStorage usage to reasonable limits, enforcing a maximum of 1,000 entries per data list (weights, measurements, goals, food diary) to prevent storage exhaustion.",
-    "Maintains fluid performance and prevents browser tab storage from being overwhelmed.",
+    "enforce size limits on stored data, accepting a maximum of 1,000 entries per data list (weights, measurements, goals) and rejecting larger requests with a validation error.",
+    "Maintains fluid performance and protects the server from oversized requests.",
     true
   ));
 
@@ -1401,8 +1402,8 @@ function buildDocumentContent(tocData = null) {
   ));
   elements.push(createRequirement(
     "LI-NFR-5.4",
-    "include backend scaffolding in Python utilizing the Django framework, structured as a modular monolith organized into domain applications (accounts, coaching, nutrition, workouts, community, messaging, professionals), for future backend development.",
-    "Establishes the architectural foundation for eventual full-stack deployment.",
+    "implement the backend in Python using the Django framework and Django REST Framework, structured as a modular monolith organized into domain applications (accounts, professionals, progress, nutrition, workouts, community, administration), with business rules kept in a service layer (services.py) in each application.",
+    "Keeps each feature self-contained and testable, so teammates can change one area without breaking another.",
     true
   ));
 
@@ -1426,8 +1427,8 @@ function buildDocumentContent(tocData = null) {
     [
       "Size",
       "Storage footprint",
-      "sessionStorage data < 5 MB per browser tab",
-      "Browser storage inspection via DevTools Application panel."
+      "API request body < 2 MB; at most 1,000 records per list",
+      "Automated backend tests sending oversized requests (expect HTTP 400)."
     ],
     [
       "Ease of use",
