@@ -143,3 +143,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .account-flip-inner { transition: none; }
 }
+
+/* Messages and coaching shortcuts next to the profile button. */
+.navbar-locked-in .navbar-icon-link { display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; border-radius: 8px;
+  color: var(--color-text-secondary); border: 1px solid transparent; }
+.navbar-locked-in .navbar-icon-link:hover, .navbar-locked-in .navbar-icon-link.active { color: var(--color-heading); background: var(--color-surface-alt); border-color: var(--color-border); }
+.navbar-locked-in .navbar-icon-link:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }

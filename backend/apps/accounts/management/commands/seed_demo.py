@@ -11,6 +11,8 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 
 from apps.accounts.models import User
+from apps.coaching.models import CoachingPlan, Subscription
+from apps.messaging.models import Message, Thread
 from apps.nutrition.models import Meal, NutritionDay
 from apps.professionals.models import ProfessionalProfile
 from apps.progress.models import Goal, Measurement, TrackerSettings, WeightEntry
@@ -36,6 +38,26 @@ MENUS = [
      ('Salmon, potatoes & vegetables', 610, 42, 52, 26), ('Apple & almonds', 220, 5, 28, 11)],
     [('Eggs & wholegrain toast', 390, 24, 35, 17), ('Lentil soup & pita', 540, 25, 82, 12),
      ('Turkey pasta & salad', 680, 46, 85, 18), ('Greek yogurt & banana', 240, 18, 36, 3)],
+]
+
+PLANS = [
+    # kind, title, price, featured, description, includes, content sections
+    ('workout', '4-day strength plan', 45, False, 'Upper/lower split for lifters with some gym experience.',
+     ['4 training days a week', 'Progression notes for every lift', 'Monthly plan update'],
+     [('Day 1 - Upper', ['Bench press 4x6', 'Barbell row 4x8', 'Overhead press 3x8', 'Pull-ups 3x max']),
+      ('Day 2 - Lower', ['Back squat 4x6', 'Romanian deadlift 3x8', 'Walking lunges 3x12']),
+      ('Day 3 - Upper', ['Incline press 4x8', 'Lat pulldown 4x10', 'Dumbbell curls 3x12']),
+      ('Day 4 - Lower', ['Deadlift 3x5', 'Leg press 3x12', 'Calf raises 4x15'])]),
+    ('meal', 'Lean bulk meal plan', 35, False, 'About 2,800 kcal a day with 160 g protein.',
+     ['Daily meal plan', 'Shopping list', 'Swap options for every meal'],
+     [('Breakfast', ['Oats 80 g', 'Greek yogurt 200 g', 'Banana', 'Peanut butter 15 g']),
+      ('Lunch', ['Chicken breast 200 g', 'Rice 150 g cooked', 'Mixed salad']),
+      ('Snack', ['Cottage cheese 150 g', 'Apple']),
+      ('Dinner', ['Salmon 180 g', 'Sweet potato 250 g', 'Steamed broccoli'])]),
+    ('coaching', 'Full coaching', 110, True, 'Training and nutrition plan with weekly check-ins in Messages.',
+     ['Custom training plan', 'Custom meal plan', 'Weekly check-in', 'Form review from your videos'],
+     [('Week 1', ['3 full-body sessions', '8,000 steps a day', 'Log every meal in the tracker']),
+      ('Week 2', ['Add one set to each main lift', 'Send a squat video for form review'])]),
 ]
 
 WORKOUTS = [
@@ -70,6 +92,7 @@ class Command(BaseCommand):
             TrackerSettings.objects.get_or_create(user=user)
             self._fill(user, key, index, today, offset, height, goals)
             self.stdout.write(f'  {"created" if created else "reset  "} {email}')
+        self._coaching(reset)
         self.stdout.write(self.style.SUCCESS('Demo accounts ready. Passwords are listed on the login page.'))
 
     def _fill(self, user, key, index, today, offset, height, goals):
@@ -97,3 +120,24 @@ class Command(BaseCommand):
                 for set_order, (weight, reps) in enumerate(sets):
                     WorkoutSet.objects.create(session=session, exercise_id=exercise, exercise_order=exercise_order,
                                               set_order=set_order, weight=weight, reps=reps)
+
+    def _coaching(self, reset):
+        pro = User.objects.get(email='pro@lockedin.com')
+        alex = User.objects.get(email='alex@example.com')
+        sara = User.objects.get(email='sara@example.com')
+        if pro.coaching_plans.exists() and not reset:
+            return
+        pro.coaching_plans.all().delete()
+        Thread.objects.filter(professional=pro).delete()
+        plans = [CoachingPlan.objects.create(professional=pro, kind=kind, title=title, price=price, featured=featured,
+                                             description=description, includes=includes,
+                                             content={'sections': [{'title': t, 'items': items} for t, items in sections]})
+                 for kind, title, price, featured, description, includes, sections in PLANS]
+        Subscription.objects.create(member=alex, plan=plans[2], status=Subscription.Status.ACTIVE, goal='Build strength and lose 3 kg',
+                                    note='I train after work, 4 days a week.')
+        Subscription.objects.create(member=sara, plan=plans[1], status=Subscription.Status.PENDING, goal='Eat enough protein',
+                                    note='Vegetarian options please.')
+        thread = Thread.objects.create(member=alex, professional=pro)
+        Message.objects.create(thread=thread, sender=alex, text='Hi Marcus, I finished week 1. Squats felt heavy on the last set.')
+        Message.objects.create(thread=thread, sender=pro, text='Good work. Keep the same weight this week and send me a video of your last set.')
+

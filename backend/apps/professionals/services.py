@@ -1,6 +1,7 @@
 import json
 
 from django.db import transaction
+from django.db.models import Count, Min, Q
 from rest_framework.exceptions import ValidationError
 
 from apps.accounts.models import User
@@ -35,9 +36,13 @@ def save_portal(user, data):
 
 
 def directory():
-    profiles = ProfessionalProfile.objects.select_related('user').filter(user__is_active=True)
+    profiles = (ProfessionalProfile.objects.select_related('user').filter(user__is_active=True)
+                .annotate(plan_count=Count('user__coaching_plans', filter=Q(user__coaching_plans__is_active=True)),
+                          lowest_price=Min('user__coaching_plans__price', filter=Q(user__coaching_plans__is_active=True))))
     return [
         {'id': str(profile.user_id), 'fullName': profile.user.full_name, 'professionalType': profile.professional_type,
-         'bio': profile.user.bio, 'verified': profile.verified}
+         'bio': profile.user.bio, 'verified': profile.verified, 'planCount': profile.plan_count,
+         'fromPrice': float(profile.lowest_price) if profile.lowest_price is not None else None,
+         'specialties': profile.application.get('specialties', '') if isinstance(profile.application, dict) else ''}
         for profile in profiles
     ]

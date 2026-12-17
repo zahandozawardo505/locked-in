@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import ProfessionalDirectory from '../../components/ProfessionalDirectory.jsx';
 import '../../css/pages/react-nutritionists.css';
 import initializeInline from '../../js/pages/nutritionists-page.js';
 export default function Nutritionists() {
@@ -60,6 +61,7 @@ export default function Nutritionists() {
 </div>
 
 <main className="container py-4 pb-5">
+<ProfessionalDirectory types={['Sports Nutritionist', 'Dual Specialist']} label="Nutritionists" />
 
 <div className="filter-bar fade-in-up">
 <div className="search-wrap">

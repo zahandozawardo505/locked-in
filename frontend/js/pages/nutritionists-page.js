@@ -82,6 +82,13 @@ export default function initializePage() {
           </div>
         </div>
       `;
+      // Sample profiles are examples. Real plans are on the profiles of professionals registered on Locked-In.
+      document.querySelectorAll('[id^="modal-nutri-plan-"]').forEach((button) => {
+        button.textContent = 'Sample profile';
+        button.addEventListener('click', () => {
+          window.showToast?.('This is a sample profile. Subscribe to a professional listed under "on Locked-In" at the top of this page.', 'info');
+        });
+      });
       new bootstrap.Modal(document.getElementById('nutriModal')).show();
     }
   

@@ -31,7 +31,10 @@ export async function api(path, { method = 'GET', body, signal, keepalive, retri
     await ensureCsrf();
     options.headers['X-CSRFToken'] = readCookie('csrftoken');
   }
-  if (body !== undefined) {
+  if (typeof FormData !== 'undefined' && body instanceof FormData) {
+    // File uploads: the browser sets the multipart Content-Type and boundary.
+    options.body = body;
+  } else if (body !== undefined) {
     options.headers['Content-Type'] = 'application/json';
     options.body = JSON.stringify(body);
   }

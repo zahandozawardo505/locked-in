@@ -3,14 +3,26 @@ import '../../css/pages/dashboard.css';
 import { SpecialistStore } from '../../js/pages/specialist-store.js';
 import LogoutButton from '../../components/LogoutButton.jsx';
 import ProfilePictureUpload from '../../components/ProfilePictureUpload.jsx';
+import { createPlan, deletePlan as deletePlanRequest, myPlans, mySubscribers, setSubscriptionStatus, updatePlan } from '../../js/api/coaching.js';
+import { kindLabel, portalRows, sectionsToText, textToSections } from '../../js/pages/coaching-helpers.js';
+
+// Plans, applications and clients come from the coaching API; the profile and payout figures stay in the portal document.
+const toPortalPlan = (plan) => ({
+  id: plan.id, name: plan.title, price: plan.price, billing: plan.billing, description: plan.description, featured: plan.featured,
+  active: plan.active, includes: plan.includes, kind: plan.kind, content: plan.content,
+  applicantsCount: plan.pendingCount + plan.activeCount, enrolledCount: plan.activeCount,
+});
 
 export default function SpecialistDashboard() {
   const [activeTab, setActiveTab] = useState('overview');
   const [profile, setProfile] = useState(SpecialistStore.getProfile());
-  const [plans, setPlans] = useState(SpecialistStore.getPlans());
-  const [applications, setApplications] = useState(SpecialistStore.getApplications());
-  const [clients, setClients] = useState(SpecialistStore.getClients());
-  const [financials, setFinancials] = useState(SpecialistStore.getFinancials());
+  const [plans, setPlans] = useState([]);
+  const [applications, setApplications] = useState([]);
+  const [clients, setClients] = useState([]);
+  const [storedFinancials, setFinancials] = useState(SpecialistStore.getFinancials());
+  const [mrr, setMrr] = useState(0);
+  const [coachingError, setCoachingError] = useState('');
+  const financials = { ...storedFinancials, mrr, averageClientValue: clients.length ? Math.round(mrr / clients.length) : 0 };
 
   // Plan Edit / Create Modal state
   const [editingPlan, setEditingPlan] = useState(null);
@@ -22,6 +34,8 @@ export default function SpecialistDashboard() {
     description: '',
     featured: false,
     includes: [],
+    kind: 'coaching',
+    contentText: '',
   });
   const [newFeatureText, setNewFeatureText] = useState('');
 
@@ -51,12 +65,24 @@ export default function SpecialistDashboard() {
   const [profileSaveError, setProfileSaveError] = useState('');
 
   // Refresh all store states
+  const loadCoaching = async () => {
+    try {
+      const [planList, subscriptions] = await Promise.all([myPlans(), mySubscribers()]);
+      const rows = portalRows(subscriptions);
+      setPlans(planList.map(toPortalPlan));
+      setApplications(rows.applications);
+      setClients(rows.clients);
+      setMrr(rows.mrr);
+      setCoachingError('');
+    } catch (error) {
+      setCoachingError(error.detail || 'Could not load your plans.');
+    }
+  };
+
   const refreshStore = () => {
     setProfile(SpecialistStore.getProfile());
-    setPlans(SpecialistStore.getPlans());
-    setApplications(SpecialistStore.getApplications());
-    setClients(SpecialistStore.getClients());
     setFinancials(SpecialistStore.getFinancials());
+    loadCoaching();
   };
 
   useEffect(() => {
@@ -72,7 +98,7 @@ export default function SpecialistDashboard() {
     setEditingPlan(plan ? plan.id : 'new');
     setPlanForm(
       plan
-        ? { ...plan, includes: [...(plan.includes || [])] }
+        ? { ...plan, includes: [...(plan.includes || [])], contentText: sectionsToText(plan.content) }
         : {
             id: '',
             name: 'New Coaching Program',
@@ -85,6 +111,8 @@ export default function SpecialistDashboard() {
               'Weekly check-in review',
               'In-app workout logging',
             ],
+            kind: 'coaching',
+            contentText: 'Week 1: Full-body strength x3, 20 min walk daily\nWeek 2: Add one set to each lift',
           }
     );
     setNewFeatureText('');
@@ -106,29 +134,54 @@ export default function SpecialistDashboard() {
     });
   };
 
-  const handleSavePlan = (e) => {
+  const handleSavePlan = async (e) => {
     e.preventDefault();
     if (!planForm.name.trim()) return;
-
-    SpecialistStore.savePlan({
-      ...planForm,
-      price: Number(planForm.price) || 0,
-    });
-    refreshStore();
-    setEditingPlan(null);
+    const body = {
+      title: planForm.name.trim(), price: (Number(planForm.price) || 0).toFixed(2), billing: planForm.billing,
+      description: planForm.description, featured: planForm.featured, includes: planForm.includes,
+      kind: planForm.kind, content: textToSections(planForm.contentText),
+    };
+    try {
+      if (editingPlan === 'new') await createPlan(body);
+      else await updatePlan(editingPlan, body);
+      setEditingPlan(null);
+      window.showToast?.('Plan saved. Members can see it on your profile.');
+      loadCoaching();
+    } catch (error) {
+      window.showToast?.(error.detail || 'Could not save the plan.', 'danger');
+    }
   };
 
-  const handleDeletePlan = (planId) => {
-    if (confirm('Are you sure you want to delete this course/plan?')) {
-      SpecialistStore.deletePlan(planId);
-      refreshStore();
+  const handleDeletePlan = async (planId) => {
+    if (!confirm('Delete this plan? A plan with subscribers is paused instead so their history stays.')) return;
+    try {
+      const { result } = await deletePlanRequest(planId);
+      window.showToast?.(result === 'paused' ? 'Plan paused: it has subscribers.' : 'Plan deleted.');
+      loadCoaching();
+    } catch (error) {
+      window.showToast?.(error.detail || 'Could not delete the plan.', 'danger');
+    }
+  };
+
+  const handleTogglePlan = async (plan) => {
+    try {
+      await updatePlan(plan.id, { active: !plan.active });
+      loadCoaching();
+    } catch (error) {
+      window.showToast?.(error.detail || 'Could not update the plan.', 'danger');
     }
   };
 
   // ── Application Status Handlers ───────────────────────────
-  const handleUpdateAppStatus = (appId, status) => {
-    SpecialistStore.updateApplicationStatus(appId, status);
-    refreshStore();
+  const handleUpdateAppStatus = async (appId, status) => {
+    try {
+      await setSubscriptionStatus(appId, status === 'accepted' ? 'active' : status);
+      window.showToast?.(status === 'accepted' ? 'Member accepted. The plan is now open for them.' : 'Request declined.');
+      loadCoaching();
+    } catch (error) {
+      window.showToast?.(error.detail || 'Could not update the request.', 'danger');
+    }
     if (selectedApp && selectedApp.id === appId) {
       setSelectedApp(null);
     }
@@ -166,7 +219,7 @@ export default function SpecialistDashboard() {
       <div className="spec-glow"></div>
 
       <div className="container position-relative">
-        <div className="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"><p className="small text-body-secondary mb-0">Pro Portal · frontend demo · no real clients, payments, or credential verification</p><LogoutButton /></div>
+        <div className="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"><p className="small text-body-secondary mb-0">Pro Portal · plans and clients are saved on the server · no payments are taken on this site</p><LogoutButton /></div>
         {/* Header Profile Card */}
         <div className="spec-header-card fade-in-up">
           <div className="d-flex align-items-center justify-content-between flex-wrap gap-3">
@@ -461,12 +514,10 @@ export default function SpecialistDashboard() {
                       <div key={c.id} className="p-2 rounded bg-surface-alt border d-flex justify-content-between align-items-center">
                         <div>
                           <div className="fw-bold text-heading small">{c.name}</div>
-                          <div className="text-muted small">{c.planName} · <span className="text-primary">{c.adherence}% adherence</span></div>
+                          <div className="text-muted small">{c.planName}{c.goal ? ` · ${c.goal}` : ''}</div>
                         </div>
                         <div className="text-end">
-                          <span className="spec-checkin-date">
-                            {c.nextCheckIn}
-                          </span>
+                          <a className="spec-checkin-date" href={`/messages?with=${c.memberId}`}>Message</a>
                         </div>
                       </div>
                     ))}
@@ -536,6 +587,8 @@ export default function SpecialistDashboard() {
               </button>
             </div>
 
+            {coachingError && <p className="text-danger" role="alert">{coachingError}</p>}
+            {!plans.length && !coachingError && <div className="spec-panel text-center text-muted">No plans yet. Add one and it appears on your public profile for members to subscribe.</div>}
             <div className="row g-4">
               {plans.map((p) => (
                 <div key={p.id} className="col-md-6 col-lg-4">
@@ -552,6 +605,7 @@ export default function SpecialistDashboard() {
                     <div className="plan-price-display">
                       ${p.price}<span>{p.billing}</span>
                     </div>
+                    <span className="badge bg-surface-alt border text-muted align-self-start mb-2">{kindLabel(p.kind)} · {(p.content?.sections || []).length} sections</span>
 
                     <p className="text-muted small mb-2">{p.description}</p>
 
@@ -577,6 +631,14 @@ export default function SpecialistDashboard() {
                         onClick={() => handleOpenEditPlan(p)}
                       >
                         <i className="bi bi-pencil-square me-1" aria-hidden="true"></i> Change price &amp; details
+                      </button>
+                      <button
+                        type="button"
+                        className="btn-li-outline btn-sm"
+                        title={p.active ? 'Pause: hide from your profile' : 'Publish on your profile'}
+                        onClick={() => handleTogglePlan(p)}
+                      >
+                        <i className={`bi ${p.active ? 'bi-pause' : 'bi-play'}`} aria-hidden="true"></i>
                       </button>
                       <button
                         type="button"
@@ -622,13 +684,14 @@ export default function SpecialistDashboard() {
                       <th>Trainee</th>
                       <th>Applied course</th>
                       <th>Goal &amp; focus</th>
-                      <th>Experience</th>
+                      <th>Plan type</th>
                       <th>Date</th>
                       <th>Status</th>
                       <th>Actions</th>
                     </tr>
                   </thead>
                   <tbody>
+                    {!applications.length && <tr><td colSpan={7} className="text-center text-muted py-4">No requests yet. Members send one when they subscribe to a plan.</td></tr>}
                     {applications.map((app) => (
                       <tr key={app.id}>
                         <td>
@@ -712,9 +775,9 @@ export default function SpecialistDashboard() {
               <button
                 type="button"
                 className="btn-li-outline btn-sm"
-                onClick={() => alert('Client workout builder opened. Select an athlete to assign new mesocycle.')}
+                onClick={() => setActiveTab('plans')}
               >
-                <i className="bi bi-clipboard2-pulse me-1" aria-hidden="true"></i> Assign workout plan
+                <i className="bi bi-clipboard2-pulse me-1" aria-hidden="true"></i> Edit plan content
               </button>
             </div>
 
@@ -726,13 +789,13 @@ export default function SpecialistDashboard() {
                       <th>Client</th>
                       <th>Enrolled course</th>
                       <th>Start date</th>
-                      <th>Adherence rate</th>
-                      <th>Latest progress metric</th>
-                      <th>Next check-in</th>
+                      <th>Goal</th>
+                      <th>Contact</th>
                       <th>Status</th>
                     </tr>
                   </thead>
                   <tbody>
+                    {!clients.length && <tr><td colSpan={6} className="text-center text-muted py-4">No active clients yet. Accept a request to add one.</td></tr>}
                     {clients.map((c) => (
                       <tr key={c.id}>
                         <td>
@@ -750,18 +813,12 @@ export default function SpecialistDashboard() {
                           <span className="text-muted small">{c.startDate}</span>
                         </td>
                         <td>
-                          <div className="d-flex align-items-center gap-2">
-                            <div className="progress flex-grow-1" style={{ height: '6px', width: '80px', backgroundColor: 'var(--color-surface-alt)' }}>
-                              <div className="progress-bar bg-success" style={{ width: `${c.adherence}%` }}></div>
-                            </div>
-                            <span className="fw-bold small text-success">{c.adherence}%</span>
-                          </div>
+                          <span className="text-muted small">{c.goal || '—'}</span>
                         </td>
                         <td>
-                          <span className="text-heading small font-monospace">{c.progressMetric}</span>
-                        </td>
-                        <td>
-                          <span className="badge bg-surface text-warning border">{c.nextCheckIn}</span>
+                          <a className="btn btn-sm btn-outline-secondary px-2 py-1" href={`/messages?with=${c.memberId}`}>
+                            <i className="bi bi-chat-dots me-1" aria-hidden="true"></i>Message
+                          </a>
                         </td>
                         <td>
                           <span className="spec-badge active">{c.status}</span>
@@ -1101,8 +1158,8 @@ export default function SpecialistDashboard() {
                     onChange={(e) => setPlanForm({ ...planForm, billing: e.target.value })}
                   >
                     <option value="/mo">/month</option>
-                    <option value="/course">/course (one-off)</option>
-                    <option value="/12-wks">/12-week block</option>
+                    <option value="/wk">/week</option>
+                    <option value="one-time">one-time</option>
                   </select>
                 </div>
               </div>
@@ -1117,6 +1174,28 @@ export default function SpecialistDashboard() {
                   value={planForm.description}
                   onChange={(e) => setPlanForm({ ...planForm, description: e.target.value })}
                 />
+              </div>
+
+              <div className="mb-3">
+                <label className="form-label" htmlFor="plan-kind-input">Plan type</label>
+                <select id="plan-kind-input" className="form-select" value={planForm.kind} onChange={(e) => setPlanForm({ ...planForm, kind: e.target.value })}>
+                  <option value="workout">Workout plan</option>
+                  <option value="meal">Meal plan</option>
+                  <option value="coaching">Coaching (workouts and meals)</option>
+                </select>
+              </div>
+
+              <div className="mb-3">
+                <label className="form-label" htmlFor="plan-content-input">Plan content (members see this after you accept them)</label>
+                <textarea
+                  id="plan-content-input"
+                  className="form-control font-monospace"
+                  rows={5}
+                  placeholder={'One line per day or meal. Example:\nDay 1 - Push: Bench press 4x8, Overhead press 3x10\nBreakfast: Oats 80 g, Greek yogurt 200 g, Banana'}
+                  value={planForm.contentText}
+                  onChange={(e) => setPlanForm({ ...planForm, contentText: e.target.value })}
+                />
+                <div className="form-text">Write the title, a colon, then items separated by commas.</div>
               </div>
 
               <div className="form-check form-switch mb-3">

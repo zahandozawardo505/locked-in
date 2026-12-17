@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import ProfessionalDirectory from '../../components/ProfessionalDirectory.jsx';
 import '../../css/pages/react-coaches.css';
 import initializeInline from '../../js/pages/coaches-page.js';
 export default function Coaches() {
@@ -35,6 +36,7 @@ export default function Coaches() {
 </div>
 
 <main className="container py-4 pb-5">
+<ProfessionalDirectory types={['Personal Trainer', 'Dual Specialist']} label="Coaches" />
 
 <div className="filter-bar fade-in-up">
 <div className="search-wrap">

@@ -111,6 +111,14 @@ export default function Navbar() {
                 {returningToAdmin ? 'Returning…' : 'Return to admin'}
               </button>
             )}
+            {session.role === 'member' && (
+              <a className={`btn btn-sm navbar-icon-link${path.startsWith('/coaching') ? ' active' : ''}`} href="/coaching" title="My coaching" aria-label="My coaching" aria-current={path.startsWith('/coaching') ? 'page' : undefined}>
+                <i className="bi bi-clipboard2-check" aria-hidden="true" />
+              </a>
+            )}
+            <a className={`btn btn-sm navbar-icon-link${path.startsWith('/messages') ? ' active' : ''}`} href="/messages" title="Messages" aria-label="Messages" aria-current={path.startsWith('/messages') ? 'page' : undefined}>
+              <i className="bi bi-chat-dots" aria-hidden="true" />
+            </a>
             <a className="profile-btn" href="/profile" title="View my profile" aria-label={`My profile: ${session.fullName}`} aria-current={isProfile ? 'page' : undefined} onClick={() => setExpanded(false)}>
                {session.profilePicture ? <img src={session.profilePicture} alt="" width={28} height={28} className="rounded-circle object-fit-cover flex-shrink-0" /> : <i className="bi bi-person-circle fs-5 navbar-profile-icon" aria-hidden="true" />}
                <span className="d-none d-sm-inline small navbar-account-name">{session.fullName}</span>
