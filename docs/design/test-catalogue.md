@@ -1,8 +1,8 @@
 # Unit test catalogue
 
-Every automated test has an ID (UT-01 to UT-104) and the SRS requirement it checks.
+Every automated test has an ID (UT-01 to UT-127) and the SRS requirement it checks.
 The ID is in the test itself: the docstring in Django tests, the test title in the
-frontend tests. All 104 passed on December 17, 2026.
+frontend tests. All 127 passed on December 17, 2026.
 
 Run them:
 
@@ -23,7 +23,7 @@ cd frontend && npm test
 | UT-05 | `accounts/tests.py` | LoginView, LogoutView | Wrong password, then good login and logout | Wrong password; then " LINA@example.com " + correct password | 400, then 200; after logout bootstrap user is null and /me is 403 | LI-SR-1.3 | Pass |
 | UT-06 | `accounts/tests.py` | MeView, PasswordView | Edit profile and change password | Taken email; valid edit; wrong then right current password | Taken email rejected; edit saved; new password works | LI-SR-1.5 | Pass |
 | UT-07 | `accounts/tests.py` | Django CSRF middleware + SessionAuthentication | Write without and with CSRF token | PUT /api/progress/ with no token; PATCH /me with token | 403 without token, 200 with token | LI-SR-1.3 | Pass |
-| UT-08 | `accounts/tests.py` | seed_demo management command | Demo accounts can log in | Run seed_demo; log in as pro@lockedin.com | Role professional, 5 weights, 5 food days, 3 workouts, portal data | LI-SR-1.1, LI-SR-1.4 | Pass |
+| UT-08 | `accounts/tests.py` | seed_demo management command | Demo accounts can log in | Run seed_demo; log in as pro@lockedin.com | Role professional, 5 weights, 5 food days, 6 workouts, portal data | LI-SR-1.1, LI-SR-1.4 | Pass |
 | UT-09 | `accounts/test_profile_picture.py` | accounts.services (profile picture) | Upload PNG, JPEG, WEBP pictures | 64x64 image as data URL | 200; stored as JPEG of the same size; other users unchanged | LI-SR-1.5, LI-SR-5.6 | Pass |
 | UT-10 | `accounts/test_profile_picture.py` | MeView | Keep or remove a picture | PATCH without the field, then with "" | Picture kept when omitted, removed when empty | LI-SR-1.5 | Pass |
 | UT-11 | `accounts/test_profile_picture.py` | accounts.services (profile picture) | Unsafe or invalid pictures | External URL, SVG, bad base64, wrong MIME, 513 px wide | 400 each time; saved picture unchanged | LI-SR-1.5 | Pass |
@@ -120,3 +120,26 @@ cd frontend && npm test
 | UT-102 | `motion/count.test.js` | parseCount (motion/count.js) | Count-up animation text | "$41,104", "2.4K+", "3 / 5", "+2.0 kg", "-1.5 kg" | Prefix, value, decimals and suffix found | LI-NFR-3.1 | Pass |
 | UT-103 | `motion/count.test.js` | parseCount | Nothing to animate | Text without a number; "0" | null (left alone) | LI-NFR-3.1 | Pass |
 | UT-104 | `motion/count.test.js` | formatCount | Format during animation | In-between values of a grouped or decimal number | Same prefix, grouping, decimals and suffix | LI-NFR-3.1 | Pass |
+| UT-105 | `coaching/tests.py` | coaching.services.create_plan, ProfessionalProfileView | Professional publishes a plan | POST /api/coaching/plans/ with a "Day 1" section; member tries the same | 201 with content; public profile lists the plan without content; member 403 | LI-SR-5.3, LI-SR-5.7 | Pass |
+| UT-106 | `coaching/tests.py` | coaching.services.subscribe, change_status | Subscribe, accept, read plan, cancel | Member subscribes with a goal; subscribes again; pro accepts; member cancels | pending, then 400 on duplicate; active shows plan content; cancelled | LI-SR-5.4, LI-SR-5.7 | Pass |
+| UT-107 | `coaching/tests.py` | coaching.services.change_status (allowed transitions) | Wrong person changes a request | Member sets own request active; outsider cancels; pro subscribes | 400, 403, 403 | LI-SR-5.4, LI-SR-1.4 | Pass |
+| UT-108 | `coaching/tests.py` | coaching.services.delete_plan | Delete plans with and without subscribers | Delete an empty plan and a plan with a request; content "not a dict" | deleted, then paused; neither listed publicly; bad content 400 | LI-SR-5.3 | Pass |
+| UT-109 | `messaging/tests.py` | messaging.services.open_thread, contacts_for | Chat needs a coaching relationship | Open a thread with no subscription, then with a pending one | 403, then the pro appears as a contact and the thread opens (201) | LI-SR-5.8 | Pass |
+| UT-110 | `messaging/tests.py` | messaging.services.send_message, messages_for | Exchange messages and read receipts | Member sends "Hi coach"; pro opens; pro replies; member polls with ?after= | Unread 1, then 0 after opening; only the new reply returned; blank text 400 | LI-SR-5.8 | Pass |
+| UT-111 | `messaging/tests.py` | messaging.services.attachment_for, AttachmentView | Share a PDF | Pro sends plan.pdf; member and an outsider download it | Member gets the same bytes (200); outsider 403 for file and thread | LI-SR-5.8, LI-SR-1.4 | Pass |
+| UT-112 | `messaging/tests.py` | messaging.services.check_attachment | Unsafe files and closed chats | "virus.pdf" with EXE bytes; run.exe; subscription cancelled | 400, 400; then sending 403 and canWrite false | LI-SR-5.8 | Pass |
+| UT-113 | `pages/coaching-helpers.test.js` | textToSections, sectionsToText | Plan content editor | "Day 1: Squat 5x5, Bench 5x5" lines with extra spaces and commas | Three sections with trimmed items; text written back in one format | LI-SR-5.3 | Pass |
+| UT-114 | `pages/coaching-helpers.test.js` | attachmentError | File check before upload | plan.PDF, 5 MB photo.jpeg, run.exe, 5 MB + 1 byte PDF | First two pass; type error; size error | LI-SR-5.8 | Pass |
+| UT-115 | `pages/coaching-helpers.test.js` | portalRows, formatPrice | Pro Portal tables from subscriptions | Pending, two active (one weekly) and one cancelled subscription | 3 applications, 2 clients, monthly revenue 100; "$49.50 once" | LI-SR-5.4, LI-SR-5.5 | Pass |
+| UT-116 | `workouts/tests.py` | workouts.services.replace_routines, RoutinesView | Save and reload custom routines | PUT one routine; then built-in id, no exercises, blank name, 0 sets | Same routine returned and in bootstrap; each bad one 400; saved list unchanged | LI-SR-4.7 | Pass |
+| UT-117 | `pages/custom-routines.test.js` | toRoutine | Custom routine shown like a built-in one | Bench press, an unknown exercise and a row | Unknown dropped; muscles Chest, Back; 10 min; push photo; goal Strength | LI-SR-4.7 | Pass |
+| UT-118 | `pages/custom-routines.test.js` | routineProblems | Routine builder validation | Valid draft; blank name with bad sets, reps, rest and weight; no exercises | No problems; 6 problems; "at least one" message | LI-SR-4.7 | Pass |
+| UT-119 | `pages/custom-routines.test.js` | upsertRoutine, newRoutineId | Add and edit routines | Add custom-2, then replace custom-1 | Names A2, B; original list unchanged; id starts with custom- | LI-SR-4.7 | Pass |
+| UT-120 | `pages/training-stats.test.js` | trainingSummary, startOfWeek | Dashboard training numbers | Three sessions on Nov 20, Dec 8 and Dec 15 | 3 total, 1 this week, 480 kg volume, 140 min in 30 days, 8 weekly bars | LI-SR-2.7 | Pass |
+| UT-121 | `pages/training-stats.test.js` | trainingSummary (records), exerciseName | Personal records table | Bench press and pull-up sets over three sessions | Bench 55 kg to 60 kg (+5); pull-up +3 reps; empty history gives 0 | LI-SR-2.7, LI-SR-4.5 | Pass |
+| UT-122 | `community/tests.py` | community.services.edit_post, delete_post | Author edits and deletes a post | Other user edits; author edits content and category; sample post edit; deletes | 403; saved with editedAt; 400 for sample post; other 403; author deletes | LI-SR-6.4 | Pass |
+| UT-123 | `community/tests.py` | community.services.file_report, update_report | Report a post and a user; admin acts | Member reports post (spam) and user (fake account); admin resolves with removeContent | 201 each; member cannot list (403); admin sees 2; post hidden from feed | LI-SR-6.3, LI-SR-7.3 | Pass |
+| UT-124 | `community/tests.py` | community.services.file_report | Bad reports | Reason "Bored"; self-report; user id "x"; guest report | 400, 400, 400, 403 | LI-SR-6.3 | Pass |
+| UT-125 | `community/tests.py` | community.services.public_profile, MemberProfileView | Open a member profile | Guest GET /api/community/users/<id>/ after one like | Name, bio, 1 post, 1 like, recent post; no email | LI-SR-6.4 | Pass |
+| UT-126 | `pages/community-moderation.test.js` | moderationMenuItems, isOwnPost, editedLabel | Post menu per viewer | Own post, another member's post, guest, sample post | Own: edit and delete; others: report user and profile, name escaped; none for sample | LI-SR-6.4 | Pass |
+| UT-127 | `pages/community-moderation.test.js` | reportPayload | Report request body | Post report with spaces and 600-char details; user report | Trimmed reason, details cut to 500; user id as a number | LI-SR-6.3 | Pass |
