@@ -44,3 +44,13 @@
 
 @media (min-width: 1200px) { .fitness-sidebar { position: sticky; top: 100px; } }
 @media (max-width: 575.98px) { .fitness-panel { padding: 18px; } .fitness-entry-form { padding: 16px; } }
+
+/* Training section: weekly volume bars. One accent for the current week, neutral for the rest. */
+.training-bars { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; height: 180px; align-items: end; }
+.training-bar { height: 100%; display: grid; grid-template-rows: 16px 1fr 16px; gap: 4px; text-align: center; }
+.training-bar-value, .training-bar-label { font-size: 11px; color: var(--color-muted); font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
+.training-bar-fill { align-self: end; display: block; min-height: 2px; border-radius: 4px 4px 0 0; background: var(--color-border-strong); }
+.training-bar-fill.current { background: var(--color-primary); }
+.fitness-table { --bs-table-bg: transparent; --bs-table-color: var(--color-text); }
+.fitness-table th { font-size: var(--fs-xs); font-weight: 500; color: var(--color-muted); }
+.tabular-nums { font-variant-numeric: tabular-nums; }

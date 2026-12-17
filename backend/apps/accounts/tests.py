@@ -96,5 +96,5 @@ class SeedTests(TestCase):
         self.assertEqual(data['user']['professionalType'], 'Dual Specialist')
         self.assertEqual(len(data['fitness']['weights']), 5)
         self.assertEqual(len(data['nutrition']['days']), 5)
-        self.assertEqual(len(data['workouts']['history']), 3)
+        self.assertEqual(len(data['workouts']['history']), 6)  # two rounds of three routines
         self.assertIn('portal', data)

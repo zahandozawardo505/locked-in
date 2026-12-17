@@ -112,14 +112,17 @@ class Command(BaseCommand):
             for position, (name, cal, protein, carbs, fat) in enumerate(MENUS[(days_back - 1 + index) % len(MENUS)]):
                 Meal.objects.create(day=day, client_id=position + 1, name=name, calories=cal, protein=protein,
                                     carbs=carbs, fat=fat, position=position)
-        for routine, days_back, minutes, exercises in WORKOUTS:
-            started = datetime.combine(today - timedelta(days=days_back), time(18, 0), tzinfo=timezone.utc)
-            session = WorkoutSession.objects.create(user=user, client_id=f'session-seed-{key}-{routine}', routine_id=routine,
-                                                    started_at=started, duration_min=minutes)
-            for exercise_order, (exercise, sets) in enumerate(exercises):
-                for set_order, (weight, reps) in enumerate(sets):
-                    WorkoutSet.objects.create(session=session, exercise_id=exercise, exercise_order=exercise_order,
-                                              set_order=set_order, weight=weight, reps=reps)
+        # Each routine three weeks ago with lighter weights, then recently, so records show progress.
+        for round_name, extra_days, factor in (('early', 21, 0.9), ('recent', 0, 1)):
+            for routine, days_back, minutes, exercises in WORKOUTS:
+                started = datetime.combine(today - timedelta(days=days_back + extra_days), time(18, 0), tzinfo=timezone.utc)
+                client_id = f'session-seed-{key}-{routine}' + ('' if round_name == 'recent' else '-early')
+                session = WorkoutSession.objects.create(user=user, client_id=client_id, routine_id=routine,
+                                                        started_at=started, duration_min=minutes)
+                for exercise_order, (exercise, sets) in enumerate(exercises):
+                    for set_order, (weight, reps) in enumerate(sets):
+                        WorkoutSet.objects.create(session=session, exercise_id=exercise, exercise_order=exercise_order,
+                                                  set_order=set_order, weight=round(weight * factor / 2.5) * 2.5, reps=reps)
 
     def _coaching(self, reset):
         pro = User.objects.get(email='pro@lockedin.com')

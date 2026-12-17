@@ -6,6 +6,8 @@ import {
   measurementFields, normalizeGoal, normalizeLog, sampleFitnessData, saveFitnessData,
   sortedEntries, todayDate, toDisplayWeight, toKilograms, validateGoal, validateMeasurement, validateWeight,
 } from '../../js/pages/fitness-data.js';
+import { trainingSummary } from '../../js/pages/training-stats.js';
+import { WORKOUT_KEYS } from '../../js/api/sync.js';
 
 const number = (value) => value == null ? '—' : Number(value).toFixed(1);
 const blankGoal = { title: '', unit: 'sessions', target: '', current: '0', deadline: '' };
@@ -20,7 +22,7 @@ const goalFields = [
 const dateField = () => ({ name: 'date', label: 'Date', type: 'date', required: true, max: todayDate() });
 const notesField = { name: 'notes', label: 'Notes (optional)', type: 'textarea', maxLength: 200 };
 const sections = [
-  ['overview', 'Overview', 'grid'], ['goals', 'Fitness goals', 'bullseye'],
+  ['overview', 'Overview', 'grid'], ['training', 'Training', 'activity'], ['goals', 'Fitness goals', 'bullseye'],
   ['measurements', 'Measurements', 'rulers'], ['history', 'Weight history', 'clock-history'],
   ['settings', 'Settings', 'gear'],
 ];
@@ -28,6 +30,65 @@ const sections = [
 function sectionFromHash() {
   const id = window.location.hash.slice(1);
   return sections.some(([sectionId]) => sectionId === id) ? id : 'overview';
+}
+
+function readWorkoutHistory() {
+  try { return JSON.parse(localStorage.getItem(WORKOUT_KEYS.history)) || []; } catch { return []; }
+}
+
+const fmt = (n) => Math.round(n).toLocaleString('en-US');
+const setText = ({ weight, reps }) => (weight > 0 ? `${weight} kg × ${reps}` : `${reps} reps`);
+
+function TrainingSection({ hidden }) {
+  const [summary] = useState(() => trainingSummary(readWorkoutHistory()));
+  const peak = Math.max(1, ...summary.weekly.map((week) => week.volume));
+  return (
+    <section id="training" role="tabpanel" aria-labelledby="profile-tab-training" tabIndex={0} hidden={hidden} className="fitness-section mb-4">
+      <SectionTitle title="Training" description="Workouts you logged on the Exercises page: frequency, volume and how your best lifts have moved." />
+      {!summary.total ? (
+        <div className="fitness-panel text-center"><p className="text-body-secondary mb-3">No workouts logged yet. Finish a workout and your numbers show here.</p><a className="btn btn-primary btn-sm" href="/exercises">Start a workout</a></div>
+      ) : <>
+        <div className="row g-3 mb-4">
+          {[
+            { label: 'This week', value: summary.thisWeek, detail: `${summary.thisWeek === 1 ? 'workout' : 'workouts'} since Monday` },
+            { label: 'Volume this week', value: `${fmt(summary.weekVolume)} kg`, detail: 'Weight × reps, all sets' },
+            { label: 'Last 30 days', value: summary.last30, detail: `${fmt(summary.minutes30)} minutes trained` },
+            { label: 'All time', value: summary.total, detail: `${summary.records.length} exercises logged` },
+          ].map(({ label, value, detail }) => <div className="col-12 col-sm-6 col-lg-3" key={label}><div className="fitness-stat h-100"><span className="small text-body-secondary">{label}</span><div className="fitness-stat-value mt-3">{value}</div><p className="fitness-stat-detail mb-0 mt-2">{detail}</p></div></div>)}
+        </div>
+        <div className="fitness-panel mb-3">
+          <h3 className="h6 mb-3">Weekly volume, last 8 weeks</h3>
+          <div className="training-bars" role="img" aria-label={`Weekly volume: ${summary.weekly.map((week) => `${week.start} ${fmt(week.volume)} kg`).join(', ')}`}>
+            {summary.weekly.map((week, index) => (
+              <div className="training-bar" key={week.start} title={`Week of ${week.start}: ${fmt(week.volume)} kg in ${week.sessions} workouts`}>
+                <span className="training-bar-value">{week.volume ? fmt(week.volume / 1000) + 'k' : ''}</span>
+                <span className={`training-bar-fill${index === summary.weekly.length - 1 ? ' current' : ''}`} style={{ height: `${(week.volume / peak) * 100}%` }} />
+                <span className="training-bar-label">{week.start.slice(5)}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="fitness-panel">
+          <div className="d-flex justify-content-between align-items-center mb-3"><h3 className="h6 mb-0">Personal records</h3><a className="small" href="/exercises">Open records</a></div>
+          <div className="table-responsive">
+            <table className="table table-sm align-middle mb-0 fitness-table">
+              <thead><tr><th scope="col">Exercise</th><th scope="col">First logged</th><th scope="col">Best</th><th scope="col" className="text-end">Change</th></tr></thead>
+              <tbody>
+                {summary.records.slice(0, 8).map((record) => (
+                  <tr key={record.ex}>
+                    <td>{record.name}<div className="fitness-stat-detail">{record.sessions} {record.sessions === 1 ? "session" : "sessions"}</div></td>
+                    <td className="tabular-nums">{setText(record.first)}<div className="fitness-stat-detail">{record.first.date}</div></td>
+                    <td className="tabular-nums">{setText(record.best)}<div className="fitness-stat-detail">{record.best.date}</div></td>
+                    <td className={`text-end tabular-nums${record.gain > 0 ? ' text-success' : ''}`}>{record.gain > 0 ? '+' : ''}{record.gain} {record.unit}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </>}
+    </section>
+  );
 }
 
 function SectionTitle({ eyebrow, title, description }) {
@@ -188,6 +249,7 @@ export default function FitnessDashboard({ profile }) {
           <p className="small text-body-secondary mt-3 mb-0">Tracking only—not medical advice. Goals and measurements are manually entered; no workout or wearable integration is connected.</p>
         </section>
 
+        <TrainingSection hidden={activeSection !== 'training'} />
         <section id="goals" role="tabpanel" aria-labelledby="profile-tab-goals" tabIndex={0} hidden={activeSection !== 'goals'} className="fitness-panel fitness-section mb-4">
           <SectionTitle eyebrow="Plan and achieve" title="Fitness goals" description="Set a measurable target, then update your progress as you go. Weight goals here track an amount, not an automatic target body weight." />
           <button className="btn btn-primary btn-sm mb-4" type="button" aria-expanded={showGoalForm} aria-controls="goal-form" onClick={() => { setEditingGoal(null); setShowGoalForm(true); }}><i className="bi bi-plus-lg me-2" aria-hidden="true" />Add goal</button>
