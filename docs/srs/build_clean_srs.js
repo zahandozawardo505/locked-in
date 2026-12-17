@@ -546,7 +546,8 @@ function buildDocumentContent(tocData = null) {
   const revHeaders = ["Version", "Date", "Author(s)", "Description of Changes"];
   const revRows = [
     ["1.0-draft", "October 15, 2024", "Development Team", "Initial requirements elicitation and natural language draft."],
-    ["1.0-final", "October 27, 2024", "Engineering Team", "Formal release: linked User Requirements and System Requirements as feature definitions and detailed technical explanations."]
+    ["1.0-final", "October 27, 2024", "Engineering Team", "Formal release: linked User Requirements and System Requirements as feature definitions and detailed technical explanations."],
+    ["1.1", "December 17, 2026", "Engineering Team", "Removed the AI Assistant feature, which the team dropped: LI-SR-6.4 deleted and Feature 6 renamed to Community Hub & Social Collaboration."]
   ];
   elements.push(createStyledTable(revHeaders, revRows, [14, 18, 22, 46]));
 
@@ -570,7 +571,7 @@ function buildDocumentContent(tocData = null) {
 
   elements.push(createHeading2("2.1", "System Purpose and Vision"));
   elements.push(createParagraph(
-    "Physical fitness and health management frequently suffer from fragmented tools: users are forced to juggle disparate applications for workout timing, meal logging, social accountability, and professional discovery. Locked-In provides a unified, web-based fitness ecosystem connecting everyday trainees with certified fitness professionals (personal trainers, strength coaches, and sports nutritionists), supported by a community feed and an AI Assistant widget."
+    "Physical fitness and health management frequently suffer from fragmented tools: users are forced to juggle disparate applications for workout timing, meal logging, social accountability, and professional discovery. Locked-In provides a unified, web-based fitness ecosystem connecting everyday trainees with certified fitness professionals (personal trainers, strength coaches, and sports nutritionists), supported by a community feed."
   ));
 
   elements.push(createHeading2("2.2", "System Objectives"));
@@ -682,13 +683,6 @@ function buildDocumentContent(tocData = null) {
       "Direct 1-on-1 trainer chat",
       "Global athletic social feed",
       "Community feed with category tags, likes, comments, and abuse reporting"
-    ],
-    [
-      "AI Guidance",
-      "Basic calorie algorithm",
-      "None",
-      "Automated route generation",
-      "AI Assistant chat widget (demo shell with placeholder responses)"
     ]
   ];
   elements.push(createStyledTable(compareHeaders, compareRows, [20, 20, 20, 20, 20]));
@@ -774,16 +768,16 @@ function buildDocumentContent(tocData = null) {
   elements.push(createBullet("Linked System Requirement:", "Expanded in Section 5.5 with Technical Feature Explanation and detailed specifications [LI-SR-5.1] through [LI-SR-5.6]."));
 
   // 4.6 Feature 6
-  elements.push(createHeading2("4.6", "Feature 6: Community Hub, Social Collaboration & AI Assistant"));
+  elements.push(createHeading2("4.6", "Feature 6: Community Hub & Social Collaboration"));
   elements.push(createRequirement(
     "LI-UR-6",
-    "provide a community social feed and conversational AI widget enabling users to share fitness updates by category, engage through likes and comments, report inappropriate content, and receive fitness advice via a floating chat interface.",
+    "provide a community social feed enabling users to share fitness updates by category, engage through likes and comments, and report inappropriate content.",
     "Builds an encouraging social ecosystem that boosts user engagement and retention.",
     true
   ));
   elements.push(createBullet("Target User Personas:", "Active Community Members, Solo Trainees seeking workout tips."));
-  elements.push(createBullet("User-Facing Capability:", "Publish categorized updates, like and comment on peer posts, report community guideline violations, and open the persistent AI Assistant chat widget on any page."));
-  elements.push(createBullet("Linked System Requirement:", "Expanded in Section 5.6 with Technical Feature Explanation and detailed specifications [LI-SR-6.1] through [LI-SR-6.4]."));
+  elements.push(createBullet("User-Facing Capability:", "Publish categorized updates, like and comment on peer posts, and report community guideline violations."));
+  elements.push(createBullet("Linked System Requirement:", "Expanded in Section 5.6 with Technical Feature Explanation and detailed specifications [LI-SR-6.1] through [LI-SR-6.3]."));
 
   // 4.7 Feature 7
   elements.push(createHeading2("4.7", "Feature 7: Administrative Governance & Content Moderation"));
@@ -810,7 +804,7 @@ function buildDocumentContent(tocData = null) {
     ["3", "Food Logging & Nutrition Tracking", "LI-UR-3", "Daily food diary, Mifflin-St Jeor, carb floor", "LI-SR-3.1 to 3.5", "Section 5.3"],
     ["4", "Exercise Catalog & Workout Runner", "LI-UR-4", "Routine runner, rest timer, volume, PRs", "LI-SR-4.1 to 4.6", "Section 5.4"],
     ["5", "Professional Coaching Portal", "LI-UR-5", "Credential submission, plans, application review", "LI-SR-5.1 to 5.6", "Section 5.5"],
-    ["6", "Community Hub & AI Assistant", "LI-UR-6", "Social feed, likes/comments, report modal, AI", "LI-SR-6.1 to 6.4", "Section 5.6"],
+    ["6", "Community Hub & Social Collaboration", "LI-UR-6", "Social feed, likes/comments, report modal", "LI-SR-6.1 to 6.3", "Section 5.6"],
     ["7", "Administrative Governance", "LI-UR-7", "User management, credential queue, reports", "LI-SR-7.1 to 7.3", "Section 5.7"]
   ];
   elements.push(createStyledTable(linkHeaders, linkRows, [10, 24, 12, 28, 14, 12]));
@@ -1073,17 +1067,17 @@ function buildDocumentContent(tocData = null) {
   ));
 
   // 5.6 Feature 6
-  elements.push(createHeading2("5.6", "Feature 6: Community Hub, Social Collaboration & AI Assistant"));
+  elements.push(createHeading2("5.6", "Feature 6: Community Hub & Social Collaboration"));
   elements.push(createLinkedFeatureBox(
     "6",
-    "Community Hub, Social Collaboration & AI Assistant",
+    "Community Hub & Social Collaboration",
     "LI-UR-6",
-    "The system shall provide a community social feed and conversational AI widget enabling users to share fitness updates by category, engage through likes and comments, report inappropriate content, and receive fitness advice via a floating chat interface."
+    "The system shall provide a community social feed enabling users to share fitness updates by category, engage through likes and comments, and report inappropriate content."
   ));
 
   elements.push(createHeading3("5.6.1", "Technical Feature Explanation"));
   elements.push(createParagraph(
-    "The community hub establishes a collaborative environment that encourages peer motivation and accountability. Authenticated users publish fitness updates categorized by topic (General, Tip, Workout, Nutrition, Progress, Question). The feed provides dynamic engagement features, allowing users to like posts, author threaded comments, and sort feed items by timestamp, total likes, or discussion activity. To maintain community safety, an abuse reporting modal allows members to flag abusive, misleading, or promotional content with structured violation reasons (spam, harassment, harmful advice, bot activity), submitting reports directly to the administrative moderation queue. Alongside the community feed, a persistent floating AI Assistant widget is accessible across all application routes. The conversational widget provides a responsive chat drawer with message history, simulating interactive fitness coaching advice with contextual guidance."
+    "The community hub establishes a collaborative environment that encourages peer motivation and accountability. Authenticated users publish fitness updates categorized by topic (General, Tip, Workout, Nutrition, Progress, Question). The feed provides dynamic engagement features, allowing users to like posts, author threaded comments, and sort feed items by timestamp, total likes, or discussion activity. To maintain community safety, an abuse reporting modal allows members to flag abusive, misleading, or promotional content with structured violation reasons (spam, harassment, harmful advice, bot activity), submitting reports directly to the administrative moderation queue."
   ));
 
   elements.push(createHeading3("5.6.2", "System Requirements Specification"));
@@ -1103,12 +1097,6 @@ function buildDocumentContent(tocData = null) {
     "LI-SR-6.3",
     "provide an explicit abuse reporting mechanism via a report modal, capturing violation category and explanatory details, and routing flagged posts to the admin queue.",
     "Protects community safety and integrity through community-driven content flagging.",
-    true
-  ));
-  elements.push(createRequirement(
-    "LI-SR-6.4",
-    "provide a floating AI Assistant chat widget accessible from all pages, rendering a conversational interface for user queries with simulated fitness guidance responses.",
-    "Provides the UI framework for future AI-powered fitness guidance integration.",
     true
   ));
 
@@ -1321,7 +1309,7 @@ function buildDocumentContent(tocData = null) {
     ["Feature 3: Daily Food Logging\n[LI-UR-3]", "LI-SR-3.1 to 3.5\n(Food Diary, Mifflin-St Jeor, Carb Floor)", "UC-03 (Log Daily Food Items)", "TC-NUTRI-01 (Macro Summation & Target Comparison)"],
     ["Feature 4: Exercise & Workout Runner\n[LI-UR-4]", "LI-SR-4.1 to 4.6\n(Routine Runner, Rest Timer, PRs)", "UC-04 (Execute Active Workout)", "TC-WORKOUT-01 (Session Runner & Rest Timer)"],
     ["Feature 5: Professional Coaching\n[LI-UR-5]", "LI-SR-5.1 to 5.6\n(Credentials, Plans, Directory, Review)", "UC-05 (Apply Pro) & UC-06 (Browse Directory)", "TC-PRO-01 (Credential Submission & Plan Management)"],
-    ["Feature 6: Community & AI Assistant\n[LI-UR-6]", "LI-SR-6.1 to 6.4\n(Feed, Likes, Reports, AI Widget)", "UC-08 (Interact in Community Feed)", "TC-COMM-01 (Feed Engagement & Report Modal)"],
+    ["Feature 6: Community Hub\n[LI-UR-6]", "LI-SR-6.1 to 6.3\n(Feed, Likes, Reports)", "UC-08 (Interact in Community Feed)", "TC-COMM-01 (Feed Engagement & Report Modal)"],
     ["Feature 7: Admin Governance\n[LI-UR-7]", "LI-SR-7.1 to 7.3\n(User Mgmt, Credential Queue, Reports)", "UC-07 (Moderate Community Reports)", "TC-ADMIN-01 (User Management & Application Review)"]
   ];
   elements.push(createStyledTable(rtmHeaders, rtmRows, [26, 26, 22, 26]));

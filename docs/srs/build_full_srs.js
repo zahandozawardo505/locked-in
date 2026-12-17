@@ -541,7 +541,7 @@ function buildDocumentContent(tocData = null) {
 
   elements.push(createHeading2("2.1", "System Purpose and Vision"));
   elements.push(createParagraph(
-    "Physical fitness and health management frequently suffer from fragmented tools: users are forced to juggle disparate applications for workout timing, meal logging, social accountability, and personal coaching. FitHub solves this disconnect by providing a unified, web-based fitness ecosystem. It bridges the gap between everyday fitness enthusiasts and certified fitness professionals (personal trainers, strength coaches, and registered sports nutritionists), supported by an intelligent AI Assistant."
+    "Physical fitness and health management frequently suffer from fragmented tools: users are forced to juggle disparate applications for workout timing, meal logging, social accountability, and personal coaching. FitHub solves this disconnect by providing a unified, web-based fitness ecosystem. It bridges the gap between everyday fitness enthusiasts and certified fitness professionals (personal trainers, strength coaches, and registered sports nutritionists), supported by a community feed."
   ));
 
   elements.push(createHeading2("2.2", "System Objectives"));
@@ -659,13 +659,6 @@ function buildDocumentContent(tocData = null) {
       "Direct 1-on-1 trainer chat",
       "Global athletic social feed",
       "Public community timeline with tags, tips, and workout sharing"
-    ],
-    [
-      "AI Guidance",
-      "Basic calorie algorithm",
-      "None",
-      "Automated route generation",
-      "Context-aware AI Assistant with safety & medical disclaimers"
     ]
   ];
   elements.push(createStyledTable(compareHeaders, compareRows, [20, 20, 20, 20, 20]));
@@ -879,22 +872,10 @@ function buildDocumentContent(tocData = null) {
     true
   ));
 
-  // 4.7 Subsystem 7: AI Fitness Assistant & System Notifications
-  elements.push(createHeading2("4.7", "AI Fitness Assistant & Notification Engine"));
+  // 4.7 Subsystem 7: System Notifications
+  elements.push(createHeading2("4.7", "Notification Engine"));
   elements.push(createRequirement(
     "FHub-UR-7.1",
-    "provide a floating conversational assistant widget accessible from all authenticated pages to answer exercise form, macronutrient, and navigation queries.",
-    "Offers instantaneous assistance to users during workouts or dietary planning without leaving the page.",
-    true
-  ));
-  elements.push(createRequirement(
-    "FHub-UR-7.2",
-    "programmatically display a prominent medical disclaimer stating that AI responses constitute educational suggestions and do not substitute for licensed medical or clinical advice.",
-    "Guarantees legal compliance and protects user health safety.",
-    true
-  ));
-  elements.push(createRequirement(
-    "FHub-UR-7.3",
     "provide in-app and email notifications alerting users to routine assignments, coaching request decisions, missed workout reminders, and community replies.",
     "Maintains continuous communication and engagement across the platform ecosystem.",
     true
@@ -994,7 +975,7 @@ function buildDocumentContent(tocData = null) {
 
   elements.push(createHeading3("5.2.1", "Tabular Computation: Daily Caloric Target & Macronutrient Split Determination"));
   elements.push(createParagraph(
-    "The table below formalizes the baseline nutrition calculation logic executed by the AI Assistant and Pro Portal based on trainee goals and Mifflin-St Jeor activity multipliers. The calorie safety floor (minimum 1,200 kcal for biological females, 1,500 kcal for biological males) applies universally across all deficit conditions:"
+    "The table below formalizes the baseline nutrition calculation logic executed by the Pro Portal based on trainee goals and Mifflin-St Jeor activity multipliers. The calorie safety floor (minimum 1,200 kcal for biological females, 1,500 kcal for biological males) applies universally across all deficit conditions:"
   ));
 
   const macroHeaders = ["Trainee Goal", "Physical Activity Level (PAL Multiplier)", "Caloric Intake Computation (TDEE Offset)", "Macronutrient Allocation Rule"];
