@@ -138,6 +138,67 @@ entity "ActiveWorkout" as AW {
   * updated_at : datetime
 }
 
+entity "CustomRoutine" as CR {
+  * id <<PK>>
+  --
+  * user_id <<FK>>
+  * client_id : varchar(80)
+  * name : varchar(80)
+  goal : varchar(30)
+  description : varchar(300)
+  * exercises : json
+  * position : int
+  * created_at : datetime
+}
+
+entity "CoachingPlan" as CP {
+  * id <<PK>>
+  --
+  * professional_id <<FK>>
+  * kind : workout | meal | coaching
+  * title : varchar(120)
+  description : varchar(1000)
+  * price : decimal(8,2)
+  * billing : varchar(12)
+  * featured : bool
+  * is_active : bool
+  includes : json
+  content : json
+  * created_at, updated_at : datetime
+}
+entity "Subscription" as Sub {
+  * id <<PK>>
+  --
+  * member_id <<FK>>
+  * plan_id <<FK>>
+  * status : pending | active | declined | cancelled
+  goal : varchar(200)
+  note : varchar(1000)
+  * created_at : datetime
+  decided_at : datetime
+  UQ (member_id, plan_id) while pending or active
+}
+entity "Thread" as Th {
+  * id <<PK>>
+  --
+  * member_id <<FK>>
+  * professional_id <<FK>>
+  * created_at, updated_at : datetime
+  UQ (member_id, professional_id)
+}
+entity "Message" as Msg {
+  * id <<PK>>
+  --
+  * thread_id <<FK>>
+  * sender_id <<FK>>
+  text : varchar(2000)
+  attachment : file path
+  attachment_name : varchar(200)
+  * attachment_size : int
+  * created_at : datetime
+  read_at : datetime
+}
+
 entity "Post" as Post {
   * id <<PK>>
   --
@@ -146,6 +207,7 @@ entity "Post" as Post {
   * content : text(3000)
   * is_hidden : bool
   * created_at : datetime
+  edited_at : datetime
 }
 entity "Comment" as Cmt {
   * id <<PK>>
@@ -162,6 +224,23 @@ entity "Like" as Lk {
   * post_key : varchar(20)
   * created_at : datetime
   UQ (post_key, user_id)
+}
+
+entity "Report" as Rep {
+  * id <<PK>>
+  --
+  * reporter_id <<FK>>
+  * target_type : post | user
+  post_key : varchar(20)
+  target_user_id <<FK>>
+  * target_name : varchar(100)
+  * reason : varchar(60)
+  details : varchar(500)
+  content_preview : varchar(300)
+  * status : open | under-review | resolved
+  action_taken : varchar(300)
+  * created_at : datetime
+  resolved_at : datetime
 }
 
 entity "SiteSettings\n(one row)" as SS {
@@ -197,6 +276,16 @@ User ||-down-o{ Cmt
 User ||-down-o{ Lk
 Post |o..o{ Cmt : post_key = "p" + id\n(not an enforced FK)
 Post |o..o{ Lk : post_key
+User ||-down-o{ CR
+User ||-up-o{ CP : professional
+User ||-up-o{ Sub : member
+CP ||--o{ Sub
+User ||-right-o{ Th : member / professional
+Th ||--o{ Msg
+User ||-right-o{ Msg : sender
+User ||-down-o{ Rep : reporter
+User |o-down-o{ Rep : target_user
+Post |o..o{ Rep : post_key
 SS -[hidden]- AD
 
 legend right

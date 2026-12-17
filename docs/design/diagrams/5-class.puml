@@ -116,6 +116,17 @@ package "workouts" {
   class ActiveWorkout {
     - state : JSON
   }
+  class CustomRoutine {
+    - client_id : str
+    - name : str
+    - goal : str
+    - exercises : JSON
+    - position : int
+  }
+  class WorkoutService <<service>> {
+    + routines_for(user) : list
+    + replace_routines(user, data) : list
+  }
 }
 
 package "community" {
@@ -123,6 +134,7 @@ package "community" {
     - category : str
     - content : str
     - is_hidden : bool
+    - edited_at : datetime
     + key() : str
   }
   class Comment {
@@ -132,10 +144,67 @@ package "community" {
   class Like {
     - post_key : str
   }
+  class Report {
+    - target_type : post | user
+    - post_key : str
+    - reason : str
+    - details : str
+    - status : open | under-review | resolved
+    - action_taken : str
+  }
   class CommunityService <<service>> {
     + create_post(user, category, content) : Post
+    + edit_post(user, key, data) : Post
+    + delete_post(user, key) : str
     + toggle_like(user, post_key) : dict
     + add_comment(user, post_key, text) : Comment
+    + file_report(user, data) : Report
+    + update_report(id, data) : Report
+    + public_profile(user_id) : dict
+  }
+}
+
+package "coaching" {
+  class CoachingPlan {
+    - kind : workout | meal | coaching
+    - title : str
+    - price : Decimal
+    - billing : /mo | /wk | one-time
+    - is_active : bool
+    - includes : JSON
+    - content : JSON
+  }
+  class Subscription {
+    - status : pending | active | declined | cancelled
+    - goal : str
+    - note : str
+    - decided_at : datetime
+  }
+  class CoachingService <<service>> {
+    + create_plan(pro, data) : CoachingPlan
+    + delete_plan(pro, id) : str
+    + subscribe(member, plan, goal, note) : Subscription
+    + change_status(user, id, status) : Subscription
+    + has_open_relationship(member, pro) : bool
+  }
+}
+
+package "messaging" {
+  class Thread {
+    - created_at : datetime
+  }
+  class Message {
+    - text : str
+    - attachment : FileField
+    - attachment_name : str
+    - attachment_size : int
+    - read_at : datetime
+  }
+  class MessagingService <<service>> {
+    + check_attachment(file)
+    + open_thread(user, other) : Thread
+    + send_message(user, thread, text, file) : Message
+    + attachment_for(user, id) : Message
   }
 }
 
@@ -180,6 +249,8 @@ NutritionService ..> Meal
 User "1" -down- "0..*" WorkoutSession
 WorkoutSession "1" *-- "1..*" WorkoutSet
 User "1" -down- "0..1" ActiveWorkout
+User "1" -down- "0..*" CustomRoutine
+WorkoutService ..> CustomRoutine
 
 User "1" -left- "0..*" Post : writes
 User "1" -left- "0..*" Comment
@@ -187,7 +258,19 @@ User "1" -left- "0..*" Like
 CommunityService ..> Post
 CommunityService ..> Like
 CommunityService ..> Comment
+CommunityService ..> Report
+User "1" -left- "0..*" Report : files
+
+User "1" -up- "0..*" CoachingPlan : publishes
+User "1" -up- "0..*" Subscription : member
+CoachingPlan "1" -right- "0..*" Subscription
+CoachingService ..> Subscription
+User "1" -up---- "0..*" Thread
+Thread "1" *-- "0..*" Message
+User "1" -[norank]- "0..*" Message : sender
+MessagingService ..> Thread
+MessagingService .[norank].> CoachingService : checks relationship
 
 
-AdminService .down.> User
+AdminService .down...> User
 @enduml

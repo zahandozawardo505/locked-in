@@ -12,11 +12,11 @@ rectangle "Locked-In\nfitness platform\n\n(web app + REST API + database)" as Sy
 Visitor --> System : register / apply details,\nbrowse directory
 System --> Visitor : public pages,\nprofessional directory
 
-Member --> System : login details, weigh-ins,\nmeals, workouts, posts
-System --> Member : dashboards, charts,\ncommunity feed
+Member --> System : login details, weigh-ins,\nmeals, workouts, custom routines,\nposts, reports, subscriptions, messages
+System --> Member : dashboards, charts, training stats,\nplan content, community feed, messages
 
-Professional --> System : application, portal data\n(clients, plans, check-ins)
-System --> Professional : Pro Portal,\ndirectory listing
+Professional --> System : application, coaching plans,\nrequest decisions, messages and files
+System --> Professional : Pro Portal (applications, clients),\ndirectory listing, messages
 
 Admin --> System : user changes, report decisions,\napplication reviews, site settings
 System --> Admin : user list, reports,\naudit log
