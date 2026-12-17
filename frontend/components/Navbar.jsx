@@ -94,10 +94,7 @@ export default function Navbar() {
             })}
           </ul>
           <div className="d-flex align-items-center gap-2 mt-3 mt-xl-0">
-          
-            {/* <button className="btn btn-outline-secondary btn-sm rounded-circle navbar-notifications" type="button" disabled aria-label="Notifications (coming soon)">
-              <i className="bi bi-bell text-light" aria-hidden="true" />
-            </button> */}
+
             {session ? <>
             {impersonator && (
               <button
