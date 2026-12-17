@@ -517,8 +517,8 @@ function buildDocumentContent(tocData = null) {
     { num: "2", title: "Introduction", page: "4" },
     { num: "3", title: "Similar systems", page: "6" },
     { num: "4", title: "User Requirements (Feature Definitions)", page: "7" },
-    { num: "5", title: "System Requirements (Feature Explanations & Specifications)", page: "9" },
-    { num: "6", title: "Non-functional Requirements", page: "17" }
+    { num: "5", title: "System Requirements (Feature Explanations & Specifications)", page: "10" },
+    { num: "6", title: "Non-functional Requirements", page: "19" }
   ];
 
   elements.push(createTableOfContents(activeToc));
