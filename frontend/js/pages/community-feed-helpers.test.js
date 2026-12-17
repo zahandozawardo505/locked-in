@@ -10,7 +10,8 @@ import {
   totalCommentCount,
 } from './community-feed-helpers.js';
 
-test('member post HTML escapes untrusted markup while highlighting hashtags and line breaks', () => {
+// UT-38 -> LI-SR-6.1
+test('UT-38 member post HTML escapes untrusted markup while highlighting hashtags and line breaks', () => {
   const html = formatMemberPostHtml('<script>alert(1)</script>\nNew PR today! #LegDay & #Strength_101');
   assert.equal(
     html,
@@ -18,7 +19,8 @@ test('member post HTML escapes untrusted markup while highlighting hashtags and 
   );
 });
 
-test('category mapping normalizes singular UI filters and plural backend choices', () => {
+// UT-39 -> LI-SR-6.2
+test('UT-39 category mapping normalizes singular UI filters and plural backend choices', () => {
   assert.equal(normalizeFeedCategory('workouts'), 'workout');
   assert.equal(normalizeFeedCategory('questions'), 'question');
   assert.equal(normalizeFeedCategory('motivation'), 'motivation');
@@ -27,7 +29,8 @@ test('category mapping normalizes singular UI filters and plural backend choices
   assert.equal(toApiCategory('all'), 'tips');
 });
 
-test('server posts map to string keys and merge ahead of sample posts without duplicates', () => {
+// UT-40 -> LI-SR-6.1
+test('UT-40 server posts map to string keys and merge ahead of sample posts without duplicates', () => {
   const mapped = mapServerPost({
     id: 'p14',
     author: { id: '9', name: 'Tariq Mansour', initials: 'TM', role: 'Member', verified: false },
@@ -44,7 +47,8 @@ test('server posts map to string keys and merge ahead of sample posts without du
   assert.deepEqual(merged.map((p) => p.id), ['p14', 101]);
 });
 
-test('IME composition Enter is detected across standard browsers and Safari keyCode 229', () => {
+// UT-41 -> LI-SR-6.2
+test('UT-41 IME composition Enter is detected across standard browsers and Safari keyCode 229', () => {
   assert.equal(isImeConfirmingEnter({ isComposing: true, keyCode: 13 }), true);
   assert.equal(isImeConfirmingEnter({ isComposing: false, keyCode: 229 }), true);
   assert.equal(isImeConfirmingEnter({ isComposing: false, keyCode: 13 }), false);

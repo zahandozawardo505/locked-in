@@ -4,7 +4,8 @@ import { validatePasswordChange } from './demo-passwords.js';
 
 const values = { currentPassword: 'Fitness123', newPassword: 'NewFitness456', confirmPassword: 'NewFitness456' };
 
-test('password changes require current password, matching confirmation, and registration password rules', () => {
+// UT-42 -> LI-SR-1.5, LI-SR-1.2
+test('UT-42 password changes require current password, matching confirmation, and registration password rules', () => {
   assert.deepEqual(validatePasswordChange(values), {});
   assert.ok(validatePasswordChange({ ...values, currentPassword: '' }).currentPassword);
   for (const newPassword of ['short1', 'onlyletters', '12345678', 'Contains 123', 'A1' + 'x'.repeat(127)]) {

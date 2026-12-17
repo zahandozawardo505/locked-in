@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mergeServerUsersIntoStore } from './admin-users-sync.js';
 
-test('newly registered member and professional accounts appear in admin users and applications', () => {
+// UT-35 -> LI-SR-7.1, LI-SR-7.2
+test('UT-35 newly registered member and professional accounts appear in admin users and applications', () => {
   const initialStore = {
     settings: {
       announcement: { enabled: true, text: 'Old text', type: 'primary' },

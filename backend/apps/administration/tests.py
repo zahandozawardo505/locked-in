@@ -6,6 +6,7 @@ from apps.accounts.models import User
 
 class AdministrationTests(TestCase):
     def test_public_settings_and_admin_only_store(self):
+        """UT-13 (LI-SR-1.4, LI-SR-7.1): Only admins change site settings."""
         self.assertTrue(APIClient().get('/api/site/settings/').json()['announcement']['enabled'])
         member = APIClient()
         member.force_authenticate(User.objects.create_user(email='m@example.com', password='Training42', full_name='Member'))
@@ -23,6 +24,7 @@ class AdministrationTests(TestCase):
         self.assertEqual(len(admin.get('/api/site/users/').json()), 2)
 
     def test_newly_registered_accounts_show_in_admin_users_and_bootstrap(self):
+        """UT-14 (LI-SR-5.1, LI-SR-7.1, LI-SR-7.2): New sign-ups reach the admin; admin verifies a pro."""
         admin_user = User.objects.create_user(email='admin@lockedin.com', password='Training42', full_name='Nina Rossi', role='admin')
 
         visitor = APIClient()
@@ -68,6 +70,7 @@ class AdministrationTests(TestCase):
         self.assertEqual(admin.delete(f'/api/site/users/{admin_user.pk}/').status_code, 400)
 
     def test_impersonate_user_and_stop_impersonating(self):
+        """UT-15 (LI-SR-7.1, LI-SR-1.3): Admin logs in as a user and returns."""
         admin_user = User.objects.create_user(email='admin@lockedin.com', password='Training42', full_name='Nina Rossi', role='admin')
         member_user = User.objects.create_user(email='alex@example.com', password='Training42', full_name='Alex Smith', role='member')
         suspended_user = User.objects.create_user(
@@ -119,6 +122,7 @@ class AdministrationTests(TestCase):
         self.assertEqual(admin_client.get('/api/auth/me/').json()['email'], 'admin@lockedin.com')
 
     def test_full_end_to_end_journey_across_all_four_features(self):
+        """UT-16 (LI-SR-1.1, LI-SR-6.1, LI-SR-6.2, LI-SR-7.1): Register, post, admin banner, impersonate, comment."""
         import os
         from django.core.management import call_command
 

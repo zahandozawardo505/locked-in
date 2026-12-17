@@ -11,6 +11,7 @@ class CommunityTests(TestCase):
         self.client.force_authenticate(self.user)
 
     def test_likes_toggle_and_comments_are_saved(self):
+        """UT-17 (LI-SR-6.2): Like twice and comment."""
         self.assertEqual(self.client.post('/api/community/posts/101/like/').json(), {'liked': True, 'likes': 1})
         self.client.post('/api/community/posts/101/comments/', {'text': 'Great tips'}, format='json')
         activity = APIClient().get('/api/community/activity/?posts=101,102').json()
@@ -21,17 +22,20 @@ class CommunityTests(TestCase):
         self.assertEqual(self.client.post('/api/community/posts/101/like/').json(), {'liked': False, 'likes': 0})
 
     def test_guests_cannot_write_and_keys_are_checked(self):
+        """UT-18 (LI-SR-1.4, LI-SR-6.2): Guest writes and bad keys."""
         guest = APIClient()
         self.assertEqual(guest.post('/api/community/posts/101/like/').status_code, 403)
         self.assertEqual(self.client.post('/api/community/posts/p999/like/').status_code, 400)
         self.assertEqual(self.client.post('/api/community/posts/101/comments/', {'text': ''}, format='json').status_code, 400)
 
     def test_member_posts(self):
+        """UT-19 (LI-SR-6.1): Member publishes a post."""
         created = self.client.post('/api/community/posts/', {'category': 'tips', 'content': '<b>Sleep</b> more'}, format='json').json()
         self.assertEqual(created['content'], '<b>Sleep</b> more')  # stored as text; the page escapes it
         self.assertEqual(self.client.post(f"/api/community/posts/{created['id']}/like/").json()['likes'], 1)
 
     def test_singular_ui_categories_and_feed_listing_with_activity(self):
+        """UT-20 (LI-SR-6.1, LI-SR-6.2): Singular UI categories and the feed."""
         workout_post = self.client.post(
             '/api/community/posts/',
             {'category': 'workout', 'content': 'Hit a new squat PR today! #LegDay'},

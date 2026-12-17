@@ -9,47 +9,55 @@ const validValues = {
   confirmPassword: 'Fitness123',
 };
 
-test('accepts valid registration details', () => {
+// UT-94 -> LI-SR-1.2
+test('UT-94 accepts valid registration details', () => {
   assert.deepEqual(validateRegistration(validValues), {});
 });
 
-test('requires every field', () => {
+// UT-95 -> LI-SR-1.2
+test('UT-95 requires every field', () => {
   assert.deepEqual(Object.keys(validateRegistration(initialRegistrationValues)), Object.keys(initialRegistrationValues));
 });
 
-test('validates trimmed name length without restricting international names', () => {
+// UT-96 -> LI-SR-1.2
+test('UT-96 validates trimmed name length without restricting international names', () => {
   for (const fullName of [' ', ' A ', 'A'.repeat(101)]) {
     assert.ok(validateRegistration({ ...validValues, fullName }).fullName);
   }
   assert.deepEqual(validateRegistration({ ...validValues, fullName: ' أحمد محمد ' }), {});
 });
 
-test('validates email format and length', () => {
+// UT-97 -> LI-SR-1.2
+test('UT-97 validates email format and length', () => {
   for (const email of ['alex', 'alex@', 'alex@example', 'a b@example.com', 'a@@example.com', `${'a'.repeat(250)}@example.com`]) {
     assert.ok(validateRegistration({ ...validValues, email }).email);
   }
   assert.deepEqual(validateRegistration({ ...validValues, email: ' alex@example.com ' }), {});
 });
 
-test('enforces password rules', () => {
+// UT-98 -> LI-SR-1.2
+test('UT-98 enforces password rules', () => {
   for (const password of ['Ab123', 'abcdefgh', '12345678', 'Fitness 123', 'A1' + 'a'.repeat(127)]) {
     assert.ok(validateRegistration({ ...validValues, password, confirmPassword: password }).password);
   }
 });
 
-test('accepts passwords at length boundaries', () => {
+// UT-99 -> LI-SR-1.2
+test('UT-99 accepts passwords at length boundaries', () => {
   for (const password of ['Fitness1', 'A1' + 'a'.repeat(126)]) {
     assert.deepEqual(validateRegistration({ ...validValues, password, confirmPassword: password }), {});
   }
 });
 
-test('requires matching password confirmation', () => {
+// UT-100 -> LI-SR-1.2
+test('UT-100 requires matching password confirmation', () => {
   for (const confirmPassword of ['', 'fitness123', 'Fitness123 ']) {
     assert.ok(validateRegistration({ ...validValues, confirmPassword }).confirmPassword);
   }
 });
 
-test('does not mutate form values', () => {
+// UT-101 -> LI-SR-1.2
+test('UT-101 does not mutate form values', () => {
   const values = { ...validValues, fullName: ' Alex Smith ' };
   validateRegistration(values);
   assert.equal(values.fullName, ' Alex Smith ');

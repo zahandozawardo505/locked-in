@@ -15,7 +15,8 @@ const storage = () => {
   return { getItem: (key) => entries.get(key) ?? null, setItem: (key, value) => entries.set(key, value) };
 };
 
-test('chart windows use inclusive calendar-day boundaries and exclude older and future entries', () => {
+// UT-53 -> LI-SR-2.5
+test('UT-53 chart windows use inclusive calendar-day boundaries and exclude older and future entries', () => {
   assert.deepEqual(chartDateRange('30', '2026-10-22'), { start: '2026-09-23', end: '2026-10-22' });
   assert.deepEqual(chartDateRange('90', '2026-10-22'), { start: '2026-07-25', end: '2026-10-22' });
   assert.equal(chartDateRange('all', today), null);
@@ -25,7 +26,8 @@ test('chart windows use inclusive calendar-day boundaries and exclude older and 
   assert.equal(chartEntries(records, 'all', '2026-10-22').length, 6);
 });
 
-test('goal quick controls increment and decrement without negative progress or floating-point drift', () => {
+// UT-54 -> LI-SR-2.6
+test('UT-54 goal quick controls increment and decrement without negative progress or floating-point drift', () => {
   assert.equal(adjustGoalProgress(goal, 1).current, 3);
   assert.equal(adjustGoalProgress(goal, -1).current, 1);
   assert.equal(adjustGoalProgress({ ...goal, current: 0.3 }, -1).current, 0);
@@ -34,12 +36,14 @@ test('goal quick controls increment and decrement without negative progress or f
   assert.equal(goal.current, 2);
 });
 
-test('validates calendar dates including leap years', () => {
+// UT-55 -> LI-SR-2.1
+test('UT-55 validates calendar dates including leap years', () => {
   assert.equal(isValidDate('2024-02-29'), true);
   for (const date of ['2026-02-29', '2026-02-30', '2026-13-01', '2026-1-01', '', null]) assert.equal(isValidDate(date), false);
 });
 
-test('requires a meaningful title, positive target, valid unit and nonnegative progress', () => {
+// UT-56 -> LI-SR-2.6
+test('UT-56 requires a meaningful title, positive target, valid unit and nonnegative progress', () => {
   assert.deepEqual(validateGoal(goal), {});
   for (const title of ['', ' ', 'A', 'x'.repeat(81)]) assert.ok(validateGoal({ ...goal, title }).title);
   for (const target of [0, -1, '', ' ', Infinity, 'bad', true, 100001]) assert.ok(validateGoal({ ...goal, target }).target);
@@ -49,13 +53,15 @@ test('requires a meaningful title, positive target, valid unit and nonnegative p
   assert.deepEqual(validateGoal({ ...goal, deadline: '2020-01-01', current: 12 }), {});
 });
 
-test('goal completion clamps to the 0–100 range', () => {
+// UT-57 -> LI-SR-2.6
+test('UT-57 goal completion clamps to the 0–100 range', () => {
   assert.equal(goalProgress(goal), 20);
   assert.equal(goalProgress({ ...goal, current: 15 }), 100);
   assert.equal(goalProgress({ ...goal, current: 0 }), 0);
 });
 
-test('validates weight ranges, notes, future dates and duplicates', () => {
+// UT-58 -> LI-SR-2.1, LI-SR-2.2
+test('UT-58 validates weight ranges, notes, future dates and duplicates', () => {
   assert.deepEqual(validateWeight(weight, [], today), {});
   for (const value of ['', ' ', 0, 19.9, 500.1, Infinity]) assert.ok(validateWeight({ ...weight, weight: value }, [], today).weight);
   for (const value of [20, 500]) assert.deepEqual(validateWeight({ ...weight, weight: value }, [], today), {});
@@ -65,7 +71,8 @@ test('validates weight ranges, notes, future dates and duplicates', () => {
   assert.deepEqual(validateWeight(weight, [weight], today), {});
 });
 
-test('measurements allow partial records but require at least one valid value', () => {
+// UT-59 -> LI-SR-2.4
+test('UT-59 measurements allow partial records but require at least one valid value', () => {
   assert.deepEqual(validateMeasurement(measurement, [], today), {});
   assert.ok(validateMeasurement({ ...measurement, height: '' }, [], today).height);
   assert.ok(validateMeasurement({ ...measurement, height: 251 }, [], today).height);
@@ -74,13 +81,15 @@ test('measurements allow partial records but require at least one valid value', 
   assert.ok(validateMeasurement({ ...measurement, id: 'other' }, [measurement], today).date);
 });
 
-test('kg/lb conversions round-trip and preserve negative changes', () => {
+// UT-60 -> LI-SR-2.3
+test('UT-60 kg/lb conversions round-trip and preserve negative changes', () => {
   assert.ok(Math.abs(toKilograms(toDisplayWeight(75, 'lb'), 'lb') - 75) < 1e-10);
   assert.ok(toDisplayWeight(-1, 'lb') < 0);
   assert.equal(toKilograms('75', 'kg'), 75);
 });
 
-test('chronological ordering and chart range filtering do not mutate history', () => {
+// UT-61 -> LI-SR-2.5
+test('UT-61 chronological ordering and chart range filtering do not mutate history', () => {
   const records = [{ id: 'late', date: '2026-10-11' }, { id: 'old', date: '2026-08-01' }, { id: 'boundary', date: '2026-09-12' }, { id: 'outside', date: '2026-09-11' }];
   assert.equal(sortedEntries(records)[0].id, 'old');
   assert.equal(records[0].id, 'late');
@@ -89,12 +98,14 @@ test('chronological ordering and chart range filtering do not mutate history', (
   assert.equal(chartEntries([], '90', today).length, 0);
 });
 
-test('normalization keeps only intended fields and preserves empty measurements', () => {
+// UT-62 -> LI-SR-2.4, LI-SR-2.6
+test('UT-62 normalization keeps only intended fields and preserves empty measurements', () => {
   assert.deepEqual(normalizeGoal({ ...goal, title: ' My goal ', current: '2', password: 'ignored' }), { ...goal, title: 'My goal' });
   assert.deepEqual(normalizeLog({ ...measurement, waist: '', extra: 'ignored', notes: ' Note ' }, 'measurements'), { ...measurement, notes: 'Note' });
 });
 
-test('fitness data persists per user without including credentials', () => {
+// UT-63 -> LI-SR-1.4
+test('UT-63 fitness data persists per user without including credentials', () => {
   const store = storage();
   const data = { ...emptyFitnessData(), goals: [goal], weights: [weight], measurements: [measurement] };
   assert.equal(saveFitnessData('alex', data, store), true);
@@ -103,7 +114,8 @@ test('fitness data persists per user without including credentials', () => {
   assert.equal(saveFitnessData('unknown', data, store), false);
 });
 
-test('corrupt data, duplicate dates, invalid preferences, and blocked storage are safe', () => {
+// UT-64 -> LI-NFR-2.1
+test('UT-64 corrupt data, duplicate dates, invalid preferences, and blocked storage are safe', () => {
   const store = storage();
   for (const data of [null, {}, { ...emptyFitnessData(), settings: {} }, { ...emptyFitnessData(), weights: [weight, { ...weight, id: 'other' }] }]) {
     store.setItem('locked-in:fitness:alex', JSON.stringify(data));
@@ -117,7 +129,8 @@ test('corrupt data, duplicate dates, invalid preferences, and blocked storage ar
   assert.deepEqual(loadFitnessData('alex', blocked), emptyFitnessData());
 });
 
-test('invalid saves never overwrite existing valid records', () => {
+// UT-65 -> LI-SR-2.1
+test('UT-65 invalid saves never overwrite existing valid records', () => {
   const store = storage();
   const data = { ...emptyFitnessData(), goals: [goal] };
   saveFitnessData('alex', data, store);
@@ -125,14 +138,16 @@ test('invalid saves never overwrite existing valid records', () => {
   assert.deepEqual(loadFitnessData('alex', store), data);
 });
 
-test('sample data is valid and all dates are in the past or present', () => {
+// UT-66 -> LI-SR-2.1
+test('UT-66 sample data is valid and all dates are in the past or present', () => {
   const sample = sampleFitnessData();
   assert.equal(saveFitnessData('alex', sample, storage()), true);
   assert.ok(sample.weights.every(({ date }) => date <= todayDate()));
   assert.equal(goalProgress(sample.goals.at(-1)), 100);
 });
 
-test('built-in accounts get distinct starter goals and history only on their first load', () => {
+// UT-67 -> LI-SR-2.6
+test('UT-67 built-in accounts get distinct starter goals and history only on their first load', () => {
   const store = storage();
   for (const id of ['alex', 'sara', 'omar', 'admin', 'professional']) {
     const initial = loadFitnessData(id, store);

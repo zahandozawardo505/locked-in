@@ -16,14 +16,17 @@ class WorkoutTests(TestCase):
         self.client.force_authenticate(User.objects.create_user(email='a@example.com', password='Training42', full_name='A User'))
 
     def test_history_round_trip(self):
+        """UT-30 (LI-SR-4.5): Save and reload workout history."""
         self.assertEqual(self.client.put('/api/workouts/history/', HISTORY, format='json').status_code, 200)
         self.assertEqual(self.client.get('/api/workouts/history/').json(), HISTORY)
 
     def test_rejects_invalid_history(self):
+        """UT-31 (LI-SR-4.5): Invalid session."""
         bad = [{**HISTORY[0], 'durationMin': 0}]
         self.assertEqual(self.client.put('/api/workouts/history/', bad, format='json').status_code, 400)
 
     def test_active_workout(self):
+        """UT-32 (LI-SR-4.6): Save, read and clear an active session."""
         state = {'routineId': 'push-day', 'startedAt': 1, 'exercises': []}
         self.client.put('/api/workouts/active/', state, format='json')
         self.assertEqual(self.client.get('/api/workouts/active/').json(), state)

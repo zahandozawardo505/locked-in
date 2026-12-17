@@ -7,7 +7,8 @@ const storage = () => {
   return { getItem: key => entries.get(key) ?? null, setItem: (key, value) => entries.set(key, value) };
 };
 
-test('built-in accounts start with five dated sample days, not fake meals today', () => {
+// UT-76 -> LI-SR-3.3
+test('UT-76 built-in accounts start with five dated sample days, not fake meals today', () => {
   for (const id of ['alex', 'sara', 'omar', 'admin', 'professional']) {
     const data = sampleNutritionHistory(id, '2026-10-22');
     assert.equal(data.days.length, 5);
@@ -19,7 +20,8 @@ test('built-in accounts start with five dated sample days, not fake meals today'
   assert.deepEqual(sampleNutritionHistory('new-account').days, []);
 });
 
-test('nutrition data persists per account and never replaces saved or cleared entries', () => {
+// UT-77 -> LI-SR-3.1, LI-SR-3.3
+test('UT-77 nutrition data persists per account and never replaces saved or cleared entries', () => {
   const store = storage();
   const data = loadNutritionHistory('alex', store, '2026-10-22');
   data.days[0].meals[0].name = 'My saved meal';
@@ -30,7 +32,8 @@ test('nutrition data persists per account and never replaces saved or cleared en
   assert.deepEqual(loadNutritionHistory('alex', store).days, []);
 });
 
-test('totals are computed from the actual meals and invalid saves do not overwrite history', () => {
+// UT-78 -> LI-SR-3.2
+test('UT-78 totals are computed from the actual meals and invalid saves do not overwrite history', () => {
   assert.deepEqual(nutritionTotals([{ cal: 100, protein: 5, carbs: 10, fat: 4 }, { cal: 200, protein: 15, carbs: 20, fat: 8 }]), { cal: 300, protein: 20, carbs: 30, fat: 12 });
   const store = storage();
   const initial = loadNutritionHistory('alex', store);

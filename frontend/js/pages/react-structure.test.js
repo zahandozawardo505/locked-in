@@ -10,7 +10,8 @@ function files(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => entry.isDirectory() ? files(join(directory, entry.name)) : [join(directory, entry.name)]);
 }
 
-test('all pages are real JSX modules, not HTML documents or copied navbars', () => {
+// UT-90 -> LI-NFR-5.3
+test('UT-90 all pages are real JSX modules, not HTML documents or copied navbars', () => {
   for (const path of files(join(root, 'pages'))) {
     assert.notEqual(path.endsWith('.html'), true, path);
     if (!path.endsWith('.jsx')) continue;
@@ -20,14 +21,16 @@ test('all pages are real JSX modules, not HTML documents or copied navbars', () 
   }
 });
 
-test('one app entry and one navbar in the shared layout', () => {
+// UT-91 -> LI-NFR-5.3
+test('UT-91 one app entry and one navbar in the shared layout', () => {
   const app = readFileSync(join(root, 'App.jsx'), 'utf8');
   assert.equal((app.match(/<Navbar\s*\/>/g) || []).length, 1);
   assert.equal((app.match(/<Announcement\s*\/>/g) || []).length, 1);
   assert.match(readFileSync(join(root, 'index.html'), 'utf8'), /src="\/main.jsx"/);
 });
 
-test('old URLs resolve to their canonical React pages', () => {
+// UT-92 -> LI-NFR-4.1
+test('UT-92 old URLs resolve to their canonical React pages', () => {
   assert.equal(canonicalPathname('/index.html'), '/');
   assert.equal(canonicalPathname('/pages/coaches/index.html'), '/coaches');
   assert.equal(canonicalPathname('/pages/user/workout-session.html'), '/exercises/session');
@@ -36,7 +39,8 @@ test('old URLs resolve to their canonical React pages', () => {
   assert.equal(canonicalPathname('/not-found'), '/not-found');
 });
 
-test('the Profile edit button targets the absolute React route', () => {
+// UT-93 -> LI-SR-1.5
+test('UT-93 the Profile edit button targets the absolute React route', () => {
   const source = readFileSync(join(root, 'components/fitness/FitnessDashboard.jsx'), 'utf8');
   assert.match(source, /href="\/profile\/edit"/);
   assert.doesNotMatch(source, /href=\{?`?"?edit-profile\.html/);

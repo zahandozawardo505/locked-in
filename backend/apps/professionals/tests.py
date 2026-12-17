@@ -9,6 +9,7 @@ SIGNUP = {'fullName': 'Coach Kim', 'email': 'kim@example.com', 'password': 'Coac
 
 class ProfessionalTests(TestCase):
     def test_signup_creates_professional_and_portal_access(self):
+        """UT-24 (LI-SR-5.1, LI-SR-5.2, LI-SR-5.3): Professional signs up."""
         client = APIClient()
         response = client.post('/api/professionals/register/', SIGNUP, format='json')
         self.assertEqual(response.status_code, 201)
@@ -22,6 +23,7 @@ class ProfessionalTests(TestCase):
         self.assertEqual(APIClient().get('/api/professionals/').json()[0]['fullName'], 'Coach Kim')
 
     def test_invalid_type_and_member_access(self):
+        """UT-25 (LI-SR-5.1, LI-SR-1.4): Bad type and member access."""
         response = APIClient().post('/api/professionals/register/', {**SIGNUP, 'professionalType': 'Wizard'}, format='json')
         self.assertEqual(response.status_code, 400)
         self.assertFalse(User.objects.filter(email='kim@example.com').exists())
