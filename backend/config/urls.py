@@ -11,4 +11,5 @@ urlpatterns = [
     path('api/professionals/', include('apps.professionals.urls')),
     path('api/community/', include('apps.community.urls')),
     path('api/site/', include('apps.administration.urls')),
+    path('api/coaching/', include('apps.coaching.urls')),
 ]
