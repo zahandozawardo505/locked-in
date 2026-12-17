@@ -14,11 +14,12 @@ class AdministrationTests(TestCase):
 
         admin = APIClient()
         admin.force_authenticate(User.objects.create_user(email='n@example.com', password='Training42', full_name='Nina', role='admin'))
-        store = {'settings': {'announcement': {'enabled': False, 'text': 'Maintenance tonight', 'type': 'warning'}, 'aiAssistantEnabled': False}}
+        store = {'settings': {'announcement': {'enabled': False, 'text': 'Maintenance tonight', 'type': 'warning'}, 'allowRegistration': False}}
         self.assertEqual(admin.put('/api/site/admin-store/', store, format='json').status_code, 200)
         settings = APIClient().get('/api/site/settings/').json()
         self.assertEqual(settings['announcement'], {'enabled': False, 'text': 'Maintenance tonight', 'type': 'warning'})
-        self.assertFalse(settings['aiAssistantEnabled'])
+        self.assertFalse(settings['allowRegistration'])
+        self.assertNotIn('aiAssistantEnabled', settings)
         self.assertEqual(len(admin.get('/api/site/users/').json()), 2)
 
     def test_newly_registered_accounts_show_in_admin_users_and_bootstrap(self):
@@ -172,7 +173,6 @@ class AdministrationTests(TestCase):
                 'settings': {
                     'announcement': {'enabled': True, 'text': 'Summer Shred Starts Today!', 'type': 'warning'},
                     'allowRegistration': True,
-                    'aiAssistantEnabled': True,
                     'siteName': 'Locked-In Fitness',
                 },
                 'auditLog': [],

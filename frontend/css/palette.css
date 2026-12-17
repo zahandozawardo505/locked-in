@@ -40,17 +40,6 @@ html body { background: var(--color-bg); background-attachment: scroll; }
 .site-layout :is(.btn-primary, .btn-success, .btn-li-primary, .btn-li-accent, .btn-pro-submit):hover { color: var(--color-on-primary); }
 .site-layout .btn-show-info:hover { color: var(--color-on-primary); }
 
-/* Assistant button: graphite chip with a volt icon, not a second loud fill */
-.site-layout .assistant-launch,
-.site-layout .assistant-launch[class] {
-  background: var(--color-surface);
-  color: var(--color-primary);
-  border: 1px solid var(--color-border-strong);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  filter: none;
-}
-.site-layout .assistant-launch[class]:hover { background: var(--color-surface-alt); color: var(--color-primary-hover); border-color: var(--color-primary); }
-
 /* Announcement bar on volt */
 .site-announcement, .site-announcement :is(a, button, i) { color: var(--color-on-primary); }
 .site-layout .site-announcement .site-announcement-close:focus-visible { outline: 2px solid var(--color-on-primary) !important; outline-offset: 2px; }

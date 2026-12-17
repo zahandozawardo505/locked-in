@@ -191,7 +191,6 @@ export function mergeServerUsersIntoStore(store, serverUsers, siteSettings = nul
       ...(next.settings || {}),
       ...(siteSettings.announcement ? { announcement: { ...(next.settings?.announcement || {}), ...siteSettings.announcement } } : {}),
       ...(typeof siteSettings.allowRegistration === 'boolean' ? { allowRegistration: siteSettings.allowRegistration } : {}),
-      ...(typeof siteSettings.aiAssistantEnabled === 'boolean' ? { aiAssistantEnabled: siteSettings.aiAssistantEnabled } : {}),
       ...(siteSettings.siteName ? { siteName: siteSettings.siteName } : {}),
     };
   }

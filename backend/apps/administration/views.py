@@ -48,7 +48,6 @@ class AdminStoreView(APIView):
         settings.announcement_text = str(announcement.get('text', settings.announcement_text))[:300]
         settings.announcement_type = str(announcement.get('type', settings.announcement_type))[:10]
         settings.allow_registration = bool(settings_data.get('allowRegistration', settings.allow_registration))
-        settings.ai_assistant_enabled = bool(settings_data.get('aiAssistantEnabled', settings.ai_assistant_enabled))
         settings.site_name = str(settings_data.get('siteName', settings.site_name))[:80]
         settings.save()
         return Response(data)

@@ -39,7 +39,6 @@ INSTALLED_APPS = [
     'apps.administration',
     'apps.coaching',
     'apps.messaging',
-    'apps.ai_assistant',
 ]
 
 MIDDLEWARE = [
@@ -120,12 +119,6 @@ REST_FRAMEWORK = {
     'DEFAULT_RENDERER_CLASSES': ['rest_framework.renderers.JSONRenderer'],
     'DEFAULT_PARSER_CLASSES': ['rest_framework.parsers.JSONParser'],
     'DEFAULT_THROTTLE_CLASSES': ['rest_framework.throttling.ScopedRateThrottle'],
-    'DEFAULT_THROTTLE_RATES': {'auth': '20/min', 'assistant': '30/min'},
+    'DEFAULT_THROTTLE_RATES': {'auth': '20/min'},
     'EXCEPTION_HANDLER': 'apps.accounts.api.exception_handler',
 }
-
-# ── AI assistant ───────────────────────────────────────────────────────────
-# Dotted path to the class that answers chat messages. The default engine does
-# nothing (same reply to everything, no tools); the AI team replaces it.
-# See docs/ai/INTEGRATION.md.
-AI_ASSISTANT_ENGINE = os.getenv('AI_ASSISTANT_ENGINE', 'apps.ai_assistant.engine.NotConnectedEngine')

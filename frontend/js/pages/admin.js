@@ -1592,9 +1592,6 @@ export default function initialize() {
     const chkWorkouts = document.getElementById('settingAllowWorkouts');
     if (chkWorkouts) chkWorkouts.checked = Boolean(settings.allowWorkouts);
 
-    const chkAi = document.getElementById('settingAiEnabled');
-    if (chkAi) chkAi.checked = Boolean(settings.aiAssistantEnabled);
-
     const chkMaint = document.getElementById('settingMaintenance');
     if (chkMaint) chkMaint.checked = Boolean(settings.maintenanceMode);
 
@@ -1648,7 +1645,6 @@ export default function initialize() {
         allowRegistration: document.getElementById('settingAllowRegistration').checked,
         allowPosting: document.getElementById('settingAllowPosting').checked,
         allowWorkouts: document.getElementById('settingAllowWorkouts').checked,
-        aiAssistantEnabled: document.getElementById('settingAiEnabled').checked,
         maintenanceMode: document.getElementById('settingMaintenance').checked,
         autoModSensitivity: document.getElementById('settingAutoMod').value,
       };

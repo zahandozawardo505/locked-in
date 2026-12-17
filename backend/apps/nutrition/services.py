@@ -1,8 +1,8 @@
 """Read and write the food diary.
 
 The React tracker page works on `{days: [{date, sample, meals: [...]}], targets}`
-(see frontend/js/pages/nutrition-history.js). `add_meal` and `day_totals` are
-used by the AI assistant's tools.
+(see frontend/js/pages/nutrition-history.js). `add_meal` adds one food
+for POST /api/nutrition/meals/.
 """
 from datetime import date as date_type
 
@@ -126,13 +126,3 @@ def add_meal(user, name, cal, protein=0, carbs=0, fat=0, day=None):
         day=day_obj, client_id=next_id, name=name.strip(), position=day_obj.meals.count(),
         **{field: _num(meal[short]) for short, field in NUTRIENTS.items()},
     )
-
-
-def day_totals(user, day=None):
-    day_obj = user.nutrition_days.filter(date=day or date_type.today()).first()
-    totals = {'cal': 0, 'protein': 0, 'carbs': 0, 'fat': 0}
-    if day_obj:
-        for meal in day_obj.meals.all():
-            for short, field in NUTRIENTS.items():
-                totals[short] += getattr(meal, field)
-    return {key: _clean(value) for key, value in totals.items()}

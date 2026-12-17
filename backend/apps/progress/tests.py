@@ -41,12 +41,12 @@ class ProgressTests(TestCase):
             self.assertEqual(self.client.put('/api/progress/', case, format='json').status_code, 400, case)
         self.assertEqual(self.client.get('/api/progress/').json()['weights'], [])
 
-    def test_weight_helpers(self):
+    def test_log_weight(self):
         self.client.post('/api/progress/weights/', {'weight': 80, 'date': YESTERDAY}, format='json')
-        entry = services.change_weight_by(self.user, -2)
-        self.assertEqual(entry.weight_kg, 78)
+        entry = services.log_weight(self.user, 77.5)
+        self.assertEqual(entry.weight_kg, 77.5)
         self.assertEqual(entry.date, date.today())
-        services.log_weight(self.user, 77.5)
+        services.log_weight(self.user, 78)
         self.assertEqual(self.user.weight_entries.count(), 2)
 
     def test_data_is_private(self):

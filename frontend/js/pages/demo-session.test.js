@@ -12,7 +12,7 @@ function storage(session) {
 const serverProfile = { id: '7', fullName: 'Lina Park', email: 'lina@example.com', role: 'member', memberSince: 'November 2026', bio: '', activityLevel: '' };
 
 test('the session comes from the cached server profile', () => {
-  const store = storage({ profile: serverProfile, assistant: null });
+  const store = storage({ profile: serverProfile });
   assert.deepEqual(getDemoSession(store), { profileId: '7', fullName: 'Lina Park', email: 'lina@example.com', role: 'member', professionalType: undefined });
   assert.deepEqual(getDemoProfile('7', store), serverProfile);
 });
@@ -38,10 +38,9 @@ test('UI permissions follow the role the server returned', () => {
 });
 
 test('impersonator metadata is exposed only during an active admin impersonation session', () => {
-  assert.equal(getImpersonator(storage({ profile: serverProfile, assistant: null })), null);
+  assert.equal(getImpersonator(storage({ profile: serverProfile })), null);
   const impersonated = storage({
     profile: serverProfile,
-    assistant: null,
     impersonator: { id: '4', fullName: 'Nina Rossi (Admin)' },
   });
   assert.deepEqual(getImpersonator(impersonated), { id: '4', fullName: 'Nina Rossi (Admin)' });

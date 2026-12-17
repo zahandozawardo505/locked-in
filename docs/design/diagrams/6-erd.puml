@@ -164,46 +164,6 @@ entity "Like" as Lk {
   UQ (post_key, user_id)
 }
 
-entity "AssistantSettings" as AS {
-  * id <<PK>>
-  --
-  * user_id <<FK, UQ>>
-  * can_read_data : bool
-  * can_edit_data : bool
-  * confirm_changes : bool
-  * allow_training_use : bool
-}
-entity "Conversation" as Conv {
-  * id <<PK>>
-  --
-  * user_id <<FK>>
-  * created_at : datetime
-  * updated_at : datetime
-}
-entity "Message" as Msg {
-  * id <<PK>>
-  --
-  * conversation_id <<FK>>
-  * role : user | assistant | tool
-  * content : text(4000)
-  metadata : json
-  * created_at : datetime
-}
-entity "AssistantAction" as AA {
-  * id <<PK>>
-  --
-  * user_id <<FK>>
-  message_id <<FK, nullable>>
-  * tool : varchar(60)
-  * arguments : json
-  * summary : varchar(200)
-  * status : varchar(20)
-  result : json
-  error : varchar(300)
-  * created_at : datetime
-  resolved_at : datetime
-}
-
 entity "SiteSettings\n(one row)" as SS {
   * id <<PK>>
   --
@@ -211,7 +171,6 @@ entity "SiteSettings\n(one row)" as SS {
   announcement_text : varchar(300)
   * announcement_type : varchar(10)
   * allow_registration : bool
-  * ai_assistant_enabled : bool
   * site_name : varchar(80)
 }
 entity "AdminDocument" as AD {
@@ -238,11 +197,6 @@ User ||-down-o{ Cmt
 User ||-down-o{ Lk
 Post |o..o{ Cmt : post_key = "p" + id\n(not an enforced FK)
 Post |o..o{ Lk : post_key
-User ||-right-o| AS
-User ||-right-o{ Conv
-Conv ||--o{ Msg
-User ||--o{ AA
-Msg |o--o{ AA
 SS -[hidden]- AD
 
 legend right

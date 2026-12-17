@@ -51,11 +51,6 @@ html body { font-family: var(--font-family); background: var(--color-bg); color:
 .site-layout .btn-primary { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-bg); }
 .site-layout .btn-primary:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); color: var(--color-bg); }
 .site-layout :is(.fitness-entry-form,.fitness-measurement,.fitness-avatar,.fitness-stat-icon) { background: var(--color-surface-alt); }
-.assistant-launch { position: fixed; bottom: 20px; right: 20px; z-index: 1040; width: 48px; height: 48px; border-radius: 50%; }
-.assistant-panel { position: fixed; bottom: 80px; right: 20px; width: min(380px, calc(100vw - 32px)); z-index: 1060; }
-.assistant-messages { max-height: 300px; overflow-y: auto; }
-.assistant-message { font-size: 0.85rem; overflow-wrap: anywhere; }
-.assistant-message.user { color: var(--color-text); }
 
 /* Shared subscription popups: wider plans and aligned actions. */
 .site-layout .modal:has(.plan-card) .modal-dialog {
@@ -173,8 +168,6 @@ html body { line-height: 1.6; -webkit-font-smoothing: antialiased; }
 .site-layout .site-content .nutrition-page { --macro-protein: var(--color-text); --macro-carbs: var(--color-primary); --macro-fat: var(--color-text-secondary); }
 .site-layout .site-content .wk-btn { letter-spacing: 0; text-transform: none; }
 .site-layout .site-content .wk-feature { border-radius: 8px; }
-.site-layout .assistant-launch { background: var(--color-primary); color: var(--color-bg); border-color: var(--color-primary); }
-.site-layout .assistant-panel { border-color: var(--color-border-strong); box-shadow: var(--shadow-lg); }
 .site-layout .site-footer { padding: 32px 0; }
 
 /* Legacy badges and inline swatches use the same quiet finishes. The extra

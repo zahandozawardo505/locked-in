@@ -16,13 +16,6 @@ const navigation = [
   { label: 'Community', href: '/community/posts', icon: 'people' },
   { label: 'Exercises', href: '/exercises', icon: 'activity' },
   { label: 'Tracker', href: '/tracker', icon: 'graph-up' },
-  {
-    label: 'AI Assistant',
-    icon: 'robot',
-    onClick: () => {
-      window.dispatchEvent(new Event('locked-in:open-assistant'));
-    },
-  },
   { label: 'Admin', href: '/admin', icon: 'shield-lock' },
 ];
 
@@ -78,7 +71,7 @@ export default function Navbar() {
         </button>
         <div className={`collapse navbar-collapse${expanded ? ' show' : ''}`} id="mainNavbar">
           <ul className="navbar-nav mx-auto mb-2 mb-xl-0 gap-1">
-            {navigation.filter(({ label }) => (label !== 'Admin' || canAdmin) && (label !== 'Pro Portal' || canProfessional)).map(({ label, href, icon, onClick }) => {
+            {navigation.filter(({ label }) => (label !== 'Admin' || canAdmin) && (label !== 'Pro Portal' || canProfessional)).map(({ label, href, icon }) => {
               const isActive = (label === 'Home' && isHome) || (label === 'Coaches' && isCoaches) || (label === 'Nutritionists' && isNutritionists) || (label === 'Pro Portal' && isProDashboard) || (label === 'Community' && isCommunity) || (label === 'Tracker' && isTracker) || (label === 'Exercises' && isExercises) || (label === 'Admin' && isAdmin);
               return (
                 <li className="nav-item" key={label}>
@@ -87,24 +80,10 @@ export default function Navbar() {
                       className={`nav-link${isActive ? ' active' : ''}`}
                       href={href}
                       aria-current={isActive ? 'page' : undefined}
-                      onClick={() => {
-                        setExpanded(false);
-                        if (onClick) onClick();
-                      }}
+                      onClick={() => setExpanded(false)}
                     >
                       <i className={`bi bi-${icon} me-1`} aria-hidden="true" />{label}
                     </a>
-                  ) : onClick ? (
-                    <button
-                      type="button"
-                      className="nav-link btn btn-link text-decoration-none border-0"
-                      onClick={() => {
-                        setExpanded(false);
-                        onClick();
-                      }}
-                    >
-                      <i className={`bi bi-${icon} me-1`} aria-hidden="true" />{label}
-                    </button>
                   ) : (
                     <span className="nav-link disabled" aria-disabled="true" title="Coming soon">
                       <i className={`bi bi-${icon} me-1`} aria-hidden="true" />{label}

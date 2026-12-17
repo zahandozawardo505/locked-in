@@ -24,7 +24,6 @@ const DEFAULT_SEED_DATA = {
     allowRegistration: true,
     allowPosting: true,
     allowWorkouts: true,
-    aiAssistantEnabled: true,
     autoModSensitivity: 'moderate', // 'strict', 'moderate', 'off'
     siteName: 'Locked-In Fitness',
   },
@@ -635,7 +634,6 @@ export const AdminStore = {
         writeCachedJson(globalThis.sessionStorage, SITE_SETTINGS_KEY, {
           announcement: data.settings.announcement,
           allowRegistration: data.settings.allowRegistration,
-          aiAssistantEnabled: data.settings.aiAssistantEnabled,
           siteName: data.settings.siteName,
         });
       }

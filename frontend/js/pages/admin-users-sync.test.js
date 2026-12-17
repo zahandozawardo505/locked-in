@@ -7,7 +7,6 @@ test('newly registered member and professional accounts appear in admin users an
     settings: {
       announcement: { enabled: true, text: 'Old text', type: 'primary' },
       allowRegistration: true,
-      aiAssistantEnabled: true,
     },
     users: [
       { id: 999, name: 'Fake Mock User', email: 'fake@example.com', role: 'Member', validity: 'Verified & Valid' },

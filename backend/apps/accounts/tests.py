@@ -18,7 +18,6 @@ class AuthFlowTests(TestCase):
         self.assertEqual(data['user']['email'], 'lina@example.com')
         self.assertEqual(data['user']['role'], 'member')
         self.assertEqual(data['fitness']['goals'], [])
-        self.assertEqual(data['assistant']['canEditData'], False)
         self.assertEqual(self.client.get('/api/auth/me/').json()['fullName'], 'Lina Park')
 
     def test_register_reports_field_errors(self):

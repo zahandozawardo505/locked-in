@@ -4,7 +4,6 @@ Each feature app exposes `export_for(user)` in its services module. Adding a
 new feature means adding one line here and one cache entry in
 frontend/js/api/sync.js.
 """
-from apps.ai_assistant import services as assistant
 from apps.nutrition import services as nutrition
 from apps.professionals import services as professionals
 from apps.progress import services as progress
@@ -20,7 +19,6 @@ def bootstrap_for(user, request=None):
         'fitness': progress.export_for(user),
         'nutrition': nutrition.export_for(user),
         'workouts': workouts.export_for(user),
-        'assistant': assistant.settings_for(user),
     }
     if request is not None:
         impersonator_id = request.session.get('impersonator_id')

@@ -25,7 +25,7 @@ const COUNT = [
   '.spec-stat-value', '.community-stat-value', '[data-count]',
 ].map((selector) => `.site-content ${selector}`).join(',');
 
-const SKIP = '.modal, .assistant-panel, [data-no-motion]';
+const SKIP = '.modal, [data-no-motion]';
 export const STAGGER_MS = 60;
 export const MAX_STAGGER = 6;
 const SETTLE_MS = 700; // --dur-hero: the longest part of a reveal

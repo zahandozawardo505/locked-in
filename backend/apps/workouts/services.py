@@ -111,13 +111,3 @@ def save_active(user, state):
         raise ValidationError({'active': 'The workout in progress is not valid.'})
     ActiveWorkout.objects.update_or_create(user=user, defaults={'state': state})
     return state
-
-
-def recent_summary(user, limit=5):
-    """Short history used as context for the AI assistant."""
-    sessions = user.workout_sessions.order_by('-started_at')[:limit]
-    return [
-        {'routineId': session.routine_id, 'date': session.started_at.date().isoformat(), 'durationMin': session.duration_min,
-         'sets': session.sets.count()}
-        for session in sessions
-    ]

@@ -10,7 +10,6 @@ class SiteSettings(models.Model):
     )
     announcement_type = models.CharField(max_length=10, default='primary')
     allow_registration = models.BooleanField(default=True)
-    ai_assistant_enabled = models.BooleanField(default=True)
     site_name = models.CharField(max_length=80, default='Locked-In Fitness')
 
     class Meta:
@@ -25,7 +24,6 @@ class SiteSettings(models.Model):
         return {
             'announcement': {'enabled': self.announcement_enabled, 'text': self.announcement_text, 'type': self.announcement_type},
             'allowRegistration': self.allow_registration,
-            'aiAssistantEnabled': self.ai_assistant_enabled,
             'siteName': self.site_name,
         }
 

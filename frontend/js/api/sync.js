@@ -56,7 +56,6 @@ export function hydrate(bootstrap) {
   if (previous && previous.profile.id !== user.id) clearCache();
   writeJson(session, SESSION_KEY, {
     profile: user,
-    assistant: bootstrap.assistant ?? null,
     impersonator: bootstrap.impersonator ?? null,
   });
   writeJson(session, cacheKeys.fitness(user.id), bootstrap.fitness);
@@ -80,17 +79,11 @@ export function updateCachedProfile(profile) {
   emit(sessionEvent);
 }
 
-export function updateCachedAssistant(assistant) {
-  const saved = readSession();
-  if (saved) writeJson(globalThis.sessionStorage, SESSION_KEY, { ...saved, assistant });
-}
-
 function clearCache() {
   const saved = readSession();
   safe(() => {
     if (saved) Object.values(cacheKeys).forEach((key) => globalThis.sessionStorage.removeItem(key(saved.profile.id)));
     globalThis.sessionStorage.removeItem(SESSION_KEY);
-    globalThis.sessionStorage.removeItem('locked-in:assistant-chat');
     globalThis.sessionStorage.removeItem(ADMIN_USERS_KEY);
     globalThis.sessionStorage.removeItem(SITE_SETTINGS_KEY);
     Object.values(WORKOUT_KEYS).forEach((key) => globalThis.localStorage.removeItem(key));

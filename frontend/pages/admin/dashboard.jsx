@@ -146,10 +146,6 @@ export default function AdminDashboard() {
 <span className="text-muted small">{"Community posting"}</span>
 <span className="fw-semibold small text-success">{"Open"}</span>
 </div>
-<div className="d-flex justify-content-between py-2 border-bottom">
-<span className="text-muted small">{"AI fitness assistant"}</span>
-<span className="fw-semibold small text-primary"><i className="bi bi-robot me-1" aria-hidden="true"></i>{"Online"}</span>
-</div>
 <div className="d-flex justify-content-between py-2">
 <span className="text-muted small">{"Maintenance mode"}</span>
 <span className="fw-semibold small text-muted">{"Off"}</span>
@@ -472,17 +468,6 @@ export default function AdminDashboard() {
 </div>
 <div className="form-check form-switch">
 <input className="form-check-input" type="checkbox" id="settingAllowWorkouts" defaultChecked={true} />
-</div>
-</div>
-</div>
-<div className="col-md-6">
-<div className="permission-switch-row">
-<div>
-<div className="perm-title">{"AI fitness assistant"}</div>
-<div className="perm-desc">{"Enable interactive AI coaching widget across the website"}</div>
-</div>
-<div className="form-check form-switch">
-<input className="form-check-input" type="checkbox" id="settingAiEnabled" defaultChecked={true} />
 </div>
 </div>
 </div>

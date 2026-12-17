@@ -27,9 +27,10 @@ class NutritionTests(TestCase):
         bad = {'targets': None, 'days': [{'date': '2026-11-01', 'sample': False, 'meals': [{'id': 1, 'name': '', 'cal': 99999, 'protein': 0, 'carbs': 0, 'fat': 0}]}]}
         self.assertEqual(self.client.put('/api/nutrition/', bad, format='json').status_code, 400)
 
-    def test_add_meal_and_totals(self):
+    def test_add_meal(self):
         services.add_meal(self.user, 'Chicken & rice', 650, 48, 78, 16)
         response = self.client.post('/api/nutrition/meals/', {'name': 'Apple', 'cal': 95}, format='json')
         self.assertEqual(response.status_code, 201)
         self.assertEqual(response.json()['id'], 2)
-        self.assertEqual(services.day_totals(self.user, date.today())['cal'], 745)
+        meals = self.user.nutrition_days.get(date=date.today()).meals.all()
+        self.assertEqual(sum(meal.calories for meal in meals), 745)

@@ -98,7 +98,7 @@ package "nutrition" {
   class NutritionService <<service>> {
     + validate_meal(meal) : dict
     + add_meal(user, name, cal, ...) : Meal
-    + day_totals(user, day) : dict
+    + replace_from(user, data) : dict
   }
 }
 
@@ -139,48 +139,10 @@ package "community" {
   }
 }
 
-package "ai_assistant" {
-  class AssistantSettings {
-    - can_read_data : bool
-    - can_edit_data : bool
-    - confirm_changes : bool
-  }
-  class Conversation {
-    - created_at : datetime
-  }
-  class Message {
-    - role : user | assistant | tool
-    - content : str
-  }
-  class AssistantAction {
-    - tool : str
-    - arguments : JSON
-    - status : str
-    + resolved_at : datetime
-  }
-  abstract class AssistantEngine {
-    + reply(context) : EngineReply
-  }
-  class NotConnectedEngine {
-    + reply(context) : EngineReply
-  }
-  class Tool {
-    - name : str
-    - kind : read | write | ui
-    - handler : Callable
-    + schema() : dict
-  }
-  class AssistantService <<service>> {
-    + handle_message(user, text, page) : dict
-    + resolve_action(user, id, confirm) : dict
-  }
-}
-
 package "administration" {
   class SiteSettings <<singleton>> {
     - announcement_text : str
     - allow_registration : bool
-    - ai_assistant_enabled : bool
     + {static} load() : SiteSettings
     + public() : dict
   }
@@ -203,15 +165,15 @@ User "1" -up- "0..1" PortalDocument
 ProfessionalService ..> ProfessionalProfile
 ProfessionalService ..> AccountService
 
-User "1" -left- "0..*" Goal
-User "1" -left- "0..*" WeightEntry
-User "1" -left- "0..*" Measurement
-User "1" -left- "0..1" TrackerSettings
+User "1" -down- "0..*" Goal
+User "1" -down- "0..*" WeightEntry
+User "1" -down- "0..*" Measurement
+User "1" -down- "0..1" TrackerSettings
 ProgressService ..> WeightEntry
 ProgressService ..> Goal
 
-User "1" -right- "0..1" NutritionTargets
-User "1" -right- "0..*" NutritionDay
+User "1" -down- "0..1" NutritionTargets
+User "1" -down- "0..*" NutritionDay
 NutritionDay "1" *-- "0..*" Meal
 NutritionService ..> Meal
 
@@ -219,22 +181,13 @@ User "1" -down- "0..*" WorkoutSession
 WorkoutSession "1" *-- "1..*" WorkoutSet
 User "1" -down- "0..1" ActiveWorkout
 
-User "1" -down- "0..*" Post : writes
-User "1" -down- "0..*" Comment
-User "1" -down- "0..*" Like
+User "1" -left- "0..*" Post : writes
+User "1" -left- "0..*" Comment
+User "1" -left- "0..*" Like
 CommunityService ..> Post
 CommunityService ..> Like
 CommunityService ..> Comment
 
-User "1" -down- "0..1" AssistantSettings
-User "1" -down- "0..*" Conversation
-Conversation "1" *-- "0..*" Message
-Message "0..1" -- "0..*" AssistantAction
-AssistantEngine <|-- NotConnectedEngine
-AssistantService --> AssistantEngine : uses (Strategy)
-AssistantService --> "0..*" Tool : runs
-Tool ..> ProgressService
-Tool ..> NutritionService
 
 AdminService .down.> User
 @enduml

@@ -3,8 +3,8 @@
 The React profile dashboard works on one document
 `{goals, weights, measurements, settings}` (see frontend/js/pages/fitness-data.js).
 `export_for` builds that document from the database and `replace_from` saves
-it back. The smaller functions below (`log_weight`, `change_weight_by`, ...)
-are what the AI assistant's tools call.
+it back. The smaller functions below (`log_weight`, `delete_weight`, `set_goal_progress`)
+are for single changes, such as one new weigh-in.
 """
 import uuid
 from datetime import date as date_type
@@ -195,10 +195,6 @@ def replace_from(user, data, today=None):
     return export_for(user)
 
 
-def latest_weight(user):
-    return user.weight_entries.order_by('-date').first()
-
-
 @transaction.atomic
 def log_weight(user, weight_kg, day=None, notes=''):
     """Record a weigh-in. A second entry on the same day replaces the first."""
@@ -217,31 +213,9 @@ def log_weight(user, weight_kg, day=None, notes=''):
     return entry
 
 
-def change_weight_by(user, delta_kg, day=None, notes=''):
-    """Apply a change such as "I lost 2 kg" to the most recent weigh-in."""
-    previous = latest_weight(user)
-    if previous is None:
-        raise ValidationError({'weight': 'There is no earlier weigh-in to change. Log your current weight instead.'})
-    return log_weight(user, previous.weight_kg + float(delta_kg), day=day, notes=notes)
-
-
 def delete_weight(user, client_id):
     deleted, _ = user.weight_entries.filter(client_id=client_id).delete()
     return bool(deleted)
-
-
-@transaction.atomic
-def add_goal(user, title, unit, target, current=0, deadline=''):
-    record = {'title': title, 'unit': unit, 'target': target, 'current': current, 'deadline': deadline}
-    errors = validate_goal(record)
-    if errors:
-        raise ValidationError(errors)
-    if user.goals.count() >= MAX_RECORDS:
-        raise ValidationError({'title': f'You can keep at most {MAX_RECORDS} goals.'})
-    return Goal.objects.create(
-        user=user, client_id=f'goal-{uuid.uuid4()}', title=title.strip(), unit=unit, target=_num(target),
-        current=_num(current), deadline=_parse_date(deadline or ''), position=user.goals.count(),
-    )
 
 
 def set_goal_progress(user, client_id, current):

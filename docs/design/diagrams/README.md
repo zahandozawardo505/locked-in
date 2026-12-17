@@ -3,7 +3,7 @@
 The six diagrams the Phase II Software Design Document asks for. They are
 drawn from the code on `main`, so names match the real classes, tables and
 endpoints. Every diagram uses the same actors (Visitor, Member, Professional,
-Administrator, AI model engine) and the same class names.
+Administrator) and the same class names.
 
 | Figure | File | Type | Template section |
 |---|---|---|---|
@@ -18,15 +18,13 @@ Each figure also has an `.svg` copy, which stays sharp at any zoom.
 
 ## What each one shows
 
-1. **Context.** Locked-In is one box. Four kinds of people and one outside system
-   (the AI model engine, plugged in through `AI_ASSISTANT_ENGINE`, not connected
-   yet) send data in and get data back. No internal classes.
-2. **Use case.** 19 use cases. UC-01 to UC-08 keep their numbers from the Phase I
+1. **Context.** Locked-In is one box. Four kinds of people send data in and get
+   data back. No internal classes.
+2. **Use case.** 17 use cases. UC-01 to UC-08 keep their numbers from the Phase I
    SRS (section 5.11). Member, Professional and Administrator are kinds of
-   Signed-in user (generalization), so they all inherit Log in, Edit profile,
-   Community and AI chat. `<<include>>`: every form that saves data validates it
-   first. `<<extend>>`: optional steps (report a post, confirm an assistant
-   change, log in as a user).
+   Signed-in user (generalization), so they all inherit Log in, Edit profile and
+   Community. `<<include>>`: every form that saves data validates it first.
+   `<<extend>>`: optional steps (report a post, log in as a user).
 3. **Activity: log daily weight (UC-02).** Three swimlanes: Member, Web app
    (React), API server (Django). Data is validated twice: in the browser
    (`validateWeight`) and on the server (`ProgressService.replace_from`).
@@ -37,10 +35,9 @@ Each figure also has an `.svg` copy, which stays sharp at any zoom.
    by role. Includes every failure reply.
 5. **Class.** One package per Django app. Models with their fields, service
    classes (`<<service>>`, the Service Layer pattern), `SiteSettings`
-   (`<<singleton>>`), and the AI assistant's `AssistantEngine` (Strategy) and
-   `Tool` (registry). Multiplicities and composition
-   (NutritionDay ◆ Meal, WorkoutSession ◆ WorkoutSet, Conversation ◆ Message).
-6. **ERD.** All 22 tables with PK, FK, unique rules and NOT NULL. `Comment` and
+   (`<<singleton>>`) and `UserManager` (creates users). Multiplicities and
+   composition (NutritionDay ◆ Meal, WorkoutSession ◆ WorkoutSet).
+6. **ERD.** All 18 tables with PK, FK, unique rules and NOT NULL. `Comment` and
    `Like` point at posts by a text `post_key` ("p" + id, or a sample post id),
    which is not a database foreign key, so it is drawn dashed.
 

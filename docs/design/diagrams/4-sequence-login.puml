@@ -55,7 +55,7 @@ else form is valid
       else credentials correct
         AB --> LV : User
         LV -> DB : login(): create session row
-        LV -> LV : bootstrap_for(user)\n(profile, fitness, nutrition,\nworkouts, assistant settings)
+        LV -> LV : bootstrap_for(user)\n(profile, fitness,\nnutrition, workouts)
         LV --> API : 200 OK + Set-Cookie: sessionid
         API -> API : hydrate(data)\n(cache in browser storage)
         API --> LP : user

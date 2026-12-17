@@ -1,21 +1,20 @@
 # Locked-In
 
 Locked-In is a fitness and coaching platform: workout logging, nutrition and
-body tracking, coaches and nutritionists, a community feed, and an AI companion.
+body tracking, coaches and nutritionists, and a community feed.
 
 ## Technology stack
 
 - **Frontend:** React 18, Vite, Bootstrap 5 (`frontend/`)
 - **Backend:** Django 5.1 + Django REST Framework, SQLite for development (`backend/`)
-- **AI companion:** plug-in engine inside the backend, still to be built by the AI team (`docs/ai/`)
 
 ## Repository layout
 
 | Path | Contents |
 | --- | --- |
 | `frontend/` | The React web app |
-| `backend/` | Django project: accounts, tracking, nutrition, workouts, community, admin, AI assistant API |
-| `docs/ai/` | [AI roadmap](docs/ai/ROADMAP.md) and [integration guide](docs/ai/INTEGRATION.md) |
+| `backend/` | Django project: accounts, tracking, nutrition, workouts, community, admin |
+| `docs/design/` | Phase II design diagrams ([diagrams/README.md](docs/design/diagrams/README.md)) |
 | `docs/srs/` | Software Requirements Specification documents and the scripts that generate them |
 
 ## Run it locally
@@ -99,23 +98,8 @@ npm run build                                # production build check
 | Professionals | `GET professionals/` · `POST professionals/register/` · `GET/PUT professionals/portal/` |
 | Community | `GET/POST community/posts/` · `GET community/activity/?posts=…` · `POST community/posts/<key>/like/` · `POST community/posts/<key>/comments/` |
 | Site & admin | `GET site/settings/` · `GET/PUT site/admin-store/` · `GET site/users/` |
-| AI assistant | `POST assistant/chat/` · `GET/PATCH assistant/settings/` · `POST assistant/actions/<id>/confirm/` and `/reject/` · `GET assistant/tools/` · `GET assistant/context/` |
 
 All paths start with `/api/`.
-
-## AI companion
-
-The chat panel (robot button, bottom right) is connected to
-`/api/assistant/chat/`. The backend handles permissions ("may the companion
-read / change my data?"), Confirm/Cancel for every change, saving the change,
-and opening the right page afterwards.
-
-There is no "brain" yet: the default engine gives the same "not connected yet"
-answer to every message and never reads or changes anything. The AI team plugs
-in their own model by writing one engine class; see
-[docs/ai/INTEGRATION.md](docs/ai/INTEGRATION.md). The plan for building the
-model, the data it needs and how to evaluate it is in
-[docs/ai/ROADMAP.md](docs/ai/ROADMAP.md).
 
 ## Open for the team
 

@@ -1,7 +1,6 @@
 import { lazy, Suspense, useLayoutEffect } from 'react';
 import Navbar from './components/Navbar.jsx';
 import Announcement from './components/Announcement.jsx';
-import Assistant from './components/Assistant.jsx';
 import SyncStatus from './components/SyncStatus.jsx';
 import AdminGate from './components/AdminGate.jsx';
 import ProfessionalGate from './components/ProfessionalGate.jsx';
@@ -59,7 +58,6 @@ export default function App({ connection = 'signed-out' }) {
         </Suspense>
       </div>
       <footer className="site-footer"><div className="container d-flex justify-content-between flex-wrap gap-2"><span>Locked-In · Fitness, coaching & nutrition</span><span>Fitness, nutrition &amp; coaching tracker</span></div></footer>
-      <Assistant />
       <SyncStatus connection={connection} />
     </div>
   );
