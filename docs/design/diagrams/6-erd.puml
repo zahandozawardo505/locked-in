@@ -1,0 +1,254 @@
+@startuml 6-erd
+!include _style.iuml
+hide circle
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam ClassFontSize 12
+skinparam nodesep 25
+skinparam ranksep 60
+
+' PK = primary key, FK = foreign key, UQ = unique. All ids are BigAutoField.
+
+entity "User\n(accounts_user)" as User {
+  * id : bigint <<PK>>
+  --
+  * email : varchar(254) <<UQ>>
+  * password : varchar(128)
+  * full_name : varchar(100)
+  * role : member | professional | admin
+  bio : varchar(500)
+  profile_picture : text
+  activity_level : varchar(20)
+  * is_active : bool
+  * is_staff : bool
+  * date_joined : datetime
+  last_login : datetime
+}
+
+entity "ProfessionalProfile" as PP {
+  * id <<PK>>
+  --
+  * user_id <<FK, UQ>>
+  * professional_type : varchar(30)
+  * verified : bool
+  application : json
+  * created_at : datetime
+}
+entity "PortalDocument" as PD {
+  * id <<PK>>
+  --
+  * user_id <<FK, UQ>>
+  * data : json
+  * updated_at : datetime
+}
+
+entity "Goal" as Goal {
+  * id <<PK>>
+  --
+  * user_id <<FK>>
+  * client_id : varchar(80)
+  * title : varchar(80)
+  * unit : varchar(10)
+  * target : float
+  * current : float
+  deadline : date
+  * position : int
+  UQ (user_id, client_id)
+}
+entity "WeightEntry" as WE {
+  * id <<PK>>
+  --
+  * user_id <<FK>>
+  * client_id : varchar(80)
+  * date : date
+  * weight_kg : float
+  notes : varchar(200)
+  UQ (user_id, date)
+}
+entity "Measurement" as MS {
+  * id <<PK>>
+  --
+  * user_id <<FK>>
+  * client_id : varchar(80)
+  * date : date
+  height, waist, chest, hips : float
+  notes : varchar(200)
+  UQ (user_id, date)
+}
+entity "TrackerSettings" as TS {
+  * id <<PK>>
+  --
+  * user_id <<FK, UQ>>
+  * weight_unit : kg | lb
+  * chart_range : all | 30 | 90
+  * history_order : varchar(6)
+  * show_bio : bool
+}
+
+entity "NutritionTargets" as NT {
+  * id <<PK>>
+  --
+  * user_id <<FK, UQ>>
+  * calories, protein, carbs, fat : float
+}
+entity "NutritionDay" as ND {
+  * id <<PK>>
+  --
+  * user_id <<FK>>
+  * date : date
+  * is_sample : bool
+  UQ (user_id, date)
+}
+entity "Meal" as Meal {
+  * id <<PK>>
+  --
+  * day_id <<FK>>
+  * client_id : int
+  * name : varchar(100)
+  * calories, protein, carbs, fat : float
+  * position : int
+  UQ (day_id, client_id)
+}
+
+entity "WorkoutSession" as WS {
+  * id <<PK>>
+  --
+  * user_id <<FK>>
+  * client_id : varchar(80)
+  * routine_id : varchar(80)
+  * started_at : datetime
+  * duration_min : int
+  UQ (user_id, client_id)
+}
+entity "WorkoutSet" as WSet {
+  * id <<PK>>
+  --
+  * session_id <<FK>>
+  * exercise_id : varchar(80)
+  * exercise_order : int
+  * set_order : int
+  * weight : float
+  * reps : int
+}
+entity "ActiveWorkout" as AW {
+  * id <<PK>>
+  --
+  * user_id <<FK, UQ>>
+  * state : json
+  * updated_at : datetime
+}
+
+entity "Post" as Post {
+  * id <<PK>>
+  --
+  * author_id <<FK>>
+  * category : varchar(20)
+  * content : text(3000)
+  * is_hidden : bool
+  * created_at : datetime
+}
+entity "Comment" as Cmt {
+  * id <<PK>>
+  --
+  * author_id <<FK>>
+  * post_key : varchar(20)
+  * text : varchar(500)
+  * created_at : datetime
+}
+entity "Like" as Lk {
+  * id <<PK>>
+  --
+  * user_id <<FK>>
+  * post_key : varchar(20)
+  * created_at : datetime
+  UQ (post_key, user_id)
+}
+
+entity "AssistantSettings" as AS {
+  * id <<PK>>
+  --
+  * user_id <<FK, UQ>>
+  * can_read_data : bool
+  * can_edit_data : bool
+  * confirm_changes : bool
+  * allow_training_use : bool
+}
+entity "Conversation" as Conv {
+  * id <<PK>>
+  --
+  * user_id <<FK>>
+  * created_at : datetime
+  * updated_at : datetime
+}
+entity "Message" as Msg {
+  * id <<PK>>
+  --
+  * conversation_id <<FK>>
+  * role : user | assistant | tool
+  * content : text(4000)
+  metadata : json
+  * created_at : datetime
+}
+entity "AssistantAction" as AA {
+  * id <<PK>>
+  --
+  * user_id <<FK>>
+  message_id <<FK, nullable>>
+  * tool : varchar(60)
+  * arguments : json
+  * summary : varchar(200)
+  * status : varchar(20)
+  result : json
+  error : varchar(300)
+  * created_at : datetime
+  resolved_at : datetime
+}
+
+entity "SiteSettings\n(one row)" as SS {
+  * id <<PK>>
+  --
+  * announcement_enabled : bool
+  announcement_text : varchar(300)
+  * announcement_type : varchar(10)
+  * allow_registration : bool
+  * ai_assistant_enabled : bool
+  * site_name : varchar(80)
+}
+entity "AdminDocument" as AD {
+  * id <<PK>>
+  --
+  * data : json
+  * updated_at : datetime
+}
+
+User ||-up-o| PP
+User ||-up-o| PD
+User ||-left-o{ Goal
+User ||-left-o{ WE
+User ||-left-o{ MS
+User ||-left-o| TS
+User ||-right-o| NT
+User ||-right-o{ ND
+ND ||--o{ Meal
+User ||-down-o{ WS
+WS ||--|{ WSet
+User ||-down-o| AW
+User ||-down-o{ Post
+User ||-down-o{ Cmt
+User ||-down-o{ Lk
+Post |o..o{ Cmt : post_key = "p" + id\n(not an enforced FK)
+Post |o..o{ Lk : post_key
+User ||-right-o| AS
+User ||-right-o{ Conv
+Conv ||--o{ Msg
+User ||--o{ AA
+Msg |o--o{ AA
+SS -[hidden]- AD
+
+legend right
+  ● = NOT NULL     PK = primary key     FK = foreign key     UQ = unique
+  Line ends: bar = exactly one, circle = zero (optional), crow's foot = many
+  Dashed line = logical link by value, not a database foreign key
+  SiteSettings and AdminDocument stand alone (no foreign keys)
+endlegend
+@enduml

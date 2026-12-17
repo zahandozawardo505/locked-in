@@ -1,0 +1,240 @@
+@startuml 5-class
+!include _style.iuml
+skinparam ClassFontSize 12
+skinparam ClassAttributeFontSize 11
+skinparam PackageFontSize 13
+skinparam nodesep 30
+skinparam ranksep 50
+hide empty members
+hide circle
+
+package "accounts" {
+  enum Role <<enumeration>> {
+    MEMBER
+    PROFESSIONAL
+    ADMIN
+  }
+  class User {
+    - email : EmailField <<unique>>
+    - full_name : str
+    - role : Role
+    - bio : str
+    - profile_picture : str
+    - activity_level : str
+    - is_active : bool
+    - password : str <<PBKDF2 hash>>
+    + is_professional() : bool
+    + is_platform_admin() : bool
+  }
+  class UserManager {
+    + create_user(email, password) : User
+    + create_superuser(email, password) : User
+  }
+  class AccountService <<service>> {
+    + create_account(full_name, email, password, role) : User
+    + profile_for(user) : dict
+  }
+}
+
+package "professionals" {
+  class ProfessionalProfile {
+    - professional_type : str
+    - verified : bool
+    - application : JSON
+    - created_at : datetime
+  }
+  class PortalDocument {
+    - data : JSON
+    - updated_at : datetime
+  }
+  class ProfessionalService <<service>> {
+    + register_professional(...) : User
+    + directory() : list
+    + save_portal(user, data) : dict
+  }
+}
+
+package "progress" {
+  class Goal {
+    - title : str
+    - unit : str
+    - target : float
+    - current : float
+    - deadline : date
+  }
+  class WeightEntry {
+    - date : date
+    - weight_kg : float
+    - notes : str
+  }
+  class Measurement {
+    - date : date
+    - height, waist, chest, hips : float
+  }
+  class TrackerSettings {
+    - weight_unit : kg | lb
+    - chart_range : str
+  }
+  class ProgressService <<service>> {
+    + validate_weight(record) : dict
+    + log_weight(user, weight_kg, day) : WeightEntry
+    + replace_from(user, data)
+    + set_goal_progress(user, id, current) : Goal
+  }
+}
+
+package "nutrition" {
+  class NutritionTargets {
+    - calories, protein, carbs, fat : float
+  }
+  class NutritionDay {
+    - date : date
+    - is_sample : bool
+  }
+  class Meal {
+    - name : str
+    - calories, protein, carbs, fat : float
+  }
+  class NutritionService <<service>> {
+    + validate_meal(meal) : dict
+    + add_meal(user, name, cal, ...) : Meal
+    + day_totals(user, day) : dict
+  }
+}
+
+package "workouts" {
+  class WorkoutSession {
+    - routine_id : str
+    - started_at : datetime
+    - duration_min : int
+  }
+  class WorkoutSet {
+    - exercise_id : str
+    - weight : float
+    - reps : int
+  }
+  class ActiveWorkout {
+    - state : JSON
+  }
+}
+
+package "community" {
+  class Post {
+    - category : str
+    - content : str
+    - is_hidden : bool
+    + key() : str
+  }
+  class Comment {
+    - post_key : str
+    - text : str
+  }
+  class Like {
+    - post_key : str
+  }
+  class CommunityService <<service>> {
+    + create_post(user, category, content) : Post
+    + toggle_like(user, post_key) : dict
+    + add_comment(user, post_key, text) : Comment
+  }
+}
+
+package "ai_assistant" {
+  class AssistantSettings {
+    - can_read_data : bool
+    - can_edit_data : bool
+    - confirm_changes : bool
+  }
+  class Conversation {
+    - created_at : datetime
+  }
+  class Message {
+    - role : user | assistant | tool
+    - content : str
+  }
+  class AssistantAction {
+    - tool : str
+    - arguments : JSON
+    - status : str
+    + resolved_at : datetime
+  }
+  abstract class AssistantEngine {
+    + reply(context) : EngineReply
+  }
+  class NotConnectedEngine {
+    + reply(context) : EngineReply
+  }
+  class Tool {
+    - name : str
+    - kind : read | write | ui
+    - handler : Callable
+    + schema() : dict
+  }
+  class AssistantService <<service>> {
+    + handle_message(user, text, page) : dict
+    + resolve_action(user, id, confirm) : dict
+  }
+}
+
+package "administration" {
+  class SiteSettings <<singleton>> {
+    - announcement_text : str
+    - allow_registration : bool
+    - ai_assistant_enabled : bool
+    + {static} load() : SiteSettings
+    + public() : dict
+  }
+  class AdminDocument {
+    - data : JSON
+  }
+  class AdminService <<service>> {
+    + list_admin_users() : list
+    + update_admin_user(actor, id, data) : User
+    + delete_admin_user(actor, id)
+  }
+}
+
+User -right-> Role
+UserManager .down.> User : creates
+AccountService .down.> UserManager
+
+User "1" -up- "0..1" ProfessionalProfile
+User "1" -up- "0..1" PortalDocument
+ProfessionalService ..> ProfessionalProfile
+ProfessionalService ..> AccountService
+
+User "1" -left- "0..*" Goal
+User "1" -left- "0..*" WeightEntry
+User "1" -left- "0..*" Measurement
+User "1" -left- "0..1" TrackerSettings
+ProgressService ..> WeightEntry
+ProgressService ..> Goal
+
+User "1" -right- "0..1" NutritionTargets
+User "1" -right- "0..*" NutritionDay
+NutritionDay "1" *-- "0..*" Meal
+NutritionService ..> Meal
+
+User "1" -down- "0..*" WorkoutSession
+WorkoutSession "1" *-- "1..*" WorkoutSet
+User "1" -down- "0..1" ActiveWorkout
+
+User "1" -down- "0..*" Post : writes
+User "1" -down- "0..*" Comment
+User "1" -down- "0..*" Like
+CommunityService ..> Post
+CommunityService ..> Like
+CommunityService ..> Comment
+
+User "1" -down- "0..1" AssistantSettings
+User "1" -down- "0..*" Conversation
+Conversation "1" *-- "0..*" Message
+Message "0..1" -- "0..*" AssistantAction
+AssistantEngine <|-- NotConnectedEngine
+AssistantService --> AssistantEngine : uses (Strategy)
+AssistantService --> "0..*" Tool : runs
+Tool ..> ProgressService
+Tool ..> NutritionService
+
+AdminService .down.> User
+@enduml

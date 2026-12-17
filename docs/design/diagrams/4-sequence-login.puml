@@ -1,0 +1,73 @@
+@startuml 4-sequence-login
+!include _style.iuml
+autonumber
+skinparam ParticipantPadding 12
+skinparam BoxPadding 8
+
+actor "Visitor" as V
+box "Web app (React)" #FAFAFA
+  participant "LoginPage" as LP
+  participant "auth.js / client.js" as API
+end box
+box "API server (Django + DRF)" #FAFAFA
+  participant "LoginView" as LV
+  participant "ScopedRateThrottle\n(auth: 20/min)" as TH
+  participant "LoginSerializer" as LS
+  participant "ModelBackend\nauthenticate()" as AB
+end box
+database "Database\n(User, Session)" as DB
+
+V -> LP : enter email + password,\npress "Log in"
+LP -> LP : validateLogin(values)
+alt fields empty or email badly formed
+  LP --> V : show error under each field,\nfocus first invalid field
+else form is valid
+  LP -> API : login({email, password})
+  opt no csrftoken cookie yet
+    API -> LV : GET /api/auth/csrf/
+    LV --> API : Set-Cookie: csrftoken
+  end
+  API -> LV : POST /api/auth/login/\n(X-CSRFToken header)
+  LV -> TH : allow_request()
+  alt more than 20 tries this minute
+    TH --> LV : false
+    LV --> API : 429 Too Many Requests
+    API --> LP : ApiError(429, detail)
+    LP --> V : show "Request was throttled" message
+  else under the limit
+    TH --> LV : true
+    LV -> LS : is_valid(raise_exception=True)
+    alt email or password missing
+      LS --> LV : ValidationError
+      LV --> API : 400 {detail, errors}
+      API --> LP : ApiError(400)
+      LP --> V : "Incorrect email or password."
+    else data present
+      LV -> AB : authenticate(email.lower(), password)
+      AB -> DB : SELECT user WHERE email = ?
+      DB --> AB : user row (PBKDF2 password hash)
+      AB -> AB : check_password() and is_active
+      alt wrong password, unknown email\nor suspended account
+        AB --> LV : None
+        LV --> API : 400 "Incorrect email or password."
+        API --> LP : ApiError(400)
+        LP --> V : show error, clear password field
+      else credentials correct
+        AB --> LV : User
+        LV -> DB : login(): create session row
+        LV -> LV : bootstrap_for(user)\n(profile, fitness, nutrition,\nworkouts, assistant settings)
+        LV --> API : 200 OK + Set-Cookie: sessionid
+        API -> API : hydrate(data)\n(cache in browser storage)
+        API --> LP : user
+        alt role = admin
+          LP --> V : redirect to /admin
+        else role = professional
+          LP --> V : redirect to /professionals/dashboard
+        else role = member
+          LP --> V : redirect to /profile
+        end
+      end
+    end
+  end
+end
+@enduml

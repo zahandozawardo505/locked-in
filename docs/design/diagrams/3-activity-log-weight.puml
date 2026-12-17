@@ -1,0 +1,48 @@
+@startuml 3-activity-log-weight
+!include _style.iuml
+skinparam ActivityFontSize 12
+
+|Member|
+start
+:Open the Progress tracker page;
+repeat
+  |Member|
+  :Enter weight, date and optional notes;
+  :Press "Save entry";
+  |Web app (React)|
+  :validateWeight(values, records);
+  backward :Show the error under each invalid field;
+repeat while (Weight 20–500 kg, date not in the future,\nno entry on that date, notes ≤ 200 chars?) is (no) not (yes)
+
+|Web app (React)|
+:toKilograms(value, unit)\n(lb is converted to kg);
+:Add the entry to the local list;
+:Redraw the weight trend chart;
+:push('fitness') → PUT /api/progress/\n(session cookie + CSRF token);
+
+|API server (Django)|
+if (Session valid?) then (no)
+  :Return 403;
+  |Web app (React)|
+  :Clear the local session and\nask the member to log in again;
+  stop
+else (yes)
+  |API server (Django)|
+  :ProgressService.replace_from()\nvalidates every record again;
+  if (All records valid and\n≤ 1,000 per list?) then (no)
+    :Return 400 with field errors;
+    |Web app (React)|
+    :Show "Could not save your changes";
+    stop
+  else (yes)
+    |API server (Django)|
+    :Replace the user's goals, weights and\nmeasurements in one transaction;
+    :Return 200 OK;
+    |Web app (React)|
+    :Mark the entry as saved;
+    |Member|
+    :See the new point on the chart;
+    stop
+  endif
+endif
+@enduml

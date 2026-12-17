@@ -1,0 +1,27 @@
+@startuml 1-context
+!include _style.iuml
+left to right direction
+
+actor "Visitor" as Visitor
+actor "Member" as Member
+actor "Professional\n(coach / nutritionist)" as Professional
+actor "Administrator" as Admin
+rectangle "AI model engine\n<<external system>>\n(plug-in, not connected yet)" as AI #F4F5F7
+
+rectangle "Locked-In\nfitness platform\n\n(web app + REST API + database)" as System #ECEEF1
+
+Visitor --> System : register / apply details,\nbrowse directory
+System --> Visitor : public pages,\nprofessional directory
+
+Member --> System : login details, weigh-ins,\nmeals, workouts, posts, chat
+System --> Member : dashboards, charts,\nfeed, assistant replies
+
+Professional --> System : application, portal data\n(clients, plans, check-ins)
+System --> Professional : Pro Portal,\ndirectory listing
+
+Admin --> System : user changes, report decisions,\napplication reviews, site settings
+System --> Admin : user list, reports,\naudit log
+
+System --> AI : user context, chat history,\ntool schemas
+AI --> System : reply text,\ntool calls
+@enduml
