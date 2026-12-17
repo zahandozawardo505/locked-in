@@ -17,6 +17,7 @@ class Post(models.Model):
     # Plain text. The frontend must escape it before rendering.
     content = models.TextField(max_length=3000)
     created_at = models.DateTimeField(auto_now_add=True)
+    edited_at = models.DateTimeField(null=True, blank=True)
     is_hidden = models.BooleanField(default=False, help_text='Hidden by a moderator.')
 
     class Meta:
@@ -44,3 +45,32 @@ class Like(models.Model):
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=['post_key', 'user'], name='one_like_per_user_per_post')]
+
+
+class Report(models.Model):
+    """A member flags a post or another member. Administrators review it on /admin/reports."""
+    class Target(models.TextChoices):
+        POST = 'post', 'Post'
+        USER = 'user', 'User'
+
+    class Status(models.TextChoices):
+        OPEN = 'open', 'Open'
+        REVIEW = 'under-review', 'Under review'
+        RESOLVED = 'resolved', 'Resolved'
+
+    reporter = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='reports_filed')
+    target_type = models.CharField(max_length=10, choices=Target.choices)
+    post_key = models.CharField(max_length=20, blank=True)
+    target_user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, null=True, blank=True,
+                                    related_name='reports_received')
+    target_name = models.CharField(max_length=100)
+    reason = models.CharField(max_length=60)
+    details = models.CharField(max_length=500, blank=True)
+    content_preview = models.CharField(max_length=300, blank=True)
+    status = models.CharField(max_length=20, choices=Status.choices, default=Status.OPEN)
+    action_taken = models.CharField(max_length=300, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    resolved_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ['-created_at']
