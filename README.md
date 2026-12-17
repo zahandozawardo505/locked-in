@@ -10,12 +10,12 @@ body tracking, coaches and nutritionists, and a community feed.
 
 ## Repository layout
 
-| Path | Contents |
-| --- | --- |
-| `frontend/` | The React web app |
-| `backend/` | Django project: accounts, tracking, nutrition, workouts, community, admin |
+| Path           | Contents                                                                                                                                                                                     |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `frontend/`    | The React web app                                                                                                                                                                            |
+| `backend/`     | Django project: accounts, tracking, nutrition, workouts, community, admin                                                                                                                    |
 | `docs/design/` | Phase II Software Design Document (Word + PDF), diagrams ([diagrams/README.md](docs/design/diagrams/README.md)), UI screenshots and the [unit test catalogue](docs/design/test-catalogue.md) |
-| `docs/srs/` | Software Requirements Specification documents and the scripts that generate them |
+| `docs/srs/`    | Software Requirements Specification documents and the scripts that generate them                                                                                                             |
 
 ## Run it locally
 
@@ -55,13 +55,13 @@ Django's own admin site (for browsing the database) is at
 Created by `python manage.py seed_demo`. These passwords are public; never use
 them outside local development.
 
-| Email | Password | Role |
-| --- | --- | --- |
-| alex@example.com | Fitness123 | Member |
-| sara@example.com | Workout123 | Member |
-| omar@example.com | Healthy123 | Member |
-| admin@lockedin.com | Admin123 | Admin |
-| pro@lockedin.com | Pro12345 | Professional |
+| Email              | Password   | Role         |
+| ------------------ | ---------- | ------------ |
+| alex@example.com   | Fitness123 | Member       |
+| sara@example.com   | Workout123 | Member       |
+| omar@example.com   | Healthy123 | Member       |
+| admin@lockedin.com | Admin123   | Admin        |
+| pro@lockedin.com   | Pro12345   | Professional |
 
 `python manage.py seed_demo --reset` puts their sample data back.
 
@@ -89,15 +89,15 @@ npm run build                                # production build check
 
 ### Main API endpoints
 
-| Area | Endpoints |
-| --- | --- |
-| Accounts | `POST auth/register/`, `auth/login/`, `auth/logout/`, `auth/password/` · `GET/PATCH auth/me/` · `GET auth/bootstrap/` |
-| Progress | `GET/PUT progress/` · `POST progress/weights/` · `DELETE progress/weights/<id>/` · `PATCH progress/goals/<id>/` |
-| Nutrition | `GET/PUT nutrition/` · `POST nutrition/meals/` |
-| Workouts | `GET/PUT workouts/history/` · `GET/PUT/DELETE workouts/active/` |
-| Professionals | `GET professionals/` · `POST professionals/register/` · `GET/PUT professionals/portal/` |
-| Community | `GET/POST community/posts/` · `GET community/activity/?posts=…` · `POST community/posts/<key>/like/` · `POST community/posts/<key>/comments/` |
-| Site & admin | `GET site/settings/` · `GET/PUT site/admin-store/` · `GET site/users/` |
+| Area          | Endpoints                                                                                                                                     |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Accounts      | `POST auth/register/`, `auth/login/`, `auth/logout/`, `auth/password/` · `GET/PATCH auth/me/` · `GET auth/bootstrap/`                         |
+| Progress      | `GET/PUT progress/` · `POST progress/weights/` · `DELETE progress/weights/<id>/` · `PATCH progress/goals/<id>/`                               |
+| Nutrition     | `GET/PUT nutrition/` · `POST nutrition/meals/`                                                                                                |
+| Workouts      | `GET/PUT workouts/history/` · `GET/PUT/DELETE workouts/active/`                                                                               |
+| Professionals | `GET professionals/` · `POST professionals/register/` · `GET/PUT professionals/portal/`                                                       |
+| Community     | `GET/POST community/posts/` · `GET community/activity/?posts=…` · `POST community/posts/<key>/like/` · `POST community/posts/<key>/comments/` |
+| Site & admin  | `GET site/settings/` · `GET/PUT site/admin-store/` · `GET site/users/`                                                                        |
 
 All paths start with `/api/`.
 
