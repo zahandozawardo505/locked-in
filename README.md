@@ -14,7 +14,7 @@ body tracking, coaches and nutritionists, and a community feed.
 | --- | --- |
 | `frontend/` | The React web app |
 | `backend/` | Django project: accounts, tracking, nutrition, workouts, community, admin |
-| `docs/design/` | Phase II design diagrams ([diagrams/README.md](docs/design/diagrams/README.md)) |
+| `docs/design/` | Phase II Software Design Document (Word + PDF), diagrams ([diagrams/README.md](docs/design/diagrams/README.md)), UI screenshots and the [unit test catalogue](docs/design/test-catalogue.md) |
 | `docs/srs/` | Software Requirements Specification documents and the scripts that generate them |
 
 ## Run it locally
@@ -152,3 +152,5 @@ npm run srs:clean   # writes docs/srs/Software_Requirements_Specification_Locked
 ```
 
 Running a script overwrites the matching `.docx`, including any manual edits made in Word.
+The committed `Software_Requirements_Specification_LockedIn.docx` has such edits (the cover
+page with the team names), so edit that file in Word rather than regenerating it.
