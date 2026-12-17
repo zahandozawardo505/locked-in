@@ -151,4 +151,4 @@ npm run srs:full    # writes docs/srs/Software_Requirements_Specification_FitHub
 npm run srs:clean   # writes docs/srs/Software_Requirements_Specification_LockedIn.docx (and the FitHub copy)
 ```
 
-Running a script overwrites the matching `.docx`, including any manual edits made in Word.oldfkhgolkdfsgklodfsjgklsdfjgl;ksdfj
+Running a script overwrites the matching `.docx`, including any manual edits made in Word.
