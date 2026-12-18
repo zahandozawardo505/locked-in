@@ -16,7 +16,7 @@ from apps.messaging.models import Message, Thread
 from apps.nutrition.models import Meal, NutritionDay
 from apps.professionals.models import ProfessionalProfile
 from apps.progress.models import Goal, Measurement, TrackerSettings, WeightEntry
-from apps.community.models import Report
+from apps.community.models import Post, Report
 from apps.workouts.models import ActiveWorkout, CustomRoutine, WorkoutSession, WorkoutSet
 
 ACCOUNTS = [
@@ -91,10 +91,14 @@ class Command(BaseCommand):
             for model in (Goal, WeightEntry, Measurement, NutritionDay, WorkoutSession, CustomRoutine, ActiveWorkout):
                 model.objects.filter(user=user).delete()
             Report.objects.filter(reporter=user).delete()
+            Post.objects.filter(author=user).delete()
             TrackerSettings.objects.get_or_create(user=user)
             self._fill(user, key, index, today, offset, height, goals)
             self.stdout.write(f'  {"created" if created else "reset  "} {email}')
         self._coaching(reset)
+        sara = User.objects.get(email='sara@example.com')
+        if not sara.community_posts.exists():
+            Post.objects.create(author=sara, category='tips', content='Drink a glass of water before every meal.')
         self.stdout.write(self.style.SUCCESS('Demo accounts ready. Passwords are listed on the login page.'))
 
     def _fill(self, user, key, index, today, offset, height, goals):

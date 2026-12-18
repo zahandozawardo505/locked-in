@@ -16,6 +16,7 @@ body tracking, coaches and nutritionists, and a community feed.
 | `backend/`     | Django project: accounts, tracking, nutrition, workouts, community, admin                                                                                                                    |
 | `docs/design/` | Phase II Software Design Document (Word + PDF), diagrams ([diagrams/README.md](docs/design/diagrams/README.md)), UI screenshots and the [unit test catalogue](docs/design/test-catalogue.md) |
 | `docs/srs/`    | Software Requirements Specification documents and the scripts that generate them                                                                                                             |
+| `docs/revision/` | User-experience revision guide (PDF) and a 3.5-minute demo video of every role (MP4) |
 
 ## Run it locally
 
