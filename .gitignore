@@ -53,4 +53,4 @@ Thumbs.db
 ~$*
 
 # Brag launch video output (local only)
-brag-output/
+brag-output*/
