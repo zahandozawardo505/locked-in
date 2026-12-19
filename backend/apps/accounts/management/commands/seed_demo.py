@@ -88,6 +88,13 @@ class Command(BaseCommand):
             if not created and not reset:
                 self.stdout.write(f'  kept    {email}')
                 continue
+            if not created:
+                # A reset also restores the login details shown on the login page, in case
+                # testing changed the password, role or status of a demo account.
+                user.set_password(password)
+                user.full_name, user.role, user.is_active = name, role, True
+                user.is_staff = user.is_superuser = role == 'admin'
+                user.save()
             for model in (Goal, WeightEntry, Measurement, NutritionDay, WorkoutSession, CustomRoutine, ActiveWorkout):
                 model.objects.filter(user=user).delete()
             Report.objects.filter(reporter=user).delete()
